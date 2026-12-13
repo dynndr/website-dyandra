@@ -32,3 +32,15 @@ collections:
           - { label: "Subjudul Hero", name: "hero_desc", widget: "text" }
           - { label: "Paragraf Tentang Aku 1", name: "bio_1", widget: "text" }
           - { label: "Paragraf Tentang Aku 2", name: "bio_2", widget: "text" }
+
+          - name: "pohon_harapan"
+    label: "Pohon Harapan Publik"
+    folder: "content/harapan"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Nama / Samaran", name: "title", widget: "string", default: "Anonim" }
+      - { label: "Tahun / Periode", name: "period", widget: "string", default: "2026–2027" }
+      - { label: "Target Utama", name: "goal", widget: "string" }
+      - { label: "Kebiasaan Baru", name: "habit", widget: "string" }
+      - { label: "Hal yang Dilepaskan", name: "release", widget: "string" }
