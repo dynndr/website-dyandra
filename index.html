@@ -125,4 +125,473 @@
     .weekly-check { width: 18px; height: 18px; accent-color: var(--accent-leaf); cursor: pointer; }
     .weekly-del { background: none; border: none; color: var(--text-muted); font-size: 0.85rem; cursor: pointer; opacity: 0.6; }
     .weekly-del:hover { opacity: 1; color: #B94A48; }
-    .flower-pot-card { background: var(--bg-page); border: 1px dashed rgba(74, 107
+    .flower-pot-card { background: var(--bg-page); border: 1px dashed rgba(74, 107, 83, 0.45); border-radius: 16px; padding: 24px 18px; text-align: center; }
+    .flower-stage-badge { display: inline-block; font-family: monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-leaf); background: #FFFFFF; border: 1px solid var(--border-soft); padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .flower-svg { width: 170px; height: 170px; margin: 0 auto 8px; display: block; transition: transform 0.4s ease; }
+    .flower-caption { font-family: 'Newsreader', serif; font-size: 1.15rem; color: var(--text-ink); margin-bottom: 4px; }
+    .flower-sub { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* Pohon Harapan Publik & Template To-Do List 1 Tahun */
+    .wishing-tree-wrapper { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 20px; padding: 32px 28px; box-shadow: 0 10px 32px rgba(0,0,0,0.03); }
+    .tree-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; margin-top: 22px; }
+    .todo-template-card { background: var(--bg-page); border: 1px solid var(--border-soft); border-radius: 14px; padding: 22px; }
+    .todo-template-card h3 { font-family: 'Newsreader', serif; font-size: 1.35rem; font-weight: 400; margin-bottom: 4px; }
+    .todo-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 16px; }
+    .todo-field { margin-bottom: 12px; }
+    .todo-field label { display: block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-leaf); margin-bottom: 4px; }
+    .todo-input { width: 100%; background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 8px; padding: 10px 12px; font-family: inherit; font-size: 0.88rem; color: var(--text-ink); }
+    .tree-canvas-card { background: linear-gradient(180deg, #F6F8F5 0%, #FAF9F6 100%); border: 1px dashed rgba(74, 107, 83, 0.4); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .tree-header { text-align: center; margin-bottom: 14px; }
+    .tree-svg { width: 72px; height: 72px; margin: 0 auto 6px; display: block; }
+    .leaf-hang-area { display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
+    .wish-leaf { background: #FFFFFF; border-left: 3.5px solid var(--accent-leaf); border-top: 1px solid var(--border-soft); border-right: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); border-radius: 4px 14px 14px 14px; padding: 12px 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    .wish-leaf-head { display: flex; justify-content: space-between; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-leaf); margin-bottom: 4px; }
+    .wish-leaf-list { font-family: 'Newsreader', serif; font-size: 0.98rem; color: var(--text-ink); line-height: 1.45; }
+    .btn-leaf { background-color: var(--accent-leaf); color: #FFFFFF; border: none; padding: 11px 20px; border-radius: 999px; font-family: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; width: 100%; margin-top: 6px; transition: opacity 0.2s; }
+    .btn-leaf:hover { opacity: 0.9; }
+
+    /* Ruang Aman */
+    .safe-space-box { background-color: var(--safe-bg); border: 1px solid var(--border-soft); border-radius: 18px; padding: 32px 28px; }
+    .mood-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .mood-btn { background: var(--bg-card); border: 1px solid var(--border-soft); padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; cursor: pointer; font-family: inherit; color: var(--text-ink); transition: all 0.2s; }
+    .mood-btn.selected, .mood-btn:hover { background: var(--accent-blue); color: #FFFFFF; border-color: var(--accent-blue); }
+    .mood-reflection { background: var(--bg-card); border-left: 3px solid var(--accent-blue); padding: 12px 16px; border-radius: 8px; font-family: 'Newsreader', serif; font-style: italic; font-size: 0.98rem; color: var(--text-muted); margin-bottom: 22px; display: none; }
+    .safe-form { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+    .safe-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .safe-input, .safe-select, .safe-textarea { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 10px; padding: 12px 14px; font-family: inherit; font-size: 0.92rem; color: var(--text-ink); width: 100%; }
+    .safe-row .safe-input, .safe-row .safe-select { flex: 1 1 200px; }
+    .safe-textarea { min-height: 110px; resize: vertical; }
+    .safe-submit { align-self: flex-start; background: var(--text-ink); color: #FFFFFF; border: none; padding: 12px 24px; border-radius: 999px; font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .wall-list { display: flex; flex-direction: column; gap: 14px; }
+    .wall-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 12px; padding: 18px 20px; }
+    .wall-meta { display: flex; justify-content: space-between; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-blue); font-weight: 600; margin-bottom: 8px; }
+    .wall-text { font-family: 'Newsreader', serif; font-size: 1.08rem; color: var(--text-ink); line-height: 1.6; }
+
+    /* Footer */
+    .editorial-footer { border-top: 1px solid var(--border-soft); padding-top: 56px; margin-top: 84px; }
+    .footer-top-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 48px; }
+    @media (max-width: 720px) { .footer-top-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .footer-top-grid { grid-template-columns: 1fr; } }
+    .footer-brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.25rem; font-weight: 600; color: var(--text-ink); margin-bottom: 6px; }
+    .footer-brand-italic { font-family: 'Newsreader', serif; font-style: italic; font-size: 1.15rem; color: var(--text-ink); margin-bottom: 8px; }
+    .footer-brand-note { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+    .footer-col-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { text-decoration: none; color: var(--text-ink); font-size: 0.9rem; opacity: 0.85; transition: opacity 0.2s; }
+    .footer-links a:hover { opacity: 1; color: var(--accent-blue); }
+    .footer-bottom-bar { border-top: 1px solid var(--border-soft); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.82rem; color: var(--text-muted); }
+    .footer-bottom-actions { display: flex; gap: 22px; align-items: center; }
+    .footer-bottom-actions a { text-decoration: none; color: var(--text-muted); transition: color 0.2s; }
+    .footer-bottom-actions a:hover { color: var(--text-ink); }
+
+    /* Modal */
+    .reader-modal { display: none; position: fixed; inset: 0; background: rgba(20, 20, 20, 0.55); backdrop-filter: blur(4px); z-index: 999; padding: 24px 16px; overflow-y: auto; }
+    .reader-modal.active { display: flex; justify-content: center; align-items: flex-start; }
+    .reader-paper { background: var(--bg-page); max-width: 700px; width: 100%; border-radius: 16px; padding: 36px 32px; margin: 24px auto; box-shadow: 0 20px 50px rgba(0,0,0,0.18); position: relative; }
+    .reader-close { background: var(--bg-card); border: 1px solid var(--border-soft); padding: 8px 16px; border-radius: 999px; font-size: 0.85rem; cursor: pointer; margin-bottom: 24px; font-family: inherit; font-weight: 500; }
+    .reader-meta { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-blue); font-weight: 700; margin-bottom: 8px; }
+    .reader-title { font-family: 'Newsreader', serif; font-size: 2.2rem; line-height: 1.15; font-weight: 400; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--border-soft); }
+    .reader-body { font-size: 1.03rem; line-height: 1.85; color: var(--text-ink); }
+    .reader-body p { margin-bottom: 16px; }
+    .reader-body h2, .reader-body h3 { font-family: 'Newsreader', serif; font-weight: 500; margin: 24px 0 10px; }
+    .reader-body ul, .reader-body ol { margin: 0 0 16px 22px; }
+    .reader-body blockquote { border-left: 3px solid var(--accent-blue); padding-left: 16px; font-style: italic; color: var(--text-muted); margin: 18px 0; }
+  </style>
+</head>
+<body id="top">
+
+  <div class="wrapper">
+    <header>
+      <a href="index.html" class="signature-logo">dyandra</a>
+      <nav>
+        <a href="#tentang">Tentang</a>
+        <a href="#corner-tulisan">Corner Tulisan</a>
+        <a href="#taman-mingguan">Weekly Target</a>
+        <a href="#pohon-harapan">Pohon Harapan</a>
+        <a href="#ruang-aman">Ruang Aman</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="location-pill">
+        <span class="location-dot"></span>
+        DELI SERDANG → CAMBRIDGE & GLOBAL
+      </div>
+
+      <h1 class="hero-title">
+        dyandra's
+        <span>journey</span>
+      </h1>
+
+      <p class="hero-desc" id="heroDescText">
+        Seorang pemimpi yang merancang masa depan lewat <strong>strategi, kata-kata, dan pemahaman akan jiwa manusia</strong>. Di ruang ini kamu bisa belajar bahasa Inggris, membaca catatan psikologi, menumbuhkan target mingguan, merancang mimpi setahun, dan menitipkan ceritamu tanpa takut dihakimi.
+      </p>
+
+      <div class="cta-group">
+        <a href="#corner-tulisan" class="btn-primary">Baca catatan & esai →</a>
+        <a href="#pohon-harapan" class="btn-secondary">Gantungkan harapan</a>
+      </div>
+    </section>
+
+    <section class="polaroid-section" id="jejak">
+      <div class="strip-header">
+        <span class="strip-caption">arsip langkah & jejak pertumbuhan ↗</span>
+        <span class="scroll-hint">Geser ke samping (11 arsip) →</span>
+      </div>
+
+      <div class="polaroid-track">
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto1.jpg" alt="Duta Siswa" onerror="this.outerHTML='<span>foto1.jpg</span>'"></div><div class="polaroid-tag">DUTA PENDIDIKAN</div><div class="polaroid-place">Duta Siswa Pendidikan Deli Serdang</div><span class="archive-stamp">ARC-01</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto2.jpg" alt="SejutaCita International" onerror="this.outerHTML='<span>foto2.jpg</span>'"></div><div class="polaroid-tag">INT'L WRITING</div><div class="polaroid-place">SejutaCita International Future Leaders</div><span class="archive-stamp">ARC-02</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto3.jpg" alt="Inspirasi Muda Nusantara" onerror="this.outerHTML='<span>foto3.jpg</span>'"></div><div class="polaroid-tag">DELEGATE</div><div class="polaroid-place">Inspirasi Muda Nusantara</div><span class="archive-stamp">ARC-03</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto4.jpg" alt="Olimpiade Sosiologi" onerror="this.outerHTML='<span>foto4.jpg</span>'"></div><div class="polaroid-tag">RUNNER-UP</div><div class="polaroid-place">Olimpiade Nasional Sosiologi (INASO)</div><span class="archive-stamp">ARC-04</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto5.jpg" alt="OSIS MAN 1 Deli Serdang" onerror="this.outerHTML='<span>foto5.jpg</span>'"></div><div class="polaroid-tag">OSIS · 2024/2025</div><div class="polaroid-place">Koord. Pendidikan, Riset & Teknologi</div><span class="archive-stamp">ARC-05</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto6.jpg" alt="English Club" onerror="this.outerHTML='<span>foto6.jpg</span>'"></div><div class="polaroid-tag">LEADERSHIP</div><div class="polaroid-place">Leader of English Club MAN 1 DS</div><span class="archive-stamp">ARC-06</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto7.jpg" alt="Ketua Panitia" onerror="this.outerHTML='<span>foto7.jpg</span>'"></div><div class="polaroid-tag">2023–2024</div><div class="polaroid-place">Ketua Panitia Acara Sekolah</div><span class="archive-stamp">ARC-07</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto8.jpg" alt="Founder Komunitas" onerror="this.outerHTML='<span>foto8.jpg</span>'"></div><div class="polaroid-tag">FOUNDER</div><div class="polaroid-place">Phoenix Aurora & EduCreators</div><span class="archive-stamp">ARC-08</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto9.jpg" alt="Social Connect" onerror="this.outerHTML='<span>foto9.jpg</span>'"></div><div class="polaroid-tag">MENTAL HEALTH</div><div class="polaroid-place">Social Connect & Youth Int'l Connect</div><span class="archive-stamp">ARC-09</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto10.jpg" alt="AIESEC in USU" onerror="this.outerHTML='<span>foto10.jpg</span>'"></div><div class="polaroid-tag">BMKT DEPT</div><div class="polaroid-place">AIESEC in Universitas Sumatera Utara</div><span class="archive-stamp">ARC-10</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto11.jpg" alt="USU" onerror="this.outerHTML='<span>foto11.jpg</span>'"></div><div class="polaroid-tag">D3 ENGLISH</div><div class="polaroid-place">Universitas Sumatera Utara (USU)</div><span class="archive-stamp">ARC-11</span></div>
+      </div>
+    </section>
+
+    <section class="blueprint-board">
+      <div class="board-top">
+        <span class="board-title">STRATEGIC HORIZON & MIND DISPATCH · BLUEPRINT</span>
+        <span class="board-status">MODE: DEEP WORK & BUILDING</span>
+      </div>
+
+      <div class="trajectory-canvas">
+        <svg class="trajectory-svg" viewBox="0 0 800 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path id="horizonFlightPath" d="M 55 95 Q 200 22, 305 78 T 555 48 T 745 32" stroke="#3B5B78" stroke-width="1.8" stroke-dasharray="5 5" stroke-opacity="0.55" fill="none" />
+          <path d="M 55 95 Q 240 120, 430 85 T 745 32" stroke="#8C6D3F" stroke-width="1" stroke-dasharray="3 6" stroke-opacity="0.3" fill="none" />
+          <circle cx="55" cy="95" r="5" fill="#3B5B78" />
+          <circle cx="55" cy="95" r="10" stroke="#3B5B78" stroke-opacity="0.25" stroke-width="1.5" />
+          <text x="55" y="118" text-anchor="middle" fill="#141414" font-family="monospace" font-size="10" font-weight="bold">DELI SERDANG</text>
+          <circle cx="305" cy="78" r="5" fill="#3B5B78" />
+          <text x="305" y="102" text-anchor="middle" fill="#141414" font-family="monospace" font-size="10" font-weight="bold">USU & AIESEC</text>
+          <circle cx="555" cy="48" r="5" fill="#8C6D3F" />
+          <text x="555" y="72" text-anchor="middle" fill="#141414" font-family="monospace" font-size="10" font-weight="bold">CAMBRIDGE / PSYCH</text>
+          <circle cx="745" cy="32" r="5" fill="#8C6D3F" />
+          <circle cx="745" cy="32" r="10" stroke="#8C6D3F" stroke-opacity="0.3" stroke-width="1.5" />
+          <text x="735" y="18" text-anchor="end" fill="#8C6D3F" font-family="monospace" font-size="10" font-weight="bold">UN DIPLOMACY ✦</text>
+          <g>
+            <path d="M -9 -6 L 11 0 L -9 6 L -5 0 Z" fill="#3B5B78" />
+            <path d="M -5 0 L 11 0" stroke="#FAF9F6" stroke-width="1" />
+            <animateMotion dur="9s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#horizonFlightPath" />
+            </animateMotion>
+          </g>
+        </svg>
+      </div>
+
+      <div class="horizon-route">
+        <div class="route-node"><div class="route-step">PHASE 01 · ORIGIN</div><div class="route-name">Deli Serdang</div><div class="route-sub">Foundations, Writing & Leadership</div></div>
+        <div class="route-node"><div class="route-step">PHASE 02 · CURRENT</div><div class="route-name">USU & AIESEC</div><div class="route-sub">English, Brand Strategy & Teaching</div></div>
+        <div class="route-node"><div class="route-step">PHASE 03 · NEXT HORIZON</div><div class="route-name">Global Psychology</div><div class="route-sub">Undergraduate & Cambridge Pathway</div></div>
+        <div class="route-node"><div class="route-step">PHASE 04 · LONG-TERM</div><div class="route-name">UN & Mental Health</div><div class="route-sub">Global Diplomacy & Policy Impact</div></div>
+      </div>
+
+      <table class="dispatch-table">
+        <thead><tr><th>CODE</th><th>CURRENT TRACK / FOKUS</th><th>DOMAIN</th><th>STATUS</th></tr></thead>
+        <tbody>
+          <tr><td>DY-01</td><td>C1/C2 English & IELTS Mastery</td><td>Linguistics</td><td class="badge-active">IN PROGRESS</td></tr>
+          <tr><td>DY-02</td><td>Psychology & Human Behavior Notes</td><td>Cognitive Science</td><td class="badge-active">WRITING</td></tr>
+          <tr><td>DY-03</td><td>Brand & Marketing Funnel Strategy</td><td>AIESEC in USU</td><td class="badge-active">ACTIVE</td></tr>
+          <tr><td>DY-04</td><td>Wishing Tree & Safe Space</td><td>Community Impact</td><td class="badge-active">OPEN</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-block" id="tentang">
+      <span class="section-label">01 — ARSITEK MIMPI & IDENTITAS</span>
+      <h2 class="section-title">Tentang Dyandra.</h2>
+      <div class="bio-box">
+        <p id="bioPara1">
+          Aku percaya bahwa mimpi besar bukan sekadar angan-angan yang ditunggu keajaibannya—melainkan cetak biru yang dibangun dengan <strong>strategi, disiplin, dan keberanian untuk terus bertumbuh</strong>. Sebagai seorang INTJ yang gemar mengamati pola pikiran manusia, aku melihat hidup sebagai perjalanan merancang sistem: bagaimana cara belajar lebih jernih, berpikir lebih dalam, dan memberi dampak yang nyata.
+        </p>
+        <p id="bioPara2">
+          Saat ini aku menempuh studi Bahasa Inggris di Universitas Sumatera Utara, aktif membangun strategi merek di AIESEC in USU, mengajar bahasa Inggris, serta menggerakkan ruang literasi lewat Phoenix Aurora dan EduCreators. Di balik semua rencana jangka panjang menuju studi Psikologi dan diplomasi global, website ini kubangun sebagai <strong>mercusuar kecil</strong>: tempat kita bisa belajar bersama, membedah cara kerja pikiran, dan meletakkan kejujuran tanpa topeng.
+        </p>
+      </div>
+
+      <div class="passport-card">
+        <div class="passport-header"><span>VISIONER PASSPORT · BLUEPRINT</span><span>INTJ ARCHETYPE</span></div>
+        <div class="passport-grid">
+          <div class="passport-field"><label>NAMA / NAME</label><span>Dyandra Wydeta</span></div>
+          <div class="passport-field"><label>MINDSET</label><span>Strategic Dreamer</span></div>
+          <div class="passport-field"><label>KOMPAS / COMPASS</label><span>Psychology, Language & Impact</span></div>
+          <div class="passport-field"><label>VISI / HORIZON</label><span>Global Scholar & Mental Health</span></div>
+        </div>
+        <div class="mrz-code">P<IDNDYANDRA<<VISION<STRATEGY<PSYCHOLOGY<LANGUAGE<SAFE<SPACE<<<<<<</div>
+      </div>
+    </section>
+
+    <section class="section-block" id="corner-tulisan">
+      <span class="section-label">02 — CORNER TULISAN & LITERASI</span>
+      <h2 class="section-title">Catatan, Esai & Materi Belajar.</h2>
+      <p style="color: var(--text-muted); max-width: 620px;">
+        Kumpulan tulisan seputar cara berpikir dalam bahasa Inggris, bedah psikologi perilaku, dan refleksi perjalanan. Klik judul mana pun untuk membacanya secara utuh.
+      </p>
+
+      <div class="filter-bar">
+        <button class="filter-pill active" onclick="filterArticles('ALL', this)">Semua Tulisan</button>
+        <button class="filter-pill" onclick="filterArticles('English Corner', this)">English Corner</button>
+        <button class="filter-pill" onclick="filterArticles('Psychology Notes', this)">Psychology Notes</button>
+        <button class="filter-pill" onclick="filterArticles('Refleksi & Esai', this)">Refleksi & Esai</button>
+      </div>
+
+      <div class="editorial-list" id="editorialList"></div>
+    </section>
+
+    <!-- 03. Weekly Target: Menanam Bunga -->
+    <section class="section-block" id="taman-mingguan">
+      <span class="section-label">03 — WEEKLY TARGET & FLOWER GROWTH</span>
+      <h2 class="section-title">Tanam Target Mingguanmu, Lihat Bunganya Mekar.</h2>
+      <p style="color: var(--text-muted); max-width: 640px;">
+        Tuliskan target mingguanmu di sebelah kiri. Setiap kali satu target berhasil kamu selesaikan, bunga di dalam pot akan tumbuh perlahan hingga mekar dengan indah.
+      </p>
+
+      <div class="garden-wrapper">
+        <div class="garden-grid">
+          <div>
+            <div class="weekly-add-row">
+              <input type="text" id="weeklyInput" class="weekly-input" placeholder="Tambah target minggu ini (misal: Hafal 15 vocab baru)..." onkeypress="if(event.key==='Enter') addWeeklyTask()" />
+              <button type="button" class="weekly-add-btn" onclick="addWeeklyTask()">+ Tanam</button>
+            </div>
+            <div class="weekly-list" id="weeklyTaskList"></div>
+          </div>
+
+          <div class="flower-pot-card">
+            <div class="flower-stage-badge" id="flowerStageBadge">TAHAP 1 · BENIH HARAPAN (0%)</div>
+            <svg class="flower-svg" id="flowerSvgCanvas" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div class="flower-caption" id="flowerCaption">Benih sudah tertanam di tanah</div>
+            <div class="flower-sub" id="flowerSub">Centang target mingguanmu untuk mulai menyiramnya.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Pohon Harapan Publik & Template To-Do List 1 Tahun -->
+    <section class="section-block" id="pohon-harapan">
+      <span class="section-label">04 — PUBLIC WISHING TREE & YEARLY BLUEPRINT</span>
+      <h2 class="section-title">Rancang Setahunmu & Gantung di Pohon Harapan.</h2>
+      <p style="color: var(--text-muted); max-width: 640px;">
+        Gunakan template rencana 1 tahun di sebelah kiri untuk merumuskan arah hidupmu ke depan. Setelah selesai, gantungkan sebagai daun harapan di Pohon Harapan agar bisa dilihat dan menjadi pengingat bersama semua orang.
+      </p>
+
+      <div class="wishing-tree-wrapper">
+        <div class="tree-grid">
+          <div class="todo-template-card">
+            <h3>Template To-Do List 1 Tahun</h3>
+            <p class="todo-sub">Tulis secara jujur—boleh memakai nama samaran.</p>
+            <form id="yearlyTodoForm" onsubmit="hangOnTree(event)">
+              <div class="todo-field">
+                <label>Nama / Inisial</label>
+                <input type="text" id="wishName" class="todo-input" placeholder="Misal: Dyandra atau Pengelana" />
+              </div>
+              <div class="todo-field">
+                <label>1. Target Utama Tahun Ini (Big Milestone)</label>
+                <input type="text" id="wishGoal" class="todo-input" placeholder="Misal: Lulus IELTS 7.5 / Lolos beasiswa impian" required />
+              </div>
+              <div class="todo-field">
+                <label>2. Kebiasaan Baru yang Dibangun (Daily Habit)</label>
+                <input type="text" id="wishHabit" class="todo-input" placeholder="Misal: Membaca 20 halaman & menulis jurnal tiap pagi" required />
+              </div>
+              <div class="todo-field">
+                <label>3. Satu Hal yang Ingin Dilepaskan (Letting Go)</label>
+                <input type="text" id="wishRelease" class="todo-input" placeholder="Misal: Takut gagal sebelum mencoba" required />
+              </div>
+              <button type="submit" id="treeSubmitBtn" class="btn-leaf">Tempelkan di Pohon Harapan 🌿</button>
+            </form>
+          </div>
+
+          <div class="tree-canvas-card">
+            <div class="tree-header">
+              <svg class="tree-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="38" r="28" fill="#4A6B53" fill-opacity="0.18"/>
+                <circle cx="34" cy="46" r="20" fill="#4A6B53" fill-opacity="0.24"/>
+                <circle cx="66" cy="46" r="20" fill="#4A6B53" fill-opacity="0.24"/>
+                <path d="M50 86V44M50 62L36 50M50 56L64 44" stroke="#5C4938" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <div style="font-family: 'Newsreader', serif; font-size: 1.2rem; color: var(--text-ink);">Pohon Harapan</div>
+              <div style="font-size: 0.76rem; color: var(--text-muted);">Daun-daun rencana yang bisa dilihat semua orang</div>
+            </div>
+
+            <div class="leaf-hang-area" id="wishingTreeWall"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Ruang Aman Semi-Anonim -->
+    <section class="section-block" id="ruang-aman">
+      <span class="section-label">05 — SAFE SPACE</span>
+      <h2 class="section-title">Ruang Aman untuk Meletakkan Cerita.</h2>
+
+      <div class="safe-space-box">
+        <p style="color: var(--text-muted); max-width: 600px; font-size: 0.96rem; margin-bottom: 16px;">
+          Bagaimana kabarmu hari ini? Pilih suasana hatimu terlebih dahulu, lalu letakkan cerita, kegagalan, atau isi kepalamu secara anonim.
+        </p>
+
+        <div class="mood-bar">
+          <button type="button" class="mood-btn" onclick="selectMood('Overthinking', this)">Sedang Overthinking</button>
+          <button type="button" class="mood-btn" onclick="selectMood('Lelah', this)">Lelah & Butuh Jeda</button>
+          <button type="button" class="mood-btn" onclick="selectMood('Berharap', this)">Penuh Harapan</button>
+          <button type="button" class="mood-btn" onclick="selectMood('Kecewa', this)">Baru Mengalami Kegagalan</button>
+        </div>
+
+        <div class="mood-reflection" id="moodReflectionBox"></div>
+
+        <form class="safe-form" id="safeSpaceForm" onsubmit="addStory(event)">
+          <div class="safe-row">
+            <input type="text" name="alias" id="aliasInput" class="safe-input" placeholder="Nama samaran (kosongkan jika ingin Anonim)" />
+            <select name="category" id="categoryInput" class="safe-select">
+              <option value="Mimpi & Harapan">Kategori: Mimpi & Harapan</option>
+              <option value="Kegagalan & Pelajaran">Kategori: Kegagalan & Pelajaran</option>
+              <option value="Isi Kepala & Curhatan">Kategori: Isi Kepala & Curhatan</option>
+            </select>
+          </div>
+          <textarea name="message" id="storyInput" class="safe-textarea" placeholder="Tulis apa pun yang ingin kamu letakkan di sini dengan jujur..." required></textarea>
+          <button type="submit" id="safeSubmitBtn" class="safe-submit">Letakkan di Ruang Aman →</button>
+        </form>
+
+        <div class="wall-list" id="storyWall">
+          <div class="wall-card">
+            <div class="wall-meta"><span>Anonim · Mimpi & Harapan</span><span>Ruang Aman</span></div>
+            <p class="wall-text">
+              "Aku punya mimpi kuliah ke luar negeri, padahal sekarang rasanya jalan menuju ke sana masih panjang dan penuh keterbatasan. Semoga pelan-pelan aku bisa menyusun langkahnya."
+            </p>
+          </div>
+          <div class="wall-card">
+            <div class="wall-meta"><span>Pengelana · Kegagalan & Pelajaran</span><span>Ruang Aman</span></div>
+            <p class="wall-text">
+              "Tahun ini aku gagal di salah satu seleksi penting yang sudah kusiapkan berbulan-bulan. Sakit, tapi ternyata dari situ aku belajar arah mana yang sebenarnya lebih cocok untukku."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="editorial-footer" id="kontak">
+      <div class="footer-top-grid">
+        <div>
+          <div class="footer-brand-name">Dyandra Wydeta</div>
+          <div class="footer-brand-italic">Notes to my future self.</div>
+          <p class="footer-brand-note">
+            Mimpi masih dirancang, langkah masih berjalan, dan setiap tulisan adalah pengingat agar kita tidak kehilangan arah.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">TENTANG</div>
+          <ul class="footer-links">
+            <li><a href="#tentang">Tentang aku</a></li>
+            <li><a href="#jejak">Arsip Jejak</a></li>
+            <li><a href="#taman-mingguan">Weekly Target</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">TULISAN</div>
+          <ul class="footer-links">
+            <li><a href="#corner-tulisan" onclick="filterArticles('ALL')">Semua Catatan</a></li>
+            <li><a href="#corner-tulisan" onclick="filterArticles('English Corner')">English Corner</a></li>
+            <li><a href="#corner-tulisan" onclick="filterArticles('Psychology Notes')">Psychology Notes</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">RUANG BERSAMA</div>
+          <ul class="footer-links">
+            <li><a href="#pohon-harapan">Pohon Harapan</a></li>
+            <li><a href="#ruang-aman">Ruang Aman</a></li>
+            <li><a href="https://instagram.com/dynndr_" target="_blank">Instagram ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>© 2026 Dyandra Wydeta</div>
+        <div class="footer-bottom-actions">
+          <a href="/admin/">🔒 Architect's Desk</a>
+          <a href="#top">Kembali ke atas ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="reader-modal" id="readerModal" onclick="if(event.target === this) closeReader()">
+    <div class="reader-paper">
+      <button class="reader-close" onclick="closeReader()">← Kembali ke Beranda</button>
+      <div class="reader-meta" id="modalMeta">KATEGORI · WAKTU BACA</div>
+      <h2 class="reader-title" id="modalTitle">Judul Artikel</h2>
+      <div class="reader-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const REPO_OWNER = 'dynndr';
+    const REPO_NAME = 'website-dyandra';
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mdezgkld';
+
+    // 1. LOGIKA WEEKLY TARGET & MENANAM BUNGA
+    const defaultWeeklyTasks = [
+      { text: 'Menyelesaikan 2 sesi latihan speaking / IELTS', done: true },
+      { text: 'Membaca 1 bab buku psikologi atau esai reflektif', done: false },
+      { text: 'Menulis catatan syukur & evaluasi mingguan', done: false }
+    ];
+
+    let weeklyTasks = JSON.parse(localStorage.getItem('dyandra_weekly_tasks')) || defaultWeeklyTasks;
+
+    function saveAndRenderWeekly() {
+      localStorage.setItem('dyandra_weekly_tasks', JSON.stringify(weeklyTasks));
+      const listEl = document.getElementById('weeklyTaskList');
+      listEl.innerHTML = '';
+
+      weeklyTasks.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = `weekly-item ${item.done ? 'done' : ''}`;
+        row.innerHTML = `
+          <div class="weekly-item-left" onclick="toggleWeeklyTask(${index})">
+            <input type="checkbox" class="weekly-check" ${item.done ? 'checked' : ''} />
+            <span class="weekly-text">${escapeHTML(item.text)}</span>
+          </div>
+          <button type="button" class="weekly-del" onclick="deleteWeeklyTask(${index})" title="Hapus">✕</button>
+        `;
+        listEl.appendChild(row);
+      });
+
+      updateFlowerGrowth();
+    }
+
+    function addWeeklyTask() {
+      const input = document.getElementById('weeklyInput');
+      const val = input.value.trim();
+      if (!val) return;
+      weeklyTasks.push({ text: val, done: false });
+      input.value = '';
+      saveAndRenderWeekly();
+    }
+
+    function toggleWeeklyTask(idx) {
+      weeklyTasks[idx].done = !weeklyTasks[idx].done;
+      saveAndRenderWeekly();
+    }
+
+    function deleteWeeklyTask(idx) {
+      weeklyTasks.splice(idx, 1);
+      saveAndRenderWeekly();
+    }
+
+    function updateFlowerGrowth() {
+      const total = weeklyTasks.length;
+      const completed = weeklyTasks.filter(t => t.done).length;
+      const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+      const svg = document.getElementById('flowerSvgCanvas');
+      const badge = document.getElementById('flowerStageBadge');
+      const caption = document.getElementById('flowerCaption');
+      const sub = document.getElementById('flowerSub');
+
+      const pot = `
+        <path d="
