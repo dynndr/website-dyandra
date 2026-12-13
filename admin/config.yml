@@ -2,7 +2,7 @@ backend:
   name: github
   repo: dynndr/website-dyandra
   branch: main
-  base_url: https://sveltia-cms-auth.pages.dev # Jembatan login gratis untuk Vercel
+  base_url: [https://sveltia-cms-auth.pages.dev](https://sveltia-cms-auth.pages.dev # Jembatan login gratis untuk Vercel
 
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
