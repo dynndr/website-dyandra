@@ -112,4 +112,127 @@
     @media (max-width: 720px) { .garden-grid { grid-template-columns: 1fr; } }
     .weekly-add-form { display: flex; gap: 8px; margin-bottom: 16px; }
     .weekly-input { flex: 1; background: var(--bg-page); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px 14px; font-family: inherit; font-size: 0.9rem; color: var(--text-ink); }
-    .weekly-add-btn { background: var(--text-
+    .weekly-add-btn { background: var(--text-ink); color: #FFFFFF; border: none; padding: 10px 18px; border-radius: 10px; font-family: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .weekly-list { display: flex; flex-direction: column; gap: 10px; }
+    .weekly-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg-page); border: 1px solid var(--border-soft); border-radius: 10px; padding: 11px 14px; transition: all 0.2s; }
+    .weekly-item.done { background: #F1F6F2; border-color: rgba(74, 107, 83, 0.35); }
+    .weekly-toggle-label { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; cursor: pointer; flex: 1; }
+    .weekly-item.done .weekly-text { text-decoration: line-through; color: var(--text-muted); }
+    .weekly-check { width: 18px; height: 18px; accent-color: var(--accent-leaf); cursor: pointer; }
+    .weekly-del { background: none; border: none; color: var(--text-muted); font-size: 0.85rem; cursor: pointer; opacity: 0.6; padding: 2px 6px; }
+    .weekly-del:hover { opacity: 1; color: #B94A48; }
+    .flower-pot-card { background: var(--bg-page); border: 1px dashed rgba(74, 107, 83, 0.45); border-radius: 16px; padding: 24px 18px; text-align: center; }
+    .flower-stage-badge { display: inline-block; font-family: monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-leaf); background: #FFFFFF; border: 1px solid var(--border-soft); padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .flower-svg { width: 170px; height: 170px; margin: 0 auto 8px; display: block; }
+    .flower-caption { font-family: 'Newsreader', serif; font-size: 1.15rem; color: var(--text-ink); margin-bottom: 4px; }
+    .flower-sub { font-size: 0.8rem; color: var(--text-muted); }
+
+    .wishing-tree-wrapper { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 20px; padding: 32px 28px; box-shadow: 0 10px 32px rgba(0,0,0,0.03); }
+    .tree-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; margin-top: 22px; }
+    .todo-template-card { background: var(--bg-page); border: 1px solid var(--border-soft); border-radius: 14px; padding: 22px; }
+    .todo-template-card h3 { font-family: 'Newsreader', serif; font-size: 1.35rem; font-weight: 400; margin-bottom: 4px; }
+    .todo-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 16px; }
+    .todo-field { margin-bottom: 12px; }
+    .todo-field label { display: block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-leaf); margin-bottom: 4px; }
+    .todo-input { width: 100%; background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 8px; padding: 10px 12px; font-family: inherit; font-size: 0.88rem; color: var(--text-ink); }
+    .tree-canvas-card { background: linear-gradient(180deg, #F6F8F5 0%, #FAF9F6 100%); border: 1px dashed rgba(74, 107, 83, 0.4); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .tree-header { text-align: center; margin-bottom: 14px; }
+    .tree-svg { width: 72px; height: 72px; margin: 0 auto 6px; display: block; }
+    .leaf-hang-area { display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
+    .wish-leaf { background: #FFFFFF; border-left: 3.5px solid var(--accent-leaf); border-top: 1px solid var(--border-soft); border-right: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); border-radius: 4px 14px 14px 14px; padding: 12px 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    .wish-leaf-head { display: flex; justify-content: space-between; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-leaf); margin-bottom: 4px; }
+    .wish-leaf-list { font-family: 'Newsreader', serif; font-size: 0.98rem; color: var(--text-ink); line-height: 1.45; }
+    .btn-leaf { background-color: var(--accent-leaf); color: #FFFFFF; border: none; padding: 11px 20px; border-radius: 999px; font-family: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; width: 100%; margin-top: 6px; transition: opacity 0.2s; }
+    .btn-leaf:hover { opacity: 0.9; }
+
+    .safe-space-box { background-color: var(--safe-bg); border: 1px solid var(--border-soft); border-radius: 18px; padding: 32px 28px; }
+    .mood-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .mood-btn { background: var(--bg-card); border: 1px solid var(--border-soft); padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; cursor: pointer; font-family: inherit; color: var(--text-ink); transition: all 0.2s; }
+    .mood-btn.selected, .mood-btn:hover { background: var(--accent-blue); color: #FFFFFF; border-color: var(--accent-blue); }
+    .mood-reflection { background: var(--bg-card); border-left: 3px solid var(--accent-blue); padding: 12px 16px; border-radius: 8px; font-family: 'Newsreader', serif; font-style: italic; font-size: 0.98rem; color: var(--text-muted); margin-bottom: 22px; display: none; }
+    .safe-form { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+    .safe-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .safe-input, .safe-select, .safe-textarea { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 10px; padding: 12px 14px; font-family: inherit; font-size: 0.92rem; color: var(--text-ink); width: 100%; }
+    .safe-row .safe-input, .safe-row .safe-select { flex: 1 1 200px; }
+    .safe-textarea { min-height: 110px; resize: vertical; }
+    .safe-submit { align-self: flex-start; background: var(--text-ink); color: #FFFFFF; border: none; padding: 12px 24px; border-radius: 999px; font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .wall-list { display: flex; flex-direction: column; gap: 14px; }
+    .wall-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 12px; padding: 18px 20px; }
+    .wall-meta { display: flex; justify-content: space-between; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-blue); font-weight: 600; margin-bottom: 8px; }
+    .wall-text { font-family: 'Newsreader', serif; font-size: 1.08rem; color: var(--text-ink); line-height: 1.6; }
+
+    .editorial-footer { border-top: 1px solid var(--border-soft); padding-top: 56px; margin-top: 84px; }
+    .footer-top-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 48px; }
+    @media (max-width: 720px) { .footer-top-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .footer-top-grid { grid-template-columns: 1fr; } }
+    .footer-brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.25rem; font-weight: 600; color: var(--text-ink); margin-bottom: 6px; }
+    .footer-brand-italic { font-family: 'Newsreader', serif; font-style: italic; font-size: 1.15rem; color: var(--text-ink); margin-bottom: 8px; }
+    .footer-brand-note { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+    .footer-col-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { text-decoration: none; color: var(--text-ink); font-size: 0.9rem; opacity: 0.85; transition: opacity 0.2s; }
+    .footer-links a:hover { opacity: 1; color: var(--accent-blue); }
+    .footer-bottom-bar { border-top: 1px solid var(--border-soft); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.82rem; color: var(--text-muted); }
+    .footer-bottom-actions { display: flex; gap: 22px; align-items: center; }
+    .footer-bottom-actions a { text-decoration: none; color: var(--text-muted); transition: color 0.2s; }
+    .footer-bottom-actions a:hover { color: var(--text-ink); }
+
+    .reader-modal { display: none; position: fixed; inset: 0; background: rgba(20, 20, 20, 0.55); backdrop-filter: blur(4px); z-index: 999; padding: 24px 16px; overflow-y: auto; }
+    .reader-modal.active { display: flex; justify-content: center; align-items: flex-start; }
+    .reader-paper { background: var(--bg-page); max-width: 700px; width: 100%; border-radius: 16px; padding: 36px 32px; margin: 24px auto; box-shadow: 0 20px 50px rgba(0,0,0,0.18); position: relative; }
+    .reader-close { background: var(--bg-card); border: 1px solid var(--border-soft); padding: 8px 16px; border-radius: 999px; font-size: 0.85rem; cursor: pointer; margin-bottom: 24px; font-family: inherit; font-weight: 500; }
+    .reader-meta { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-blue); font-weight: 700; margin-bottom: 8px; }
+    .reader-title { font-family: 'Newsreader', serif; font-size: 2.2rem; line-height: 1.15; font-weight: 400; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--border-soft); }
+    .reader-body { font-size: 1.03rem; line-height: 1.85; color: var(--text-ink); }
+    .reader-body p { margin-bottom: 16px; }
+    .reader-body h2, .reader-body h3 { font-family: 'Newsreader', serif; font-weight: 500; margin: 24px 0 10px; }
+    .reader-body ul, .reader-body ol { margin: 0 0 16px 22px; }
+    .reader-body blockquote { border-left: 3px solid var(--accent-blue); padding-left: 16px; font-style: italic; color: var(--text-muted); margin: 18px 0; }
+  </style>
+</head>
+<body id="top">
+
+  <div class="wrapper">
+    <header>
+      <a href="index.html" class="signature-logo">dyandra</a>
+      <nav>
+        <a href="#tentang">Tentang</a>
+        <a href="#corner-tulisan">Corner Tulisan</a>
+        <a href="#taman-mingguan">Weekly Target</a>
+        <a href="#pohon-harapan">Pohon Harapan</a>
+        <a href="#ruang-aman">Ruang Aman</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="location-pill">
+        <span class="location-dot"></span>
+        DELI SERDANG → CAMBRIDGE & GLOBAL
+      </div>
+
+      <h1 class="hero-title">
+        dyandra's
+        <span>journey</span>
+      </h1>
+
+      <p class="hero-desc" id="heroDescText">
+        Seorang pemimpi yang merancang masa depan lewat <strong>strategi, kata-kata, dan pemahaman akan jiwa manusia</strong>. Di ruang ini kamu bisa belajar bahasa Inggris, membaca catatan psikologi, menumbuhkan target mingguan, merancang mimpi setahun, dan menitipkan ceritamu tanpa takut dihakimi.
+      </p>
+
+      <div class="cta-group">
+        <a href="#corner-tulisan" class="btn-primary">Baca catatan & esai →</a>
+        <a href="#pohon-harapan" class="btn-secondary">Gantungkan harapan</a>
+      </div>
+    </section>
+
+    <section class="polaroid-section" id="jejak">
+      <div class="strip-header">
+        <span class="strip-caption">arsip langkah & jejak pertumbuhan ↗</span>
+        <span class="scroll-hint">Geser ke samping (11 arsip) →</span>
+      </div>
+
+      <div class="polaroid-track">
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto1.jpg" alt="Duta Siswa" onerror="this.outerHTML='<span>foto1.jpg</span>'"></div><div class="polaroid-tag">DUTA PENDIDIKAN</div><div class="polaroid-place">Duta Siswa Pendidikan Deli Serdang</div><span class="archive-stamp">ARC-01</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto2.jpg" alt="SejutaCita International" onerror="this.outerHTML='<span>foto2.jpg</span>'"></div><div class="polaroid-tag">INT'L WRITING</div><div class="polaroid-place">SejutaCita International Future Leaders</div><span class="archive-stamp">ARC-02</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto3.jpg" alt="Inspirasi Muda Nusantara" onerror="this.outerHTML='<span>foto3.jpg</span>'"></div><div class="polaroid-tag">DELEGATE</div><div class="polaroid-place">Inspirasi Muda Nusantara</div><span class="archive-stamp">ARC-03</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto4.jpg" alt="O
