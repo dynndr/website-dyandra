@@ -18,6 +18,7 @@
       --text-ink: #141414;
       --text-muted: #5C5B57;
       --accent-blue: #3B5B78;
+      --accent-gold: #8C6D3F;
       --border-soft: #E6E3DC;
       --tape-color: rgba(235, 224, 195, 0.88);
       --safe-bg: #F3F1EC;
@@ -29,17 +30,20 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--bg-page);
       color: var(--text-ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
     .wrapper {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
       padding: 28px 24px 96px;
     }
@@ -48,7 +52,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 64px;
+      margin-bottom: 56px;
       flex-wrap: wrap;
       gap: 16px;
     }
@@ -84,7 +88,7 @@
     }
 
     .hero {
-      margin-bottom: 48px;
+      margin-bottom: 44px;
     }
 
     .location-pill {
@@ -96,7 +100,7 @@
       text-transform: uppercase;
       letter-spacing: 0.14em;
       color: var(--text-muted);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .location-dot {
@@ -108,11 +112,11 @@
 
     .hero-title {
       font-family: 'Newsreader', serif;
-      font-size: clamp(3rem, 8vw, 4.6rem);
+      font-size: clamp(2.8rem, 7vw, 4.4rem);
       font-weight: 400;
       line-height: 0.98;
       letter-spacing: -0.03em;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .hero-title span {
@@ -122,10 +126,10 @@
     }
 
     .hero-desc {
-      max-width: 600px;
-      font-size: 1.05rem;
+      max-width: 620px;
+      font-size: 1.03rem;
       color: var(--text-muted);
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
 
     .hero-desc strong {
@@ -144,9 +148,9 @@
       background-color: var(--text-ink);
       color: #FFFFFF;
       text-decoration: none;
-      padding: 13px 26px;
+      padding: 12px 24px;
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       transition: transform 0.2s;
     }
@@ -156,9 +160,9 @@
       color: var(--text-ink);
       border: 1px solid var(--border-soft);
       text-decoration: none;
-      padding: 13px 26px;
+      padding: 12px 24px;
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
       transition: border-color 0.2s;
     }
@@ -167,15 +171,16 @@
       transform: translateY(-2px);
     }
 
+    /* Polaroid Unik Gaya Archival Blueprint */
     .polaroid-section {
-      margin: 48px 0 80px;
+      margin: 40px 0 64px;
     }
 
     .strip-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
       gap: 8px;
     }
@@ -187,64 +192,104 @@
     }
 
     .scroll-hint {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
     }
 
     .polaroid-track {
       display: flex;
-      gap: 22px;
+      gap: 20px;
       overflow-x: auto;
-      padding: 22px 8px 28px;
+      overscroll-behavior-x: contain;
+      padding: 18px 6px 22px;
       scroll-snap-type: x mandatory;
       scrollbar-width: thin;
     }
 
     .polaroid-card {
-      flex: 0 0 230px;
+      flex: 0 0 205px;
       scroll-snap-align: start;
       background: var(--bg-card);
-      padding: 12px 12px 18px;
+      padding: 10px 10px 14px;
       border: 1px solid var(--border-soft);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
       position: relative;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .polaroid-card:nth-child(odd) { transform: rotate(-1.5deg); }
-    .polaroid-card:nth-child(even) { transform: rotate(1.3deg); }
+    .polaroid-card:nth-child(odd) { transform: rotate(-1.3deg); }
+    .polaroid-card:nth-child(even) { transform: rotate(1.1deg); }
 
     .polaroid-card:hover {
-      transform: rotate(0deg) translateY(-5px);
+      transform: rotate(0deg) translateY(-4px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
       z-index: 2;
     }
 
     .tape {
       position: absolute;
-      top: -10px;
+      top: -9px;
       left: 50%;
       transform: translateX(-50%) rotate(-2deg);
-      width: 68px;
-      height: 22px;
+      width: 60px;
+      height: 18px;
       background-color: var(--tape-color);
       border-left: 1px dashed rgba(0,0,0,0.08);
       border-right: 1px dashed rgba(0,0,0,0.08);
     }
 
+    .archive-stamp {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      font-family: monospace;
+      font-size: 0.62rem;
+      color: var(--accent-gold);
+      border: 1px solid rgba(140, 109, 63, 0.35);
+      padding: 1px 5px;
+      border-radius: 3px;
+      transform: rotate(-4deg);
+      opacity: 0.85;
+    }
+
     .polaroid-photo {
       width: 100%;
       aspect-ratio: 4 / 3;
-      background: linear-gradient(135deg, #ECE9E1 0%, #DCD7CC 100%);
+      background: linear-gradient(135deg, #ECE9E1 0%, #DFDBD0 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       color: var(--text-muted);
-      font-size: 0.78rem;
-      margin-bottom: 12px;
+      font-size: 0.74rem;
+      margin-bottom: 10px;
       overflow: hidden;
       text-align: center;
       padding: 8px;
+      position: relative;
+    }
+
+    .polaroid-photo::before, .polaroid-photo::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border: 1.5px solid rgba(59, 91, 120, 0.35);
+      pointer-events: none;
+    }
+
+    .polaroid-photo::before {
+      top: 5px;
+      left: 5px;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .polaroid-photo::after {
+      bottom: 5px;
+      right: 5px;
+      border-left: none;
+      border-top: none;
     }
 
     .polaroid-photo img {
@@ -254,23 +299,136 @@
     }
 
     .polaroid-tag {
-      font-size: 0.64rem;
+      font-size: 0.6rem;
       font-weight: 700;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--accent-blue);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .polaroid-place {
       font-family: 'Newsreader', serif;
-      font-size: 1.04rem;
+      font-size: 0.98rem;
       line-height: 1.25;
+      color: var(--text-ink);
+      padding-right: 34px;
+    }
+
+    /* Elemen Unik Pengganti Peta Dunia & Jadwal Pesawat: Strategic Horizon & Mind Dispatch Board */
+    .blueprint-board {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 76px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.03);
+    }
+
+    .board-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed var(--border-soft);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .board-title {
+      font-family: monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-ink);
+      font-weight: 700;
+    }
+
+    .board-status {
+      font-family: monospace;
+      font-size: 0.72rem;
+      color: var(--accent-blue);
+      background: var(--bg-page);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+    }
+
+    /* Peta Jalur Strategis (Trajectory Line) */
+    .horizon-route {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .route-node {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+      position: relative;
+    }
+
+    .route-step {
+      font-family: monospace;
+      font-size: 0.66rem;
+      color: var(--accent-gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .route-name {
+      font-family: 'Newsreader', serif;
+      font-size: 1.08rem;
+      font-weight: 500;
       color: var(--text-ink);
     }
 
+    .route-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Papan Indikator Fokus (Mind Dispatch Table) */
+    .dispatch-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: monospace;
+      font-size: 0.78rem;
+    }
+
+    .dispatch-table th {
+      text-align: left;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+    }
+
+    .dispatch-table td {
+      padding: 10px 8px;
+      border-bottom: 1px dashed var(--border-soft);
+      color: var(--text-ink);
+    }
+
+    .dispatch-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge-active {
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
     .section-block {
-      margin-bottom: 80px;
+      margin-bottom: 76px;
     }
 
     .section-label {
@@ -285,7 +443,7 @@
 
     .section-title {
       font-family: 'Newsreader', serif;
-      font-size: 2.15rem;
+      font-size: 2.1rem;
       font-weight: 400;
       line-height: 1.15;
       margin-bottom: 18px;
@@ -312,7 +470,7 @@
       border: 1px solid var(--border-soft);
       border-radius: 16px;
       padding: 26px 28px;
-      margin-top: 36px;
+      margin-top: 32px;
       box-shadow: 0 8px 30px rgba(0,0,0,0.03);
     }
 
@@ -646,83 +804,269 @@
       </div>
     </section>
 
+    <!-- Deretan 11 Kartu Polaroid Bergaya Archival Stamp -->
     <section class="polaroid-section" id="jejak">
       <div class="strip-header">
-        <span class="strip-caption">semua visi besar dimulai dari langkah kecil ↗</span>
-        <span class="scroll-hint">Geser ke samping (11 jejak) →</span>
+        <span class="strip-caption">arsip langkah & jejak pertumbuhan ↗</span>
+        <span class="scroll-hint">Geser ke samping (11 arsip) →</span>
       </div>
 
       <div class="polaroid-track">
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><img src="foto1.jpg" alt="Duta Siswa" onerror="this.outerHTML='<span>Upload: foto1.jpg</span>'"></div>
-          <div class="polaroid-tag">DUTA PENDIDIKAN · 2025/2026</div>
+          <div class="polaroid-photo"><img src="foto1.jpg" alt="Duta Siswa" onerror="this.outerHTML='<span>foto1.jpg</span>'"></div>
+          <div class="polaroid-tag">DUTA PENDIDIKAN</div>
           <div class="polaroid-place">Duta Siswa Pendidikan Deli Serdang</div>
+          <span class="archive-stamp">ARC-01</span>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><img src="foto2.jpg" alt="SejutaCita International" onerror="this.outerHTML='<span>Upload: foto2.jpg</span>'"></div>
-          <div class="polaroid-tag">INTERNATIONAL PROGRAM · WRITING</div>
+          <div class="polaroid-photo"><img src="foto2.jpg" alt="SejutaCita International" onerror="this.outerHTML='<span>foto2.jpg</span>'"></div>
+          <div class="polaroid-tag">INT'L WRITING</div>
           <div class="polaroid-place">SejutaCita International Future Leaders</div>
+          <span class="archive-stamp">ARC-02</span>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><img src="foto3.jpg" alt="Inspirasi Muda Nusantara" onerror="this.outerHTML='<span>Upload: foto3.jpg</span>'"></div>
-          <div class="polaroid-tag">SELECTED DELEGATE · NATIONAL</div>
+          <div class="polaroid-photo"><img src="foto3.jpg" alt="Inspirasi Muda Nusantara" onerror="this.outerHTML='<span>foto3.jpg</span>'"></div>
+          <div class="polaroid-tag">DELEGATE</div>
           <div class="polaroid-place">Inspirasi Muda Nusantara</div>
+          <span class="archive-stamp">ARC-03</span>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><img src="foto4.jpg" alt="Olimpiade Sosiologi" onerror="this.outerHTML='<span>Upload: foto4.jpg</span>'"></div>
-          <div class="polaroid-tag">RUNNER-UP · SOSIOLOGI</div>
-          <div class="polaroid-place">Olimpiade Pelajaran Nasional (INASO)</div>
+          <div class="polaroid-photo"><img src="foto4.jpg" alt="Olimpiade Sosiologi" onerror="this.outerHTML='<span>foto4.jpg</span>'"></div>
+          <div class="polaroid-tag">RUNNER-UP</div>
+          <div class="polaroid-place">Olimpiade Nasional Sosiologi (INASO)</div>
+          <span class="archive-stamp">ARC-04</span>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><img src="foto5.jpg" alt="OSIS MAN 1 Deli Serdang" onerror="this.outerHTML='<span>Upload: foto5.jpg</span>'"></div>
-          <div class="polaroid-tag">OSIS MAN 1 DELI SERDANG · 2024/2025</div>
+          <div class="polaroid-photo"><img src="foto5.jpg" alt="OSIS MAN 1 Deli Serdang" onerror="this.outerHTML='<span>foto5.jpg</span>'"></div>
+          <div class="polaroid-tag">OSIS · 2024/2025</div>
           <div class="polaroid-place">Koord. Pendidikan, Riset & Teknologi</div>
+          <span class="archive-stamp">ARC-05</span>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><img src="foto6.jpg" alt="English Club" onerror="this.outerHTML='<span>Upload: foto6.jpg</span>'"></div>
-          <div class="polaroid-tag">LEADERSHIP & PUBLIC SPEAKING</div>
-          <div class="polaroid-place">Leader of English Club · MAN 1 Deli Serdang</div>
+          <div class="polaroid-photo"><img src="foto6.jpg" alt="English Club" onerror="this.outerHTML='<span>foto6.jpg</span>'"></div>
+          <div class="polaroid-tag">LEADERSHIP</div>
+          <div class="polaroid-place">Leader of English Club MAN 1 DS</div>
+          <span class="archive-stamp">ARC-06</span>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><img src="foto7.jpg" alt="Ketua Panitia" onerror="this.outerHTML='<span>Upload: foto7.jpg</span>'"></div>
-          <div class="polaroid-tag">EVENT MANAGEMENT · 2023–2024</div>
+          <div class="polaroid-photo"><img src="foto7.jpg" alt="Ketua Panitia" onerror="this.outerHTML='<span>foto7.jpg</span>'"></div>
+          <div class="polaroid-tag">2023–2024</div>
           <div class="polaroid-place">Ketua Panitia Acara Sekolah</div>
+          <span class="archive-stamp">ARC-07</span>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><img src="foto8.jpg" alt="Founder Komunitas" onerror="this.outerHTML='<span>Upload: foto8.jpg</span>'"></div>
-          <div class="polaroid-tag">FOUNDER & INITIATOR</div>
+          <div class="polaroid-photo"><img src="foto8.jpg" alt="Founder Komunitas" onerror="this.outerHTML='<span>foto8.jpg</span>'"></div>
+          <div class="polaroid-tag">FOUNDER</div>
           <div class="polaroid-place">Phoenix Aurora & EduCreators</div>
+          <span class="archive-stamp">ARC-08</span>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><img src="foto9.jpg" alt="Social Connect" onerror="this.outerHTML='<span>Upload: foto9.jpg</span>'"></div>
-          <div class="polaroid-tag">MENTAL HEALTH & YOUTH CAMPAIGN</div>
+          <div class="polaroid-photo"><img src="foto9.jpg" alt="Social Connect" onerror="this.outerHTML='<span>foto9.jpg</span>'"></div>
+          <div class="polaroid-tag">MENTAL HEALTH</div>
           <div class="polaroid-place">Social Connect & Youth Int'l Connect</div>
+          <span class="archive-stamp">ARC-09</span>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><img src="foto10.jpg" alt="AIESEC in USU" onerror="this.outerHTML='<span>Upload: foto10.jpg</span>'"></div>
-          <div class="polaroid-tag">BRAND & MARKETING (BMKT)</div>
+          <div class="polaroid-photo"><img src="foto10.jpg" alt="AIESEC in USU" onerror="this.outerHTML='<span>foto10.jpg</span>'"></div>
+          <div class="polaroid-tag">BMKT DEPT</div>
           <div class="polaroid-place">AIESEC in Universitas Sumatera Utara</div>
+          <span class="archive-stamp">ARC-10</span>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class
+          <div class="polaroid-photo"><img src="foto11.jpg" alt="USU" onerror="this.outerHTML='<span>foto11.jpg</span>'"></div>
+          <div class="polaroid-tag">D3 ENGLISH</div>
+          <div class="polaroid-place">Universitas Sumatera Utara (USU)</div>
+          <span class="archive-stamp">ARC-11</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Elemen Khas Dyandra: Strategic Horizon & Mind Dispatch Board -->
+    <section class="blueprint-board">
+      <div class="board-top">
+        <span class="board-title">STRATEGIC HORIZON & MIND DISPATCH · BLUEPRINT</span>
+        <span class="board-status">MODE: DEEP WORK & BUILDING</span>
+      </div>
+
+      <div class="horizon-route">
+        <div class="route-node">
+          <div class="route-step">PHASE 01 · ORIGIN</div>
+          <div class="route-name">Deli Serdang</div>
+          <div class="route-sub">Foundations, Writing & Leadership</div>
+        </div>
+        <div class="route-node">
+          <div class="route-step">PHASE 02 · CURRENT</div>
+          <div class="route-name">USU & AIESEC</div>
+          <div class="route-sub">English, Brand Strategy & Teaching</div>
+        </div>
+        <div class="route-node">
+          <div class="route-step">PHASE 03 · NEXT HORIZON</div>
+          <div class="route-name">Global Psychology</div>
+          <div class="route-sub">Undergraduate & Cambridge Pathway</div>
+        </div>
+        <div class="route-node">
+          <div class="route-step">PHASE 04 · LONG-TERM</div>
+          <div class="route-name">UN & Mental Health</div>
+          <div class="route-sub">Global Diplomacy & Policy Impact</div>
+        </div>
+      </div>
+
+      <table class="dispatch-table">
+        <thead>
+          <tr>
+            <th>CODE</th>
+            <th>CURRENT TRACK / FOKUS</th>
+            <th>DOMAIN</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>DY-01</td>
+            <td>C1/C2 English & IELTS Mastery</td>
+            <td>Linguistics</td>
+            <td class="badge-active">IN PROGRESS</td>
+          </tr>
+          <tr>
+            <td>DY-02</td>
+            <td>Psychology & Human Behavior Notes</td>
+            <td>Cognitive Science</td>
+            <td class="badge-active">WRITING</td>
+          </tr>
+          <tr>
+            <td>DY-03</td>
+            <td>Brand & Marketing Funnel Strategy</td>
+            <td>AIESEC in USU</td>
+            <td class="badge-active">ACTIVE</td>
+          </tr>
+          <tr>
+            <td>DY-04</td>
+            <td>Anonymous Safe Space & Literacy</td>
+            <td>Community Impact</td>
+            <td class="badge-active">OPEN</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 01. Tentang Dyandra -->
+    <section class="section-block" id="tentang">
+      <span class="section-label">01 — ARSITEK MIMPI & IDENTITAS</span>
+      <h2 class="section-title">Tentang Dyandra.</h2>
+
+      <div class="bio-box">
+        <p id="bioPara1">
+          Aku percaya bahwa mimpi besar bukan sekadar angan-angan yang ditunggu keajaibannya—melainkan cetak biru yang dibangun dengan <strong>strategi, disiplin, dan keberanian untuk terus bertumbuh</strong>. Sebagai seorang INTJ yang gemar mengamati pola pikiran manusia, aku melihat hidup sebagai perjalanan merancang sistem: bagaimana cara belajar lebih jernih, berpikir lebih dalam, dan memberi dampak yang nyata.
+        </p>
+        <p id="bioPara2">
+          Saat ini aku menempuh studi Bahasa Inggris di Universitas Sumatera Utara, aktif membangun strategi merek di AIESEC in USU, mengajar bahasa Inggris, serta menggerakkan ruang literasi lewat Phoenix Aurora dan EduCreators. Di balik semua rencana jangka panjang menuju studi Psikologi dan diplomasi global, website ini kubangun sebagai <strong>mercusuar kecil</strong>: tempat kita bisa belajar bersama, membedah cara kerja pikiran, dan meletakkan kejujuran tanpa topeng.
+        </p>
+      </div>
+
+      <div class="passport-card">
+        <div class="passport-header">
+          <span>VISIONER PASSPORT · BLUEPRINT</span>
+          <span>INTJ ARCHETYPE</span>
+        </div>
+        <div class="passport-grid">
+          <div class="passport-field">
+            <label>NAMA / NAME</label>
+            <span>Dyandra Wydeta</span>
+          </div>
+          <div class="passport-field">
+            <label>MINDSET</label>
+            <span>Strategic Dreamer</span>
+          </div>
+          <div class="passport-field">
+            <label>KOMPAS / COMPASS</label>
+            <span>Psychology, Language & Impact</span>
+          </div>
+          <div class="passport-field">
+            <label>VISI / HORIZON</label>
+            <span>Global Scholar & Mental Health</span>
+          </div>
+        </div>
+        <div class="mrz-code">
+          P<IDNDYANDRA<<VISION<STRATEGY<PSYCHOLOGY<LANGUAGE<SAFE<SPACE<<<<<<
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Ruang Belajar Bahasa Inggris, Psikologi & Refleksi -->
+    <section class="section-block" id="ruang-belajar">
+      <span class="section-label">02 — ILMU & TULISAN YANG DIBAGIKAN</span>
+      <h2 class="section-title">Belajar Bahasa Inggris & Catatan Psikologi.</h2>
+      <p style="color: var(--text-muted); max-width: 620px;">
+        Klik judul mana pun untuk membacanya langsung. Semua tulisan baru yang diterbitkan lewat dashboard akan otomatis muncul di bawah ini.
+      </p>
+
+      <div class="dual-grid">
+        <div class="topic-column">
+          <h3>English Corner</h3>
+          <p class="topic-sub">Tata bahasa, pola kalimat natural, dan cara berpikir dalam bahasa Inggris.</p>
+          <div id="list-english">
+            <a class="article-link" onclick="openSample('english1')">
+              Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris
+              <span>Speaking & Fluency · 5 menit baca</span>
+            </a>
+            <a class="article-link" onclick="openSample('english2')">
+              Memahami Tenses Tanpa Menghafal Rumus yang Kaku
+              <span>Core Grammar · 6 menit baca</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="topic-column">
+          <h3>Psychology & Essays</h3>
+          <p class="topic-sub">Refleksi perilaku manusia, ketahanan mental, dan catatan perjalanan.</p>
+          <div id="list-psychology">
+            <a class="article-link" onclick="openSample('psych1')">
+              Mengapa Kita Sering Takut Gagal Sebelum Benar-Benar Mencoba?
+              <span>Cognitive Bias · 6 menit baca</span>
+            </a>
+            <a class="article-link" onclick="openSample('psych2')">
+              Seni Berpikir Lambat di Tengah Dunia yang Serba Terburu-buru
+              <span>Mindfulness & Focus · 5 menit baca</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Ruang Aman Semi-Anonim -->
+    <section class="section-block" id="ruang-aman">
+      <span class="section-label">03 — SAFE SPACE</span>
+      <h2 class="section-title">Ruang Aman untuk Meletakkan Cerita.</h2>
+
+      <div class="safe-space-box">
+        <p class="safe-desc">
+          Tidak semua mimpi harus terdengar masuk akal hari ini, dan tidak semua kegagalan harus disembunyikan sendirian. Tuliskan mimpi terbesarmu, ketakutan yang sedang kamu hadapi, atau pelajaran dari kegagalanmu—gunakan nama samaran atau tetap anonim.
+        </p>
+
+        <form class="safe-form" id="safeSpaceForm" onsubmit="addStory(event)">
+          <div class="safe-row">
+            <input type="text" name="alias" id="aliasInput" class="safe-input" placeholder="Nama samaran (kosongkan jika ingin Anonim)" />
+            <select name="category" id="categoryInput" class="safe-select">
+              <option value="Mimpi & Harapan">Kategori: Mimpi & Harapan</option>
+              <option value="Kegagalan & Pelajaran">Kategori: Kegagalan & Pelajaran</
