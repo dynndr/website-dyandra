@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dyandra's Journey — Notes, Psychology & Safe Space</title>
+  <title>Dyandra — Vision, Notes &amp; Safe Space</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
     :root {
       --bg-page: #FAF9F6;
@@ -17,7 +16,6 @@
       --text-muted: #5C5B57;
       --accent-blue: #3B5B78;
       --accent-gold: #8C6D3F;
-      --accent-leaf: #4A6B53;
       --border-soft: #E6E3DC;
       --tape-color: rgba(235, 224, 195, 0.9);
     }
@@ -36,18 +34,17 @@
       background-color: var(--bg-page);
       color: var(--text-ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.78;
+      line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 28px 24px 88px;
+      padding: 28px 24px 72px;
     }
 
-    /* Header & Navigasi */
-    .topbar {
+    header {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -58,9 +55,9 @@
       margin-bottom: 48px;
     }
 
-    .brand {
+    .brand-logo {
       font-family: 'Caveat', cursive;
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       font-weight: 700;
       color: var(--text-ink);
       text-decoration: none;
@@ -68,23 +65,23 @@
       display: inline-block;
     }
 
-    .nav-links {
+    nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 16px;
+      gap: 14px 18px;
       align-items: center;
     }
 
-    .nav-links a {
+    nav a {
       text-decoration: none;
       color: var(--text-ink);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 500;
       opacity: 0.78;
       transition: opacity 0.2s, color 0.2s;
     }
 
-    .nav-links a:hover {
+    nav a:hover {
       opacity: 1;
       color: var(--accent-blue);
     }
@@ -95,7 +92,7 @@
       grid-template-columns: 1.15fr 0.95fr;
       gap: 28px;
       align-items: center;
-      margin-bottom: 64px;
+      margin-bottom: 60px;
     }
 
     @media (max-width: 820px) {
@@ -125,7 +122,7 @@
 
     .hero-title {
       font-family: 'Newsreader', serif;
-      font-size: clamp(2.8rem, 6vw, 4.35rem);
+      font-size: clamp(2.8rem, 6vw, 4.3rem);
       font-weight: 400;
       line-height: 0.98;
       letter-spacing: -0.03em;
@@ -142,7 +139,6 @@
     .hero-subtitle-small {
       font-size: 0.88rem;
       color: var(--text-muted);
-      letter-spacing: 0.02em;
       margin-bottom: 22px;
     }
 
@@ -158,10 +154,8 @@
       text-decoration: none;
       padding: 11px 20px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      border: none;
-      cursor: pointer;
     }
 
     .btn-secondary {
@@ -170,10 +164,9 @@
       text-decoration: none;
       padding: 11px 20px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 500;
       border: 1px solid var(--border-soft);
-      cursor: pointer;
     }
 
     /* Kartu Peta Rute Indonesia -> UK dengan Pesawat Bergerak */
@@ -247,36 +240,31 @@
       color: var(--text-ink);
     }
 
-    /* Section Blocks */
-    .section {
-      padding: 58px 0;
-      border-top: 1px solid var(--border-soft);
+    /* Polaroid Langkah Kaki di Atas Peta */
+    .steps-section {
+      padding-top: 12px;
     }
 
-    .section-index {
+    .steps-header {
+      margin-bottom: 18px;
+    }
+
+    .section-tag {
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-blue);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .section-heading {
+    .section-title {
       font-family: 'Newsreader', serif;
-      font-size: clamp(1.9rem, 4.2vw, 2.55rem);
+      font-size: clamp(1.85rem, 4vw, 2.45rem);
       font-weight: 400;
-      line-height: 1.12;
-      margin-bottom: 12px;
+      line-height: 1.15;
     }
 
-    .section-intro {
-      max-width: 700px;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-
-    /* Peta Polaroid Langkah Kaki Prestasi */
     .steps-map-canvas {
       position: relative;
       border-radius: 22px;
@@ -284,11 +272,11 @@
       background-color: #F6F4EF;
       background-image: radial-gradient(rgba(59, 91, 120, 0.16) 1.15px, transparent 1.15px);
       background-size: 18px 18px;
-      padding: 28px 22px 34px;
+      padding: 26px 22px 34px;
       overflow: hidden;
     }
 
-    .steps-map-header {
+    .steps-map-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -361,7 +349,7 @@
 
     .polaroid-media {
       position: relative;
-      height: 146px;
+      height: 144px;
       border-radius: 6px;
       background: var(--bg-soft);
       overflow: hidden;
@@ -428,312 +416,16 @@
     .upload-btn input[type="file"] {
       display: none;
     }
-
-    /* 01 — Tentang (Narasi Personal) */
-    .about-letter {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 28px 26px;
-      max-width: 780px;
-    }
-
-    .about-letter p {
-      font-size: 0.96rem;
-      color: var(--text-ink);
-      margin-bottom: 16px;
-    }
-
-    .about-letter p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* 02 — Corner Tulisan (Gaya Substack) */
-    .substack-header-note {
-      font-family: monospace;
-      font-size: 0.74rem;
-      color: var(--accent-gold);
-      margin-bottom: 12px;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .filter-chip {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      color: var(--text-muted);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .filter-chip.active {
-      background: var(--text-ink);
-      color: #FFFFFF;
-      border-color: var(--text-ink);
-    }
-
-    .substack-feed {
-      display: grid;
-      gap: 16px;
-    }
-
-    .substack-post {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 24px;
-    }
-
-    .substack-meta {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-gold);
-      margin-bottom: 8px;
-    }
-
-    .substack-title {
-      font-family: 'Newsreader', serif;
-      font-size: 1.5rem;
-      line-height: 1.22;
-      margin-bottom: 10px;
-    }
-
-    .substack-body {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-    }
-
-    /* 03 — Belajar Bareng Dyandra (Tiket Bioskop Per Part) */
-    .cinema-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-      gap: 20px;
-    }
-
-    .cinema-ticket {
-      position: relative;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 22px 20px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.035);
-    }
-
-    .ticket-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: monospace;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--accent-blue);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1.5px dashed var(--border-soft);
-    }
-
-    .ticket-admit {
-      color: var(--accent-gold);
-    }
-
-    .ticket-title {
-      font-family: 'Newsreader', serif;
-      font-size: 1.38rem;
-      line-height: 1.25;
-      margin-bottom: 8px;
-    }
-
-    .ticket-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .ticket-list {
-      list-style: none;
-      font-size: 0.86rem;
-      color: var(--text-ink);
-      margin-bottom: 14px;
-    }
-
-    .ticket-list li {
-      padding: 5px 0;
-      border-bottom: 1px dotted var(--border-soft);
-    }
-
-    .quiz-box {
-      background: var(--bg-soft);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.84rem;
-    }
-
-    .quiz-q {
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: var(--text-ink);
-    }
-
-    .quiz-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .quiz-opt {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-
-    .quiz-feedback {
-      font-size: 0.78rem;
-      color: var(--accent-leaf);
-      font-weight: 600;
-      min-height: 18px;
-    }
-
-    /* 04 — Weekly Target */
-    .target-stack {
-      display: grid;
-      gap: 12px;
-    }
-
-    .target-row {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .target-main {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .target-main input {
-      margin-top: 4px;
-      width: 17px;
-      height: 17px;
-      accent-color: var(--accent-leaf);
-      cursor: pointer;
-    }
-
-    .target-name {
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .target-note {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    .target-code {
-      font-family: monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent-leaf);
-    }
-
-    /* 05 — Pohon Harapan */
-    .hope-form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .hope-input {
-      flex: 1 1 260px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      padding: 11px 18px;
-      font-size: 0.9rem;
-      font-family: inherit;
-      color: var(--text-ink);
-    }
-
-    .hope-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
-      gap: 14px;
-    }
-
-    .hope-leaf {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 18px;
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 1.08rem;
-      color: var(--text-ink);
-    }
-
-    /* 06 — Ruang Aman */
-    .sanctuary {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 30px 26px;
-    }
-
-    .sanctuary-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    footer {
-      margin-top: 56px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border-soft);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="topbar">
-      <a href="#" class="brand">Dyandra.</a>
-      <nav class="nav-links" aria-label="Navigasi utama">
+    <header>
+      <a href="#" class="brand-logo">Dyandra.</a>
+      <nav aria-label="Navigasi utama">
         <a href="#langkah-kaki">Langkah Kaki</a>
         <a href="#tentang">Tentang</a>
-        <a href="#corner-tulisan">Catatan</a>
-        <a href="#belajar-bareng">Belajar Bareng</a>
+        <a href="#corner-tulisan">Corner Tulisan</a>
         <a href="#weekly-target">Weekly Target</a>
         <a href="#pohon-harapan">Pohon Harapan</a>
         <a href="#ruang-aman">Ruang Aman</a>
@@ -745,25 +437,25 @@
         <div>
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>DELI SERDANG -> CAMBRIDGE & GLOBAL</span>
+            <span>DELI SERDANG -&gt; CAMBRIDGE &amp; GLOBAL</span>
           </div>
           <h1 class="hero-title">
             Dyandra's
             <span class="accent-word">Journey</span>
           </h1>
           <p class="hero-subtitle-small">
-            Catatan pikiran, psikologi, bahasa, dan arah panjang seorang pembelajar kehidupan.
+            Jejak langkah, catatan pikiran, dan arah perjalanan menuju ruang studi yang lebih luas.
           </p>
           <div class="actions">
-            <a href="#corner-tulisan" class="btn-primary">Baca catatan -></a>
-            <a href="#belajar-bareng" class="btn-secondary">Belajar Bareng Dyandra</a>
+            <a href="#langkah-kaki" class="btn-primary">Lihat langkah kaki -&gt;</a>
+            <a href="#pohon-harapan" class="btn-secondary">Gantungkan harapan</a>
           </div>
         </div>
 
         <aside class="flight-card" aria-label="Peta rute Indonesia ke United Kingdom dengan pesawat bergerak">
           <div class="flight-top">
-            <span>FLIGHT PATH // IDN -> GBR</span>
-            <span class="flight-status">LONG HORIZON</span>
+            <span>FLIGHT PATH // IDN -&gt; GBR</span>
+            <span class="flight-status">IN MOTION</span>
           </div>
           <svg class="flight-map" viewBox="0 0 360 185" role="img" aria-label="Peta jalur penerbangan dari Indonesia ke Inggris">
             <path class="flight-dashed" d="M 62 142 Q 168 34 298 48" fill="none" stroke="#3B5B78" stroke-width="2.2" />
@@ -776,23 +468,22 @@
             </g>
           </svg>
           <div class="flight-foot">
-            <span>Base: <strong>Deli Serdang & Medan</strong></span>
-            <span>Vision: <strong>Psychology & Global</strong></span>
+            <span>Origin: <strong>Deli Serdang &amp; Medan</strong></span>
+            <span>Horizon: <strong>UK &amp; Global</strong></span>
           </div>
         </aside>
       </section>
 
-      <section id="langkah-kaki" class="section">
-        <div class="section-index">LANGKAH KAKI · REKAM JEJAK & PROSES</div>
-        <h2 class="section-heading">Peta polaroid dari jejak yang sudah ditempuh.</h2>
-        <p class="section-intro">
-          Setiap kartu menandai langkah yang pernah kulalui—mulai dari ruang seleksi, kampanye, hingga proses organisasi—dan bisa kamu unggah fotonya langsung dari perangkatmu.
-        </p>
+      <section id="langkah-kaki" class="steps-section">
+        <div class="steps-header">
+          <div class="section-tag">Langkah Kaki · Jejak Prestasi &amp; Proses</div>
+          <h2 class="section-title">Polaroid langkah kaki di atas peta.</h2>
+        </div>
 
         <div class="steps-map-canvas">
-          <div class="steps-map-header">
-            <p class="steps-script">langkah kaki & arsip perjalanan</p>
-            <span class="steps-hint">Klik "Upload Foto" pada polaroid untuk memasang gambar</span>
+          <div class="steps-map-top">
+            <p class="steps-script">arsip langkah kaki &amp; jejak pertumbuhan</p>
+            <span class="steps-hint">Upload foto langsung pada kartu polaroid</span>
           </div>
 
           <div class="polaroid-map-grid">
@@ -802,7 +493,7 @@
                 <span class="polaroid-badge">STEP 01 · PROGRAM</span>
                 <span class="polaroid-placeholder-title">International Future Leaders</span>
               </div>
-              <p class="polaroid-caption">SejutaCita International Future Leaders — melatih cara menyusun visi dan narasi lintas batas.</p>
+              <p class="polaroid-caption">SejutaCita International Future Leaders — merangkai visi dan gagasan berwawasan global.</p>
               <div class="polaroid-foot">
                 <span>International</span>
                 <label class="upload-btn">
@@ -818,7 +509,7 @@
                 <span class="polaroid-badge">STEP 02 · SELEKSI</span>
                 <span class="polaroid-placeholder-title">Inspirasi Muda Nusantara</span>
               </div>
-              <p class="polaroid-caption">Terseleksi di Inspirasi Muda Nusantara — ruang bertukar sudut pandang dengan sesama pemuda.</p>
+              <p class="polaroid-caption">Terseleksi di Inspirasi Muda Nusantara — ruang belajar dan bertukar perspektif pemuda.</p>
               <div class="polaroid-foot">
                 <span>Selected</span>
                 <label class="upload-btn">
@@ -834,7 +525,7 @@
                 <span class="polaroid-badge">STEP 03 · CAMPAIGN</span>
                 <span class="polaroid-placeholder-title">Cerita by SoCo</span>
               </div>
-              <p class="polaroid-caption">Berpartisipasi dalam campaign Cerita by SoCo — merawat kepekaan pada kesehatan mental dan cerita manusia.</p>
+              <p class="polaroid-caption">Campaign Cerita by SoCo — ruang kepekaan pada kesehatan mental dan kisah nyata manusia.</p>
               <div class="polaroid-foot">
                 <span>Mental Health</span>
                 <label class="upload-btn">
@@ -850,7 +541,7 @@
                 <span class="polaroid-badge">STEP 04 · PROBATION</span>
                 <span class="polaroid-placeholder-title">BMKT · AIESEC in USU</span>
               </div>
-              <p class="polaroid-caption">Menjalani proses probis di Brand & Marketing (BMKT) AIESEC in USU — belajar alur komunikasi dan strategi.</p>
+              <p class="polaroid-caption">Probis di Brand &amp; Marketing (BMKT) AIESEC in USU — melatih strategi komunikasi dan kolaborasi.</p>
               <div class="polaroid-foot">
                 <span>USU</span>
                 <label class="upload-btn">
@@ -866,7 +557,7 @@
                 <span class="polaroid-badge">STEP 05 · PENDIDIKAN</span>
                 <span class="polaroid-placeholder-title">Duta Siswa Pendidikan Deli Serdang</span>
               </div>
-              <p class="polaroid-caption">Duta Siswa Pendidikan Deli Serdang — membawa pesan literasi dan semangat belajar di lingkungan sekolah.</p>
+              <p class="polaroid-caption">Duta Siswa Pendidikan Deli Serdang — menggerakkan literasi dan semangat belajar.</p>
               <div class="polaroid-foot">
                 <span>Deli Serdang</span>
                 <label class="upload-btn">
@@ -880,11 +571,11 @@
               <span class="tape-strip" aria-hidden="true"></span>
               <div class="polaroid-media" id="media-step-06">
                 <span class="polaroid-badge">STEP 06 · INISIATIF</span>
-                <span class="polaroid-placeholder-title">Phoenix Aurora & EduCreators</span>
+                <span class="polaroid-placeholder-title">Phoenix Aurora &amp; EduCreators</span>
               </div>
-              <p class="polaroid-caption">Merintis ruang menulis dan konten edukasi literasi serta lingkungan lewat Phoenix Aurora dan EduCreators.</p>
+              <p class="polaroid-caption">Merintis ruang menulis dan konten edukasi literasi serta lingkungan.</p>
               <div class="polaroid-foot">
-                <span>Writing & Edu</span>
+                <span>Writing &amp; Edu</span>
                 <label class="upload-btn">
                   Upload Foto
                   <input type="file" accept="image/*" data-target-media="media-step-06" />
@@ -894,114 +585,46 @@
           </div>
         </div>
       </section>
+    </main>
+  </div>
 
-      <section id="tentang" class="section">
-        <div class="section-index">01 — TENTANG DYANDRA</div>
-        <h2 class="section-heading">Siapa aku, dan dari mana aku memandang dunia.</h2>
-        <div class="about-letter">
-          <p>
-            Aku Dyandra—tumbuh dan menjalani keseharian di antara Deli Serdang dan Medan, Sumatera Utara, lalu melangkah ke bangku kuliah vokasi Bahasa Inggris di Universitas Sumatera Utara sambil terus menata arah studi dan mimpi yang lebih jauh.
-          </p>
-          <p>
-            Sejak lama aku lebih nyaman memikirkan sesuatu sampai ke akarnya daripada sekadar ikut arus. Aku suka mengamati cara manusia berpikir, bertahan, dan mengambil keputusan—makanya psikologi, bahasa, dan tulisan selalu terasa dekat buatku.
-          </p>
-          <p>
-            Di luar jam kuliah dan catatan pribadi, aku terbiasa meracik materi belajar, menulis, menyusun cerita atau konten, dan mencoba hadir di ruang-ruang yang menumbuhkan. Buatku, bertumbuh itu bukan soal kelihatan paling cepat, tapi tetap sadar arah di tengah proses yang panjang.
-          </p>
-        </div>
-      </section>
+  <script>
+    const PHOTO_KEY = 'dyandra_polaroid_steps_v1';
+    const savedPhotos = JSON.parse(localStorage.getItem(PHOTO_KEY) || '{}');
 
-      <section id="corner-tulisan" class="section">
-        <div class="section-index">02 — CATATAN (SUBSTACK NOTES)</div>
-        <div class="substack-header-note">SUBSTACK ARCHIVE · ESSAYS & LONG-FORM REFLECTIONS</div>
-        <h2 class="section-heading">Catatan panjang tentang pikiran, arah, dan manusia.</h2>
-        <p class="section-intro">
-          Disusun seperti edisi catatan Substack: tenang dibaca pelan-pelan, membahas psikologi sehari-hari, bahasa, dan cara menjaga pijakan.
-        </p>
+    const applyPhoto = (mediaId, dataUrl) => {
+      const box = document.getElementById(mediaId);
+      if (!box || !dataUrl) return;
+      box.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = dataUrl;
+      img.alt = 'Foto langkah kaki Dyandra';
+      box.appendChild(img);
+    };
 
-        <div class="filters" role="group" aria-label="Filter tema catatan">
-          <button type="button" class="filter-chip active" data-filter="all">Semua Edisi</button>
-          <button type="button" class="filter-chip" data-filter="psikologi">Psikologi</button>
-          <button type="button" class="filter-chip" data-filter="bahasa">Bahasa</button>
-          <button type="button" class="filter-chip" data-filter="kehidupan">Refleksi Hidup</button>
-        </div>
+    Object.entries(savedPhotos).forEach(([mediaId, dataUrl]) => {
+      applyPhoto(mediaId, dataUrl);
+    });
 
-        <div class="substack-feed">
-          <article class="substack-post" data-topic="psikologi" data-md="Banyak orang mengira perubahan besar lahir dari ledakan motivasi mendadak. Padahal pada kebanyakan hari, **sistem kecil yang bisa diulang** jauh lebih menentukan daripada dorongan sesaat yang cepat habis.">
-            <div class="substack-meta">
-              <span>Issue #01 · Psikologi</span>
-              <span>Substack Note</span>
-            </div>
-            <h3 class="substack-title">Kenapa Rutinitas Sunyi Lebih Kuat dari Semangat Sesekali</h3>
-            <div class="substack-body md-slot"></div>
-          </article>
-
-          <article class="substack-post" data-topic="bahasa" data-md="Bahasa bukan sekadar susunan kosakata atau aturan tata bahasa. Ia adalah **cermin cara kita menata logika**—semakin jernih struktur kalimatnya, semakin jujur pula kita menghadapi isi pikiran sendiri.">
-            <div class="substack-meta">
-              <span>Issue #02 · Bahasa</span>
-              <span>Substack Note</span>
-            </div>
-            <h3 class="substack-title">Bahasa sebagai Latihan Berpikir Jernih</h3>
-            <div class="substack-body md-slot"></div>
-          </article>
-
-          <article class="substack-post" data-topic="kehidupan" data-md="Tidak semua rencana berjalan sesuai garis lurus pertama. Yang paling penting bukan berpura-pura tidak pernah belok, melainkan **tahu bagaimana menata ulang langkah** tanpa kehilangan arah utama.">
-            <div class="substack-meta">
-              <span>Issue #03 · Refleksi Hidup</span>
-              <span>Substack Note</span>
-            </div>
-            <h3 class="substack-title">Menjaga Arah Saat Jalur Tidak Selalu Lurus</h3>
-            <div class="substack-body md-slot"></div>
-          </article>
-        </div>
-      </section>
-
-      <section id="belajar-bareng" class="section">
-        <div class="section-index">03 — BELAJAR BARENG DYANDRA</div>
-        <h2 class="section-heading">Ruang belajar yang dibagi per part ala tiket bioskop.</h2>
-        <p class="section-intro">
-          Setiap part punya jatah masuknya sendiri: materi psikologi, materi bahasa Inggris, dan latihan soal bahasa Inggris yang bisa langsung kamu coba.
-        </p>
-
-        <div class="cinema-grid">
-          <article class="cinema-ticket">
-            <div class="ticket-top">
-              <span>PART 01 · PSYCHOLOGY</span>
-              <span class="ticket-admit">ADMIT ONE</span>
-            </div>
-            <h3 class="ticket-title">Materi Psikologi Dasar & Pola Pikir</h3>
-            <p class="ticket-desc">Membaca dinamika perilaku, kebiasaan, dan regulasi diri dengan bahasa yang mudah dicerna.</p>
-            <ul class="ticket-list">
-              <li>Habit loop & pemicu perilaku harian</li>
-              <li>Cognitive framing saat menghadapi tekanan</li>
-              <li>Catatan refleksi diri yang terstruktur</li>
-            </ul>
-          </article>
-
-          <article class="cinema-ticket">
-            <div class="ticket-top">
-              <span>PART 02 · ENGLISH READING</span>
-              <span class="ticket-admit">ADMIT ONE</span>
-            </div>
-            <h3 class="ticket-title">Materi Bahasa Inggris & Artikel</h3>
-            <p class="ticket-desc">Belajar memahami ide pokok, tone, dan struktur kalimat dari bacaan pendek berbahasa Inggris.</p>
-            <ul class="ticket-list">
-              <li>Main idea, inference & context clues</li>
-              <li>Connectors & cohesive devices dalam esai</li>
-              <li>Kosakata akademik & ekspresi natural</li>
-            </ul>
-          </article>
-
-          <article class="cinema-ticket">
-            <div class="ticket-top">
-              <span>PART 03 · PRACTICE DRILL</span>
-              <span class="ticket-admit">ADMIT ONE</span>
-            </div>
-            <h3 class="ticket-title">Latihan Soal Bahasa Inggris</h3>
-            <p class="ticket-desc">Coba pilih jawaban yang paling tepat untuk melatih ketelitian struktur kalimat.</p>
-            <div class="quiz-box">
-              <p class="quiz-q">1. "Despite _____ tired, she finished her reflection note before midnight."</p>
-              <div class="quiz-options">
-                <button type="button" class="quiz-opt" data-correct="true" data-feedback="Tepat. 'Despite' diikuti noun/gerund ('feeling'), bukan clause penuh.">feeling</button>
-                <button type="button" class="quiz-opt" data-correct="false" data-feedback="Kurang tepat. 'Although' dipakai sebelum subject + verb, sedangkan 'despite' diikuti noun/gerund.">she felt</button>
-              </div>
+    document.querySelectorAll('input[type="file"][data-target-media]').forEach((input) => {
+      input.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        const mediaId = input.getAttribute('data-target-media');
+        if (!file || !mediaId) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          applyPhoto(mediaId, result);
+          try {
+            savedPhotos[mediaId] = result;
+            localStorage.setItem(PHOTO_KEY, JSON.stringify(savedPhotos));
+          } catch (_) {
+            // Tetap tampil selama sesi berjalan bila ukuran gambar besar
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+  </script>
+</body>
+</html>
