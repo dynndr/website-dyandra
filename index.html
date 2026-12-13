@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
     :root {
@@ -30,7 +32,7 @@
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
-    .wrapper { max-width: 900px; margin: 0 auto; padding: 28px 24px 68px; }
+    .wrapper { max-width: 900px; margin: 0 auto; padding: 28px 24px 72px; }
     header {
       display: flex;
       justify-content: space-between;
@@ -55,10 +57,11 @@
       font-size: 0.88rem;
       font-weight: 500;
       opacity: 0.78;
-      transition: opacity 0.2s;
+      transition: opacity 0.2s, color 0.2s;
     }
     nav a:hover { opacity: 1; color: var(--accent-blue); }
 
+    /* Hero + Peta Dunia Leaflet Indonesia -> UK */
     .hero {
       display: grid;
       grid-template-columns: 1.15fr 0.95fr;
@@ -144,18 +147,27 @@
       color: var(--text-muted);
       margin-bottom: 8px;
     }
-    .map-card-badge {
-      color: var(--accent-blue);
-      font-weight: 700;
-    }
-    .route-map-svg {
+    .map-card-badge { color: var(--accent-blue); font-weight: 700; }
+    #routeMap {
       width: 100%;
-      height: auto;
-      display: block;
-      background: radial-gradient(circle at 20% 75%, rgba(59, 91, 120, 0.08), transparent 45%),
-                  radial-gradient(circle at 82% 28%, rgba(140, 109, 63, 0.1), transparent 45%);
+      height: 225px;
       border-radius: 14px;
-      border: 1px dashed var(--border-soft);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      z-index: 1;
+    }
+    .leaflet-container {
+      background: #EFECE6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .plane-div-icon {
+      font-size: 16px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #141414;
+      text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
     }
     .map-card-foot {
       display: flex;
@@ -167,6 +179,7 @@
     }
     .map-card-foot strong { color: var(--text-ink); }
 
+    /* Polaroid Strip */
     .polaroid-section { margin: 36px 0 64px; }
     .strip-header {
       display: flex;
@@ -245,6 +258,7 @@
       padding-right: 34px;
     }
 
+    /* Sections */
     .section-block { margin-bottom: 82px; }
     .section-label {
       font-size: 0.72rem;
@@ -277,43 +291,142 @@
       color: var(--text-ink);
       margin-top: 6px;
     }
-    .passport-card {
+
+    /* Departure Board */
+    .departure-board {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+    }
+    .board-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px dashed var(--border-soft);
+      font-family: monospace;
+    }
+    .board-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-ink);
+    }
+    .board-terminal {
+      font-size: 0.72rem;
+      color: var(--accent-blue);
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .board-table-wrap { width: 100%; overflow-x: auto; }
+    .departure-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: monospace;
+      font-size: 0.8rem;
+      min-width: 620px;
+    }
+    .departure-table th {
+      text-align: left;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .departure-table td {
+      padding: 11px 10px;
+      border-bottom: 1px dashed var(--border-soft);
+      vertical-align: middle;
+    }
+    .departure-table tr:last-child td { border-bottom: none; }
+    .rem-departed { color: var(--text-muted); }
+    .rem-arrived { color: var(--accent-leaf); font-weight: 700; }
+    .rem-boarding { color: var(--accent-blue); font-weight: 700; }
+    .rem-scheduled { color: var(--accent-gold); font-weight: 700; }
+    .rem-final { color: var(--text-ink); font-weight: 700; }
+
+    /* Cards & Grids */
+    .three-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .note-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: 16px;
-      padding: 24px 26px;
-      margin-top: 26px;
+      padding: 20px;
     }
-    .passport-header {
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 1px dashed var(--border-soft);
-      padding-bottom: 10px;
-      margin-bottom: 18px;
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-    .passport-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 16px;
-    }
-    .passport-field label {
-      display: block;
-      font-size: 0.66rem;
-      text-transform: uppercase;
+    .note-code {
+      font-family: monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
       letter-spacing: 0.1em;
-      color: var(--text-muted);
-      margin-bottom: 2px;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+      display: block;
     }
-    .passport-field span {
+    .note-heading {
       font-family: 'Newsreader', serif;
-      font-size: 1.12rem;
-      font-weight: 500;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--text-ink);
+    }
+    .note-copy { font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; }
+
+    .letter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 28px 26px;
+    }
+    .letter-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .letter-card p strong { color: var(--text-ink); }
+    .letter-sign {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--text-ink);
+      margin-bottom: 0 !important;
     }
 
+    .desk-card {
+      background: var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .desk-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .desk-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.12rem;
+      color: var(--text-ink);
+    }
+
+    /* Corner Tulisan */
     .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 24px; }
     .filter-pill {
       background: var(--bg-card);
@@ -358,6 +471,7 @@
     }
     .editorial-meta { font-size: 0.8rem; color: var(--text-muted); }
 
+    /* Pohon Harapan */
     .wishing-tree-wrapper {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -452,6 +566,7 @@
       margin-top: 6px;
     }
 
+    /* Ruang Aman */
     .safe-space-box {
       background-color: var(--safe-bg);
       border: 1px solid var(--border-soft);
@@ -530,6 +645,7 @@
       line-height: 1.6;
     }
 
+    /* Footer Multi-Kolom Editorial */
     .editorial-footer {
       border-top: 1px solid var(--border-soft);
       padding-top: 52px;
@@ -665,6 +781,7 @@
       <a href="index.html" class="signature-logo">dyandra</a>
       <nav>
         <a href="#tentang">Tentang</a>
+        <a href="#departure-board">Departure</a>
         <a href="#corner-tulisan">Corner Tulisan</a>
         <a href="#pohon-harapan">Pohon Harapan</a>
         <a href="#ruang-aman">Ruang Aman</a>
@@ -686,52 +803,16 @@
         </p>
         <div class="cta-group">
           <a href="#corner-tulisan" class="btn-primary">Baca catatan & esai →</a>
-          <a href="#pohon-harapan" class="btn-secondary">Pohon Harapan</a>
+          <a href="#departure-board" class="btn-secondary">Lihat rute perjalanan</a>
         </div>
       </div>
 
-      <div class="map-card" aria-label="Peta rute bergerak dari Indonesia ke United Kingdom">
+      <div class="map-card" aria-label="Peta dunia rute Indonesia ke United Kingdom">
         <div class="map-card-top">
           <span>FLIGHT ROUTE · ID → UK</span>
           <span class="map-card-badge">BOUND FOR UNITED KINGDOM</span>
         </div>
-        <svg class="route-map-svg" viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg">
-          <line x1="0" y1="58" x2="380" y2="58" stroke="#E6E3DC" stroke-width="0.7" stroke-dasharray="3 3" />
-          <line x1="0" y1="115" x2="380" y2="115" stroke="#E6E3DC" stroke-width="0.7" stroke-dasharray="3 3" />
-          <line x1="0" y1="172" x2="380" y2="172" stroke="#E6E3DC" stroke-width="0.7" stroke-dasharray="3 3" />
-
-          <!-- Siluet Peta Indonesia -->
-          <g fill="#3B5B78" fill-opacity="0.22" stroke="#3B5B78" stroke-width="1.2">
-            <path d="M36 146 L52 134 L62 142 L44 160 Z" />
-            <path d="M64 163 L88 164 L90 169 L65 168 Z" />
-            <path d="M84 134 L106 128 L112 144 L92 150 Z" />
-            <path d="M122 136 L132 134 L128 148 L137 153 L125 156 L121 145 Z" />
-            <path d="M154 144 L176 141 L179 154 L156 156 Z" />
-          </g>
-          <text x="98" y="188" text-anchor="middle" fill="#3B5B78" font-family="monospace" font-size="9.5" font-weight="bold">INDONESIA</text>
-
-          <!-- Siluet Peta United Kingdom / Inggris -->
-          <g fill="#8C6D3F" fill-opacity="0.24" stroke="#8C6D3F" stroke-width="1.3">
-            <path d="M296 36 L306 32 L310 44 L318 56 L315 72 L306 82 L292 80 L294 68 L287 62 L295 52 Z" />
-            <path d="M276 62 L285 60 L284 71 L275 70 Z" />
-          </g>
-          <text x="304" y="99" text-anchor="middle" fill="#8C6D3F" font-family="monospace" font-size="9.5" font-weight="bold">UNITED KINGDOM</text>
-
-          <!-- Jalur penerbangan -->
-          <path id="idToUkPath" d="M 78 156 Q 165 42, 300 58" stroke="#3B5B78" stroke-width="1.6" stroke-dasharray="5 5" fill="none" />
-          <circle cx="78" cy="156" r="4.5" fill="#3B5B78" />
-          <circle cx="78" cy="156" r="9" stroke="#3B5B78" stroke-opacity="0.28" stroke-width="1.4" fill="none" />
-          <circle cx="300" cy="58" r="5" fill="#8C6D3F" />
-          <circle cx="300" cy="58" r="10" stroke="#8C6D3F" stroke-opacity="0.3" stroke-width="1.5" fill="none" />
-
-          <!-- Pesawat terbang bersih -->
-          <g>
-            <path d="M 12 0 L 4 3.2 L -8 3.2 L -12 8.5 L -14 8.5 L -11.5 2.4 L -15.5 2.4 L -18 5.2 L -19.5 5.2 L -17.8 0 L -19.5 -5.2 L -18 -5.2 L -15.5 -2.4 L -11.5 -2.4 L -14 -8.5 L -12 -8.5 L -8 -3.2 L 4 -3.2 Z" fill="#141414" />
-            <animateMotion dur="7.5s" repeatCount="indefinite" rotate="auto">
-              <mpath href="#idToUkPath" />
-            </animateMotion>
-          </g>
-        </svg>
+        <div id="routeMap"></div>
         <div class="map-card-foot">
           <span>Origin: <strong>Indonesia</strong></span>
           <span>Destination: <strong>UK</strong></span>
@@ -760,7 +841,7 @@
     </section>
 
     <section class="section-block" id="tentang">
-      <span class="section-label">01 — TENTANG & ARAH</span>
+      <span class="section-label">01 — TENTANG & BENANG MERAH</span>
       <h2 class="section-title">Tentang Dyandra.</h2>
       <div class="bio-box">
         <p>
@@ -776,19 +857,102 @@
           Dari diam yang mengamati, menjadi langkah yang menggerakkan.
         </p>
       </div>
-      <div class="passport-card">
-        <div class="passport-header"><span>NOTES & JOURNEY</span><span>INDONESIA → UK</span></div>
-        <div class="passport-grid">
-          <div class="passport-field"><label>NAMA</label><span>Dyandra Wydeta</span></div>
-          <div class="passport-field"><label>ASAL</label><span>Indonesia</span></div>
-          <div class="passport-field"><label>FOKUS</label><span>English & Psychology</span></div>
-          <div class="passport-field"><label>TUJUAN</label><span>United Kingdom</span></div>
+    </section>
+
+    <section class="section-block" id="departure-board">
+      <span class="section-label">02 — DEPARTURE BOARD & LIFE TRAJECTORY</span>
+      <h2 class="section-title">Papan Keberangkatan Langkah & Tujuan.</h2>
+      <div class="departure-board">
+        <div class="board-head">
+          <span class="board-title">DEPARTURE BOARD · JOURNEY TO PURPOSE</span>
+          <span class="board-terminal">TERMINAL DY · ID → UK → GLOBAL</span>
+        </div>
+        <div class="board-table-wrap">
+          <table class="departure-table">
+            <thead>
+              <tr>
+                <th>LEG</th>
+                <th>MILESTONE / DESTINATION</th>
+                <th>AIRLINE (DRIVE)</th>
+                <th>REMARK</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>01</td><td>Mimpi</td><td>First Spark</td><td class="rem-departed">DEPARTED</td></tr>
+              <tr><td>02</td><td>Diremehkan</td><td>Quiet Proof</td><td class="rem-departed">DEPARTED</td></tr>
+              <tr><td>03</td><td>Patah</td><td>Raw Truth</td><td class="rem-departed">DEPARTED</td></tr>
+              <tr><td>04</td><td>Bullying</td><td>Iron Shield</td><td class="rem-departed">DEPARTED</td></tr>
+              <tr><td>05</td><td>Bangkit</td><td>Self Reclaim</td><td class="rem-arrived">ARRIVED</td></tr>
+              <tr><td>06</td><td>Aktif Berprestasi</td><td>Proof in Motion</td><td class="rem-arrived">ARRIVED</td></tr>
+              <tr><td>07</td><td>Mengejar Psikologi</td><td>Human Mind Lab</td><td class="rem-boarding">BOARDING</td></tr>
+              <tr><td>08</td><td>Mendaftar Study Abroad</td><td>Blueprint & Grit</td><td class="rem-boarding">BOARDING</td></tr>
+              <tr><td>09</td><td>Study Abroad</td><td>Borderless Study</td><td class="rem-scheduled">SCHEDULED</td></tr>
+              <tr><td>10</td><td>UK</td><td>Albion Horizon</td><td class="rem-scheduled">SCHEDULED</td></tr>
+              <tr><td>11</td><td>Diplomat & Speaker di UN</td><td>Global Voice</td><td class="rem-scheduled">SCHEDULED</td></tr>
+              <tr><td>12</td><td>Menyelamatkan Anak Kecil (Dirimu Sendiri)</td><td>Inner Child Rescue</td><td class="rem-final">FINAL DEST</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="field-notes">
+      <span class="section-label">03 — FIELD NOTES ON HUMAN BEHAVIOR</span>
+      <h2 class="section-title">Catatan Pola Pikiran & Perilaku.</h2>
+      <div class="three-grid">
+        <div class="note-card">
+          <span class="note-code">OBSERVATION #01</span>
+          <h3 class="note-heading">Diam yang Bukan Pasrah</h3>
+          <p class="note-copy">Orang yang memilih diam sering kali sedang membaca pola dan menyusun strategi sebelum mengambil keputusan yang tepat.</p>
+        </div>
+        <div class="note-card">
+          <span class="note-code">OBSERVATION #02</span>
+          <h3 class="note-heading">Luka yang Diolah Jadi Arah</h3>
+          <p class="note-copy">Rasa diremehkan atau patah tidak harus menghapus masa depan—ia bisa menjadi kompas tentang apa yang harus diperjuangkan.</p>
+        </div>
+        <div class="note-card">
+          <span class="note-code">OBSERVATION #03</span>
+          <h3 class="note-heading">Bahasa & Ruang Aman</h3>
+          <p class="note-copy">Kata-kata yang tepat mampu menenangkan pikiran yang kalut sekaligus membuka pintu kesempatan yang lebih luas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="letter-self">
+      <span class="section-label">04 — LETTER TO YOUNGER & FUTURE SELF</span>
+      <h2 class="section-title">Surat Kapsul Waktu untuk Diri Sendiri.</h2>
+      <div class="letter-card">
+        <p>
+          <strong>Untuk diriku yang dulu diremehkan, patah, dan menghadapi bullying:</strong> kamu tidak pernah salah karena punya mimpi besar di tengah situasi yang keras. Anak kecil yang dulu terluka dan sendirian di dalam dirimu layak mendapatkan perlindungan, pengertian, dan masa depan yang lebih hangat.
+        </p>
+        <p>
+          <strong>Untuk diriku yang melangkah ke psikologi, United Kingdom, dan panggung diplomasi:</strong> kejar setinggi apa pun cakrawalamu, tetapi jangan pernah lupa merawat anak kecil di dalam dirimu sendiri—dan ulurkan tangan bagi siapa pun yang sedang berjuang menyelamatkan dirinya.
+        </p>
+        <p class="letter-sign">— Dari Dyandra, untuk masa lalu yang pulih dan masa depan yang terus dibangun.</p>
+      </div>
+    </section>
+
+    <section class="section-block" id="current-desk">
+      <span class="section-label">05 — CURRENT DESK</span>
+      <h2 class="section-title">Fokus yang Sedang Berjalan.</h2>
+      <div class="three-grid">
+        <div class="desk-card">
+          <span class="desk-tag">LANGUAGE & STUDY</span>
+          <div class="desk-title">Bahasa Inggris, IELTS & Fondasi Psikologi</div>
+        </div>
+        <div class="desk-card">
+          <span class="desk-tag">WRITING & MENTORING</span>
+          <div class="desk-title">Esai Reflektif, Mengajar & Ruang Literasi</div>
+        </div>
+        <div class="desk-card">
+          <span class="desk-tag">NEXT HORIZON</span>
+          <div class="desk-title">Persiapan Study Abroad · UK & Global Voice</div>
         </div>
       </div>
     </section>
 
     <section class="section-block" id="corner-tulisan">
-      <span class="section-label">02 — CORNER TULISAN</span>
+      <span class="section-label">06 — CORNER TULISAN</span>
       <h2 class="section-title">Catatan, Esai & Materi Belajar.</h2>
       <p style="color: var(--text-muted); max-width: 620px;">
         Klik judul tulisan mana pun untuk membacanya secara utuh.
@@ -803,7 +967,7 @@
     </section>
 
     <section class="section-block" id="pohon-harapan">
-      <span class="section-label">03 — POHON HARAPAN</span>
+      <span class="section-label">07 — POHON HARAPAN</span>
       <h2 class="section-title">Rancang Setahunmu & Gantung di Pohon Harapan.</h2>
       <p style="color: var(--text-muted); max-width: 640px;">
         Tuliskan target 1 tahunmu di sebelah kiri lalu tempelkan sebagai daun harapan di Pohon Harapan.
@@ -845,7 +1009,7 @@
     </section>
 
     <section class="section-block" id="ruang-aman">
-      <span class="section-label">04 — RUANG AMAN</span>
+      <span class="section-label">08 — RUANG AMAN</span>
       <h2 class="section-title">Ruang Aman untuk Meletakkan Cerita.</h2>
       <div class="safe-space-box">
         <p style="color: var(--text-muted); max-width: 600px; font-size: 0.96rem; margin-bottom: 16px;">
@@ -893,8 +1057,8 @@
           <div class="footer-col-title">TENTANG</div>
           <ul class="footer-links">
             <li><a href="#tentang">Tentang aku</a></li>
-            <li><a href="#jejak">Arsip Jejak</a></li>
-            <li><a href="#pohon-harapan">Pohon Harapan</a></li>
+            <li><a href="#departure-board">Departure Board</a></li>
+            <li><a href="#letter-self">Surat Kapsul Waktu</a></li>
           </ul>
         </div>
 
@@ -941,6 +1105,83 @@
     function esc(s) {
       return String(s).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
     }
+
+    (function initRouteMap() {
+      if (typeof L === 'undefined') return;
+
+      const idCoord = [-2.5, 118.0];
+      const ukCoord = [54.0, -2.5];
+
+      const map = L.map('routeMap', {
+        zoomControl: false,
+        attributionControl: false,
+        scrollWheelZoom: false
+      });
+
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
+        maxZoom: 6,
+        minZoom: 1
+      }).addTo(map);
+
+      const arcPoints = [];
+      const steps = 60;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const lat = idCoord[0] + (ukCoord[0] - idCoord[0]) * t + Math.sin(Math.PI * t) * 14;
+        const lng = idCoord[1] + (ukCoord[1] - idCoord[1]) * t;
+        arcPoints.push([lat, lng]);
+      }
+
+      L.polyline(arcPoints, {
+        color: '#3B5B78',
+        weight: 2,
+        dashArray: '5, 6',
+        opacity: 0.9
+      }).addTo(map);
+
+      L.circleMarker(idCoord, {
+        radius: 5,
+        color: '#141414',
+        weight: 1.5,
+        fillColor: '#3B5B78',
+        fillOpacity: 1
+      }).addTo(map).bindTooltip('Indonesia', { permanent: false });
+
+      L.circleMarker(ukCoord, {
+        radius: 5.5,
+        color: '#141414',
+        weight: 1.5,
+        fillColor: '#8C6D3F',
+        fillOpacity: 1
+      }).addTo(map).bindTooltip('United Kingdom', { permanent: false });
+
+      const planeIcon = L.divIcon({
+        className: 'plane-div-icon',
+        html: '<span id="movingPlane" style="display:inline-block;transition:transform 0.12s linear;">✈</span>',
+        iconSize: [20, 20],
+        iconAnchor: [10, 10]
+      });
+
+      const planeMarker = L.marker(arcPoints[0], { icon: planeIcon }).addTo(map);
+      map.fitBounds(L.latLngBounds(arcPoints), { padding: [22, 22] });
+
+      let idx = 0;
+      setInterval(() => {
+        const current = arcPoints[idx];
+        const next = arcPoints[(idx + 1) % arcPoints.length];
+        planeMarker.setLatLng(current);
+
+        const dy = next[0] - current[0];
+        const dx = next[1] - current[1];
+        const angleDeg = (Math.atan2(-dy, dx) * 180) / Math.PI;
+        const el = document.getElementById('movingPlane');
+        if (el) {
+          el.style.transform = `rotate(${angleDeg}deg)`;
+        }
+
+        idx = (idx + 1) % arcPoints.length;
+      }, 130);
+    })();
 
     const articles = [
       {
