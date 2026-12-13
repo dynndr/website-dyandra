@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dyandra's Journey — Vision, Notes & Safe Space</title>
+  <title>Dyandra's Journey — Vision, Notes &amp; Safe Space</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,8 +21,17 @@
       --tape-color: rgba(235, 224, 195, 0.88);
       --safe-bg: #F3F1EC;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--bg-page);
       color: var(--text-ink);
@@ -30,7 +39,13 @@
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
-    .wrapper { max-width: 900px; margin: 0 auto; padding: 28px 24px 68px; }
+
+    .wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 24px 68px;
+    }
+
     header {
       display: flex;
       justify-content: space-between;
@@ -39,6 +54,7 @@
       flex-wrap: wrap;
       gap: 16px;
     }
+
     .signature-logo {
       font-family: 'Caveat', cursive;
       font-size: 2.15rem;
@@ -48,16 +64,27 @@
       transform: rotate(-3deg);
       display: inline-block;
     }
-    nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
     nav a {
       text-decoration: none;
       color: var(--text-ink);
       font-size: 0.88rem;
       font-weight: 500;
       opacity: 0.78;
-      transition: opacity 0.2s;
+      transition: opacity 0.2s, color 0.2s;
     }
-    nav a:hover { opacity: 1; color: var(--accent-blue); }
+
+    nav a:hover {
+      opacity: 1;
+      color: var(--accent-blue);
+    }
 
     /* Hero + Peta Animasi Indonesia -> UK di sebelah tulisan */
     .hero {
@@ -67,9 +94,13 @@
       align-items: center;
       margin-bottom: 48px;
     }
+
     @media (max-width: 780px) {
-      .hero { grid-template-columns: 1fr; }
+      .hero {
+        grid-template-columns: 1fr;
+      }
     }
+
     .location-pill {
       display: inline-flex;
       align-items: center;
@@ -81,12 +112,14 @@
       color: var(--text-muted);
       margin-bottom: 14px;
     }
+
     .location-dot {
       width: 7px;
       height: 7px;
       background-color: var(--accent-blue);
       border-radius: 50%;
     }
+
     .hero-title {
       font-family: 'Newsreader', serif;
       font-size: clamp(2.6rem, 6vw, 4.1rem);
@@ -95,19 +128,32 @@
       letter-spacing: -0.03em;
       margin-bottom: 18px;
     }
+
     .hero-title span {
       display: block;
       font-style: italic;
       color: var(--accent-blue);
     }
+
     .hero-desc {
       max-width: 560px;
       font-size: 1rem;
       color: var(--text-muted);
       margin-bottom: 24px;
     }
-    .hero-desc strong { color: var(--text-ink); font-weight: 600; }
-    .cta-group { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    .hero-desc strong {
+      color: var(--text-ink);
+      font-weight: 600;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
     .btn-primary {
       background-color: var(--text-ink);
       color: #FFFFFF;
@@ -116,7 +162,14 @@
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 600;
+      transition: transform 0.2s, opacity 0.2s;
     }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
     .btn-secondary {
       background-color: var(--bg-card);
       color: var(--text-ink);
@@ -126,6 +179,12 @@
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 500;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
     }
 
     .map-card {
@@ -136,6 +195,7 @@
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
       position: relative;
     }
+
     .map-card-top {
       display: flex;
       justify-content: space-between;
@@ -146,19 +206,34 @@
       color: var(--text-muted);
       margin-bottom: 8px;
     }
+
     .map-card-badge {
       color: var(--accent-blue);
       font-weight: 700;
     }
+
     .route-map-svg {
       width: 100%;
       height: auto;
       display: block;
-      background: radial-gradient(circle at 20% 75%, rgba(59, 91, 120, 0.08), transparent 45%),
-                  radial-gradient(circle at 82% 28%, rgba(140, 109, 63, 0.1), transparent 45%);
+      background:
+        radial-gradient(circle at 20% 75%, rgba(59, 91, 120, 0.08), transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(140, 109, 63, 0.1), transparent 45%);
       border-radius: 14px;
       border: 1px dashed var(--border-soft);
     }
+
+    .route-path {
+      stroke-dasharray: 5 5;
+      animation: dashMove 18s linear infinite;
+    }
+
+    @keyframes dashMove {
+      to {
+        stroke-dashoffset: -120;
+      }
+    }
+
     .map-card-foot {
       display: flex;
       justify-content: space-between;
@@ -167,10 +242,16 @@
       font-size: 0.76rem;
       color: var(--text-muted);
     }
-    .map-card-foot strong { color: var(--text-ink); }
+
+    .map-card-foot strong {
+      color: var(--text-ink);
+    }
 
     /* Polaroid Strip */
-    .polaroid-section { margin: 36px 0 64px; }
+    .polaroid-section {
+      margin: 36px 0 64px;
+    }
+
     .strip-header {
       display: flex;
       justify-content: space-between;
@@ -179,11 +260,359 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    .strip-caption { font-family: 'Caveat', cursive; font-size: 1.4rem; color: var(--text-muted); }
-    .scroll-hint { font-size: 0.74rem; color: var(--text-muted); }
+
+    .strip-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.4rem;
+      color: var(--text-muted);
+    }
+
+    .scroll-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
     .polaroid-track {
       display: flex;
       gap: 20px;
       overflow-x: auto;
       padding: 18px 6px 22px;
-      scroll
+      scroll-snap-type: x proximity;
+    }
+
+    .polaroid {
+      flex: 0 0 210px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 10px 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      scroll-snap-align: start;
+      position: relative;
+    }
+
+    .polaroid:nth-child(odd) {
+      transform: rotate(-1.5deg);
+    }
+
+    .polaroid:nth-child(even) {
+      transform: rotate(1.5deg);
+    }
+
+    .polaroid-photo {
+      height: 132px;
+      border-radius: 6px;
+      background: var(--safe-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .polaroid-note {
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
+      line-height: 1.2;
+      color: var(--text-ink);
+    }
+
+    /* Editorial Sections */
+    .section-block {
+      padding: 52px 0;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+    }
+
+    .section-heading {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .section-lead {
+      color: var(--text-muted);
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .note-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .note-meta {
+      font-size: 0.72rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .note-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .note-body {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .note-body p + p {
+      margin-top: 8px;
+    }
+
+    .journey-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .journey-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .journey-stage {
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--accent-leaf);
+      font-weight: 700;
+    }
+
+    .journey-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .journey-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .safe-space-box {
+      background: var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 28px 24px;
+    }
+
+    .safe-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <a href="#" class="signature-logo">Dyandra.</a>
+      <nav aria-label="Navigasi utama">
+        <a href="#notes">Notes</a>
+        <a href="#journey">Journey</a>
+        <a href="#space">Safe Space</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="location-pill">
+            <span class="location-dot" aria-hidden="true"></span>
+            <span>Medan &amp; Tanjung Morawa -&gt; UK</span>
+          </div>
+          <h1 class="hero-title">
+            Quiet notes, sharp thoughts,
+            <span>and a long horizon.</span>
+          </h1>
+          <p class="hero-desc">
+            Ruang arsip pribadi milik <strong>Dyandra</strong> untuk merangkum catatan belajar, refleksi psikologi dan bahasa, serta arah perjalanan menuju studi lanjut di luar negeri.
+          </p>
+          <div class="cta-group">
+            <a href="#notes" class="btn-primary">Baca Catatan</a>
+            <a href="#space" class="btn-secondary">Masuk ke Safe Space</a>
+          </div>
+        </div>
+
+        <aside class="map-card" aria-label="Peta arah rute Indonesia ke United Kingdom">
+          <div class="map-card-top">
+            <span>ROUTE // IDN - GBR</span>
+            <span class="map-card-badge">IN PROGRESS</span>
+          </div>
+          <svg class="route-map-svg" viewBox="0 0 360 180" role="img" aria-label="Ilustrasi jalur dari Indonesia menuju Inggris">
+            <path class="route-path" d="M 62 138 Q 165 32 296 46" fill="none" stroke="#3B5B78" stroke-width="2.2" />
+            <circle cx="62" cy="138" r="6" fill="#3B5B78" />
+            <text x="62" y="158" text-anchor="middle" font-size="11" fill="#141414" font-family="Plus Jakarta Sans, sans-serif">Indonesia</text>
+            <circle cx="296" cy="46" r="6" fill="#8C6D3F" />
+            <text x="296" y="32" text-anchor="middle" font-size="11" fill="#141414" font-family="Plus Jakarta Sans, sans-serif">United Kingdom</text>
+          </svg>
+          <div class="map-card-foot">
+            <span>Base: <strong>North Sumatra</strong></span>
+            <span>Target: <strong>Psychology &amp; Global Study</strong></span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="polaroid-section" aria-label="Cuplikan momen">
+        <div class="strip-header">
+          <p class="strip-caption">small frames from everyday focus</p>
+          <span class="scroll-hint">Geser ke samping -&gt;</span>
+        </div>
+        <div class="polaroid-track">
+          <article class="polaroid">
+            <div class="polaroid-photo">Morning Desk</div>
+            <p class="polaroid-note">Mulai pagi sebelum ramai, rapikan prioritas utama.</p>
+          </article>
+          <article class="polaroid">
+            <div class="polaroid-photo">Language &amp; Voice</div>
+            <p class="polaroid-note">Latihan struktur kalimat, artikulasi, dan kejelasan berpikir.</p>
+          </article>
+          <article class="polaroid">
+            <div class="polaroid-photo">Reading &amp; Essays</div>
+            <p class="polaroid-note">Menghubungkan teori psikologi dengan realitas sehari-hari.</p>
+          </article>
+          <article class="polaroid">
+            <div class="polaroid-photo">Long Horizon</div>
+            <p class="polaroid-note">Langkah kecil konsisten lebih kuat daripada dorongan sesaat.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="notes" class="section-block">
+        <div class="section-label">Notes</div>
+        <h2 class="section-heading">Catatan singkat yang tersimpan rapi.</h2>
+        <p class="section-lead">
+          Ringkasan ide, kerangka berpikir, dan poin pembelajaran yang bisa kamu perbarui kapan saja.
+        </p>
+        <div class="notes-grid" id="notes-container">
+          <article class="note-card" data-md="**Konsistensi lebih penting dari intensitas sesaat.** Catat kesalahan belajar per pola agar evaluasi selalu terukur.">
+            <div class="note-meta">01 · Study System</div>
+            <h3 class="note-title">Belajar dengan Pola, Bukan Tebakan</h3>
+            <div class="note-body md-target"></div>
+          </article>
+          <article class="note-card" data-md="Tulisan yang jernih lahir dari **argumen yang jujur** dan struktur kalimat yang tidak bertele-tele.">
+            <div class="note-meta">02 · Writing Craft</div>
+            <h3 class="note-title">Kejelasan di Atas Hiasan Kata</h3>
+            <div class="note-body md-target"></div>
+          </article>
+          <article class="note-card" data-md="Menjaga arah jangka panjang sambil tetap **hadir penuh** pada tanggung jawab akademik dan komunitas hari ini.">
+            <div class="note-meta">03 · Direction</div>
+            <h3 class="note-title">Pijakan Lokal, Pandangan Global</h3>
+            <div class="note-body md-target"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="journey" class="section-block">
+        <div class="section-label">Journey</div>
+        <h2 class="section-heading">Tahapan yang sedang dibangun.</h2>
+        <p class="section-lead">
+          Peta progres bertahap dari fondasi akademik dan bahasa menuju target studi serta kontribusi lebih luas.
+        </p>
+        <div class="journey-list">
+          <div class="journey-item">
+            <div>
+              <div class="journey-title">Fondasi Akademik &amp; Bahasa Inggris</div>
+              <p class="journey-desc">Memperkuat literasi akademik, kemampuan komunikasi, dan ketahanan membaca materi panjang.</p>
+            </div>
+            <span class="journey-stage">PHASE 01</span>
+          </div>
+          <div class="journey-item">
+            <div>
+              <div class="journey-title">Portofolio Tulisan, Riset &amp; Komunitas</div>
+              <p class="journey-desc">Mengumpulkan karya tulis, proyek edukasi, dan pengalaman organisasi yang relevan.</p>
+            </div>
+            <span class="journey-stage">PHASE 02</span>
+          </div>
+          <div class="journey-item">
+            <div>
+              <div class="journey-title">Persiapan Aplikasi &amp; Studi Lanjut (UK)</div>
+              <p class="journey-desc">Menyiapkan dokumen akademik, kemampuan bahasa standar internasional, dan rencana studi psikologi.</p>
+            </div>
+            <span class="journey-stage">PHASE 03</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="space" class="section-block">
+        <div class="section-label">Safe Space</div>
+        <div class="safe-space-box">
+          <h2 class="section-heading">Ruang tenang untuk bertukar pikiran.</h2>
+          <p class="section-lead" style="margin-bottom: 0;">
+            Halaman ini dirancang agar tetap ringan, tidak bising, dan mudah dikembangkan—baik sebagai portofolio tulisan, catatan belajar, maupun pintu masuk ke proyek berikutnya.
+          </p>
+          <div class="safe-links">
+            <a href="#notes" class="btn-primary">Kembali ke Notes</a>
+            <a href="mailto:hello@example.com" class="btn-secondary">Kontak / Kolaborasi</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Dyandra · Personal Archive</span>
+      <span>Built with clean HTML, CSS &amp; Markdown</span>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.note-card[data-md]').forEach((card) => {
+      const rawMd = card.getAttribute('data-md') || '';
+      const target = card.querySelector('.md-target');
+      if (target && window.marked) {
+        target.innerHTML = marked.parse(rawMd);
+      } else if (target) {
+        target.textContent = rawMd;
+      }
+    });
+  </script>
+</body>
+</html>
