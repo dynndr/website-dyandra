@@ -3,116 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dyandra — Vision, Notes & Safe Space</title>
+  <title>Dyandra's Journey — Vision, Notes & Safe Space</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
     :root {
-      --bg-page: #FAF9F6; --bg-card: #FFFFFF; --text-ink: #141414; --text-muted: #5C5B57;
-      --accent-blue: #3B5B78; --accent-gold: #8C6D3F; --accent-leaf: #4A6B53; --accent-petal: #C86D51;
-      --border-soft: #E6E3DC; --tape-color: rgba(235, 224, 195, 0.88); --safe-bg: #F3F1EC;
+      --bg-page: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --text-ink: #141414;
+      --text-muted: #5C5B57;
+      --accent-blue: #3B5B78;
+      --accent-gold: #8C6D3F;
+      --accent-leaf: #4A6B53;
+      --border-soft: #E6E3DC;
+      --tape-color: rgba(235, 224, 195, 0.88);
+      --safe-bg: #F3F1EC;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { background-color: var(--bg-page); color: var(--text-ink); font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.7; }
-    .wrapper { max-width: 880px; margin: 0 auto; padding: 28px 24px 64px; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 56px; flex-wrap: wrap; gap: 16px; }
-    .signature-logo { font-family: 'Caveat', cursive; font-size: 2.15rem; font-weight: 700; color: var(--text-ink); text-decoration: none; transform: rotate(-3deg); display: inline-block; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrapper { max-width: 900px; margin: 0 auto; padding: 28px 24px 68px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .signature-logo {
+      font-family: 'Caveat', cursive;
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      transform: rotate(-3deg);
+      display: inline-block;
+    }
     nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-    nav a { text-decoration: none; color: var(--text-ink); font-size: 0.88rem; font-weight: 500; opacity: 0.75; }
-    .hero { margin-bottom: 44px; }
-    .location-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 16px; }
-    .location-dot { width: 7px; height: 7px; background-color: var(--accent-blue); border-radius: 50%; }
-    .hero-title { font-family: 'Newsreader', serif; font-size: clamp(2.8rem, 7vw, 4.4rem); font-weight: 400; line-height: 0.98; letter-spacing: -0.03em; margin-bottom: 20px; }
-    .hero-title span { display: block; font-style: italic; color: var(--accent-blue); }
-    .hero-desc { max-width: 620px; font-size: 1.03rem; color: var(--text-muted); margin-bottom: 28px; }
+    nav a {
+      text-decoration: none;
+      color: var(--text-ink);
+      font-size: 0.88rem;
+      font-weight: 500;
+      opacity: 0.78;
+      transition: opacity 0.2s;
+    }
+    nav a:hover { opacity: 1; color: var(--accent-blue); }
+
+    /* Hero + Peta Animasi Indonesia -> UK di sebelah tulisan */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .location-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--accent-blue);
+      border-radius: 50%;
+    }
+    .hero-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2.6rem, 6vw, 4.1rem);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .hero-title span {
+      display: block;
+      font-style: italic;
+      color: var(--accent-blue);
+    }
+    .hero-desc {
+      max-width: 560px;
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
     .hero-desc strong { color: var(--text-ink); font-weight: 600; }
     .cta-group { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .btn-primary { background-color: var(--text-ink); color: #FFFFFF; text-decoration: none; padding: 12px 24px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; }
-    .btn-secondary { background-color: var(--bg-card); color: var(--text-ink); border: 1px solid var(--border-soft); text-decoration: none; padding: 12px 24px; border-radius: 999px; font-size: 0.9rem; font-weight: 500; }
-    .polaroid-section { margin: 40px 0 56px; }
-    .strip-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .btn-primary {
+      background-color: var(--text-ink);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-ink);
+      border: 1px solid var(--border-soft);
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .map-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 18px 18px 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
+      position: relative;
+    }
+    .map-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .map-card-badge {
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+    .route-map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: radial-gradient(circle at 20% 75%, rgba(59, 91, 120, 0.08), transparent 45%),
+                  radial-gradient(circle at 82% 28%, rgba(140, 109, 63, 0.1), transparent 45%);
+      border-radius: 14px;
+      border: 1px dashed var(--border-soft);
+    }
+    .map-card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .map-card-foot strong { color: var(--text-ink); }
+
+    /* Polaroid Strip */
+    .polaroid-section { margin: 36px 0 64px; }
+    .strip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .strip-caption { font-family: 'Caveat', cursive; font-size: 1.4rem; color: var(--text-muted); }
     .scroll-hint { font-size: 0.74rem; color: var(--text-muted); }
-    .polaroid-track { display: flex; gap: 20px; overflow-x: auto; padding: 18px 6px 22px; }
-    .polaroid-card { flex: 0 0 205px; background: var(--bg-card); padding: 10px 10px 14px; border: 1px solid var(--border-soft); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04); position: relative; }
-    .tape { position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 60px; height: 18px; background-color: var(--tape-color); }
-    .archive-stamp { position: absolute; bottom: 10px; right: 10px; font-family: monospace; font-size: 0.62rem; color: var(--accent-gold); border: 1px solid rgba(140, 109, 63, 0.35); padding: 1px 5px; border-radius: 3px; }
-    .polaroid-photo { width: 100%; aspect-ratio: 4 / 3; background: #ECE9E1; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 0.74rem; margin-bottom: 10px; overflow: hidden; }
-    .polaroid-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .polaroid-tag { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 2px; }
-    .polaroid-place { font-family: 'Newsreader', serif; font-size: 0.98rem; line-height: 1.25; color: var(--text-ink); padding-right: 34px; }
-    .section-block { margin-bottom: 84px; }
-    .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 10px; display: block; }
-    .section-title { font-family: 'Newsreader',
-      <section class="section-block" id="taman-mingguan">
-      <span class="section-label">03 — WEEKLY TARGET & FLOWER GROWTH</span>
-      <h2 class="section-title">Tanam Target Mingguanmu, Lihat Bunganya Mekar.</h2>
-      <p style="color: var(--text-muted); max-width: 640px;">Tuliskan target mingguanmu di sebelah kiri. Setiap kali satu target berhasil kamu selesaikan, bunga di dalam pot akan tumbuh perlahan hingga mekar dengan indah.</p>
-      <div class="garden-wrapper">
-        <div class="garden-grid">
-          <div>
-            <div class="weekly-list" id="weeklyTaskList" style="margin-bottom: 14px;"></div>
-            <form class="weekly-add-form" id="weeklyAddForm">
-              <input type="text" id="weeklyInput" class="weekly-input" placeholder="Tambah target minggu ini (misal: Hafal 15 Vocab)..." />
-              <button type="submit" class="weekly-add-btn" id="weeklySubmitBtn">+ Tanam</button>
-            </form>
-          </div>
-          <div class="flower-pot-card">
-            <div class="flower-stage-badge" id="flowerStageBadge">TAHAP 1 · BENIH HARAPAN (0%)</div>
-            <svg class="flower-svg" id="flowerSvgCanvas" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"></svg>
-            <div class="flower-caption" id="flowerCaption">Benih sudah tertanam di tanah</div>
-            <div class="flower-sub" id="flowerSub">Centang target mingguanmu untuk mulai menyiramnya.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="editorial-footer">
-      <div>© 2026 Dyandra Wydeta</div>
-      <a href="#top" style="color: inherit; text-decoration: none;">Kembali ke atas ↑</a>
-    </footer>
-  </div>
-
-  <script>
-    const WEEKLY_KEY = 'dyandra_weekly_tasks_v6';
-    let weeklyTasks = [];
-    try {
-      const saved = JSON.parse(localStorage.getItem(WEEKLY_KEY));
-      weeklyTasks = Array.isArray(saved) ? saved : [
-        { text: 'Menyelesaikan 2 sesi latihan speaking / IELTS', done: true },
-        { text: 'Membaca 1 bab buku psikologi atau esai reflektif', done: false }
-      ];
-    } catch (e) {
-      weeklyTasks = [{ text: 'Menyelesaikan 2 sesi latihan speaking / IELTS', done: true }];
-    }
-
-    function saveWeekly() {
-      try { localStorage.setItem(WEEKLY_KEY, JSON.stringify(weeklyTasks)); } catch (e) {}
-    }
-
-    function drawPot(pct, completed, total) {
-      const svg = document.getElementById('flowerSvgCanvas');
-      const badge = document.getElementById('flowerStageBadge');
-      const caption = document.getElementById('flowerCaption');
-      const sub = document.getElementById('flowerSub');
-      if (!svg || !badge || !caption || !sub) return;
-
-      const pot = '<path d="M68 145 L132 145 L124 185 L76 185 Z" fill="#C86D51"/><rect x="63" y="137" width="74" height="10" rx="4" fill="#B55D42"/><ellipse cx="100" cy="137" rx="33" ry="5" fill="#5C4938"/>';
-      if (pct === 0) {
-        badge.textContent = 'TAHAP 1 · BENIH HARAPAN (0%)';
-        caption.textContent = 'Benih sudah tertanam di tanah';
-        sub.textContent = 'Centang target mingguanmu untuk mulai menyiramnya.';
-        svg.innerHTML = pot + '<circle cx="100" cy="134" r="6" fill="#8C6D3F"/>';
-      } else if (pct <= 35) {
-        badge.textContent = 'TAHAP 2 · TUNAS PERTAMA (' + pct + '%)';
-        caption.textContent = 'Tunas hijau mulai menembus permukaan';
-        sub.textContent = completed + ' dari ' + total + ' target selesai.';
-        svg.innerHTML = pot + '<path d="M100 137 Q100 118 96 108" stroke="#4A6B53" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M97 115 Q82 108 86 98 Q96 102 97 115 Z" fill="#5E8568"/>';
-      } else if (pct <= 70) {
-        badge.textContent = 'TAHAP 3 · KUNCUP TUMBUH (' + pct + '%)';
-        caption.textContent = 'Batang menguat dan kuncup mulai terbentuk';
-        sub.textContent = completed + ' dari ' + total + ' target selesai.';
-        svg.innerHTML = pot + '<path d
+    .polaroid-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 18px 6px 22px;
+      scroll
