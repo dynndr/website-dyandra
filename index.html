@@ -8,6 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Pustaka untuk merender tulisan Markdown dari Decap CMS -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
     :root {
@@ -365,11 +368,11 @@
       overflow-x: auto;
     }
 
-    /* Dua Kolom Belajar Inggris & Psikologi */
+    /* Kolom Belajar Inggris, Psikologi & Refleksi */
     .dual-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
       margin-top: 24px;
     }
 
@@ -395,11 +398,12 @@
 
     .article-link {
       display: block;
-      padding: 12px 0;
+      padding: 13px 0;
       border-top: 1px solid var(--border-soft);
       text-decoration: none;
       color: var(--text-ink);
       font-size: 0.94rem;
+      cursor: pointer;
       transition: color 0.2s;
     }
 
@@ -512,6 +516,94 @@
       line-height: 1.6;
     }
 
+    /* Modal Pembaca Artikel */
+    .reader-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      padding: 24px 16px;
+      overflow-y: auto;
+    }
+
+    .reader-modal.active {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .reader-paper {
+      background: var(--bg-page);
+      max-width: 700px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 36px 32px;
+      margin: 24px auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+      position: relative;
+    }
+
+    .reader-close {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      margin-bottom: 24px;
+      font-family: inherit;
+      font-weight: 500;
+    }
+
+    .reader-meta {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-blue);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .reader-title {
+      font-family: 'Newsreader', serif;
+      font-size: 2.2rem;
+      line-height: 1.15;
+      font-weight: 400;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .reader-body {
+      font-size: 1.03rem;
+      line-height: 1.85;
+      color: var(--text-ink);
+    }
+
+    .reader-body p {
+      margin-bottom: 16px;
+    }
+
+    .reader-body h2, .reader-body h3 {
+      font-family: 'Newsreader', serif;
+      font-weight: 500;
+      margin: 24px 0 10px;
+    }
+
+    .reader-body ul, .reader-body ol {
+      margin: 0 0 16px 22px;
+    }
+
+    .reader-body blockquote {
+      border-left: 3px solid var(--accent-blue);
+      padding-left: 16px;
+      font-style: italic;
+      color: var(--text-muted);
+      margin: 18px 0;
+    }
+
     footer {
       margin-top: 80px;
       padding-top: 28px;
@@ -557,7 +649,7 @@
         <span>journey</span>
       </h1>
 
-      <p class="hero-desc">
+      <p class="hero-desc" id="heroDescText">
         Seorang pemimpi yang merancang masa depan lewat <strong>strategi, kata-kata, dan pemahaman akan jiwa manusia</strong>. Di ruang ini kamu bisa belajar bahasa Inggris, membaca catatan psikologi, dan menitipkan ceritamu tanpa takut dihakimi.
       </p>
 
@@ -577,93 +669,93 @@
       <div class="polaroid-track">
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><span>Upload: foto1.jpg</span></div>
+          <div class="polaroid-photo"><img src="foto1.jpg" alt="Duta Siswa" onerror="this.outerHTML='<span>Upload: foto1.jpg</span>'"></div>
           <div class="polaroid-tag">DUTA PENDIDIKAN · 2025/2026</div>
           <div class="polaroid-place">Duta Siswa Pendidikan Deli Serdang</div>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><span>Upload: foto2.jpg</span></div>
+          <div class="polaroid-photo"><img src="foto2.jpg" alt="SejutaCita International" onerror="this.outerHTML='<span>Upload: foto2.jpg</span>'"></div>
           <div class="polaroid-tag">INTERNATIONAL PROGRAM · WRITING</div>
           <div class="polaroid-place">SejutaCita International Future Leaders</div>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><span>Upload: foto3.jpg</span></div>
+          <div class="polaroid-photo"><img src="foto3.jpg" alt="Inspirasi Muda Nusantara" onerror="this.outerHTML='<span>Upload: foto3.jpg</span>'"></div>
           <div class="polaroid-tag">SELECTED DELEGATE · NATIONAL</div>
           <div class="polaroid-place">Inspirasi Muda Nusantara</div>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><span>Upload: foto4.jpg</span></div>
+          <div class="polaroid-photo"><img src="foto4.jpg" alt="Olimpiade Sosiologi" onerror="this.outerHTML='<span>Upload: foto4.jpg</span>'"></div>
           <div class="polaroid-tag">RUNNER-UP · SOSIOLOGI</div>
           <div class="polaroid-place">Olimpiade Pelajaran Nasional (INASO)</div>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><span>Upload: foto5.jpg</span></div>
+          <div class="polaroid-photo"><img src="foto5.jpg" alt="OSIS MAN 1 Deli Serdang" onerror="this.outerHTML='<span>Upload: foto5.jpg</span>'"></div>
           <div class="polaroid-tag">OSIS MAN 1 DELI SERDANG · 2024/2025</div>
           <div class="polaroid-place">Koord. Pendidikan, Riset & Teknologi</div>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><span>Upload: foto6.jpg</span></div>
+          <div class="polaroid-photo"><img src="foto6.jpg" alt="English Club" onerror="this.outerHTML='<span>Upload: foto6.jpg</span>'"></div>
           <div class="polaroid-tag">LEADERSHIP & PUBLIC SPEAKING</div>
           <div class="polaroid-place">Leader of English Club · MAN 1 Deli Serdang</div>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><span>Upload: foto7.jpg</span></div>
+          <div class="polaroid-photo"><img src="foto7.jpg" alt="Ketua Panitia" onerror="this.outerHTML='<span>Upload: foto7.jpg</span>'"></div>
           <div class="polaroid-tag">EVENT MANAGEMENT · 2023–2024</div>
           <div class="polaroid-place">Ketua Panitia Acara Sekolah</div>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><span>Upload: foto8.jpg</span></div>
+          <div class="polaroid-photo"><img src="foto8.jpg" alt="Founder Komunitas" onerror="this.outerHTML='<span>Upload: foto8.jpg</span>'"></div>
           <div class="polaroid-tag">FOUNDER & INITIATOR</div>
           <div class="polaroid-place">Phoenix Aurora & EduCreators</div>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><span>Upload: foto9.jpg</span></div>
+          <div class="polaroid-photo"><img src="foto9.jpg" alt="Social Connect" onerror="this.outerHTML='<span>Upload: foto9.jpg</span>'"></div>
           <div class="polaroid-tag">MENTAL HEALTH & YOUTH CAMPAIGN</div>
           <div class="polaroid-place">Social Connect & Youth Int'l Connect</div>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><span>Upload: foto10.jpg</span></div>
+          <div class="polaroid-photo"><img src="foto10.jpg" alt="AIESEC in USU" onerror="this.outerHTML='<span>Upload: foto10.jpg</span>'"></div>
           <div class="polaroid-tag">BRAND & MARKETING (BMKT)</div>
           <div class="polaroid-place">AIESEC in Universitas Sumatera Utara</div>
         </div>
 
         <div class="polaroid-card">
           <div class="tape"></div>
-          <div class="polaroid-photo"><span>Upload: foto11.jpg</span></div>
+          <div class="polaroid-photo"><img src="foto11.jpg" alt="USU" onerror="this.outerHTML='<span>Upload: foto11.jpg</span>'"></div>
           <div class="polaroid-tag">DIPLOMA III BAHASA INGGRIS</div>
           <div class="polaroid-place">Universitas Sumatera Utara (USU)</div>
         </div>
       </div>
     </section>
 
-    <!-- 01. Tentang Dyandra (Visioner, INTJ, Pemimpi Strategis) -->
+    <!-- 01. Tentang Dyandra (Otomatis sinkron dengan Decap CMS 'Profil & Tentang Dyandra') -->
     <section class="section-block" id="tentang">
       <span class="section-label">01 — ARSITEK MIMPI & IDENTITAS</span>
       <h2 class="section-title">Tentang Dyandra.</h2>
 
       <div class="bio-box">
-        <p>
+        <p id="bioPara1">
           Aku percaya bahwa mimpi besar bukan sekadar angan-angan yang ditunggu keajaibannya—melainkan cetak biru yang dibangun dengan <strong>strategi, disiplin, dan keberanian untuk terus bertumbuh</strong>. Sebagai seorang INTJ yang gemar mengamati pola pikiran manusia, aku melihat hidup sebagai perjalanan merancang sistem: bagaimana cara belajar lebih jernih, berpikir lebih dalam, dan memberi dampak yang nyata.
         </p>
-        <p>
+        <p id="bioPara2">
           Saat ini aku menempuh studi Bahasa Inggris di Universitas Sumatera Utara, aktif membangun strategi merek di AIESEC in USU, mengajar bahasa Inggris, serta menggerakkan ruang literasi lewat Phoenix Aurora dan EduCreators. Di balik semua rencana jangka panjang menuju studi Psikologi dan diplomasi global, website ini kubangun sebagai <strong>mercusuar kecil</strong>: tempat kita bisa belajar bersama, membedah cara kerja pikiran, dan meletakkan kejujuran tanpa topeng.
         </p>
       </div>
@@ -693,56 +785,50 @@
           </div>
         </div>
         <div class="mrz-code">
-          P&lt;IDNDYANDRA&lt;&lt;VISION&lt;STRATEGY&lt;PSYCHOLOGY&lt;LANGUAGE&lt;SAFE&lt;SPACE&lt;&lt;&lt;&lt;&lt;&lt;
+          P<IDNDYANDRA<<VISION<STRATEGY<PSYCHOLOGY<LANGUAGE<SAFE<SPACE<<<<<<
         </div>
       </div>
     </section>
 
-    <!-- 02. Ruang Belajar Bahasa Inggris & Artikel Psikologi -->
+    <!-- 02. Ruang Belajar Bahasa Inggris, Psikologi & Refleksi (Otomatis terisi dari Decap CMS) -->
     <section class="section-block" id="ruang-belajar">
-      <span class="section-label">02 — ILMU YANG DIBAGIKAN</span>
+      <span class="section-label">02 — ILMU & TULISAN YANG DIBAGIKAN</span>
       <h2 class="section-title">Belajar Bahasa Inggris & Catatan Psikologi.</h2>
       <p style="color: var(--text-muted); max-width: 620px;">
-        Dua pintu yang membantuku memahami dunia: bahasa sebagai jembatan komunikasi global, dan psikologi sebagai peta untuk memahami diri sendiri maupun orang lain.
+        Klik judul mana pun untuk membacanya langsung. Semua tulisan baru yang diterbitkan lewat dashboard akan otomatis muncul di bawah ini.
       </p>
 
       <div class="dual-grid">
         <!-- Kolom Bahasa Inggris -->
         <div class="topic-column">
           <h3>English Corner</h3>
-          <p class="topic-sub">Catatan tata bahasa, pola kalimat natural, dan cara berpikir dalam bahasa Inggris.</p>
-
-          <a href="#" class="article-link">
-            Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris
-            <span>Speaking & Fluency · 5 menit baca</span>
-          </a>
-          <a href="#" class="article-link">
-            Memahami Tenses Tanpa Menghafal Rumus yang Kaku
-            <span>Core Grammar · 6 menit baca</span>
-          </a>
-          <a href="#" class="article-link">
-            Kosakata Nuansa Emosi: Mengungkapkan Perasaan Secara Presisi
-            <span>Vocabulary · 4 menit baca</span>
-          </a>
+          <p class="topic-sub">Tata bahasa, pola kalimat natural, dan cara berpikir dalam bahasa Inggris.</p>
+          <div id="list-english">
+            <a class="article-link" onclick="openSample('english1')">
+              Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris
+              <span>Speaking & Fluency · 5 menit baca</span>
+            </a>
+            <a class="article-link" onclick="openSample('english2')">
+              Memahami Tenses Tanpa Menghafal Rumus yang Kaku
+              <span>Core Grammar · 6 menit baca</span>
+            </a>
+          </div>
         </div>
 
-        <!-- Kolom Psikologi -->
+        <!-- Kolom Psikologi & Refleksi -->
         <div class="topic-column">
-          <h3>Psychology Notes</h3>
-          <p class="topic-sub">Refleksi tentang perilaku manusia, ketahanan mental, dan cara kerja pikiran.</p>
-
-          <a href="#" class="article-link">
-            Mengapa Kita Sering Takut Gagal Sebelum Benar-Benar Mencoba?
-            <span>Cognitive Bias · 6 menit baca</span>
-          </a>
-          <a href="#" class="article-link">
-            Seni Berpikir Lambat di Tengah Dunia yang Serba Terburu-buru
-            <span>Mindfulness & Focus · 5 menit baca</span>
-          </a>
-          <a href="#" class="article-link">
-            Validasi Diri vs. Validasi Eksternal: Menemukan Jangkar Batin
-            <span>Self-Concept · 7 menit baca</span>
-          </a>
+          <h3>Psychology & Essays</h3>
+          <p class="topic-sub">Refleksi perilaku manusia, ketahanan mental, dan catatan perjalanan.</p>
+          <div id="list-psychology">
+            <a class="article-link" onclick="openSample('psych1')">
+              Mengapa Kita Sering Takut Gagal Sebelum Benar-Benar Mencoba?
+              <span>Cognitive Bias · 6 menit baca</span>
+            </a>
+            <a class="article-link" onclick="openSample('psych2')">
+              Seni Berpikir Lambat di Tengah Dunia yang Serba Terburu-buru
+              <span>Mindfulness & Focus · 5 menit baca</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -770,7 +856,6 @@
           <button type="submit" class="safe-submit">Letakkan di Ruang Aman →</button>
         </form>
 
-        <!-- Dinding Arsip Cerita -->
         <div class="wall-list" id="storyWall">
           <div class="wall-card">
             <div class="wall-meta">
@@ -800,19 +885,142 @@
       <div>© 2026 Dyandra Wydeta. Vision, Psychology & Safe Space.</div>
       <div>
         <a href="https://instagram.com/dynndr_" target="_blank">Instagram ↗</a>
-        <a href="mailto:emailkamu@example.com">Email ↗</a>
+        <a href="/admin/">Ruang Tulis ↗</a>
       </div>
     </footer>
   </div>
 
+  <!-- Modal Jendela Baca Artikel -->
+  <div class="reader-modal" id="readerModal" onclick="if(event.target === this) closeReader()">
+    <div class="reader-paper">
+      <button class="reader-close" onclick="closeReader()">← Kembali ke Beranda</button>
+      <div class="reader-meta" id="modalMeta">KATEGORI · WAKTU BACA</div>
+      <h2 class="reader-title" id="modalTitle">Judul Artikel</h2>
+      <div class="reader-body" id="modalBody"></div>
+    </div>
+  </div>
+
   <script>
-    // Menyimpan cerita pengunjung di browser lokal + menampilkannya langsung di dinding
+    const REPO_OWNER = 'dynndr';
+    const REPO_NAME = 'website-dyandra';
+
+    // Artikel bawaan sebelum kamu menerbitkan tulisan pertama lewat /admin
+    const sampleArticles = {
+      english1: {
+        meta: 'ENGLISH CORNER · 5 MENIT BACA',
+        title: 'Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris',
+        body: `<p>Salah satu hambatan terbesar pembelajar bahasa Inggris bukanlah kurangnya kosakata, melainkan kebiasaan menerjemahkan kalimat kata demi kata dari bahasa Indonesia sebelum mengucapkannya.</p><p>Mulailah dengan melatih <strong>chunking</strong>—mengingat frasa utuh seperti <em>"It turns out that..."</em> atau <em>"From my perspective..."</em> sehingga otakmu tidak perlu merakit tata bahasa dari nol setiap kali berbicara.</p>`
+      },
+      english2: {
+        meta: 'ENGLISH CORNER · 6 MENIT BACA',
+        title: 'Memahami Tenses Tanpa Menghafal Rumus yang Kaku',
+        body: `<p>Dalam bahasa Inggris, <em>tenses</em> sebenarnya adalah cara penutur menunjukkan <strong>perspektif waktu dan tingkat kepastian</strong>, bukan sekadar rumus matematika.</p><p>Alih-alih menghafal 16 nama tenses sekaligus, kuasai terlebih dahulu tiga poros utama: apa yang menjadi kebiasaan (Simple Present), apa yang sudah selesai dan berdampak sekarang (Present Perfect), dan apa yang sedang berlangsung pada titik waktu tertentu.</p>`
+      },
+      psych1: {
+        meta: 'PSYCHOLOGY NOTES · 6 MENIT BACA',
+        title: 'Mengapa Kita Sering Takut Gagal Sebelum Benar-Benar Mencoba?',
+        body: `<p>Dalam psikologi, mekanisme ini sering berkaitan dengan <em>self-handicapping</em>—ketika ego kita lebih memilih tidak berusaha maksimal agar jika gagal, kita punya alasan bahwa kegagalan itu bukan karena ketidakmampuan kita.</p><p>Mengenali pola ini membuat kita sadar bahwa kegagalan bukanlah vonis atas nilai diri seseorang, melainkan sekadar data umpan balik untuk strategi berikutnya.</p>`
+      },
+      psych2: {
+        meta: 'PSYCHOLOGY NOTES · 5 MENIT BACA',
+        title: 'Seni Berpikir Lambat di Tengah Dunia yang Serba Terburu-buru',
+        body: `<p>Kecepatan konsumsi informasi hari ini sering membuat kita reaktif. Padahal, keputusan-keputusan paling jernih dalam hidup lahir ketika kita memberi jeda antara stimulus dan respons.</p><p>Menulis catatan reflektif setiap malam adalah salah satu cara paling sederhana untuk melambat dan memeriksa kembali arah langkah kita.</p>`
+      }
+    };
+
+    function openSample(key) {
+      const art = sampleArticles[key];
+      if (!art) return;
+      document.getElementById('modalMeta').textContent = art.meta;
+      document.getElementById('modalTitle').textContent = art.title;
+      document.getElementById('modalBody').innerHTML = art.body;
+      document.getElementById('readerModal').classList.add('active');
+    }
+
+    function openMarkdownArticle(title, category, readTime, markdownContent) {
+      document.getElementById('modalMeta').textContent = `${category} · ${readTime}`;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = marked.parse(markdownContent);
+      document.getElementById('readerModal').classList.add('active');
+    }
+
+    function closeReader() {
+      document.getElementById('readerModal').classList.remove('active');
+    }
+
+    // 1. Muat Profil Otomatis dari content/profil.json (jika sudah diisi via Decap CMS)
+    async function loadCMSProfile() {
+      try {
+        const res = await fetch(`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/content/profil.json?t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.hero_desc) document.getElementById('heroDescText').innerHTML = marked.parseInline(data.hero_desc);
+        if (data.bio_1) document.getElementById('bioPara1').innerHTML = marked.parseInline(data.bio_1);
+        if (data.bio_2) document.getElementById('bioPara2').innerHTML = marked.parseInline(data.bio_2);
+      } catch (e) {
+        // Tetap gunakan teks default jika profil.json belum dibuat
+      }
+    }
+
+    // 2. Muat Daftar Tulisan Otomatis dari folder content/tulisan (Decap CMS)
+    async function loadCMSArticles() {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/content/tulisan`);
+        if (!res.ok) return;
+        const files = await res.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md')).reverse();
+        if (mdFiles.length === 0) return;
+
+        const engContainer = document.getElementById('list-english');
+        const psyContainer = document.getElementById('list-psychology');
+        let clearedEng = false;
+        let clearedPsy = false;
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const rawText = await rawRes.text();
+          const parsed = parseFrontmatter(rawText);
+
+          const link = document.createElement('a');
+          link.className = 'article-link';
+          link.innerHTML = `${escapeHTML(parsed.title)}<span>${escapeHTML(parsed.category)} · ${escapeHTML(parsed.read_time)}</span>`;
+          link.onclick = () => openMarkdownArticle(parsed.title, parsed.category, parsed.read_time, parsed.body);
+
+          if (parsed.category === 'English Corner') {
+            if (!clearedEng) { engContainer.innerHTML = ''; clearedEng = true; }
+            engContainer.appendChild(link);
+          } else {
+            if (!clearedPsy) { psyContainer.innerHTML = ''; clearedPsy = true; }
+            psyContainer.appendChild(link);
+          }
+        }
+      } catch (e) {
+        // Tetap gunakan artikel bawaan jika folder content/tulisan belum dibuat
+      }
+    }
+
+    // Pembaca metadata YAML sederhana dari file Markdown Decap CMS
+    function parseFrontmatter(text) {
+      const match = text.match(/^---\s*([\s\S]*?)\s*---\s*([\s\S]*)$/);
+      if (!match) return { title: 'Catatan Baru', category: 'Refleksi & Esai', read_time: '5 menit baca', body: text };
+      const metaLines = match[1].split('\n');
+      const meta = { title: 'Catatan Baru', category: 'Refleksi & Esai', read_time: '5 menit baca' };
+      metaLines.forEach(line => {
+        const idx = line.indexOf(':');
+        if (idx > -1) {
+          const key = line.slice(0, idx).trim();
+          const val = line.slice(idx + 1).trim().replace(/^["']|["']$/g, '');
+          meta[key] = val;
+        }
+      });
+      return { ...meta, body: match[2] };
+    }
+
     function addStory(event) {
       event.preventDefault();
       const alias = document.getElementById('aliasInput').value.trim() || 'Anonim';
       const category = document.getElementById('categoryInput').value;
       const storyText = document.getElementById('storyInput').value.trim();
-
       if (!storyText) return;
 
       const wall = document.getElementById('storyWall');
@@ -825,20 +1033,18 @@
         </div>
         <p class="wall-text">"${escapeHTML(storyText)}"</p>
       `;
-
       wall.prepend(card);
       document.getElementById('storyInput').value = '';
     }
 
     function escapeHTML(str) {
       return str.replace(/[&<>'"]/g, tag => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        "'": '&#39;',
-        '"': '&quot;'
+        '&': '&', '<': '<', '>': '>', "'": ''', '"': '"'
       }[tag]));
     }
+
+    loadCMSProfile();
+    loadCMSArticles();
   </script>
 
 </body>
