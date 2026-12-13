@@ -2,13 +2,11 @@ backend:
   name: github
   repo: dynndr/website-dyandra
   branch: main
-  base_url: [https://sveltia-cms-auth.pages.dev](https://sveltia-cms-auth.pages.dev # Jembatan login gratis untuk Vercel
 
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
 
 collections:
-  # 1. Koleksi Artikel & Esai (Bahasa Inggris & Psikologi)
   - name: "tulisan"
     label: "Catatan & Materi Belajar"
     folder: "content/tulisan"
@@ -21,10 +19,9 @@ collections:
         name: "category"
         widget: "select"
         options: ["English Corner", "Psychology Notes", "Refleksi & Esai"]
-      - { label: "Estimasi Waktu Baca (misal: 5 menit baca)", name: "read_time", widget: "string", default: "5 menit baca" }
+      - { label: "Estimasi Waktu Baca", name: "read_time", widget: "string", default: "5 menit baca" }
       - { label: "Isi Tulisan", name: "body", widget: "markdown" }
 
-  # 2. Pengaturan Halaman Utama (Tentang Dyandra & Paspor)
   - name: "profil"
     label: "Profil & Tentang Dyandra"
     files:
