@@ -19,6 +19,7 @@
       --text-muted: #5C5B57;
       --accent-blue: #3B5B78;
       --accent-gold: #8C6D3F;
+      --accent-leaf: #4A6B53;
       --border-soft: #E6E3DC;
       --tape-color: rgba(235, 224, 195, 0.88);
       --safe-bg: #F3F1EC;
@@ -45,7 +46,7 @@
     .wrapper {
       max-width: 880px;
       margin: 0 auto;
-      padding: 28px 24px 96px;
+      padding: 28px 24px 64px;
     }
 
     header {
@@ -69,7 +70,7 @@
 
     nav {
       display: flex;
-      gap: 22px;
+      gap: 20px;
       align-items: center;
       flex-wrap: wrap;
     }
@@ -77,7 +78,7 @@
     nav a {
       text-decoration: none;
       color: var(--text-ink);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       opacity: 0.75;
       transition: opacity 0.2s;
@@ -269,29 +270,6 @@
       position: relative;
     }
 
-    .polaroid-photo::before, .polaroid-photo::after {
-      content: "";
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      border: 1.5px solid rgba(59, 91, 120, 0.35);
-      pointer-events: none;
-    }
-
-    .polaroid-photo::before {
-      top: 5px;
-      left: 5px;
-      border-right: none;
-      border-bottom: none;
-    }
-
-    .polaroid-photo::after {
-      bottom: 5px;
-      right: 5px;
-      border-left: none;
-      border-top: none;
-    }
-
     .polaroid-photo img {
       width: 100%;
       height: 100%;
@@ -315,7 +293,7 @@
       padding-right: 34px;
     }
 
-    /* Elemen Unik Pengganti Peta Dunia & Jadwal Pesawat: Strategic Horizon & Mind Dispatch Board */
+    /* Strategic Horizon & Mind Dispatch Board */
     .blueprint-board {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -355,7 +333,6 @@
       border: 1px solid var(--border-soft);
     }
 
-    /* Peta Jalur Strategis (Trajectory Line) */
     .horizon-route {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -370,7 +347,6 @@
       border: 1px solid var(--border-soft);
       border-radius: 10px;
       padding: 12px 14px;
-      position: relative;
     }
 
     .route-step {
@@ -394,7 +370,6 @@
       color: var(--text-muted);
     }
 
-    /* Papan Indikator Fokus (Mind Dispatch Table) */
     .dispatch-table {
       width: 100%;
       border-collapse: collapse;
@@ -428,7 +403,7 @@
     }
 
     .section-block {
-      margin-bottom: 76px;
+      margin-bottom: 84px;
     }
 
     .section-label {
@@ -443,10 +418,10 @@
 
     .section-title {
       font-family: 'Newsreader', serif;
-      font-size: 2.1rem;
+      font-size: 2.15rem;
       font-weight: 400;
       line-height: 1.15;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .bio-box {
@@ -519,55 +494,222 @@
       overflow-x: auto;
     }
 
-    .dual-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-      margin-top: 24px;
+    /* Writing & Learning Corner (Ala Editorial Rifqi Kusuma & Tatsyafira) */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 20px 0 24px;
     }
 
-    .topic-column {
+    .filter-pill {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 24px;
-    }
-
-    .topic-column h3 {
-      font-family: 'Newsreader', serif;
-      font-size: 1.45rem;
-      font-weight: 400;
-      margin-bottom: 6px;
-    }
-
-    .topic-sub {
-      font-size: 0.85rem;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-family: inherit;
       color: var(--text-muted);
-      margin-bottom: 18px;
-    }
-
-    .article-link {
-      display: block;
-      padding: 13px 0;
-      border-top: 1px solid var(--border-soft);
-      text-decoration: none;
-      color: var(--text-ink);
-      font-size: 0.94rem;
       cursor: pointer;
-      transition: color 0.2s;
+      transition: all 0.2s;
     }
 
-    .article-link:hover {
+    .filter-pill.active, .filter-pill:hover {
+      background: var(--text-ink);
+      color: #FFFFFF;
+      border-color: var(--text-ink);
+    }
+
+    .editorial-list {
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .editorial-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 20px 4px;
+      border-bottom: 1px solid var(--border-soft);
+      cursor: pointer;
+      transition: background-color 0.2s, padding-left 0.2s;
+      flex-wrap: wrap;
+    }
+
+    .editorial-item:hover {
+      padding-left: 10px;
+      background-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .editorial-main {
+      max-width: 620px;
+    }
+
+    .editorial-cat {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       color: var(--accent-blue);
+      margin-bottom: 4px;
     }
 
-    .article-link span {
-      display: block;
-      font-size: 0.75rem;
+    .editorial-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.38rem;
+      font-weight: 400;
+      color: var(--text-ink);
+      line-height: 1.3;
+    }
+
+    .editorial-meta {
+      font-size: 0.8rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      white-space: nowrap;
     }
 
+    /* Template To-Do List 1 Tahun & Pohon Harapan (Wishing Tree) */
+    .wishing-tree-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 10px 32px rgba(0,0,0,0.03);
+    }
+
+    .tree-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+      margin-top: 22px;
+    }
+
+    .todo-template-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .todo-template-card h3 {
+      font-family: 'Newsreader', serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+
+    .todo-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .todo-field {
+      margin-bottom: 12px;
+    }
+
+    .todo-field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-leaf);
+      margin-bottom: 4px;
+    }
+
+    .todo-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-ink);
+    }
+
+    .tree-canvas-card {
+      background: linear-gradient(180deg, #F6F8F5 0%, #FAF9F6 100%);
+      border: 1px dashed rgba(74, 107, 83, 0.4);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tree-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .tree-svg {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 6px;
+      display: block;
+    }
+
+    .leaf-hang-area {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 340px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .wish-leaf {
+      background: #FFFFFF;
+      border-left: 3.5px solid var(--accent-leaf);
+      border-top: 1px solid var(--border-soft);
+      border-right: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      border-radius: 4px 14px 14px 14px;
+      padding: 12px 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      position: relative;
+    }
+
+    .wish-leaf-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-leaf);
+      margin-bottom: 4px;
+    }
+
+    .wish-leaf-list {
+      font-family: 'Newsreader', serif;
+      font-size: 0.98rem;
+      color: var(--text-ink);
+      line-height: 1.45;
+    }
+
+    .btn-leaf {
+      background-color: var(--accent-leaf);
+      color: #FFFFFF;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 6px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-leaf:hover {
+      opacity: 0.9;
+    }
+
+    /* Interactive Mood Check-in + Ruang Aman Semi-Anonim */
     .safe-space-box {
       background-color: var(--safe-bg);
       border: 1px solid var(--border-soft);
@@ -575,11 +717,42 @@
       padding: 32px 28px;
     }
 
-    .safe-desc {
+    .mood-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .mood-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-ink);
+      transition: all 0.2s;
+    }
+
+    .mood-btn.selected, .mood-btn:hover {
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      border-color: var(--accent-blue);
+    }
+
+    .mood-reflection {
+      background: var(--bg-card);
+      border-left: 3px solid var(--accent-blue);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.98rem;
       color: var(--text-muted);
-      max-width: 600px;
-      font-size: 0.96rem;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
+      display: none;
     }
 
     .safe-form {
@@ -626,11 +799,6 @@
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.2s;
-    }
-
-    .safe-submit:hover {
-      opacity: 0.88;
     }
 
     .wall-list {
@@ -664,6 +832,112 @@
       line-height: 1.6;
     }
 
+    /* Footer Editorial 3 Kolom (Ala Bagian Bawah Website Rifqi Kusuma) */
+    .editorial-footer {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 56px;
+      margin-top: 84px;
+    }
+
+    .footer-top-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+
+    @media (max-width: 720px) {
+      .footer-top-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-ink);
+      margin-bottom: 6px;
+    }
+
+    .footer-brand-italic {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-ink);
+      margin-bottom: 8px;
+    }
+
+    .footer-brand-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .footer-col-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-ink);
+      font-size: 0.9rem;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+      color: var(--accent-blue);
+    }
+
+    .footer-bottom-bar {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-bottom-actions {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .footer-bottom-actions a {
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-bottom-actions a:hover {
+      color: var(--text-ink);
+    }
+
+    /* Modal Pembaca Artikel */
     .reader-modal {
       display: none;
       position: fixed;
@@ -729,56 +1003,21 @@
       color: var(--text-ink);
     }
 
-    .reader-body p {
-      margin-bottom: 16px;
-    }
-
-    .reader-body h2, .reader-body h3 {
-      font-family: 'Newsreader', serif;
-      font-weight: 500;
-      margin: 24px 0 10px;
-    }
-
-    .reader-body ul, .reader-body ol {
-      margin: 0 0 16px 22px;
-    }
-
-    .reader-body blockquote {
-      border-left: 3px solid var(--accent-blue);
-      padding-left: 16px;
-      font-style: italic;
-      color: var(--text-muted);
-      margin: 18px 0;
-    }
-
-    footer {
-      margin-top: 80px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border-soft);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    footer a {
-      color: var(--text-ink);
-      text-decoration: none;
-      margin-left: 16px;
-    }
+    .reader-body p { margin-bottom: 16px; }
+    .reader-body h2, .reader-body h3 { font-family: 'Newsreader', serif; font-weight: 500; margin: 24px 0 10px; }
+    .reader-body ul, .reader-body ol { margin: 0 0 16px 22px; }
+    .reader-body blockquote { border-left: 3px solid var(--accent-blue); padding-left: 16px; font-style: italic; color: var(--text-muted); margin: 18px 0; }
   </style>
 </head>
-<body>
+<body id="top">
 
   <div class="wrapper">
     <header>
       <a href="index.html" class="signature-logo">dyandra</a>
       <nav>
         <a href="#tentang">Tentang</a>
-        <a href="#jejak">Jejak</a>
-        <a href="#ruang-belajar">Belajar & Esai</a>
+        <a href="#corner-tulisan">Corner Tulisan</a>
+        <a href="#pohon-harapan">Pohon Harapan</a>
         <a href="#ruang-aman">Ruang Aman</a>
       </nav>
     </header>
@@ -795,12 +1034,12 @@
       </h1>
 
       <p class="hero-desc" id="heroDescText">
-        Seorang pemimpi yang merancang masa depan lewat <strong>strategi, kata-kata, dan pemahaman akan jiwa manusia</strong>. Di ruang ini kamu bisa belajar bahasa Inggris, membaca catatan psikologi, dan menitipkan ceritamu tanpa takut dihakimi.
+        Seorang pemimpi yang merancang masa depan lewat <strong>strategi, kata-kata, dan pemahaman akan jiwa manusia</strong>. Di ruang ini kamu bisa belajar bahasa Inggris, membaca catatan psikologi, merancang target setahun, dan menitipkan ceritamu tanpa takut dihakimi.
       </p>
 
       <div class="cta-group">
-        <a href="#ruang-belajar" class="btn-primary">Mulai belajar & membaca →</a>
-        <a href="#ruang-aman" class="btn-secondary">Titip cerita anonim</a>
+        <a href="#corner-tulisan" class="btn-primary">Baca catatan & esai →</a>
+        <a href="#pohon-harapan" class="btn-secondary">Gantungkan harapan</a>
       </div>
     </section>
 
@@ -902,7 +1141,7 @@
       </div>
     </section>
 
-    <!-- Elemen Khas Dyandra: Strategic Horizon & Mind Dispatch Board -->
+    <!-- Strategic Horizon & Mind Dispatch Board -->
     <section class="blueprint-board">
       <div class="board-top">
         <span class="board-title">STRATEGIC HORIZON & MIND DISPATCH · BLUEPRINT</span>
@@ -962,7 +1201,7 @@
           </tr>
           <tr>
             <td>DY-04</td>
-            <td>Anonymous Safe Space & Literacy</td>
+            <td>Wishing Tree & Safe Space</td>
             <td>Community Impact</td>
             <td class="badge-active">OPEN</td>
           </tr>
@@ -1013,60 +1252,204 @@
       </div>
     </section>
 
-    <!-- 02. Ruang Belajar Bahasa Inggris, Psikologi & Refleksi -->
-    <section class="section-block" id="ruang-belajar">
-      <span class="section-label">02 — ILMU & TULISAN YANG DIBAGIKAN</span>
-      <h2 class="section-title">Belajar Bahasa Inggris & Catatan Psikologi.</h2>
+    <!-- 02. Corner Tulisan (Editorial List ala Rifqi Kusuma & Kak Tatsyafira) -->
+    <section class="section-block" id="corner-tulisan">
+      <span class="section-label">02 — CORNER TULISAN & LITERASI</span>
+      <h2 class="section-title">Catatan, Esai & Materi Belajar.</h2>
       <p style="color: var(--text-muted); max-width: 620px;">
-        Klik judul mana pun untuk membacanya langsung. Semua tulisan baru yang diterbitkan lewat dashboard akan otomatis muncul di bawah ini.
+        Kumpulan tulisan seputar cara berpikir dalam bahasa Inggris, bedah psikologi perilaku, dan refleksi perjalanan. Klik judul mana pun untuk membacanya secara utuh.
       </p>
 
-      <div class="dual-grid">
-        <div class="topic-column">
-          <h3>English Corner</h3>
-          <p class="topic-sub">Tata bahasa, pola kalimat natural, dan cara berpikir dalam bahasa Inggris.</p>
-          <div id="list-english">
-            <a class="article-link" onclick="openSample('english1')">
-              Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris
-              <span>Speaking & Fluency · 5 menit baca</span>
-            </a>
-            <a class="article-link" onclick="openSample('english2')">
-              Memahami Tenses Tanpa Menghafal Rumus yang Kaku
-              <span>Core Grammar · 6 menit baca</span>
-            </a>
-          </div>
-        </div>
+      <div class="filter-bar">
+        <button class="filter-pill active" onclick="filterArticles('ALL', this)">Semua Tulisan</button>
+        <button class="filter-pill" onclick="filterArticles('English Corner', this)">English Corner</button>
+        <button class="filter-pill" onclick="filterArticles('Psychology Notes', this)">Psychology Notes</button>
+        <button class="filter-pill" onclick="filterArticles('Refleksi & Esai', this)">Refleksi & Esai</button>
+      </div>
 
-        <div class="topic-column">
-          <h3>Psychology & Essays</h3>
-          <p class="topic-sub">Refleksi perilaku manusia, ketahanan mental, dan catatan perjalanan.</p>
-          <div id="list-psychology">
-            <a class="article-link" onclick="openSample('psych1')">
-              Mengapa Kita Sering Takut Gagal Sebelum Benar-Benar Mencoba?
-              <span>Cognitive Bias · 6 menit baca</span>
-            </a>
-            <a class="article-link" onclick="openSample('psych2')">
-              Seni Berpikir Lambat di Tengah Dunia yang Serba Terburu-buru
-              <span>Mindfulness & Focus · 5 menit baca</span>
-            </a>
+      <div class="editorial-list" id="editorialList">
+        <!-- Diisi otomatis oleh JavaScript & Decap CMS -->
+      </div>
+    </section>
+
+    <!-- 03. Template To-Do List 1 Tahun & Pohon Harapan (Wishing Tree) -->
+    <section class="section-block" id="pohon-harapan">
+      <span class="section-label">03 — YEARLY BLUEPRINT & WISHING TREE</span>
+      <h2 class="section-title">Rancang Setahunmu & Gantung di Pohon Harapan.</h2>
+      <p style="color: var(--text-muted); max-width: 640px;">
+        Gunakan template rencana 1 tahun di sebelah kiri untuk merumuskan arah hidupmu ke depan. Setelah selesai, gantungkan sebagai daun harapan di Pohon Harapan agar menjadi pengingat perjalananmu.
+      </p>
+
+      <div class="wishing-tree-wrapper">
+        <div class="tree-grid">
+          <!-- Kolom Kiri: Template To-Do List 1 Tahun -->
+          <div class="todo-template-card">
+            <h3>Template To-Do List 1 Tahun</h3>
+            <p class="todo-sub">Tulis secara jujur—boleh memakai nama samaran.</p>
+
+            <form id="yearlyTodoForm" onsubmit="hangOnTree(event)">
+              <div class="todo-field">
+                <label>Nama / Inisial</label>
+                <input type="text" id="wishName" class="todo-input" placeholder="Misal: Dyandra atau Pengelana" />
+              </div>
+
+              <div class="todo-field">
+                <label>1. Target Utama Tahun Ini (Big Milestone)</label>
+                <input type="text" id="wishGoal" class="todo-input" placeholder="Misal: Lulus IELTS 7.5 / Lolos beasiswaimpian" required />
+              </div>
+
+              <div class="todo-field">
+                <label>2. Kebiasaan Baru yang Dibangun (Daily Habit)</label>
+                <input type="text" id="wishHabit" class="todo-input" placeholder="Misal: Membaca 20 halaman & menulis jurnal tiap pagi" required />
+              </div>
+
+              <div class="todo-field">
+                <label>3. Satu Hal yang Ingin Dilepaskan (Letting Go)</label>
+                <input type="text" id="wishRelease" class="todo-input" placeholder="Misal: Takut gagal sebelum mencoba" required />
+              </div>
+
+              <button type="submit" id="treeSubmitBtn" class="btn-leaf">Tempelkan di Pohon Harapan 🌿</button>
+            </form>
+          </div>
+
+          <!-- Kolom Kanan: Pohon Harapan -->
+          <div class="tree-canvas-card">
+            <div class="tree-header">
+              <svg class="tree-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="38" r="28" fill="#4A6B53" fill-opacity="0.18"/>
+                <circle cx="34" cy="46" r="20" fill="#4A6B53" fill-opacity="0.24"/>
+                <circle cx="66" cy="46" r="20" fill="#4A6B53" fill-opacity="0.24"/>
+                <path d="M50 86V44M50 62L36 50M50 56L64 44" stroke="#5C4938" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <div style="font-family: 'Newsreader', serif; font-size: 1.2rem; color: var(--text-ink);">Pohon Harapan</div>
+              <div style="font-size: 0.76rem; color: var(--text-muted);">Daun-daun rencana yang digantung pengunjung</div>
+            </div>
+
+            <div class="leaf-hang-area" id="wishingTreeWall">
+              <div class="wish-leaf">
+                <div class="wish-leaf-head">
+                  <span>🌿 Dyandra</span>
+                  <span>2026–2027</span>
+                </div>
+                <div class="wish-leaf-list">
+                  <strong>Target:</strong> Meraih skor IELTS tinggi & memperdalam riset psikologi.<br>
+                  <strong>Kebiasaan:</strong> Menulis esai reflektif & disiplin membaca setiap pagi.<br>
+                  <strong>Dilepaskan:</strong> Kebiasaan menunda karena ingin segalanya sempurna.
+                </div>
+              </div>
+
+              <div class="wish-leaf">
+                <div class="wish-leaf-head">
+                  <span>🌿 Mimpi Kecil</span>
+                  <span>Tahun Ini</span>
+                </div>
+                <div class="wish-leaf-list">
+                  <strong>Target:</strong> Berani mendaftar program pertukaran pelajar pertama.<br>
+                  <strong>Kebiasaan:</strong> Latihan berbicara bahasa Inggris 15 menit sehari.<br>
+                  <strong>Dilepaskan:</strong> Rasa minder dengan latar belakang sendiri.
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 03. Ruang Aman Semi-Anonim -->
+    <!-- 04. Ruang Aman Semi-Anonim + Mood Check-in -->
     <section class="section-block" id="ruang-aman">
-      <span class="section-label">03 — SAFE SPACE</span>
+      <span class="section-label">04 — SAFE SPACE</span>
       <h2 class="section-title">Ruang Aman untuk Meletakkan Cerita.</h2>
 
       <div class="safe-space-box">
-        <p class="safe-desc">
-          Tidak semua mimpi harus terdengar masuk akal hari ini, dan tidak semua kegagalan harus disembunyikan sendirian. Tuliskan mimpi terbesarmu, ketakutan yang sedang kamu hadapi, atau pelajaran dari kegagalanmu—gunakan nama samaran atau tetap anonim.
+        <p style="color: var(--text-muted); max-width: 600px; font-size: 0.96rem; margin-bottom: 16px;">
+          Bagaimana kabarmu hari ini? Pilih suasana hatimu terlebih dahulu, lalu letakkan cerita, kegagalan, atau isi kepalamu secara anonim.
         </p>
+
+        <div class="mood-bar">
+          <button type="button" class="mood-btn" onclick="selectMood('Overthinking', this)">Sedang Overthinking</button>
+          <button type="button" class="mood-btn" onclick="selectMood('Lelah', this)">Lelah & Butuh Jeda</button>
+          <button type="button" class="mood-btn" onclick="selectMood('Berharap', this)">Penuh Harapan</button>
+          <button type="button" class="mood-btn" onclick="selectMood('Kecewa', this)">Baru Mengalami Kegagalan</button>
+        </div>
+
+        <div class="mood-reflection" id="moodReflectionBox"></div>
 
         <form class="safe-form" id="safeSpaceForm" onsubmit="addStory(event)">
           <div class="safe-row">
             <input type="text" name="alias" id="aliasInput" class="safe-input" placeholder="Nama samaran (kosongkan jika ingin Anonim)" />
             <select name="category" id="categoryInput" class="safe-select">
               <option value="Mimpi & Harapan">Kategori: Mimpi & Harapan</option>
-              <option value="Kegagalan & Pelajaran">Kategori: Kegagalan & Pelajaran</
+              <option value="Kegagalan & Pelajaran">Kategori: Kegagalan & Pelajaran</option>
+              <option value="Isi Kepala & Curhatan">Kategori: Isi Kepala & Curhatan</option>
+            </select>
+          </div>
+          <textarea name="message" id="storyInput" class="safe-textarea" placeholder="Tulis apa pun yang ingin kamu letakkan di sini dengan jujur..." required></textarea>
+          <button type="submit" id="safeSubmitBtn" class="safe-submit">Letakkan di Ruang Aman →</button>
+        </form>
+
+        <div class="wall-list" id="storyWall">
+          <div class="wall-card">
+            <div class="wall-meta">
+              <span>Anonim · Mimpi & Harapan</span>
+              <span>Ruang Aman</span>
+            </div>
+            <p class="wall-text">
+              "Aku punya mimpi kuliah ke luar negeri, padahal sekarang rasanya jalan menuju ke sana masih panjang dan penuh keterbatasan. Semoga pelan-pelan aku bisa menyusun langkahnya."
+            </p>
+          </div>
+
+          <div class="wall-card">
+            <div class="wall-meta">
+              <span>Pengelana · Kegagalan & Pelajaran</span>
+              <span>Ruang Aman</span>
+            </div>
+            <p class="wall-text">
+              "Tahun ini aku gagal di salah satu seleksi penting yang sudah kusiapkan berbulan-bulan. Sakit, tapi ternyata dari situ aku belajar arah mana yang sebenarnya lebih cocok untukku."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Editorial 3 Kolom (Terinspirasi dari Bagian Bawah Rifqi Kusuma) -->
+    <footer class="editorial-footer" id="kontak">
+      <div class="footer-top-grid">
+        <div>
+          <div class="footer-brand-name">Dyandra Wydeta</div>
+          <div class="footer-brand-italic">Notes to my future self.</div>
+          <p class="footer-brand-note">
+            Mimpi masih dirancang, langkah masih berjalan, dan setiap tulisan adalah pengingat agar kita tidak kehilangan arah.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">TENTANG</div>
+          <ul class="footer-links">
+            <li><a href="#tentang">Tentang aku</a></li>
+            <li><a href="#jejak">Arsip Jejak</a></li>
+            <li><a href="#pohon-harapan">Pohon Harapan</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">TULISAN</div>
+          <ul class="footer-links">
+            <li><a href="#corner-tulisan" onclick="filterArticles('ALL')">Semua Catatan</a></li>
+            <li><a href="#corner-tulisan" onclick="filterArticles('English Corner')">English Corner</a></li>
+            <li><a href="#corner-tulisan" onclick="filterArticles('Psychology Notes')">Psychology Notes</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">RUANG BERSAMA</div>
+          <ul class="footer-links">
+            <li><a href="#ruang-aman">Ruang Aman</a></li>
+            <li><a href="#pohon-harapan">To-Do List Setahun</a></li>
+            <li><a href="https://instagram.com/dynndr_" target="_blank">Instagram ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>© 2026 Dyandra Wydeta</div>
+        <div class
