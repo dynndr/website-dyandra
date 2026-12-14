@@ -540,6 +540,8 @@
   </div>
 
   <script>
+    const SUPABASE_URL = 'https://qeqtadzwlscbfpworefp.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
     const ARTICLES_KEY = 'dyandra_admin_articles_v1';
     const DRAFT_KEY = 'dyandra_substack_draft_v1';
 
@@ -662,7 +664,7 @@
       const file = coverFileEl.files && coverFileEl.files[0];
       if (!file) return;
       if (file.size > 1200000) {
-        statusEl.textContent = 'Ukuran gambar cukup besar (>1.2 MB). Disarankan memakai gambar lebih kecil atau URL gambar agar penyimpanan browser tetap ringan.';
+        statusEl.textContent = 'Ukuran gambar cukup besar (>1.2 MB). Disarankan memakai URL gambar agar tampil ringan di semua perangkat.';
       }
       const reader = new FileReader();
       reader.onload = () => {
@@ -704,16 +706,57 @@
         read_time: readTime,
         song: (songTitle || songArtist || songUrl) ? { title: songTitle, artist: songArtist, url: songUrl } : null,
         body: body + songBlock,
-        raw_body: body,
-        updated_at: new Date().toISOString()
+        raw_body: body
       };
     }
 
-    function renderSavedList() {
-      const list = loadJson(ARTICLES_KEY, []);
+    async function insertArticleToSupabase(payload) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/articles`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=representation'
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        const msg = await res.text();
+        throw new Error(`Supabase (${res.status}): ${msg}`);
+      }
+      const rows = await res.json();
+      return Array.isArray(rows) ? rows[0] : rows;
+    }
+
+    async function fetchSupabaseArticles() {
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/articles?select=*&order=created_at.desc`,
+          {
+            headers: {
+              apikey: SUPABASE_PUBLISHABLE_KEY,
+              Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+            }
+          }
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rows = await res.json();
+        if (Array.isArray(rows)) {
+          localStorage.setItem(ARTICLES_KEY, JSON.stringify(rows));
+          return rows;
+        }
+      } catch (err) {
+        console.warn('Memakai arsip lokal:', err);
+      }
+      return loadJson(ARTICLES_KEY, []);
+    }
+
+    async function renderSavedList() {
+      const list = await fetchSupabaseArticles();
       const container = document.getElementById('savedEssaysList');
       if (!list.length) {
-        container.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">Belum ada tulisan tersimpan di penyimpanan lokal browser ini.</p>';
+        container.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">Belum ada tulisan tersimpan.</p>';
         return;
       }
 
@@ -733,7 +776,6 @@
             </div>
             <div style="display:flex;gap:8px;">
               <button type="button" class="btn-mini" data-load-idx="${idx}">Muat ke Editor</button>
-              <button type="button" class="btn-mini" data-del-idx="${idx}">Hapus</button>
             </div>
           </div>
         `;
@@ -756,28 +798,25 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
-
-      container.querySelectorAll('[data-del-idx]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const updated = list.filter((_, i) => i !== Number(btn.dataset.delIdx));
-          localStorage.setItem(ARTICLES_KEY, JSON.stringify(updated));
-          renderSavedList();
-          statusEl.textContent = 'Tulisan dihapus dari daftar.';
-        });
-      });
     }
 
-    document.getElementById('essayEditorForm').addEventListener('submit', (e) => {
+    document.getElementById('essayEditorForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const payload = collectPayload();
       if (!payload.title || !payload.raw_body) return;
 
-      const current = loadJson(ARTICLES_KEY, []);
-      current.unshift(payload);
-      localStorage.setItem(ARTICLES_KEY, JSON.stringify(current));
-      localStorage.removeItem(DRAFT_KEY);
-      renderSavedList();
-      statusEl.textContent = `Esai "${payload.title}" dipublikasikan ke Corner Tulisan.`;
+      statusEl.textContent = 'Menyimpan esai ke Supabase...';
+      try {
+        const saved = await insertArticleToSupabase(payload);
+        const current = loadJson(ARTICLES_KEY, []);
+        current.unshift(saved || payload);
+        localStorage.setItem(ARTICLES_KEY, JSON.stringify(current));
+        localStorage.removeItem(DRAFT_KEY);
+        await renderSavedList();
+        statusEl.textContent = `Esai "${payload.title}" berhasil dipublikasikan ke Supabase.`;
+      } catch (err) {
+        statusEl.textContent = `Gagal menyimpan ke database: ${err.message}`;
+      }
     });
 
     document.getElementById('saveDraftBtn').addEventListener('click', () => {
