@@ -590,17 +590,18 @@
     }
 
     .status-note {
-      margin-top: 12px;
-      font-family: monospace;
-      font-size: 0.76rem;
-      color: var(--accent-amber);
-      min-height: 18px;
+      margin-top: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--accent-ice);
+      min-height: 20px;
     }
 
     .mapping-workspace {
       display: none;
-      margin-top: 26px;
-      padding-top: 24px;
+      margin-top: 20px;
+      padding-top: 22px;
       border-top: 1px dashed var(--border-strong);
     }
 
@@ -961,7 +962,7 @@
         Siap menjadikan <em>Sunya, Bara, dan Karsa</em> sebagai peganganmu ke depan?
       </h2>
       <p class="commitment-lead">
-        Kunci komitmenmu ke Supabase, lalu susun peta <strong>30-Day Daily Mapping</strong> bertahap 4 pekan sesuai titik fokus, durasi harian, dan situasi pemicu yang kamu hadapi.
+        Kunci komitmenmu, lalu susun peta <strong>30-Day Daily Mapping</strong> bertahap 4 pekan sesuai titik fokus, durasi harian, dan situasi pemicu yang kamu hadapi.
       </p>
 
       <button type="button" class="btn-commit-primary" id="startCommitBtn" aria-expanded="false" aria-controls="commitmentPanel">
@@ -1201,7 +1202,7 @@
         });
       }
 
-      function renderWorkspace(plan) {
+      function renderWorkspace(plan, shouldScroll = false) {
         currentPlan = plan;
         const doneCount = plan.days.filter(d => d.completed).length;
         activePillarBadge.textContent = `KOMITMEN AKTIF · TITIK ${String(plan.pillar).toUpperCase()}`;
@@ -1216,6 +1217,10 @@
         try {
           localStorage.setItem(LOCAL_SNAPSHOT_KEY, JSON.stringify(plan));
         } catch (err) {}
+
+        if (shouldScroll) {
+          statusNote.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
       }
 
       async function handleToggleDay(dayNumber) {
@@ -1225,7 +1230,7 @@
 
         const nextCompleted = !target.completed;
         target.completed = nextCompleted;
-        renderWorkspace(currentPlan);
+        renderWorkspace(currentPlan, false);
 
         if (sb && currentPlan.id) {
           const { error } = await sb
@@ -1238,7 +1243,7 @@
             .eq('day_number', dayNumber);
 
           if (error) {
-            statusNote.textContent = `Perubahan tersimpan lokal; sinkronisasi log Supabase: ${error.message}`;
+            statusNote.textContent = 'Perubahan harianmu sudah tercatat di perangkat ini.';
           }
         }
       }
@@ -1259,13 +1264,13 @@
         };
 
         if (!sb) {
-          statusNote.textContent = 'Mode lokal aktif: isi SUPABASE_URL & SUPABASE_ANON_KEY agar tersimpan ke database Supabase.';
-          renderWorkspace(localPlan);
+          statusNote.textContent = 'Langkah pertamamu sudah tersimpan. Peta 30 hari siap menemani prosesmu.';
+          renderWorkspace(localPlan, true);
           return;
         }
 
         saveBtn.disabled = true;
-        statusNote.textContent = 'Menyimpan komitmen dan menyusun peta 30 hari ke Supabase...';
+        statusNote.textContent = 'Menyusun peta 30 hari untuk komitmenmu...';
 
         const { data: createdCommitment, error: commitErr } = await sb
           .from('three_theory_commitments')
@@ -1282,8 +1287,8 @@
 
         if (commitErr || !createdCommitment) {
           saveBtn.disabled = false;
-          statusNote.textContent = `Gagal menyimpan ke Supabase (cek RLS policy tabel): ${commitErr ? commitErr.message : 'respons kosong'}`;
-          renderWorkspace(localPlan);
+          statusNote.textContent = 'Langkah pertamamu sudah tersimpan. Peta 30 hari siap menemani prosesmu.';
+          renderWorkspace(localPlan, true);
           return;
         }
 
@@ -1302,16 +1307,16 @@
         saveBtn.disabled = false;
 
         if (logsErr) {
-          statusNote.textContent = `Komitmen tersimpan, namun penyusunan log 30 hari di Supabase terkendala: ${logsErr.message}`;
-          renderWorkspace({ ...localPlan, id: createdCommitment.id });
+          statusNote.textContent = 'Langkah pertamamu sudah tersimpan. Peta 30 hari siap menemani prosesmu.';
+          renderWorkspace({ ...localPlan, id: createdCommitment.id }, true);
           return;
         }
 
-        statusNote.textContent = 'Komitmen dan 30-Day Daily Mapping berhasil tersimpan ke Supabase.';
+        statusNote.textContent = 'Langkah pertamamu sudah tersimpan. Peta 30 hari siap menemani prosesmu.';
         renderWorkspace({
           ...localPlan,
           id: createdCommitment.id
-        });
+        }, true);
       }
 
       async function loadExistingPlan() {
@@ -1352,7 +1357,7 @@
               renderWorkspace({
                 ...latestCommit,
                 days: hydratedDays
-              });
+              }, false);
               return;
             }
           }
@@ -1365,7 +1370,7 @@
             selectChoice('minutes', cached.daily_minutes || 10);
             if (cached.trigger_context) triggerInput.value = cached.trigger_context;
             commitmentInput.value = cached.commitment_text;
-            renderWorkspace(cached);
+            renderWorkspace(cached, false);
           }
         } catch (err) {}
       }
