@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Essay &amp; Notes Editor — Dyandra's Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --text-ink: #141414;
+      --text-muted: #5C5B57;
+      --accent-blue: #3B5B78;
+      --accent-gold: #8C6D3F;
+      --accent-leaf: #4A6B53;
+      --border-soft: #E6E3DC;
+      --safe-bg: #F3F1EC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-page);
+      color: var(--text-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrapper { max-width: 1100px; margin: 0 auto; padding: 28px 24px 72px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .signature-logo {
+      font-family: 'Caveat', cursive;
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      transform: rotate(-3deg);
+      display: inline-block;
+    }
+    nav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent-blue); }
+
+    .page-head { margin-bottom: 24px; }
+    .eyebrow {
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .page-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2rem, 4.2vw, 2.85rem);
+      font-weight: 400;
+      line-height: 1.12;
+      margin-bottom: 8px;
+    }
+    .page-sub { color: var(--text-muted); font-size: 0.94rem; max-width: 680px; }
+
+    .editor-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .editor-layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(20, 20, 20, 0.03);
+    }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .input-control, .textarea-control {
+      width: 100%;
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-ink);
+    }
+    .title-input {
+      font-family: 'Newsreader', serif;
+      font-size: 1.35rem;
+      background: var(--bg-card);
+    }
+    .textarea-control {
+      min-height: 290px;
+      resize: vertical;
+      line-height: 1.78;
+    }
+
+    .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-chip {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .cat-chip.active {
+      background: var(--text-ink);
+      color: #FFFFFF;
+      border-color: var(--text-ink);
+    }
+
+    .cover-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 16px;
+    }
+    .cover-file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .cover-file-input {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      max-width: 100%;
+    }
+    .cover-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .music-box {
+      background: var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .music-box-head {
+      font-family: monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .music-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 540px) {
+      .music-grid { grid-template-columns: 1fr; }
+    }
+
+    .toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .md-helper {
+      font-family: monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .action-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn-primary {
+      background: var(--text-ink);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-secondary {
+      background: var(--bg-page);
+      color: var(--text-ink);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--accent-leaf);
+      min-height: 20px;
+      font-weight: 500;
+    }
+
+    /* Preview Pane */
+    .preview-panel { position: sticky; top: 20px; }
+    .preview-label {
+      font-family: monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .preview-cover-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .preview-cover-wrap.show { display: block; }
+    .preview-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .preview-cat {
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+    .preview-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.95rem;
+      font-weight: 400;
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+    .preview-meta {
+      font-family: monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .song-card {
+      background: var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      border-left: 3.5px solid var(--accent-blue);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .song-card-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-ink);
+    }
+    .song-card-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .song-embed-frame {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      margin-top: 6px;
+    }
+    .preview-body {
+      font-size: 0.98rem;
+      line-height: 1.82;
+      color: var(--text-ink);
+    }
+    .preview-body p { margin-bottom: 14px; }
+    .preview-body h2, .preview-body h3 {
+      font-family: 'Newsreader', serif;
+      font-weight: 400;
+      margin: 18px 0 8px;
+    }
+    .preview-body blockquote {
+      border-left: 3px solid var(--accent-gold);
+      padding-left: 14px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin: 14px 0;
+    }
+
+    /* Saved Essays List */
+    .saved-section { margin-top: 44px; }
+    .saved-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+    .saved-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .saved-item-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .saved-thumb {
+      width: 72px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border-soft);
+      background: var(--safe-bg);
+      flex-shrink: 0;
+    }
+    .saved-item-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.22rem;
+      color: var(--text-ink);
+    }
+    .saved-item-meta {
+      font-family: monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .btn-mini {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <a href="index.html" class="signature-logo">dyandra</a>
+      <nav>
+        <a href="index.html">Beranda</a>
+        <a href="index.html#corner-tulisan">Corner Tulisan</a>
+        <a href="leaderboard.html">Top 5</a>
+        <a href="member-login.html">Member Login</a>
+      </nav>
+    </header>
+
+    <section class="page-head">
+      <span class="eyebrow">LONG-FORM STUDIO · COVER, ESSAYS &amp; SOUNDTRACK</span>
+      <h1 class="page-title">Tulis Esai Panjang, Sampul &amp; Lagu.</h1>
+      <p class="page-sub">
+        Rangkai esai reflektif, catatan psikologi, atau materi bahasa Inggris lengkap dengan gambar sampul artikel, pilihan kategori, *live preview*, dan lagu pengiring.
+      </p>
+    </section>
+
+    <div class="editor-layout">
+      <form class="panel" id="essayEditorForm">
+        <div class="field">
+          <label for="essayTitle">Judul Esai</label>
+          <input
+            type="text"
+            id="essayTitle"
+            class="input-control title-input"
+            placeholder="Contoh: Di Antara Diam yang Mengamati dan Langkah yang Berani"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label>Kategori Tulisan</label>
+          <div class="cat-pills" id="categoryChips">
+            <button type="button" class="cat-chip active" data-cat="English Corner">English Corner</button>
+            <button type="button" class="cat-chip" data-cat="Psychology Notes">Psychology Notes</button>
+            <button type="button" class="cat-chip" data-cat="Refleksi & Esai">Refleksi &amp; Esai</button>
+          </div>
+          <input type="hidden" id="essayCategory" value="English Corner" />
+        </div>
+
+        <div class="cover-box">
+          <label for="coverUrl" style="display:block;font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">
+            Gambar Sampul Artikel (URL atau Unggah File)
+          </label>
+          <input
+            type="text"
+            id="coverUrl"
+            class="input-control"
+            placeholder="https://... atau Dyandra Image.jpeg"
+          />
+          <div class="cover-file-row">
+            <input
+              type="file"
+              id="coverFile"
+              accept="image/*"
+              class="cover-file-input"
+            />
+            <button type="button" class="btn-mini" id="clearCoverBtn">Hapus Sampul</button>
+          </div>
+          <p class="cover-hint">
+            Bisa memakai URL gambar, nama berkas di repositori (misalnya <code>Dyandra Image.jpeg</code>), atau unggah file gambar berukuran kecil.
+          </p>
+        </div>
+
+        <div class="music-box">
+          <span class="music-box-head">SOUNDTRACK / LAGU PENGIRING (OPSIONAL)</span>
+          <div class="music-grid">
+            <div>
+              <label for="songTitle" style="display:block;font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">Judul Lagu</label>
+              <input type="text" id="songTitle" class="input-control" placeholder="Misal: Chemtrails Over the Country Club" />
+            </div>
+            <div>
+              <label for="songArtist" style="display:block;font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">Penyanyi / Artis</label>
+              <input type="text" id="songArtist" class="input-control" placeholder="Misal: Lana Del Rey" />
+            </div>
+          </div>
+          <div>
+            <label for="songUrl" style="display:block;font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">Link Spotify / YouTube (Opsional)</label>
+            <input type="url" id="songUrl" class="input-control" placeholder="https://open.spotify.com/track/... atau https://youtu.be/..." />
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="toolbar-row">
+            <label for="essayBody" style="margin-bottom:0;">Isi Esai (Mendukung Markdown)</label>
+            <span class="md-helper">**tebal** · *miring* · ## subjudul · &gt; kutipan</span>
+          </div>
+          <textarea
+            id="essayBody"
+            class="textarea-control"
+            placeholder="Mulai tulis esai panjangmu di sini..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="stats-row">
+          <span id="wordCountLabel">0 kata</span>
+          <span id="readTimeLabel">1 menit baca</span>
+        </div>
+
+        <div class="action-bar">
+          <button type="submit" class="btn-primary">Publikasikan ke Corner Tulisan</button>
+          <button type="button" class="btn-secondary" id="saveDraftBtn">Simpan Draft</button>
+          <button type="button" class="btn-secondary" id="clearFormBtn">Bersihkan</button>
+        </div>
+
+        <div class="status-msg" id="editorStatus"></div>
+      </form>
+
+      <aside class="panel preview-panel" aria-label="Pratinjau Esai">
+        <span class="preview-label">LIVE PREVIEW</span>
+        <div class="preview-cover-wrap" id="previewCoverWrap">
+          <img id="previewCoverImg" class="preview-cover-img" alt="Pratinjau sampul artikel" />
+        </div>
+        <div class="preview-cat" id="previewCat">English Corner</div>
+        <h2 class="preview-title" id="previewTitle">Judul esaimu akan tampil di sini</h2>
+        <div class="preview-meta" id="previewMeta">1 menit baca · 0 kata</div>
+
+        <div class="song-card" id="previewSongCard" style="display:none;">
+          <div style="font-family:monospace;font-size:0.66rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-blue);margin-bottom:3px;">NOW PLAYING IN ESSAY</div>
+          <div class="song-card-title" id="previewSongTitle"></div>
+          <div class="song-card-sub" id="previewSongArtist"></div>
+          <div id="previewSongEmbed"></div>
+        </div>
+
+        <div class="preview-body" id="previewBody">
+          <p style="color:var(--text-muted);">Ketik di kolom sebelah kiri untuk melihat hasil format esai secara langsung.</p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="saved-section">
+      <span class="eyebrow">ARSIP TULISAN TERSIMPAN</span>
+      <h2 style="font-family:'Newsreader',serif;font-size:1.75rem;font-weight:400;">Tulisan di Corner Tulisan</h2>
+      <div class="saved-list" id="savedEssaysList"></div>
+    </section>
+  </div>
+
+  <script>
+    const ARTICLES_KEY = 'dyandra_admin_articles_v1';
+    const DRAFT_KEY = 'dyandra_substack_draft_v1';
+
+    const titleEl = document.getElementById('essayTitle');
+    const catInputEl = document.getElementById('essayCategory');
+    const coverUrlEl = document.getElementById('coverUrl');
+    const coverFileEl = document.getElementById('coverFile');
+    const songTitleEl = document.getElementById('songTitle');
+    const songArtistEl = document.getElementById('songArtist');
+    const songUrlEl = document.getElementById('songUrl');
+    const bodyEl = document.getElementById('essayBody');
+    const statusEl = document.getElementById('editorStatus');
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function computeStats(text) {
+      const words = (text || '').trim().split(/\s+/).filter(Boolean).length;
+      const mins = Math.max(1, Math.ceil(words / 190));
+      return { words, readTime: `${mins} menit baca` };
+    }
+
+    function buildMusicEmbedHtml(url) {
+      const clean = (url || '').trim();
+      if (!clean) return '';
+
+      const spotifyMatch = clean.match(/open\.spotify\.com\/(track|episode|playlist)\/([a-zA-Z0-9]+)/);
+      if (spotifyMatch) {
+        const [, type, id] = spotifyMatch;
+        return `<iframe class="song-embed-frame" src="https://open.spotify.com/embed/${type}/${id}" height="80" allow="encrypted-media" loading="lazy"></iframe>`;
+      }
+
+      const ytShortMatch = clean.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
+      const ytLongMatch = clean.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
+      const ytId = (ytShortMatch && ytShortMatch[1]) || (ytLongMatch && ytLongMatch[1]);
+      if (ytId) {
+        return `<iframe class="song-embed-frame" src="https://www.youtube.com/embed/${ytId}" height="185" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+      }
+
+      return `<a href="${esc(clean)}" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem;color:var(--accent-blue);font-weight:600;text-decoration:none;">Dengarkan lagu ↗</a>`;
+    }
+
+    function updatePreview() {
+      const title = titleEl.value.trim() || 'Judul esaimu akan tampil di sini';
+      const cat = catInputEl.value || 'English Corner';
+      const coverSrc = coverUrlEl.value.trim();
+      const bodyText = bodyEl.value;
+      const { words, readTime } = computeStats(bodyText);
+
+      const coverWrap = document.getElementById('previewCoverWrap');
+      const coverImg = document.getElementById('previewCoverImg');
+      if (coverSrc) {
+        coverWrap.classList.add('show');
+        coverImg.src = coverSrc;
+      } else {
+        coverWrap.classList.remove('show');
+        coverImg.removeAttribute('src');
+      }
+
+      document.getElementById('previewCat').textContent = cat;
+      document.getElementById('previewTitle').textContent = title;
+      document.getElementById('previewMeta').textContent = `${readTime} · ${words} kata`;
+      document.getElementById('wordCountLabel').textContent = `${words} kata`;
+      document.getElementById('readTimeLabel').textContent = readTime;
+
+      const sTitle = songTitleEl.value.trim();
+      const sArtist = songArtistEl.value.trim();
+      const sUrl = songUrlEl.value.trim();
+      const songCard = document.getElementById('previewSongCard');
+
+      if (sTitle || sArtist || sUrl) {
+        songCard.style.display = 'block';
+        document.getElementById('previewSongTitle').textContent = sTitle || 'Lagu Pilihan';
+        document.getElementById('previewSongArtist').textContent = sArtist ? `oleh ${sArtist}` : '';
+        document.getElementById('previewSongEmbed').innerHTML = buildMusicEmbedHtml(sUrl);
+      } else {
+        songCard.style.display = 'none';
+        document.getElementById('previewSongEmbed').innerHTML = '';
+      }
+
+      const previewBody = document.getElementById('previewBody');
+      if (bodyText.trim()) {
+        previewBody.innerHTML = marked.parse(bodyText);
+      } else {
+        previewBody.innerHTML = '<p style="color:var(--text-muted);">Ketik di kolom sebelah kiri untuk melihat hasil format esai secara langsung.</p>';
+      }
+    }
+
+    document.querySelectorAll('.cat-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.cat-chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        catInputEl.value = chip.dataset.cat;
+        updatePreview();
+      });
+    });
+
+    function selectCategoryChip(cat) {
+      catInputEl.value = cat;
+      document.querySelectorAll('.cat-chip').forEach((c) => {
+        c.classList.toggle('active', c.dataset.cat === cat);
+      });
+    }
+
+    coverFileEl.addEventListener('change', () => {
+      const file = coverFileEl.files && coverFileEl.files[0];
+      if (!file) return;
+      if (file.size > 1200000) {
+        statusEl.textContent = 'Ukuran gambar cukup besar (>1.2 MB). Disarankan memakai gambar lebih kecil atau URL gambar agar penyimpanan browser tetap ringan.';
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        coverUrlEl.value = String(reader.result || '');
+        updatePreview();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('clearCoverBtn').addEventListener('click', () => {
+      coverUrlEl.value = '';
+      coverFileEl.value = '';
+      updatePreview();
+      statusEl.textContent = 'Gambar sampul dikosongkan.';
+    });
+
+    [titleEl, coverUrlEl, songTitleEl, songArtistEl, songUrlEl, bodyEl].forEach((el) => {
+      el.addEventListener('input', updatePreview);
+    });
+
+    function collectPayload() {
+      const title = titleEl.value.trim();
+      const category = catInputEl.value;
+      const coverUrl = coverUrlEl.value.trim();
+      const body = bodyEl.value.trim();
+      const songTitle = songTitleEl.value.trim();
+      const songArtist = songArtistEl.value.trim();
+      const songUrl = songUrlEl.value.trim();
+      const { readTime } = computeStats(body);
+
+      const songBlock = (songTitle || songArtist || songUrl)
+        ? `\n\n> **Soundtrack:** ${songTitle || 'Lagu Pilihan'}${songArtist ? ` — ${songArtist}` : ''}${songUrl ? ` ([Putar lagu](${songUrl}))` : ''}`
+        : '';
+
+      return {
+        title,
+        category,
+        cover_url: coverUrl,
+        read_time: readTime,
+        song: (songTitle || songArtist || songUrl) ? { title: songTitle, artist: songArtist, url: songUrl } : null,
+        body: body + songBlock,
+        raw_body: body,
+        updated_at: new Date().toISOString()
+      };
+    }
+
+    function renderSavedList() {
+      const list = loadJson(ARTICLES_KEY, []);
+      const container = document.getElementById('savedEssaysList');
+      if (!list.length) {
+        container.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">Belum ada tulisan tersimpan di penyimpanan lokal browser ini.</p>';
+        return;
+      }
+
+      container.innerHTML = list.map((item, idx) => {
+        const thumbHtml = item.cover_url
+          ? `<img class="saved-thumb" src="${esc(item.cover_url)}" alt="${esc(item.title)}" />`
+          : '';
+        const songLabel = item.song?.title ? ` · ♪ ${esc(item.song.title)}` : '';
+        return `
+          <div class="saved-item">
+            <div class="saved-item-left">
+              ${thumbHtml}
+              <div>
+                <div class="saved-item-title">${esc(item.title)}</div>
+                <div class="saved-item-meta">${esc(item.category)} · ${esc(item.read_time || '5 menit baca')}${songLabel}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-mini" data-load-idx="${idx}">Muat ke Editor</button>
+              <button type="button" class="btn-mini" data-del-idx="${idx}">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-load-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = list[Number(btn.dataset.loadIdx)];
+          if (!item) return;
+          titleEl.value = item.title || '';
+          selectCategoryChip(item.category || 'English Corner');
+          coverUrlEl.value = item.cover_url || '';
+          coverFileEl.value = '';
+          songTitleEl.value = item.song?.title || '';
+          songArtistEl.value = item.song?.artist || '';
+          songUrlEl.value = item.song?.url || '';
+          bodyEl.value = item.raw_body || item.body || '';
+          updatePreview();
+          statusEl.textContent = `Tulisan "${item.title}" dimuat ke editor.`;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      container.querySelectorAll('[data-del-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const updated = list.filter((_, i) => i !== Number(btn.dataset.delIdx));
+          localStorage.setItem(ARTICLES_KEY, JSON.stringify(updated));
+          renderSavedList();
+          statusEl.textContent = 'Tulisan dihapus dari daftar.';
+        });
+      });
+    }
+
+    document.getElementById('essayEditorForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const payload = collectPayload();
+      if (!payload.title || !payload.raw_body) return;
+
+      const current = loadJson(ARTICLES_KEY, []);
+      current.unshift(payload);
+      localStorage.setItem(ARTICLES_KEY, JSON.stringify(current));
+      localStorage.removeItem(DRAFT_KEY);
+      renderSavedList();
+      statusEl.textContent = `Esai "${payload.title}" dipublikasikan ke Corner Tulisan.`;
+    });
+
+    document.getElementById('saveDraftBtn').addEventListener('click', () => {
+      const draft = {
+        title: titleEl.value,
+        category: catInputEl.value,
+        cover_url: coverUrlEl.value,
+        songTitle: songTitleEl.value,
+        songArtist: songArtistEl.value,
+        songUrl: songUrlEl.value,
+        body: bodyEl.value
+      };
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      statusEl.textContent = 'Draft tersimpan otomatis di browser ini.';
+    });
+
+    document.getElementById('clearFormBtn').addEventListener('click', () => {
+      titleEl.value = '';
+      coverUrlEl.value = '';
+      coverFileEl.value = '';
+      songTitleEl.value = '';
+      songArtistEl.value = '';
+      songUrlEl.value = '';
+      bodyEl.value = '';
+      selectCategoryChip('English Corner');
+      localStorage.removeItem(DRAFT_KEY);
+      updatePreview();
+      statusEl.textContent = 'Editor dibersihkan.';
+    });
+
+    (function restoreDraft() {
+      const draft = loadJson(DRAFT_KEY, null);
+      if (!draft) return;
+      titleEl.value = draft.title || '';
+      selectCategoryChip(draft.category || 'English Corner');
+      coverUrlEl.value = draft.cover_url || '';
+      songTitleEl.value = draft.songTitle || '';
+      songArtistEl.value = draft.songArtist || '';
+      songUrlEl.value = draft.songUrl || '';
+      bodyEl.value = draft.body || '';
+    })();
+
+    updatePreview();
+    renderSavedList();
+  </script>
+</body>
+</html>
