@@ -44,7 +44,7 @@
         linear-gradient(180deg, var(--bg-void) 0%, var(--bg-black) 36%, var(--bg-navy-deep) 100%);
       color: var(--text-primary);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.78;
+      line-height: 1.8;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
@@ -107,7 +107,7 @@
       background: rgba(16, 28, 48, 0.72);
     }
 
-    /* Masthead / Hero Editorial */
+    /* Masthead Editorial */
     .editorial-mast {
       padding: 18px 4px 48px;
       margin-bottom: 64px;
@@ -117,7 +117,7 @@
     .mast-dateline {
       font-family: 'Newsreader', serif;
       font-style: italic;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       color: var(--accent-amber);
       margin-bottom: 18px;
       display: block;
@@ -185,7 +185,7 @@
       flex-wrap: wrap;
       font-family: 'Newsreader', serif;
       font-style: italic;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       color: var(--text-secondary);
     }
 
@@ -194,7 +194,7 @@
       font-style: normal;
     }
 
-    /* Bagian Artikel / Section */
+    /* Bagian Halaman */
     .section-block {
       margin-bottom: 76px;
     }
@@ -235,7 +235,7 @@
       max-width: 700px;
       color: var(--text-secondary);
       font-size: 1rem;
-      line-height: 1.9;
+      line-height: 1.92;
     }
 
     .origin-prose p {
@@ -262,9 +262,9 @@
       color: var(--text-primary);
     }
 
-    /* Album Masa Kecil */
+    /* Album Perjalanan */
     .album-intro {
-      max-width: 650px;
+      max-width: 660px;
       color: var(--text-secondary);
       font-size: 0.96rem;
       margin-bottom: 26px;
@@ -328,8 +328,8 @@
     }
 
     .album-img--child3 { object-position: 50% 18%; }
-    .album-img--child2 { object-position: 50% 50%; transform: scale(1.24); }
-    .album-img--child1 { object-position: 62% 35%; }
+    .album-img--teen { object-position: 50% 14%; }
+    .album-img--now { object-position: 50% 24%; }
 
     .album-meta-row {
       font-family: 'Newsreader', serif;
@@ -350,7 +350,7 @@
     .album-caption-text {
       font-size: 0.87rem;
       color: var(--text-secondary);
-      line-height: 1.65;
+      line-height: 1.68;
     }
 
     /* Sunya · Bara · Karsa */
@@ -412,7 +412,7 @@
     .pillar-desc {
       font-size: 0.92rem;
       color: var(--text-secondary);
-      line-height: 1.75;
+      line-height: 1.78;
       margin-bottom: 16px;
     }
 
@@ -425,7 +425,7 @@
       color: var(--text-muted);
     }
 
-    /* Ruang Komitmen & Peta 30 Hari */
+    /* Komitmen & Konstelasi 30 Hari */
     .commitment-section {
       background: linear-gradient(165deg, rgba(16, 28, 48, 0.86) 0%, rgba(8, 12, 22, 0.95) 100%);
       border: 1px solid var(--border-editorial);
@@ -452,7 +452,7 @@
       max-width: 680px;
       font-size: 0.96rem;
       color: var(--text-secondary);
-      line-height: 1.78;
+      line-height: 1.8;
       margin-bottom: 20px;
     }
 
@@ -564,16 +564,18 @@
 
     .mapping-workspace.is-visible { display: block; }
 
-    /* Framework Progress di Atas Peta */
-    .progress-framework {
-      background: rgba(11, 20, 35, 0.86);
+    /* Framework Konstelasi Bintang di Atas Peta */
+    .constellation-box {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(59, 130, 246, 0.12), transparent 65%),
+        rgba(8, 14, 26, 0.92);
       border: 1px solid var(--border-hairline);
       border-radius: 18px;
-      padding: 20px 22px;
+      padding: 18px 20px;
       margin-bottom: 18px;
     }
 
-    .progress-top-row {
+    .constellation-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -582,87 +584,64 @@
       margin-bottom: 10px;
     }
 
-    .progress-framework-title {
+    .constellation-title {
       font-family: 'Newsreader', serif;
-      font-size: 1.24rem;
+      font-size: 1.25rem;
       color: var(--text-primary);
     }
 
-    .progress-metric {
-      font-size: 0.85rem;
-      font-weight: 600;
+    .constellation-summary {
+      font-size: 0.84rem;
       color: var(--accent-ice);
+      font-weight: 600;
     }
 
-    .progress-bar-track {
+    .constellation-caption {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+
+    .constellation-stage {
       width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(127, 147, 179, 0.18);
+      border-radius: 14px;
       overflow: hidden;
-      margin-bottom: 16px;
+      background: #060A14;
+      border: 1px solid rgba(150, 190, 238, 0.14);
+      padding: 10px;
     }
 
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent-ice) 0%, var(--accent-emerald) 100%);
-      transition: width 0.35s ease;
-    }
-
-    .stage-map-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    @media (max-width: 720px) {
-      .stage-map-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .stage-node {
-      background: rgba(16, 28, 48, 0.65);
-      border: 1px solid var(--border-hairline);
-      border-radius: 12px;
-      padding: 10px 12px;
-      text-align: left;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .stage-node.is-current {
-      border-color: var(--accent-ice);
-      background: rgba(22, 38, 64, 0.92);
-    }
-
-    .stage-node.is-completed {
-      border-color: rgba(52, 211, 153, 0.45);
-    }
-
-    .stage-node-kicker {
+    .constellation-svg {
+      width: 100%;
+      height: auto;
       display: block;
-      font-size: 0.72rem;
+    }
+
+    .star-node-group {
+      cursor: pointer;
+    }
+
+    .star-dot {
+      transition: r 0.22s ease, opacity 0.22s ease, fill 0.22s ease;
+    }
+
+    .constellation-legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .constellation-active-readout {
       color: var(--accent-amber);
       font-family: 'Newsreader', serif;
       font-style: italic;
-      margin-bottom: 2px;
-    }
-
-    .stage-node-name {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 2px;
-    }
-
-    .stage-node-count {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--text-muted);
+      font-size: 0.94rem;
     }
 
     .active-commitment-banner {
@@ -736,6 +715,11 @@
       align-items: flex-start;
       gap: 14px;
       flex-wrap: wrap;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .day-card.is-highlighted {
+      border-color: var(--accent-amber);
     }
 
     .day-card.is-done {
@@ -763,7 +747,7 @@
     .day-task {
       font-size: 0.91rem;
       color: var(--text-secondary);
-      line-height: 1.72;
+      line-height: 1.75;
     }
 
     .day-check-btn {
@@ -845,7 +829,7 @@
       <a href="index.html" class="signature-logo">dyandra</a>
       <nav class="header-nav" aria-label="Navigasi The Three Theory">
         <a href="#asal-usul" class="nav-link">Asal-Usul</a>
-        <a href="#album-kecil" class="nav-link">Album Masa Kecil</a>
+        <a href="#album-kecil" class="nav-link">Jejak Waktu</a>
         <a href="#tiga-titik" class="nav-link">Sunya · Bara · Karsa</a>
         <a href="#komitmen-teori" class="nav-link">Mulai Berkomitmen</a>
         <a href="index.html" class="nav-link nav-link--back">← Beranda</a>
@@ -862,7 +846,7 @@
       </div>
 
       <p class="mast-lead">
-        Hidup jarang sesederhana menang atau kalah. Di antara diam dan langkah besar, selalu ada <em>titik ketiga</em> tempat kita menenangkan diri, membaca ulang keadaan, lalu memilih arah yang paling masuk akal.
+        Hidup jarang sesederhana menang atau kalah. Di antara diam dan langkah besar, selalu ada <em>titik ketiga</em> tempat kita menenangkan napas, membaca ulang keadaan, lalu memilih arah yang paling masuk akal.
       </p>
 
       <div class="mast-trilogy-line">
@@ -881,28 +865,28 @@
       <div class="origin-sheet">
         <div class="origin-prose">
           <p>
-            Jujur saja, gagasan ini tidak muncul dari ruang kelas atau teori yang dibaca sambil lalu. Ia tumbuh dari rasa gerah melihat betapa seringnya kita menilai hidup hanya lewat dua kotak sempit: <strong>berhasil atau gagal</strong>, <strong>maju atau mundur</strong>, <strong>kuat atau tumbang</strong>. Padahal di lapangan, proses manusia jauh lebih berlapis daripada itu.
+            Jujur saja, gagasan ini nggak lahir di ruang kelas atau dari buku panduan yang rapi. Ia muncul dari rasa gerah melihat betapa seringnya kita menilai hidup cuma pakai dua kotak sempit: <strong>berhasil atau gagal</strong>, <strong>maju atau mundur</strong>, <strong>kuat atau tumbang</strong>. Padahal di kenyataan, proses manusia jauh lebih berlapis dari itu.
           </p>
           <p>
-            Ada masa ketika langkah terasa seret, rencana meleset dari bayangan awal, atau pintu yang kita harapkan belum juga terbuka. Kalau kita memaksakan kacamata hitam-putih, fase seperti itu gampang sekali terasa seperti jalan buntu. Padahal di balik diam yang kelihatan tenang, sering kali ada <strong>mata yang sedang membaca pola</strong>; dan di balik tekanan yang terasa sesak, ada bagian diri yang sedang diasah agar tidak gampang retak.
+            Ada masa ketika langkah terasa seret, rencana meleset dari bayangan awal, atau pintu yang kita harapkan belum juga terbuka. Kalau kita memaksakan cara pandang hitam-putih, fase seperti itu gampang sekali terasa kayak jalan buntu. Padahal di balik diam yang kelihatan tenang, sering kali ada <strong>mata yang lagi baca pola</strong>; dan di balik tekanan yang bikin sesak, ada bagian diri yang lagi ditempa biar nggak gampang retak.
           </p>
 
           <blockquote class="origin-quote">
-            “Tidak semua jeda berarti berhenti—kadang kita hanya butuh ruang ketiga untuk melihat lebih jernih sebelum melangkah lagi.”
+            “Nggak semua jeda berarti berhenti—kadang kita cuma butuh ruang ketiga buat melihat lebih jernih sebelum melangkah lagi.”
           </blockquote>
 
           <p>
-            Dari situlah aku merangkai <strong>The Three Theory</strong>: tiga titik yang saling menyambung—<strong>Sunya</strong> (keheningan yang mengamati), <strong>Bara</strong> (gesekan yang menempa), dan <strong>Karsa</strong> (kehendak sadar yang menggerakkan). Bagiku, ini bukan rumus baku, melainkan pengingat agar aku tetap waras saat keadaan tidak sesuai rencana.
+            Dari situlah aku merangkai <strong>The Three Theory</strong>: tiga titik yang saling menyambung—<strong>Sunya</strong> (keheningan yang mengamati), <strong>Bara</strong> (gesekan yang menempa), dan <strong>Karsa</strong> (kehendak sadar yang menggerakkan). Buatku, ini bukan rumus baku, cuma kompas kecil biar tetap waras pas keadaan lagi nggak sesuai rencana.
           </p>
         </div>
       </div>
     </section>
 
     <section class="section-block" id="album-kecil">
-      <span class="section-label">bagian kedua · jejak masa kecil</span>
-      <h2 class="section-title">Sebelum Kata-Kata <em>Terangkai Rapi</em>.</h2>
+      <span class="section-label">bagian kedua · jejak waktu</span>
+      <h2 class="section-title">Dari Diam Kecil ke <em>Ruang Pikir Sekarang</em>.</h2>
       <p class="album-intro">
-        Tiga potongan potret lama ini kupasang dengan bingkai yang seragam—bukan sekadar nostalgia, melainkan pengingat dari mana rasa ingin tahu itu bermula.
+        Tiga potret ini kususun berurutan biar kelihatan transisinya—dari mata kecil yang banyak bertanya, tumbuh bareng mama, sampai versi diriku sekarang yang lagi diam di lorong buku.
       </p>
 
       <div class="childhood-album-grid">
@@ -913,13 +897,13 @@
               class="album-img--child3"
               src="Dyandra Child 3.jpeg"
               alt="Dyandra masa kecil — potret awal yang polos dan penuh rasa ingin tahu"
-              onerror="this.outerHTML='<div style=\'padding:24px;color:#7F93B3;font-size:0.8rem;text-align:center;\'>Pastikan file <strong>Dyandra Child 3.jpeg</strong> berada di folder yang sama.</div>'"
+              onerror="this.outerHTML='<div style=\'padding:24px;color:#7F93B3;font-size:0.8rem;text-align:center;\'>Pastikan file <strong>Dyandra Child 3.jpeg</strong> ada di folder yang sama.</div>'"
             />
           </div>
           <div class="album-meta-row">Potret 01 · Awal mengamati</div>
           <h3 class="album-caption-title">Mata yang Banyak Bertanya</h3>
           <p class="album-caption-text">
-            Waktu kecil, banyak hal kuperhatikan dalam diam dulu sebelum akhirnya belajar merangkainya menjadi cerita.
+            Waktu masih sekecil ini, banyak hal kuperhatikan dalam diam dulu sebelum akhirnya belajar merangkainya jadi cerita.
           </p>
         </article>
 
@@ -927,16 +911,16 @@
           <div class="album-tape" aria-hidden="true"></div>
           <div class="album-frame">
             <img
-              class="album-img--child2"
-              src="Dyandra Child 2.jpeg"
-              alt="Dyandra masa kecil berdiri bersama keluarga"
-              onerror="this.outerHTML='<div style=\'padding:24px;color:#7F93B3;font-size:0.8rem;text-align:center;\'>Pastikan file <strong>Dyandra Child 2.jpeg</strong> berada di folder yang sama.</div>'"
+              class="album-img--teen"
+              src="Dyandra Teen .jpeg"
+              alt="Dyandra bersama mama mengenakan seragam dan medali"
+              onerror="this.outerHTML='<div style=\'padding:24px;color:#7F93B3;font-size:0.8rem;text-align:center;\'>Pastikan file <strong>Dyandra Teen .jpeg</strong> ada di folder yang sama.</div>'"
             />
           </div>
-          <div class="album-meta-row">Potret 02 · Akar yang menopang</div>
-          <h3 class="album-caption-title">Belajar Berdiri di Atas Pijakan</h3>
+          <div class="album-meta-row">Potret 02 · Tumbuh &amp; berproses</div>
+          <h3 class="album-caption-title">Akar Hangat &amp; Langkah Awal</h3>
           <p class="album-caption-text">
-            Dari langkah-langkah awal di rumah dan bangku sekolah, pelan-pelan aku belajar bahwa keberanian butuh pijakan yang kuat.
+            Bareng mama, di fase mulai belajar melangkah dan merayakan proses kecil—pengingat bahwa fondasi hangat itu penting banget.
           </p>
         </article>
 
@@ -944,16 +928,16 @@
           <div class="album-tape" aria-hidden="true"></div>
           <div class="album-frame">
             <img
-              class="album-img--child1"
-              src="Dyandra Child.jpeg"
-              alt="Dyandra masa kecil di ruang keluarga"
-              onerror="this.outerHTML='<div style=\'padding:24px;color:#7F93B3;font-size:0.8rem;text-align:center;\'>Pastikan file <strong>Dyandra Child.jpeg</strong> berada di folder yang sama.</div>'"
+              class="album-img--now"
+              src="Dyandra now.jpeg"
+              alt="Dyandra berdiri di lorong rak buku sambil memegang buku"
+              onerror="this.outerHTML='<div style=\'padding:24px;color:#7F93B3;font-size:0.8rem;text-align:center;\'>Pastikan file <strong>Dyandra now.jpeg</strong> ada di folder yang sama.</div>'"
             />
           </div>
-          <div class="album-meta-row">Potret 03 · Ruang bertumbuh</div>
-          <h3 class="album-caption-title">Hangat yang Membentuk Kepekaan</h3>
+          <div class="album-meta-row">Potret 03 · Versi sekarang</div>
+          <h3 class="album-caption-title">Tenang di Tengah Rak Buku</h3>
           <p class="album-caption-text">
-            Di ruang yang sederhana, aku mulai belajar peka pada suasana dan perasaan orang-orang terdekatku.
+            Lebih dewasa dan lebih sering menimbang pelan-pelan—menemukan jeda dan arah sendiri di antara banyak pilihan hidup.
           </p>
         </article>
       </div>
@@ -970,10 +954,10 @@
             <h3 class="pillar-name">Sunya</h3>
             <span class="pillar-sub">Jeda yang jernih, bukan kosong</span>
             <p class="pillar-desc">
-              Saat pikiran sedang ramai, <strong>Sunya</strong> mengajak kita menarik napas sebentar sebelum bereaksi. Diam di sini bukan menyerah—justru memberi ruang agar kita bisa melihat situasi apa adanya.
+              Pas kepala lagi penuh dan gampang reaktif, <strong>Sunya</strong> ngajak kita berhenti sebentar. Diam di sini bukan nyerah—cuma ngasih jarak biar kita bisa lihat situasi apa adanya.
             </p>
           </div>
-          <div class="pillar-note">“Apa yang sebenarnya sedang terjadi di balik rasa ini?”</div>
+          <div class="pillar-note">“Sebenarnya apa yang lagi terjadi di balik rasa ini?”</div>
         </article>
 
         <article class="pillar-card">
@@ -982,10 +966,10 @@
             <h3 class="pillar-name">Bara</h3>
             <span class="pillar-sub">Gesekan yang menguji sekaligus menguatkan</span>
             <p class="pillar-desc">
-              Begitu kita mulai bergerak, pasti ada gesekan: capek, ragu, atau rencana yang molor. Di titik <strong>Bara</strong>, kita diajak tetap bertahan secukupnya untuk tahu mana yang cuma lelah sesaat dan mana yang benar-benar penting.
+              Begitu mulai gerak, pasti ketemu gesekan: capek, ragu, atau rencana yang molor. Di <strong>Bara</strong>, kita diuji buat bertahan secukupnya—biar ketahuan mana yang cuma capek lewat dan mana yang sungguhan penting.
             </p>
           </div>
-          <div class="pillar-note">“Bagian mana dari diriku yang sedang dibentuk oleh proses ini?”</div>
+          <div class="pillar-note">“Bagian mana dari diriku yang lagi dibentuk lewat proses ini?”</div>
         </article>
 
         <article class="pillar-card">
@@ -994,7 +978,7 @@
             <h3 class="pillar-name">Karsa</h3>
             <span class="pillar-sub">Kehendak sadar yang mengarahkan langkah</span>
             <p class="pillar-desc">
-              Setelah diam dan teruji, <strong>Karsa</strong> mengambil alih kemudi. Bukan sekadar ikut arus atau reaktif, melainkan memilih langkah kecil yang sadar, terukur, dan bisa dipertanggungjawabkan.
+              Setelah diam dan teruji, <strong>Karsa</strong> megang kendali. Bukan sekadar ikut arus atau asal gerak, tapi milih langkah kecil yang sadar, terukur, dan bisa kamu pertanggungjawabkan.
             </p>
           </div>
           <div class="pillar-note">“Langkah kecil apa yang mau kupilih hari ini dengan kepala dingin?”</div>
@@ -1002,13 +986,13 @@
       </div>
     </section>
 
-    <section class="commitment-section" id="komitmen-teori" aria-label="Komitmen dan 30-Day Daily Mapping">
-      <span class="section-label">bagian keempat · ruang komitmen &amp; peta 30 hari</span>
+    <section class="commitment-section" id="komitmen-teori" aria-label="Komitmen dan Konstelasi 30 Hari">
+      <span class="section-label">bagian keempat · komitmen &amp; peta 30 hari</span>
       <h2 class="commitment-question">
         Mau mulai merangkai langkahmu lewat <em>Sunya, Bara, dan Karsa</em>?
       </h2>
       <p class="commitment-lead">
-        Tulis satu komitmen yang realistis buat dirimu sendiri. Setelah itu, kita susun peta 30 hari yang ringan diikuti—pelan-pelan saja, yang penting konsisten.
+        Tulis satu komitmen yang realistis buat dirimu sendiri. Nanti kita susun peta 30 hari yang ringan diikuti—pelan-pelan saja, yang penting terus nyambung.
       </p>
 
       <button type="button" class="btn-commit-primary" id="startCommitBtn" aria-expanded="false" aria-controls="commitmentPanel">
@@ -1016,7 +1000,7 @@
       </button>
 
       <div class="commitment-panel" id="commitmentPanel">
-        <span class="commitment-field-label">1. Titik mana yang paling ingin kamu latih sekarang?</span>
+        <span class="commitment-field-label">1. Titik mana yang paling pengen kamu latih sekarang?</span>
         <div class="pillar-choice-group" role="group" aria-label="Pilih titik">
           <button type="button" class="choice-pill is-selected" data-group="pillar" data-value="Sunya">Sunya · Menenangkan &amp; mengamati</button>
           <button type="button" class="choice-pill" data-group="pillar" data-value="Bara">Bara · Bertahan &amp; berproses</button>
@@ -1035,14 +1019,14 @@
           type="text"
           id="triggerInput"
           class="commitment-input"
-          placeholder="Misalnya: saat capek sore hari, saat buka gawai tanpa arah, atau saat merasa kurang yakin"
+          placeholder="Misalnya: pas capek sore hari, pas buka HP tanpa arah, atau pas lagi ragu sama diri sendiri"
         />
 
         <label for="commitmentInput" class="commitment-field-label">4. Kalimat komitmenmu untuk 30 hari ke depan</label>
         <textarea
           id="commitmentInput"
           class="commitment-textarea"
-          placeholder="Tulis dengan bahasamu sendiri—sesuatu yang jujur dan memang sanggup kamu jalani hari demi hari."
+          placeholder="Tulis pakai bahasamu sendiri—sesuatu yang jujur dan memang sanggup kamu jalani pelan-pelan."
         ></textarea>
 
         <button type="button" class="btn-commit-primary" id="saveCommitBtn">
@@ -1053,16 +1037,37 @@
       </div>
 
       <div class="mapping-workspace" id="mappingWorkspace">
-        <!-- Framework Progress di Atas Peta -->
-        <div class="progress-framework" aria-label="Framework progres 30 hari">
-          <div class="progress-top-row">
-            <h3 class="progress-framework-title">Framework Progres 30 Hari</h3>
-            <span class="progress-metric" id="progressMetricText">0 / 30 hari selesai · 0%</span>
+        <!-- Framework Konstelasi Bintang di Atas Peta -->
+        <div class="constellation-box" aria-label="Konstelasi bintang progres 30 hari">
+          <div class="constellation-top">
+            <h3 class="constellation-title">Konstelasi Progres 30 Hari</h3>
+            <span class="constellation-summary" id="constellationSummary">0 / 30 bintang menyala · 0%</span>
           </div>
-          <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarTrack">
-            <div class="progress-bar-fill" id="progressBarFill"></div>
+          <p class="constellation-caption">
+            Setiap hari yang kamu jalani menyalakan satu titik bintang dan menyambungkan garis di jaring langitmu—makin lama polanya makin melebar dari <em>Sunya</em>, lewat <em>Bara</em>, menuju <em>Karsa</em>.
+          </p>
+
+          <div class="constellation-stage">
+            <svg class="constellation-svg" id="constellationSvg" viewBox="0 0 840 250" role="img" aria-label="Peta konstelasi 30 titik bintang">
+              <defs>
+                <filter id="starGlow" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="3.4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <g id="constellationWeb"></g>
+              <g id="constellationActiveLinks"></g>
+              <g id="constellationStars"></g>
+            </svg>
           </div>
-          <div class="stage-map-grid" id="stageMapGrid"></div>
+
+          <div class="constellation-legend">
+            <span>Klik titik bintang mana pun buat lompat ke harinya.</span>
+            <span class="constellation-active-readout" id="constellationReadout">Titik redup = belum ditandai · Titik bercahaya = sudah dijalani</span>
+          </div>
         </div>
 
         <div class="active-commitment-banner">
@@ -1085,7 +1090,7 @@
     <section class="closing-banner">
       <div>
         <h2 class="closing-title">Pelan-pelan saja, yang penting terus berjalan.</h2>
-        <p class="closing-desc">Kamu bisa kembali ke beranda kapan saja untuk melihat bagian lain dari catatan ini.</p>
+        <p class="closing-desc">Kamu bisa balik ke beranda kapan aja buat lihat bagian lain dari catatan ini.</p>
       </div>
       <a href="index.html" class="btn-outline-navy">← Kembali ke Beranda</a>
     </section>
@@ -1135,10 +1140,11 @@
       const saveBtn = document.getElementById('saveCommitBtn');
       const statusNote = document.getElementById('statusNote');
       const workspace = document.getElementById('mappingWorkspace');
-      const progressMetricText = document.getElementById('progressMetricText');
-      const progressBarTrack = document.getElementById('progressBarTrack');
-      const progressBarFill = document.getElementById('progressBarFill');
-      const stageMapGrid = document.getElementById('stageMapGrid');
+      const constellationSummary = document.getElementById('constellationSummary');
+      const constellationWeb = document.getElementById('constellationWeb');
+      const constellationActiveLinks = document.getElementById('constellationActiveLinks');
+      const constellationStars = document.getElementById('constellationStars');
+      const constellationReadout = document.getElementById('constellationReadout');
       const activePillarBadge = document.getElementById('activePillarBadge');
       const activeStatementText = document.getElementById('activeStatementText');
       const activeMetaText = document.getElementById('activeMetaText');
@@ -1148,60 +1154,78 @@
       let selectedPillar = 'Sunya';
       let selectedMinutes = 10;
       let activeWeek = 1;
+      let highlightedDay = null;
       let currentPlan = null;
 
-      // Kalimat ditulis langsung dengan suara personal & suportif
+      // Koordinat 30 bintang membentuk pola jaring konstelasi dari kiri (Sunya) -> tengah (Bara) -> kanan (Karsa)
+      const STAR_COORDS = [
+        [52, 125], [88, 72], [96, 178], [136, 118], [150, 56], [164, 194], [198, 146], [218, 92],
+        [244, 176], [278, 64], [292, 132], [326, 192], [354, 98], [386, 152], [420, 58], [434, 124],
+        [462, 190], [496, 82], [522, 148], [556, 66], [576, 186], [608, 118], [638, 62], [654, 174],
+        [688, 134], [716, 78], [742, 184], [768, 114], [790, 62], [804, 152]
+      ];
+
+      // Garis jaring konstelasi (indeks 0..29)
+      const CONSTELLATION_EDGES = [
+        [0, 1], [0, 2], [0, 3], [1, 3], [1, 4], [2, 3], [2, 5], [3, 6], [3, 7], [4, 7],
+        [5, 6], [5, 8], [6, 8], [6, 10], [7, 9], [7, 10], [8, 10], [8, 11], [9, 12], [10, 12],
+        [10, 13], [11, 13], [12, 14], [12, 15], [13, 15], [13, 16], [14, 17], [15, 17], [15, 18], [16, 18],
+        [17, 19], [17, 21], [18, 20], [18, 21], [19, 22], [20, 23], [21, 22], [21, 24], [22, 25], [23, 24],
+        [23, 26], [24, 27], [25, 28], [26, 29], [27, 28], [27, 29], [28, 29]
+      ];
+
+      // Kalimat ditulis kayak teman ngobrol yang jujur, hangat, dan suportif
       const WEEK_BLUEPRINTS = {
         1: {
           stageCode: 'Fase I · Hari 1–7',
-          label: 'Menyambut & mengenali ritme',
+          label: 'Pelan-pelan baca ritme',
           prompts: [
-            (ctx) => `Hari pertama kita mulai pelan-pelan saja. Luangkan sekitar ${ctx.minutes} menit untuk memperhatikan kapan biasanya kamu gampang terpancing reaksi spontan${ctx.triggerText ? `—terutama saat ${ctx.triggerText}` : ''}. Jangan buru-buru menyalahkan diri ya, cukup kenali polanya dulu.`,
-            (ctx) => `Di hari kedua ini, coba pilih satu tanda paling kecil yang menandakan komitmen "${ctx.commitment}" mulai hidup hari ini. Cukup satu hal nyata saja, tidak perlu muluk-muluk.`,
-            (ctx) => `Hari ini coba amati suasana di sekitarmu selama ${ctx.minutes} menit. Kalau ada hal yang memicu rasa ingin menunda atau ikut arus, beri nama saja di dalam hati tanpa menghakimi.`,
-            (ctx) => `Sebelum membalas pesan atau mengambil keputusan kecil hari ini, beri jeda sebentar saja. Latihan kecil di titik ${ctx.pillar} ini sering kali menyelamatkan kita dari langkah yang tergesa.`,
-            (ctx) => `Coba baca ulang kalimat komitmenmu: "${ctx.commitment}". Menurutmu, bagian mana yang paling gampang kamu lakukan hari ini dalam waktu ${ctx.minutes} menit?`,
-            (ctx) => `Kalau hari ini ada bagian yang terasa agak seret, wajar banget. Catat saja apa yang bikin seret supaya kita tahu cara menyiasatinya, bukan malah berhenti.`,
-            (ctx) => `Satu pekan pertama sudah lewat. Coba rangkum dalam hati: apa satu hal kecil yang mulai terasa lebih jernih tentang dirimu dan komitmenmu?`
+            (ctx) => `Hari pertama kita mulai santai aja dulu. Luangin sekitar ${ctx.minutes} menit buat merhatiin kapan kamu gampang kepancing reaksi spontan${ctx.triggerText ? `—apalagi pas ${ctx.triggerText}` : ''}. Nggak usah buru-buru nyalahin diri, cukup lihat polanya dulu.`,
+            (ctx) => `Di hari kedua, coba pilih satu tanda paling kecil kalau komitmen "${ctx.commitment}" lagi mulai jalan hari ini. Satu hal kecil aja cukup, yang penting nyata.`,
+            (ctx) => `Coba amati suasana di sekitarmu selama ${ctx.minutes} menit hari ini. Kalau ada hal yang bikin pengen nunda atau ikut-ikutan aja, kasih nama di dalam hati tanpa ngehakimin.`,
+            (ctx) => `Sebelum balas chat atau mutusin sesuatu hari ini, kasih jeda sebentar aja. Latihan kecil di titik ${ctx.pillar} ini sering banget bikin langkah kita nggak kebablasan.`,
+            (ctx) => `Coba baca lagi kalimat komitmenmu: "${ctx.commitment}". Menurutmu, bagian mana yang paling gampang dikerjain hari ini dalam ${ctx.minutes} menit?`,
+            (ctx) => `Kalau hari ini ada yang terasa agak seret, ya wajar. Catat aja apa yang bikin seret biar kita ngerti cara ngakalinya, bukan malah berhenti.`,
+            (ctx) => `Seminggu pertama udah lewat. Coba tarik napas dan rangkum dalam hati: satu hal apa yang mulai kerasa lebih jelas soal dirimu dan komitmen ini?`
           ]
         },
         2: {
           stageCode: 'Fase II · Hari 8–14',
-          label: 'Menghadapi gesekan & menjaga batas',
+          label: 'Ketemu gesekan & jaga batas',
           prompts: [
-            (ctx) => `Masuk pekan kedua, biasanya mulai muncul ujian kecil. Saat situasi yang sering bikin goyah${ctx.triggerText ? ` (seperti ${ctx.triggerText})` : ''} datang, ingat lagi tujuanmu menjaga "${ctx.commitment}".`,
-            (ctx) => `Hari ini, coba berani bikin satu batas yang sehat—entah soal waktu layar, energi, atau ekspektasi. Menjaga batas bukan berarti egois, tapi menjaga bensinmu tetap ada.`,
-            (ctx) => `Kalau pikiran mulai penuh asumsi hari ini, berhenti sebentar dan tanya: mana yang benar-benar fakta, dan mana yang cuma tebakan kepalaku sendiri?`,
-            (ctx) => `Hari ini cuacanya atau harimu mungkin tidak ideal, tapi coba tetap hadir ${ctx.minutes} menit saja. Konsistensi kecil di hari biasa jauh lebih berarti daripada semangat meledak sesekali.`,
-            (ctx) => `Perhatikan momen hari ini ketika kamu memilih bertahan sebentar alih-alih langsung kabur atau menunda. Itu bukti nyata otot ${ctx.pillar}-mu sedang bekerja.`,
-            (ctx) => `Jujur ke diri sendiri: bagian mana dari rencana ini yang paling sering bikin kamu menghindar? Kita perbaiki porsinya pelan-pelan, nggak perlu dipaksa.`,
-            (ctx) => `Menutup pekan kedua—ambil napas panjang dan tulis satu pelajaran yang paling terasa dari gesekan minggu ini untuk komitmen "${ctx.commitment}".`
+            (ctx) => `Masuk minggu kedua, biasanya mulai ada ujian kecil. Pas hal yang sering bikin goyah${ctx.triggerText ? ` (kayak ${ctx.triggerText})` : ''} muncul, inget lagi kenapa kamu mau jaga "${ctx.commitment}".`,
+            (ctx) => `Hari ini coba berani bikin satu batas yang sehat—bisa soal waktu layar, tenaga, atau ekspektasi. Jaga batas itu bukan egois, tapi biar tenagamu nggak habis di tengah jalan.`,
+            (ctx) => `Kalau kepala mulai penuh tebakan hari ini, berhenti sebentar dan tanya: ini beneran fakta, atau cuma asumsi yang kubikin sendiri?`,
+            (ctx) => `Hari ini mungkin nggak se-ideal yang dibayangin, tapi coba tetap hadir ${ctx.minutes} menit aja. Langkah kecil di hari biasa jauh lebih ngefek daripada semangat meledak sesekali.`,
+            (ctx) => `Perhatiin momen hari ini pas kamu milih bertahan sebentar alih-alih langsung kabur atau nunda. Itu tanda otot ${ctx.pillar}-mu lagi kerja.`,
+            (ctx) => `Jujur ke diri sendiri: bagian mana dari rencana ini yang paling sering bikin kamu menghindar? Kita atur ulang porsinya pelan-pelan, nggak perlu dipaksa.`,
+            (ctx) => `Nutup minggu kedua—ambil napas dan simpen satu pelajaran paling kerasa dari gesekan minggu ini buat komitmen "${ctx.commitment}".`
           ]
         },
         3: {
           stageCode: 'Fase III · Hari 15–21',
-          label: 'Merapikan ritme & menguatkan pijakan',
+          label: 'Rapihin ritme & kuatin pijakan',
           prompts: [
-            (ctx) => `Sudah pertengahan jalan. Hari ini jalani saja langkah ${ctx.minutes} menitmu dengan tenang, tanpa menuntut semuanya harus sempurna.`,
-            (ctx) => `Kalau energi hari ini sedang turun, turunkan sedikit ekspektasinya tapi tetap jaga benang merahnya. Yang penting tetap nyambung sama "${ctx.commitment}".`,
-            (ctx) => `Coba kaitkan langkahmu hari ini dengan jam atau momen yang sudah akrab di harimu. Kebiasaan lebih gampang tumbuh kalau menempel pada rutinitas yang sudah ada.`,
-            (ctx) => `Coba bandingkan caramu merespons hari ini dengan minggu pertama. Ada pergeseran kecil nggak? Sekecil apa pun, itu tetap gerak maju.`,
-            (ctx) => `Hari ini, pilih satu hal kecil yang sempat tertunda beberapa hari lalu dan selesaikan tuntas dalam ${ctx.minutes} menit.`,
-            (ctx) => `Kalau hasilnya belum kelihatan sesuai harapan, tetap tenang ya. Akar yang kuat memang tumbuh lebih dulu di bawah tanah sebelum kelihatan di permukaan.`,
-            (ctx) => `Akhir pekan ketiga: cek lagi apa yang sudah berjalan mulus dan satu titik mana yang masih perlu dirapikan minggu depan.`
+            (ctx) => `Udah separuh jalan nih. Hari ini jalanin aja langkah ${ctx.minutes} menitmu dengan tenang, nggak usah nuntut semuanya sempurna.`,
+            (ctx) => `Kalau energi hari ini lagi turun, turunin dikit targetnya tapi tetap jaga benang merahnya. Yang penting tetap nyambung sama "${ctx.commitment}".`,
+            (ctx) => `Coba tempelin langkahmu hari ini ke jam atau kebiasaan yang udah biasa kamu lakuin. Kebiasaan itu lebih gampang tumbuh kalau nyambung sama rutinitas lama.`,
+            (ctx) => `Coba bandingin caramu ngerespons hari ini sama minggu pertama. Ada bedanya nggak? Sekecil apa pun, itu tetap gerak maju.`,
+            (ctx) => `Hari ini pilih satu hal kecil yang sempat ketunda beberapa hari lalu, terus beresin dalam ${ctx.minutes} menit.`,
+            (ctx) => `Kalau hasilnya belum kelihatan kayak yang kamu mau, tetap tenang ya. Akar yang kuat emang tumbuh dulu di bawah sebelum kelihatan di atas.`,
+            (ctx) => `Akhir minggu ketiga: cek lagi mana yang udah enak dijalanin dan satu bagian mana yang mau dirapihin minggu depan.`
           ]
         },
         4: {
           stageCode: 'Fase IV · Hari 22–30',
-          label: 'Menyatukan arah & melangkah lebih matang',
+          label: 'Satukan arah & melangkah lebih matang',
           prompts: [
-            (ctx) => `Hari ke-22—lihat lagi seberapa jauh kamu sudah berjalan sejak awal memulai "${ctx.commitment}". Hargai prosesnya, meski belum sempurna.`,
-            (ctx) => `Hari ini coba beri tantangan yang sedikit lebih terarah dalam ${ctx.minutes} menit, tetap sesuai kapasitasmu di titik ${ctx.pillar}.`,
-            (ctx) => `Tuliskan minimal satu bukti nyata bahwa kebiasaan ini mulai memberi warna baru pada harimu.`,
-            (ctx) => `Dari semua yang sudah dicoba selama tiga minggu lebih, simpan cara yang paling cocok buatmu dan lepaskan yang terasa memberatkan.`,
-            (ctx) => `Kalau kamu punya teman cerita atau ruang aman untuk berbagi, coba ceritakan satu hal yang kamu pelajari selama proses ini.`,
-            (ctx) => `Mulai bayangkan ke mana arah langkahmu setelah hari ke-30 nanti—apa yang ingin kamu pertahankan dan apa yang ingin kamu kembangkan?`,
-            (ctx) => `Hari ke-30: tutup siklus ini dengan rasa terima kasih pada dirimu sendiri. Lihat kembali komitmen "${ctx.commitment}" dan tentukan langkah berikutnya dengan kepala jernih.`
+            (ctx) => `Hari ke-22—coba tengok lagi seberapa jauh kamu udah jalan sejak mulai "${ctx.commitment}". Hargai prosesnya, walau belum mulus-mulus amat.`,
+            (ctx) => `Hari ini coba kasih porsi yang sedikit lebih terarah dalam ${ctx.minutes} menit, tetap sesuai kapasitasmu di titik ${ctx.pillar}.`,
+            (ctx) => `Tulis minimal satu bukti nyata kalau kebiasaan ini mulai ngasih rasa baru di hari-harimu.`,
+            (ctx) => `Dari semua yang udah dicoba tiga minggu lebih ini, simpen cara yang paling pas buatmu dan lepasin yang malah bikin berat.`,
+            (ctx) => `Kalau ada tempat cerita atau orang yang kamu percaya, coba obrolin satu hal yang kamu pelajarin selama proses ini.`,
+            (ctx) => `Mulai bayangin ke mana arah langkahmu habis hari ke-30 nanti—apa yang mau diterusin dan apa yang mau dikembangin?`,
+            (ctx) => `Hari ke-30: tutup putaran ini dengan apresiasi buat dirimu sendiri. Lihat lagi komitmen "${ctx.commitment}" dan tentuin langkah berikutnya dengan kepala jernih.`
           ]
         }
       };
@@ -1250,39 +1274,87 @@
         });
       }
 
-      function renderProgressFramework(plan) {
-        const totalDays = plan.days.length || 30;
-        const doneDays = plan.days.filter(d => d.completed).length;
-        const pct = Math.round((doneDays / totalDays) * 100);
+      function renderConstellation(plan) {
+        if (!plan || !Array.isArray(plan.days)) return;
 
-        progressMetricText.textContent = `${doneDays} / ${totalDays} hari selesai · ${pct}%`;
-        progressBarTrack.setAttribute('aria-valuenow', String(pct));
-        progressBarFill.style.width = `${pct}%`;
+        const doneSet = new Set(plan.days.filter(d => d.completed).map(d => d.day_number));
+        const total = plan.days.length || 30;
+        const doneCount = doneSet.size;
+        const pct = Math.round((doneCount / total) * 100);
 
-        const stageCardsHtml = [1, 2, 3, 4].map(w => {
-          const bp = WEEK_BLUEPRINTS[w];
-          const itemsInWeek = plan.days.filter(d => d.week === w);
-          const doneInWeek = itemsInWeek.filter(d => d.completed).length;
-          const isAllDone = itemsInWeek.length > 0 && doneInWeek === itemsInWeek.length;
-          const isCurrent = activeWeek === w;
+        constellationSummary.textContent = `${doneCount} / ${total} bintang menyala · ${pct}%`;
+
+        // Jaring dasar yang samar di latar belakang
+        const webMarkup = CONSTELLATION_EDGES.map(([aIdx, bIdx]) => {
+          const [x1, y1] = STAR_COORDS[aIdx];
+          const [x2, y2] = STAR_COORDS[bIdx];
+          return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(150, 190, 238, 0.14)" stroke-width="1" stroke-dasharray="2 3" />`;
+        }).join('');
+        constellationWeb.innerHTML = webMarkup;
+
+        // Garis penghubung aktif menyala saat kedua ujung bintangnya sudah selesai
+        const activeLinksMarkup = CONSTELLATION_EDGES.map(([aIdx, bIdx]) => {
+          const dayA = aIdx + 1;
+          const dayB = bIdx + 1;
+          if (!doneSet.has(dayA) || !doneSet.has(dayB)) return '';
+          const [x1, y1] = STAR_COORDS[aIdx];
+          const [x2, y2] = STAR_COORDS[bIdx];
+          return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(223, 188, 131, 0.78)" stroke-width="1.65" filter="url(#starGlow)" />`;
+        }).join('');
+        constellationActiveLinks.innerHTML = activeLinksMarkup;
+
+        // 30 titik bintang
+        const starsMarkup = STAR_COORDS.map(([cx, cy], idx) => {
+          const dayNum = idx + 1;
+          const isDone = doneSet.has(dayNum);
+          const isSelected = highlightedDay === dayNum;
+          const fill = isDone ? '#F6D99F' : (isSelected ? '#96BEEE' : '#415575');
+          const radius = isDone ? (isSelected ? 7.2 : 5.8) : (isSelected ? 5.6 : 4.1);
+          const opacity = isDone ? 1 : (isSelected ? 0.95 : 0.65);
+          const filterAttr = isDone ? 'url(#starGlow)' : '';
 
           return `
-            <button
-              type="button"
-              class="stage-node ${isCurrent ? 'is-current' : ''} ${isAllDone ? 'is-completed' : ''}"
-              data-jump-week="${w}"
-            >
-              <span class="stage-node-kicker">${bp.stageCode}</span>
-              <span class="stage-node-name">${bp.label}</span>
-              <span class="stage-node-count">${doneInWeek}/${itemsInWeek.length} langkah selesai</span>
-            </button>
+            <g class="star-node-group" data-star-day="${dayNum}" tabindex="0" role="button" aria-label="Hari ke-${dayNum} ${isDone ? 'sudah dijalani' : 'belum ditandai'}">
+              <circle cx="${cx}" cy="${cy}" r="12" fill="transparent" />
+              <circle
+                class="star-dot"
+                cx="${cx}"
+                cy="${cy}"
+                r="${radius}"
+                fill="${fill}"
+                opacity="${opacity}"
+                filter="${filterAttr}"
+              />
+              <text
+                x="${cx}"
+                y="${cy - 9}"
+                text-anchor="middle"
+                fill="${isDone ? '#F4F7FC' : '#7F93B3'}"
+                font-size="9.5"
+                font-family="Plus Jakarta Sans, sans-serif"
+              >${dayNum}</text>
+            </g>
           `;
         }).join('');
+        constellationStars.innerHTML = starsMarkup;
 
-        stageMapGrid.innerHTML = stageCardsHtml;
-        stageMapGrid.querySelectorAll('[data-jump-week]').forEach(node => {
-          node.addEventListener('click', () => {
-            renderDailyWeek(Number(node.dataset.jumpWeek));
+        constellationStars.querySelectorAll('[data-star-day]').forEach(el => {
+          const dayNum = Number(el.dataset.starDay);
+          const activateStar = () => {
+            highlightedDay = dayNum;
+            const targetWeek = dayNum <= 7 ? 1 : dayNum <= 14 ? 2 : dayNum <= 21 ? 3 : 4;
+            const dayItem = plan.days.find(d => d.day_number === dayNum);
+            const statusLabel = dayItem && dayItem.completed ? 'sudah dijalani' : 'belum ditandai';
+            constellationReadout.textContent = `Hari ke-${dayNum} (${dayItem ? dayItem.scheduled_date : ''}) · ${statusLabel}`;
+            renderDailyWeek(targetWeek);
+          };
+
+          el.addEventListener('click', activateStar);
+          el.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              activateStar();
+            }
           });
         });
       }
@@ -1293,15 +1365,11 @@
           tab.classList.toggle('is-active', Number(tab.dataset.week) === weekNum);
         });
 
-        if (currentPlan) {
-          renderProgressFramework(currentPlan);
-        }
-
         if (!currentPlan || !Array.isArray(currentPlan.days)) return;
         const weekDays = currentPlan.days.filter(item => item.week === weekNum);
 
         dailyListContainer.innerHTML = weekDays.map(item => `
-          <article class="day-card ${item.completed ? 'is-done' : ''}" data-day="${item.day_number}">
+          <article class="day-card ${item.completed ? 'is-done' : ''} ${highlightedDay === item.day_number ? 'is-highlighted' : ''}" data-day="${item.day_number}">
             <div class="day-info">
               <div class="day-header-line">Hari ${item.day_number} dari 30 · ${item.scheduled_date} · ${item.stage_code || 'Pekan ' + item.week}</div>
               <h3 class="day-theme">${item.phase_label}</h3>
@@ -1325,10 +1393,10 @@
         activeStatementText.textContent = `“${plan.commitment_text}”`;
         activeMetaText.textContent =
           `Ritme ${plan.daily_minutes} menit/hari · Dimulai ${plan.started_at} · ${doneCount}/30 hari rampung` +
-          (plan.trigger_context ? ` · Catatan pemicu: ${plan.trigger_context}` : '');
+          (plan.trigger_context ? ` · Pemicu: ${plan.trigger_context}` : '');
 
         workspace.classList.add('is-visible');
-        renderProgressFramework(plan);
+        renderConstellation(plan);
         renderDailyWeek(activeWeek);
 
         try {
@@ -1347,6 +1415,8 @@
 
         const nextCompleted = !target.completed;
         target.completed = nextCompleted;
+        highlightedDay = dayNumber;
+        constellationReadout.textContent = `Hari ke-${dayNumber} (${target.scheduled_date}) · ${nextCompleted ? 'sudah dijalani' : 'belum ditandai'}`;
         renderWorkspace(currentPlan, false);
 
         if (sb && currentPlan.id) {
@@ -1387,7 +1457,7 @@
         }
 
         saveBtn.disabled = true;
-        statusNote.textContent = 'Merangkai peta 30 hari untuk langkahmu...';
+        statusNote.textContent = 'Lagi nyusun peta 30 hari buat langkahmu...';
 
         const { data: createdCommitment, error: commitErr } = await sb
           .from('three_theory_commitments')
@@ -1514,14 +1584,18 @@
       });
 
       weekTabs.forEach(tab => {
-        tab.addEventListener('click', () => renderDailyWeek(Number(tab.dataset.week)));
+        tab.addEventListener('click', () => {
+          highlightedDay = null;
+          renderDailyWeek(Number(tab.dataset.week));
+          if (currentPlan) renderConstellation(currentPlan);
+        });
       });
 
       saveBtn?.addEventListener('click', () => {
         const text = (commitmentInput?.value || '').trim();
         const triggerText = (triggerInput?.value || '').trim();
         if (!text) {
-          statusNote.textContent = 'Coba tuliskan dulu kalimat komitmenmu sebelum kita susun peta 30 harinya.';
+          statusNote.textContent = 'Tulis dulu kalimat komitmenmu sebelum kita susun peta 30 harinya.';
           commitmentInput?.focus();
           return;
         }
