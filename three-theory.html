@@ -12,19 +12,19 @@
     :root {
       --bg-void: #05070C;
       --bg-black: #080B12;
-      --bg-navy-deep: #0D1626;
-      --bg-navy-card: #111D33;
-      --bg-navy-elevated: #162542;
-      --border-navy: rgba(148, 179, 224, 0.18);
-      --border-strong: rgba(148, 179, 224, 0.34);
-      --text-primary: #F3F6FC;
-      --text-secondary: #B9C7DE;
-      --text-muted: #7F92B2;
-      --accent-ice: #8FB8ED;
+      --bg-navy-deep: #0C1524;
+      --bg-navy-card: #101C30;
+      --bg-navy-elevated: #162640;
+      --border-hairline: rgba(168, 196, 232, 0.15);
+      --border-editorial: rgba(168, 196, 232, 0.30);
+      --text-primary: #F4F7FC;
+      --text-secondary: #BCC9DF;
+      --text-muted: #7F93B3;
+      --accent-ice: #96BEEE;
       --accent-blue: #3B82F6;
-      --accent-amber: #D8B47C;
+      --accent-amber: #DFBC83;
       --accent-emerald: #34D399;
-      --tape-dark: rgba(216, 180, 124, 0.24);
+      --tape-warm: rgba(223, 188, 131, 0.22);
     }
 
     *, *::before, *::after {
@@ -39,37 +39,37 @@
 
     body {
       background:
-        radial-gradient(circle at 18% 8%, rgba(30, 58, 110, 0.28), transparent 44%),
-        radial-gradient(circle at 84% 28%, rgba(22, 42, 78, 0.34), transparent 48%),
-        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-black) 38%, var(--bg-navy-deep) 100%);
+        radial-gradient(circle at 15% 6%, rgba(30, 58, 110, 0.24), transparent 45%),
+        radial-gradient(circle at 86% 26%, rgba(19, 38, 72, 0.30), transparent 50%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-black) 36%, var(--bg-navy-deep) 100%);
       color: var(--text-primary);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.75;
+      line-height: 1.78;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
 
     .wrapper {
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 28px 24px 84px;
+      padding: 28px 24px 88px;
     }
 
-    /* Header Navigasi */
+    /* Header Editorial */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
-      padding-bottom: 22px;
-      margin-bottom: 54px;
-      border-bottom: 1px solid var(--border-navy);
+      padding-bottom: 20px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .signature-logo {
       font-family: 'Caveat', cursive;
-      font-size: 2.1rem;
+      font-size: 2.15rem;
       font-weight: 700;
       color: var(--text-primary);
       text-decoration: none;
@@ -80,169 +80,141 @@
     .header-nav {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
-    .nav-pill {
+    .nav-link {
       text-decoration: none;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 500;
       color: var(--text-secondary);
-      padding: 7px 14px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      border-bottom-color: var(--accent-ice);
+    }
+
+    .nav-link--back {
+      color: var(--text-primary);
+      padding: 6px 14px;
       border-radius: 999px;
-      border: 1px solid var(--border-navy);
-      background: rgba(13, 22, 38, 0.72);
-      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      border: 1px solid var(--border-editorial);
+      background: rgba(16, 28, 48, 0.72);
     }
 
-    .nav-pill:hover {
-      border-color: var(--accent-ice);
-      color: var(--text-primary);
-      background: var(--bg-navy-elevated);
+    /* Masthead / Hero Editorial */
+    .editorial-mast {
+      padding: 18px 4px 48px;
+      margin-bottom: 64px;
+      border-bottom: 1px solid var(--border-hairline);
     }
 
-    .nav-pill--back {
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-      font-weight: 600;
-    }
-
-    /* Hero The Three Theory */
-    .theory-hero {
-      background:
-        radial-gradient(circle at 50% 18%, rgba(59, 130, 246, 0.16), transparent 55%),
-        linear-gradient(160deg, #090E19 0%, #0F1C33 58%, #070B14 100%);
-      border: 1px solid var(--border-strong);
-      border-radius: 26px;
-      padding: 46px 32px 40px;
-      margin-bottom: 72px;
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
-      text-align: center;
-    }
-
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent-ice);
-      margin-bottom: 22px;
-    }
-
-    .hero-kicker-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-blue);
-      box-shadow: 0 0 10px rgba(59, 130, 246, 0.9);
+    .mast-dateline {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--accent-amber);
+      margin-bottom: 18px;
+      display: block;
     }
 
     .tt-bridge-stage {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      display: inline-grid;
+      grid-template-columns: auto auto auto;
       align-items: center;
-      max-width: 500px;
-      margin: 0 auto 24px;
-      gap: 6px;
+      gap: 8px;
+      margin-bottom: 22px;
     }
 
     .tt-the-slot {
       align-self: start;
-      justify-self: end;
-      padding-top: 10px;
-      padding-right: 4px;
+      padding-top: 8px;
     }
 
     .tt-title-italic {
       font-family: 'Newsreader', serif;
       font-style: italic;
-      font-size: clamp(2.1rem, 4.5vw, 3rem);
+      font-size: clamp(2.1rem, 4.4vw, 2.9rem);
       line-height: 1;
       color: var(--text-primary);
     }
 
     .tt-digit {
       font-family: 'Newsreader', serif;
-      font-size: clamp(5.2rem, 12vw, 8.2rem);
-      line-height: 0.86;
+      font-size: clamp(5rem, 11vw, 7.6rem);
+      line-height: 0.85;
       color: #FFFFFF;
-      text-shadow: 0 10px 30px rgba(37, 99, 235, 0.35);
-      padding: 0 8px;
+      padding: 0 6px;
     }
 
     .tt-theory-slot {
       align-self: end;
-      justify-self: start;
       padding-bottom: 6px;
-      padding-left: 4px;
     }
 
     .tt-word-right {
       font-family: 'Newsreader', serif;
-      font-size: clamp(2.1rem, 4.5vw, 3rem);
+      font-size: clamp(2.1rem, 4.4vw, 2.9rem);
       line-height: 1;
       color: var(--text-primary);
     }
 
-    .hero-subtitle {
-      max-width: 640px;
-      margin: 0 auto 28px;
-      font-size: 1.02rem;
-      line-height: 1.8;
-      color: var(--text-secondary);
+    .mast-lead {
+      max-width: 680px;
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.62rem);
+      line-height: 1.5;
+      color: var(--text-primary);
+      margin-bottom: 22px;
     }
 
-    .trilogy-badges {
+    .mast-lead em {
+      font-style: italic;
+      color: var(--accent-ice);
+    }
+
+    .mast-trilogy-line {
       display: flex;
-      justify-content: center;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
-    }
-
-    .trilogy-chip {
-      padding: 6px 16px;
-      border-radius: 999px;
       font-family: 'Newsreader', serif;
       font-style: italic;
       font-size: 1.05rem;
-      color: var(--text-primary);
-      background: rgba(22, 37, 66, 0.8);
-      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
     }
 
-    .trilogy-sep {
+    .mast-trilogy-line span.dot {
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-style: normal;
     }
 
-    /* Section Umum */
+    /* Bagian Artikel / Section */
     .section-block {
-      margin-bottom: 78px;
+      margin-bottom: 76px;
     }
 
-    .section-kicker {
+    .section-label {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--accent-amber);
+      margin-bottom: 6px;
       display: block;
-      font-family: monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent-ice);
-      margin-bottom: 10px;
     }
 
     .section-title {
       font-family: 'Newsreader', serif;
-      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      font-size: clamp(1.9rem, 3.8vw, 2.45rem);
       font-weight: 400;
-      line-height: 1.15;
+      line-height: 1.18;
       color: var(--text-primary);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .section-title em {
@@ -250,21 +222,20 @@
       color: var(--accent-ice);
     }
 
-    /* Narasi Sejarah Penemuan Teori */
-    .origin-card {
-      background: linear-gradient(165deg, rgba(13, 22, 38, 0.92), rgba(7, 11, 20, 0.96));
-      border: 1px solid var(--border-navy);
-      border-radius: 22px;
-      padding: 34px 32px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+    /* Narasi Asal-Usul */
+    .origin-sheet {
+      background: rgba(16, 28, 48, 0.56);
+      border-top: 1px solid var(--border-editorial);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 32px 28px;
+      border-radius: 16px;
     }
 
     .origin-prose {
-      max-width: 720px;
+      max-width: 700px;
       color: var(--text-secondary);
-      font-size: 1.01rem;
-      line-height: 1.88;
-      text-align: justify;
+      font-size: 1rem;
+      line-height: 1.9;
     }
 
     .origin-prose p {
@@ -282,21 +253,18 @@
 
     .origin-quote {
       margin: 24px 0;
-      padding: 18px 22px;
-      border-left: 3px solid var(--accent-ice);
-      background: rgba(22, 37, 66, 0.45);
-      border-radius: 0 14px 14px 0;
+      padding: 14px 20px;
+      border-left: 2px solid var(--accent-amber);
       font-family: 'Newsreader', serif;
       font-style: italic;
-      font-size: 1.2rem;
+      font-size: 1.24rem;
       line-height: 1.55;
       color: var(--text-primary);
-      text-align: left;
     }
 
-    /* Album Foto Masa Kecil */
+    /* Album Masa Kecil */
     .album-intro {
-      max-width: 660px;
+      max-width: 650px;
       color: var(--text-secondary);
       font-size: 0.96rem;
       margin-bottom: 26px;
@@ -317,43 +285,39 @@
 
     .album-sheet {
       position: relative;
-      background: linear-gradient(170deg, #101B30 0%, #0A101D 100%);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
+      background: rgba(16, 28, 48, 0.72);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
       padding: 14px 14px 18px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
       display: flex;
       flex-direction: column;
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
     .album-sheet:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-ice);
+      transform: translateY(-3px);
+      border-color: var(--border-editorial);
     }
 
     .album-tape {
       position: absolute;
-      top: -8px;
+      top: -7px;
       left: 50%;
-      transform: translateX(-50%) rotate(-2deg);
-      width: 64px;
-      height: 16px;
-      background: var(--tape-dark);
-      border: 1px solid rgba(216, 180, 124, 0.28);
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 60px;
+      height: 14px;
+      background: var(--tape-warm);
       border-radius: 2px;
-      z-index: 3;
     }
 
     .album-frame {
       width: 100%;
       aspect-ratio: 3 / 4;
-      border-radius: 12px;
+      border-radius: 11px;
       overflow: hidden;
       background: #060910;
-      border: 1px solid rgba(148, 179, 224, 0.2);
+      border: 1px solid var(--border-hairline);
       margin-bottom: 14px;
-      position: relative;
     }
 
     .album-frame img {
@@ -368,121 +332,115 @@
     .album-img--child1 { object-position: 62% 35%; }
 
     .album-meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.9rem;
       color: var(--accent-amber);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .album-caption-title {
       font-family: 'Newsreader', serif;
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       color: var(--text-primary);
       line-height: 1.25;
       margin-bottom: 6px;
     }
 
     .album-caption-text {
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       color: var(--text-secondary);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    /* Anatomi Tiga Titik */
-    .pillars-grid {
+    /* Sunya · Bara · Karsa */
+    .pillars-editorial-list {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
     }
 
     @media (max-width: 820px) {
-      .pillars-grid { grid-template-columns: 1fr; }
+      .pillars-editorial-list {
+        grid-template-columns: 1fr;
+      }
     }
 
     .pillar-card {
-      background: linear-gradient(165deg, var(--bg-navy-card) 0%, #090F1C 100%);
-      border: 1px solid var(--border-navy);
-      border-radius: 22px;
-      padding: 28px 24px;
+      background: rgba(16, 28, 48, 0.62);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 26px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      transition: border-color 0.22s ease, transform 0.22s ease;
     }
 
     .pillar-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-ice);
+      border-color: var(--border-editorial);
+      transform: translateY(-3px);
     }
 
-    .pillar-index {
-      font-family: monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+    .pillar-num {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.94rem;
       color: var(--accent-ice);
-      margin-bottom: 10px;
+      margin-bottom: 4px;
       display: block;
     }
 
     .pillar-name {
       font-family: 'Newsreader', serif;
-      font-size: 2.15rem;
+      font-size: 2.05rem;
       font-weight: 400;
-      line-height: 1.05;
       color: #FFFFFF;
+      line-height: 1.08;
       margin-bottom: 4px;
     }
 
-    .pillar-etymology {
+    .pillar-sub {
       font-family: 'Newsreader', serif;
       font-style: italic;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       color: var(--accent-amber);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: block;
     }
 
     .pillar-desc {
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       color: var(--text-secondary);
-      line-height: 1.72;
-      margin-bottom: 18px;
+      line-height: 1.75;
+      margin-bottom: 16px;
     }
 
-    .pillar-cue {
-      margin-top: auto;
+    .pillar-note {
       padding-top: 12px;
-      border-top: 1px dashed var(--border-navy);
-      font-family: monospace;
-      font-size: 0.72rem;
+      border-top: 1px solid var(--border-hairline);
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.94rem;
       color: var(--text-muted);
     }
 
-    /* Komitmen & 30-Day Daily Mapping */
+    /* Ruang Komitmen & Peta 30 Hari */
     .commitment-section {
-      background:
-        radial-gradient(circle at 82% 18%, rgba(59, 130, 246, 0.2), transparent 50%),
-        linear-gradient(155deg, #0E1B32 0%, #070B14 100%);
-      border: 1px solid var(--border-strong);
-      border-radius: 24px;
-      padding: 36px 32px;
-      margin-bottom: 34px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(165deg, rgba(16, 28, 48, 0.86) 0%, rgba(8, 12, 22, 0.95) 100%);
+      border: 1px solid var(--border-editorial);
+      border-radius: 22px;
+      padding: 34px 30px;
+      margin-bottom: 36px;
     }
 
     .commitment-question {
       font-family: 'Newsreader', serif;
-      font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+      font-size: clamp(1.75rem, 3.5vw, 2.3rem);
       font-weight: 400;
       line-height: 1.18;
       color: var(--text-primary);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .commitment-question em {
@@ -491,19 +449,19 @@
     }
 
     .commitment-lead {
-      max-width: 700px;
+      max-width: 680px;
       font-size: 0.96rem;
       color: var(--text-secondary);
       line-height: 1.78;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .btn-commit-primary {
-      background: #F3F6FC;
+      background: #F4F7FC;
       color: #080B12;
       border: none;
       border-radius: 999px;
-      padding: 12px 22px;
+      padding: 11px 22px;
       font-family: inherit;
       font-size: 0.88rem;
       font-weight: 700;
@@ -525,7 +483,7 @@
       display: none;
       margin-top: 24px;
       padding-top: 22px;
-      border-top: 1px dashed var(--border-strong);
+      border-top: 1px solid var(--border-hairline);
     }
 
     .commitment-panel.is-open { display: block; }
@@ -539,11 +497,11 @@
     }
 
     .choice-pill {
-      background: rgba(17, 29, 51, 0.85);
+      background: rgba(12, 21, 36, 0.85);
       color: var(--text-secondary);
-      border: 1px solid var(--border-navy);
+      border: 1px solid var(--border-hairline);
       border-radius: 999px;
-      padding: 8px 16px;
+      padding: 8px 15px;
       font-family: inherit;
       font-size: 0.83rem;
       font-weight: 600;
@@ -559,29 +517,28 @@
 
     .commitment-field-label {
       display: block;
-      font-family: monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1rem;
       color: var(--accent-ice);
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .commitment-textarea,
     .commitment-input {
       width: 100%;
-      background: rgba(6, 10, 18, 0.92);
+      background: rgba(6, 10, 18, 0.9);
       color: var(--text-primary);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 13px;
       padding: 12px 14px;
       font-family: inherit;
       font-size: 0.92rem;
-      line-height: 1.6;
+      line-height: 1.65;
       margin-bottom: 16px;
     }
 
-    .commitment-textarea { min-height: 86px; resize: vertical; }
+    .commitment-textarea { min-height: 84px; resize: vertical; }
 
     .commitment-textarea:focus,
     .commitment-input:focus {
@@ -591,51 +548,151 @@
 
     .status-note {
       margin-top: 14px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--accent-ice);
-      min-height: 20px;
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.06rem;
+      color: var(--accent-amber);
+      min-height: 22px;
     }
 
     .mapping-workspace {
       display: none;
-      margin-top: 20px;
-      padding-top: 22px;
-      border-top: 1px dashed var(--border-strong);
+      margin-top: 22px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-editorial);
     }
 
     .mapping-workspace.is-visible { display: block; }
 
-    .active-commitment-banner {
-      background: rgba(17, 29, 51, 0.92);
-      border: 1px solid var(--accent-ice);
+    /* Framework Progress di Atas Peta */
+    .progress-framework {
+      background: rgba(11, 20, 35, 0.86);
+      border: 1px solid var(--border-hairline);
       border-radius: 18px;
       padding: 20px 22px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
+    }
+
+    .progress-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .progress-framework-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.24rem;
+      color: var(--text-primary);
+    }
+
+    .progress-metric {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-ice);
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(127, 147, 179, 0.18);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-ice) 0%, var(--accent-emerald) 100%);
+      transition: width 0.35s ease;
+    }
+
+    .stage-map-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .stage-map-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .stage-node {
+      background: rgba(16, 28, 48, 0.65);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .stage-node.is-current {
+      border-color: var(--accent-ice);
+      background: rgba(22, 38, 64, 0.92);
+    }
+
+    .stage-node.is-completed {
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .stage-node-kicker {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--accent-amber);
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      margin-bottom: 2px;
+    }
+
+    .stage-node-name {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .stage-node-count {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .active-commitment-banner {
+      background: rgba(16, 28, 48, 0.78);
+      border: 1px solid var(--border-editorial);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
     }
 
     .saved-badge {
-      font-family: monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.94rem;
       color: var(--accent-amber);
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .saved-statement {
       font-family: 'Newsreader', serif;
       font-style: italic;
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       color: #FFFFFF;
-      margin: 6px 0 8px;
+      margin: 4px 0 8px;
       line-height: 1.5;
     }
 
     .meta-sub {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--text-secondary);
     }
 
@@ -647,13 +704,13 @@
     }
 
     .week-tab {
-      background: rgba(13, 22, 38, 0.85);
+      background: rgba(12, 21, 36, 0.85);
       color: var(--text-secondary);
-      border: 1px solid var(--border-navy);
+      border: 1px solid var(--border-hairline);
       border-radius: 999px;
       padding: 7px 14px;
-      font-family: monospace;
-      font-size: 0.74rem;
+      font-size: 0.8rem;
+      font-weight: 500;
       cursor: pointer;
     }
 
@@ -670,9 +727,9 @@
     }
 
     .day-card {
-      background: rgba(10, 17, 30, 0.92);
-      border: 1px solid var(--border-navy);
-      border-radius: 16px;
+      background: rgba(11, 19, 34, 0.88);
+      border: 1px solid var(--border-hairline);
+      border-radius: 15px;
       padding: 16px 18px;
       display: flex;
       justify-content: space-between;
@@ -683,39 +740,40 @@
 
     .day-card.is-done {
       border-color: rgba(52, 211, 153, 0.45);
-      background: rgba(12, 28, 34, 0.72);
+      background: rgba(13, 30, 36, 0.72);
     }
 
     .day-info { flex: 1 1 420px; }
 
     .day-header-line {
-      font-family: monospace;
-      font-size: 0.72rem;
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.9rem;
       color: var(--accent-ice);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .day-theme {
       font-family: 'Newsreader', serif;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       color: var(--text-primary);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .day-task {
-      font-size: 0.89rem;
+      font-size: 0.91rem;
       color: var(--text-secondary);
-      line-height: 1.62;
+      line-height: 1.72;
     }
 
     .day-check-btn {
       background: transparent;
       color: var(--text-primary);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border-editorial);
       border-radius: 999px;
       padding: 8px 14px;
-      font-family: monospace;
-      font-size: 0.74rem;
+      font-size: 0.78rem;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -727,9 +785,9 @@
     }
 
     .closing-banner {
-      background: rgba(13, 22, 38, 0.72);
-      border: 1px solid var(--border-navy);
-      border-radius: 20px;
+      background: rgba(16, 28, 48, 0.62);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
       padding: 24px 26px;
       display: flex;
       justify-content: space-between;
@@ -747,7 +805,7 @@
     }
 
     .closing-desc {
-      font-size: 0.88rem;
+      font-size: 0.89rem;
       color: var(--text-secondary);
     }
 
@@ -755,7 +813,7 @@
       text-decoration: none;
       background: transparent;
       color: var(--text-primary);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border-editorial);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.84rem;
@@ -765,13 +823,13 @@
     footer {
       margin-top: 64px;
       padding-top: 22px;
-      border-top: 1px solid var(--border-navy);
+      border-top: 1px solid var(--border-hairline);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
@@ -786,19 +844,16 @@
     <header>
       <a href="index.html" class="signature-logo">dyandra</a>
       <nav class="header-nav" aria-label="Navigasi The Three Theory">
-        <a href="#asal-usul" class="nav-pill">Asal-Usul</a>
-        <a href="#album-kecil" class="nav-pill">Album Masa Kecil</a>
-        <a href="#tiga-titik" class="nav-pill">Sunya · Bara · Karsa</a>
-        <a href="#komitmen-teori" class="nav-pill">Mulai Berkomitmen</a>
-        <a href="index.html" class="nav-pill nav-pill--back">← Beranda</a>
+        <a href="#asal-usul" class="nav-link">Asal-Usul</a>
+        <a href="#album-kecil" class="nav-link">Album Masa Kecil</a>
+        <a href="#tiga-titik" class="nav-link">Sunya · Bara · Karsa</a>
+        <a href="#komitmen-teori" class="nav-link">Mulai Berkomitmen</a>
+        <a href="index.html" class="nav-link nav-link--back">← Beranda</a>
       </nav>
     </header>
 
-    <section class="theory-hero" aria-label="The Three Theory">
-      <div class="hero-kicker">
-        <span class="hero-kicker-dot"></span>
-        ARSIP PEMIKIRAN · DYANDRA WYDETA
-      </div>
+    <section class="editorial-mast" aria-label="The Three Theory">
+      <span class="mast-dateline">Catatan pemikiran · Dyandra Wydeta</span>
 
       <div class="tt-bridge-stage" aria-label="The 3 Theory">
         <div class="tt-the-slot"><span class="tt-title-italic">The</span></div>
@@ -806,48 +861,48 @@
         <div class="tt-theory-slot"><span class="tt-word-right">Theory</span></div>
       </div>
 
-      <p class="hero-subtitle">
-        Sebuah kerangka membaca perjalanan manusia di luar garis biner menang-kalah yang sempit—bahwa antara diam dan langkah besar, selalu ada titik ketiga tempat pengalaman mentah diolah menjadi arah yang utuh.
+      <p class="mast-lead">
+        Hidup jarang sesederhana menang atau kalah. Di antara diam dan langkah besar, selalu ada <em>titik ketiga</em> tempat kita menenangkan diri, membaca ulang keadaan, lalu memilih arah yang paling masuk akal.
       </p>
 
-      <div class="trilogy-badges">
-        <span class="trilogy-chip">I. Sunya</span>
-        <span class="trilogy-sep">→</span>
-        <span class="trilogy-chip">II. Bara</span>
-        <span class="trilogy-sep">→</span>
-        <span class="trilogy-chip">III. Karsa</span>
+      <div class="mast-trilogy-line">
+        <span>I. Sunya</span>
+        <span class="dot">·</span>
+        <span>II. Bara</span>
+        <span class="dot">·</span>
+        <span>III. Karsa</span>
       </div>
     </section>
 
     <section class="section-block" id="asal-usul">
-      <span class="section-kicker">01 — ASAL-USUL &amp; SEJARAH GAGASAN</span>
+      <span class="section-label">bagian pertama · asal-usul gagasan</span>
       <h2 class="section-title">Kenapa Aku Menemukan <em>The Three Theory</em>.</h2>
 
-      <div class="origin-card">
+      <div class="origin-sheet">
         <div class="origin-prose">
           <p>
-            Teori ini tidak lahir di ruang kuliah atau dari buku teks yang rapi, melainkan dari kegelisahan panjang saat melihat cara orang menilai hidup hanya lewat dua kotak ekstrem: <strong>berhasil atau gagal</strong>, <strong>menang atau kalah</strong>, <strong>bersuara atau kalah diam</strong>. Semakin lama aku mengamati diriku sendiri dan orang-orang di sekitarku, semakin terasa bahwa cara pandang dua kutub itu terlalu sempit untuk menjelaskan proses manusia yang sebenarnya.
+            Jujur saja, gagasan ini tidak muncul dari ruang kelas atau teori yang dibaca sambil lalu. Ia tumbuh dari rasa gerah melihat betapa seringnya kita menilai hidup hanya lewat dua kotak sempit: <strong>berhasil atau gagal</strong>, <strong>maju atau mundur</strong>, <strong>kuat atau tumbang</strong>. Padahal di lapangan, proses manusia jauh lebih berlapis daripada itu.
           </p>
           <p>
-            Ada fase-fase ketika langkah terasa tertahan, rencana tidak berjalan sesuai garis lurus, atau pintu yang diketuk belum terbuka. Jika hanya memakai kacamata hitam-putih, fase seperti itu langsung dicap sebagai akhir cerita. Padahal di balik diam yang tampak tenang, sering kali ada <strong>pembacaan pola yang teliti</strong>; dan di balik tekanan yang terasa berat, tersimpan bahan bakar yang sedang membentuk ketahanan baru.
+            Ada masa ketika langkah terasa seret, rencana meleset dari bayangan awal, atau pintu yang kita harapkan belum juga terbuka. Kalau kita memaksakan kacamata hitam-putih, fase seperti itu gampang sekali terasa seperti jalan buntu. Padahal di balik diam yang kelihatan tenang, sering kali ada <strong>mata yang sedang membaca pola</strong>; dan di balik tekanan yang terasa sesak, ada bagian diri yang sedang diasah agar tidak gampang retak.
           </p>
 
           <blockquote class="origin-quote">
-            “Hidup tidak berhenti pada benturan antara harapan dan kenyataan—selalu ada titik ketiga tempat kita menafsirkan ulang keduanya dan menentukan arah berikutnya.”
+            “Tidak semua jeda berarti berhenti—kadang kita hanya butuh ruang ketiga untuk melihat lebih jernih sebelum melangkah lagi.”
           </blockquote>
 
           <p>
-            Dari titik itulah aku merumuskan <strong>The Three Theory</strong>: bahwa setiap fase penting selalu bergerak melalui tiga ruang—<strong>Sunya</strong> (keheningan yang mengamati), <strong>Bara</strong> (gesekan yang menempa), dan <strong>Karsa</strong> (kehendak sadar yang menggerakkan). Teori ini menjadi kompas pribadiku agar tidak mudah tumbang oleh penilaian sesaat maupun terlena oleh pencapaian sementara.
+            Dari situlah aku merangkai <strong>The Three Theory</strong>: tiga titik yang saling menyambung—<strong>Sunya</strong> (keheningan yang mengamati), <strong>Bara</strong> (gesekan yang menempa), dan <strong>Karsa</strong> (kehendak sadar yang menggerakkan). Bagiku, ini bukan rumus baku, melainkan pengingat agar aku tetap waras saat keadaan tidak sesuai rencana.
           </p>
         </div>
       </div>
     </section>
 
     <section class="section-block" id="album-kecil">
-      <span class="section-kicker">02 — ARSIP MASA KECIL</span>
-      <h2 class="section-title">Jejak Awal Sebelum <em>Kata-Kata</em> Terangkai.</h2>
+      <span class="section-label">bagian kedua · jejak masa kecil</span>
+      <h2 class="section-title">Sebelum Kata-Kata <em>Terangkai Rapi</em>.</h2>
       <p class="album-intro">
-        Ketiga bingkai foto di bawah disusun dengan ukuran yang seragam dan disesuaikan titik fokusnya agar wajah serta bagian penting tetap terlihat jelas tanpa terpotong.
+        Tiga potongan potret lama ini kupasang dengan bingkai yang seragam—bukan sekadar nostalgia, melainkan pengingat dari mana rasa ingin tahu itu bermula.
       </p>
 
       <div class="childhood-album-grid">
@@ -858,16 +913,13 @@
               class="album-img--child3"
               src="Dyandra Child 3.jpeg"
               alt="Dyandra masa kecil — potret awal yang polos dan penuh rasa ingin tahu"
-              onerror="this.outerHTML='<div style=\'padding:24px;color:#7F92B2;font-size:0.8rem;text-align:center;\'>Pastikan file <strong>Dyandra Child 3.jpeg</strong> berada di folder yang sama.</div>'"
+              onerror="this.outerHTML='<div style=\'padding:24px;color:#7F93B3;font-size:0.8rem;text-align:center;\'>Pastikan file <strong>Dyandra Child 3.jpeg</strong> berada di folder yang sama.</div>'"
             />
           </div>
-          <div class="album-meta-row">
-            <span>ARSIP · 01</span>
-            <span>FASE SUNYA</span>
-          </div>
-          <h3 class="album-caption-title">Tatapan Polos &amp; Rasa Ingin Tahu</h3>
+          <div class="album-meta-row">Potret 01 · Awal mengamati</div>
+          <h3 class="album-caption-title">Mata yang Banyak Bertanya</h3>
           <p class="album-caption-text">
-            Masa ketika dunia masih dibaca lewat mata yang jernih—banyak menangkap sinyal kecil di sekitar sebelum tahu cara menjelaskannya dengan kata-kata.
+            Waktu kecil, banyak hal kuperhatikan dalam diam dulu sebelum akhirnya belajar merangkainya menjadi cerita.
           </p>
         </article>
 
@@ -878,16 +930,13 @@
               class="album-img--child2"
               src="Dyandra Child 2.jpeg"
               alt="Dyandra masa kecil berdiri bersama keluarga"
-              onerror="this.outerHTML='<div style=\'padding:24px;color:#7F92B2;font-size:0.8rem;text-align:center;\'>Pastikan file <strong>Dyandra Child 2.jpeg</strong> berada di folder yang sama.</div>'"
+              onerror="this.outerHTML='<div style=\'padding:24px;color:#7F93B3;font-size:0.8rem;text-align:center;\'>Pastikan file <strong>Dyandra Child 2.jpeg</strong> berada di folder yang sama.</div>'"
             />
           </div>
-          <div class="album-meta-row">
-            <span>ARSIP · 02</span>
-            <span>AKAR &amp; PENOPANG</span>
-          </div>
-          <h3 class="album-caption-title">Berdiri di Atas Akar yang Menguatkan</h3>
+          <div class="album-meta-row">Potret 02 · Akar yang menopang</div>
+          <h3 class="album-caption-title">Belajar Berdiri di Atas Pijakan</h3>
           <p class="album-caption-text">
-            Langkah-langkah awal di bangku sekolah—belajar bahwa seberapa pun jauhnya tujuan nanti, selalu ada akar hangat yang menopang keberanian untuk melangkah.
+            Dari langkah-langkah awal di rumah dan bangku sekolah, pelan-pelan aku belajar bahwa keberanian butuh pijakan yang kuat.
           </p>
         </article>
 
@@ -898,71 +947,68 @@
               class="album-img--child1"
               src="Dyandra Child.jpeg"
               alt="Dyandra masa kecil di ruang keluarga"
-              onerror="this.outerHTML='<div style=\'padding:24px;color:#7F92B2;font-size:0.8rem;text-align:center;\'>Pastikan file <strong>Dyandra Child.jpeg</strong> berada di folder yang sama.</div>'"
+              onerror="this.outerHTML='<div style=\'padding:24px;color:#7F93B3;font-size:0.8rem;text-align:center;\'>Pastikan file <strong>Dyandra Child.jpeg</strong> berada di folder yang sama.</div>'"
             />
           </div>
-          <div class="album-meta-row">
-            <span>ARSIP · 03</span>
-            <span>TUMBUH BERSAMA</span>
-          </div>
-          <h3 class="album-caption-title">Ruang Sederhana, Cerita yang Tumbuh</h3>
+          <div class="album-meta-row">Potret 03 · Ruang bertumbuh</div>
+          <h3 class="album-caption-title">Hangat yang Membentuk Kepekaan</h3>
           <p class="album-caption-text">
-            Dari ruang keluarga yang bersahaja, benih empati dan kepekaan terhadap perasaan orang lain mulai terbentuk—kelak menjadi dasar minat pada bahasa dan jiwa manusia.
+            Di ruang yang sederhana, aku mulai belajar peka pada suasana dan perasaan orang-orang terdekatku.
           </p>
         </article>
       </div>
     </section>
 
     <section class="section-block" id="tiga-titik">
-      <span class="section-kicker">03 — ANATOMI TIGA TITIK</span>
+      <span class="section-label">bagian ketiga · tiga titik utama</span>
       <h2 class="section-title">Sunya, Bara, dan <em>Karsa</em>.</h2>
 
-      <div class="pillars-grid">
+      <div class="pillars-editorial-list">
         <article class="pillar-card">
           <div>
-            <span class="pillar-index">TITIK I · OBSERVASI</span>
+            <span class="pillar-num">Titik I</span>
             <h3 class="pillar-name">Sunya</h3>
-            <span class="pillar-etymology">Keheningan yang jernih &amp; berjarak</span>
+            <span class="pillar-sub">Jeda yang jernih, bukan kosong</span>
             <p class="pillar-desc">
-              Ruang pertama sebelum reaksi impulsif mengambil alih. Di titik <strong>Sunya</strong>, diam bukan berarti menyerah atau kosong—melainkan kesediaan untuk berhenti sejenak, mendengar lebih dalam, dan membaca pola di balik peristiwa apa adanya.
+              Saat pikiran sedang ramai, <strong>Sunya</strong> mengajak kita menarik napas sebentar sebelum bereaksi. Diam di sini bukan menyerah—justru memberi ruang agar kita bisa melihat situasi apa adanya.
             </p>
           </div>
-          <div class="pillar-cue">PERTANYAAN KUNCI: “Pola apa yang sedang terjadi di balik permukaan ini?”</div>
+          <div class="pillar-note">“Apa yang sebenarnya sedang terjadi di balik rasa ini?”</div>
         </article>
 
         <article class="pillar-card">
           <div>
-            <span class="pillar-index">TITIK II · TEMPAAN</span>
+            <span class="pillar-num">Titik II</span>
             <h3 class="pillar-name">Bara</h3>
-            <span class="pillar-etymology">Gesekan, tekanan, &amp; ujian proses</span>
+            <span class="pillar-sub">Gesekan yang menguji sekaligus menguatkan</span>
             <p class="pillar-desc">
-              Ruang kedua ketika gagasan bertemu realitas. Di titik <strong>Bara</strong>, muncul keraguan, penolakan, atau jeda yang menguji seberapa kokoh fondasi kita. Panasnya tidak dimaksudkan untuk memusnahkan, melainkan menyaring mana yang rapuh dan mana yang layak dipertahankan.
+              Begitu kita mulai bergerak, pasti ada gesekan: capek, ragu, atau rencana yang molor. Di titik <strong>Bara</strong>, kita diajak tetap bertahan secukupnya untuk tahu mana yang cuma lelah sesaat dan mana yang benar-benar penting.
             </p>
           </div>
-          <div class="pillar-cue">PERTANYAAN KUNCI: “Apa yang sedang ditempa dan disaring oleh tekanan ini?”</div>
+          <div class="pillar-note">“Bagian mana dari diriku yang sedang dibentuk oleh proses ini?”</div>
         </article>
 
         <article class="pillar-card">
           <div>
-            <span class="pillar-index">TITIK III · SINTESIS</span>
+            <span class="pillar-num">Titik III</span>
             <h3 class="pillar-name">Karsa</h3>
-            <span class="pillar-etymology">Kehendak sadar &amp; arah gerak baru</span>
+            <span class="pillar-sub">Kehendak sadar yang mengarahkan langkah</span>
             <p class="pillar-desc">
-              Titik ketiga yang menjembatani keduanya. Di titik <strong>Karsa</strong>, hasil pengamatan dari Sunya dan pelajaran dari Bara menyatu menjadi keputusan yang jernih—melahirkan langkah nyata yang lebih matang, terukur, dan bermakna.
+              Setelah diam dan teruji, <strong>Karsa</strong> mengambil alih kemudi. Bukan sekadar ikut arus atau reaktif, melainkan memilih langkah kecil yang sadar, terukur, dan bisa dipertanggungjawabkan.
             </p>
           </div>
-          <div class="pillar-cue">PERTANYAAN KUNCI: “Arah sadar apa yang kupilih setelah memahami keduanya?”</div>
+          <div class="pillar-note">“Langkah kecil apa yang mau kupilih hari ini dengan kepala dingin?”</div>
         </article>
       </div>
     </section>
 
     <section class="commitment-section" id="komitmen-teori" aria-label="Komitmen dan 30-Day Daily Mapping">
-      <span class="section-kicker">04 — KOMITMEN &amp; 30-DAY DAILY MAPPING</span>
+      <span class="section-label">bagian keempat · ruang komitmen &amp; peta 30 hari</span>
       <h2 class="commitment-question">
-        Siap menjadikan <em>Sunya, Bara, dan Karsa</em> sebagai peganganmu ke depan?
+        Mau mulai merangkai langkahmu lewat <em>Sunya, Bara, dan Karsa</em>?
       </h2>
       <p class="commitment-lead">
-        Kunci komitmenmu, lalu susun peta <strong>30-Day Daily Mapping</strong> bertahap 4 pekan sesuai titik fokus, durasi harian, dan situasi pemicu yang kamu hadapi.
+        Tulis satu komitmen yang realistis buat dirimu sendiri. Setelah itu, kita susun peta 30 hari yang ringan diikuti—pelan-pelan saja, yang penting konsisten.
       </p>
 
       <button type="button" class="btn-commit-primary" id="startCommitBtn" aria-expanded="false" aria-controls="commitmentPanel">
@@ -970,33 +1016,33 @@
       </button>
 
       <div class="commitment-panel" id="commitmentPanel">
-        <span class="commitment-field-label">1. Pilih titik fokus saat ini</span>
+        <span class="commitment-field-label">1. Titik mana yang paling ingin kamu latih sekarang?</span>
         <div class="pillar-choice-group" role="group" aria-label="Pilih titik">
-          <button type="button" class="choice-pill is-selected" data-group="pillar" data-value="Sunya">Sunya · Mengamati</button>
-          <button type="button" class="choice-pill" data-group="pillar" data-value="Bara">Bara · Menempa</button>
-          <button type="button" class="choice-pill" data-group="pillar" data-value="Karsa">Karsa · Melangkah Sadar</button>
+          <button type="button" class="choice-pill is-selected" data-group="pillar" data-value="Sunya">Sunya · Menenangkan &amp; mengamati</button>
+          <button type="button" class="choice-pill" data-group="pillar" data-value="Bara">Bara · Bertahan &amp; berproses</button>
+          <button type="button" class="choice-pill" data-group="pillar" data-value="Karsa">Karsa · Mengambil langkah sadar</button>
         </div>
 
-        <span class="commitment-field-label">2. Pilih kapasitas waktu harian</span>
+        <span class="commitment-field-label">2. Seberapa luang waktu harianmu?</span>
         <div class="pace-choice-group" role="group" aria-label="Pilih durasi harian">
-          <button type="button" class="choice-pill is-selected" data-group="minutes" data-value="10">Ringan · 10 menit/hari</button>
-          <button type="button" class="choice-pill" data-group="minutes" data-value="20">Sedang · 20 menit/hari</button>
-          <button type="button" class="choice-pill" data-group="minutes" data-value="30">Fokus · 30 menit/hari</button>
+          <button type="button" class="choice-pill is-selected" data-group="minutes" data-value="10">10 menit / hari</button>
+          <button type="button" class="choice-pill" data-group="minutes" data-value="20">20 menit / hari</button>
+          <button type="button" class="choice-pill" data-group="minutes" data-value="30">30 menit / hari</button>
         </div>
 
-        <label for="triggerInput" class="commitment-field-label">3. Situasi pemicu yang paling sering menguji (opsional)</label>
+        <label for="triggerInput" class="commitment-field-label">3. Hal apa yang paling sering bikin kamu goyah atau menunda? (opsional)</label>
         <input
           type="text"
           id="triggerInput"
           class="commitment-input"
-          placeholder="Contoh: saat rencana mundur, saat lelah menjelang malam, atau saat harus mengambil keputusan penting"
+          placeholder="Misalnya: saat capek sore hari, saat buka gawai tanpa arah, atau saat merasa kurang yakin"
         />
 
-        <label for="commitmentInput" class="commitment-field-label">4. Kalimat komitmen utama</label>
+        <label for="commitmentInput" class="commitment-field-label">4. Kalimat komitmenmu untuk 30 hari ke depan</label>
         <textarea
           id="commitmentInput"
           class="commitment-textarea"
-          placeholder="Contoh: Aku akan membaca pola sebelum bereaksi dan mengeksekusi satu langkah terukur setiap hari selama 30 hari."
+          placeholder="Tulis dengan bahasamu sendiri—sesuatu yang jujur dan memang sanggup kamu jalani hari demi hari."
         ></textarea>
 
         <button type="button" class="btn-commit-primary" id="saveCommitBtn">
@@ -1007,17 +1053,29 @@
       </div>
 
       <div class="mapping-workspace" id="mappingWorkspace">
+        <!-- Framework Progress di Atas Peta -->
+        <div class="progress-framework" aria-label="Framework progres 30 hari">
+          <div class="progress-top-row">
+            <h3 class="progress-framework-title">Framework Progres 30 Hari</h3>
+            <span class="progress-metric" id="progressMetricText">0 / 30 hari selesai · 0%</span>
+          </div>
+          <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarTrack">
+            <div class="progress-bar-fill" id="progressBarFill"></div>
+          </div>
+          <div class="stage-map-grid" id="stageMapGrid"></div>
+        </div>
+
         <div class="active-commitment-banner">
-          <span class="saved-badge" id="activePillarBadge">KOMITMEN AKTIF · SUNYĀ</span>
+          <span class="saved-badge" id="activePillarBadge">Komitmen aktif · Titik Sunya</span>
           <p class="saved-statement" id="activeStatementText"></p>
           <p class="meta-sub" id="activeMetaText"></p>
         </div>
 
         <div class="week-tabs" role="tablist" aria-label="Pilih pekan 30 hari">
-          <button type="button" class="week-tab is-active" data-week="1">Pekan 1 (Hari 1–7 · Kalibrasi)</button>
-          <button type="button" class="week-tab" data-week="2">Pekan 2 (Hari 8–14 · Gesekan)</button>
-          <button type="button" class="week-tab" data-week="3">Pekan 3 (Hari 15–21 · Konsolidasi)</button>
-          <button type="button" class="week-tab" data-week="4">Pekan 4 (Hari 22–30 · Sintesis)</button>
+          <button type="button" class="week-tab is-active" data-week="1">Pekan 1 · Hari 1–7</button>
+          <button type="button" class="week-tab" data-week="2">Pekan 2 · Hari 8–14</button>
+          <button type="button" class="week-tab" data-week="3">Pekan 3 · Hari 15–21</button>
+          <button type="button" class="week-tab" data-week="4">Pekan 4 · Hari 22–30</button>
         </div>
 
         <div class="daily-list" id="dailyListContainer"></div>
@@ -1026,8 +1084,8 @@
 
     <section class="closing-banner">
       <div>
-        <h2 class="closing-title">Perjalanan ini masih terus ditulis.</h2>
-        <p class="closing-desc">Kembali ke beranda untuk menelusuri bagian lain dari Dyandra's Journey.</p>
+        <h2 class="closing-title">Pelan-pelan saja, yang penting terus berjalan.</h2>
+        <p class="closing-desc">Kamu bisa kembali ke beranda kapan saja untuk melihat bagian lain dari catatan ini.</p>
       </div>
       <a href="index.html" class="btn-outline-navy">← Kembali ke Beranda</a>
     </section>
@@ -1077,6 +1135,10 @@
       const saveBtn = document.getElementById('saveCommitBtn');
       const statusNote = document.getElementById('statusNote');
       const workspace = document.getElementById('mappingWorkspace');
+      const progressMetricText = document.getElementById('progressMetricText');
+      const progressBarTrack = document.getElementById('progressBarTrack');
+      const progressBarFill = document.getElementById('progressBarFill');
+      const stageMapGrid = document.getElementById('stageMapGrid');
       const activePillarBadge = document.getElementById('activePillarBadge');
       const activeStatementText = document.getElementById('activeStatementText');
       const activeMetaText = document.getElementById('activeMetaText');
@@ -1088,60 +1150,64 @@
       let activeWeek = 1;
       let currentPlan = null;
 
+      // Kalimat ditulis langsung dengan suara personal & suportif
       const WEEK_BLUEPRINTS = {
         1: {
-          label: 'Kalibrasi & Observasi',
-          tasks: [
-            'Catat 2 momen ketika reaksi spontan muncul sebelum sempat berpikir tenang.',
-            'Tentukan indikator paling kecil bahwa komitmenmu mulai berjalan hari ini.',
-            'Amati pemicu utama di sekitar dan beri label netral tanpa menghakimi diri.',
-            'Latih jeda 60 detik sebelum merespons situasi yang memancing emosi.',
-            'Tinjau ulang komitmenmu dan perjelas satu tindakan nyata paling mudah.',
-            'Catat hambatan kecil pertama yang terasa dan bagaimana kamu menyiasatinya.',
-            'Rangkum pola Pekan 1 dalam 3 kalimat jujur sebelum masuk ke gesekan nyata.'
+          stageCode: 'Fase I · Hari 1–7',
+          label: 'Menyambut & mengenali ritme',
+          prompts: [
+            (ctx) => `Hari pertama kita mulai pelan-pelan saja. Luangkan sekitar ${ctx.minutes} menit untuk memperhatikan kapan biasanya kamu gampang terpancing reaksi spontan${ctx.triggerText ? `—terutama saat ${ctx.triggerText}` : ''}. Jangan buru-buru menyalahkan diri ya, cukup kenali polanya dulu.`,
+            (ctx) => `Di hari kedua ini, coba pilih satu tanda paling kecil yang menandakan komitmen "${ctx.commitment}" mulai hidup hari ini. Cukup satu hal nyata saja, tidak perlu muluk-muluk.`,
+            (ctx) => `Hari ini coba amati suasana di sekitarmu selama ${ctx.minutes} menit. Kalau ada hal yang memicu rasa ingin menunda atau ikut arus, beri nama saja di dalam hati tanpa menghakimi.`,
+            (ctx) => `Sebelum membalas pesan atau mengambil keputusan kecil hari ini, beri jeda sebentar saja. Latihan kecil di titik ${ctx.pillar} ini sering kali menyelamatkan kita dari langkah yang tergesa.`,
+            (ctx) => `Coba baca ulang kalimat komitmenmu: "${ctx.commitment}". Menurutmu, bagian mana yang paling gampang kamu lakukan hari ini dalam waktu ${ctx.minutes} menit?`,
+            (ctx) => `Kalau hari ini ada bagian yang terasa agak seret, wajar banget. Catat saja apa yang bikin seret supaya kita tahu cara menyiasatinya, bukan malah berhenti.`,
+            (ctx) => `Satu pekan pertama sudah lewat. Coba rangkum dalam hati: apa satu hal kecil yang mulai terasa lebih jernih tentang dirimu dan komitmenmu?`
           ]
         },
         2: {
-          label: 'Gesekan & Batasan',
-          tasks: [
-            'Terapkan komitmenmu tepat di situasi pemicu yang sudah kamu kenali.',
-            'Tetapkan satu batas tegas (waktu, energi, atau ekspektasi) agar tidak terkuras.',
-            'Saat terasa berat atau tertunda, bedakan mana fakta dan mana asumsi.',
-            'Uji satu cara baru untuk menjaga ritme meski kondisi tidak ideal.',
-            'Catat momen ketika kamu memilih bertahan alih-alih menunda lagi.',
-            'Evaluasi bagian mana dari komitmenmu yang paling sering goyah.',
-            'Tutup Pekan 2 dengan mencatat satu pelajaran terpenting dari gesekan minggu ini.'
+          stageCode: 'Fase II · Hari 8–14',
+          label: 'Menghadapi gesekan & menjaga batas',
+          prompts: [
+            (ctx) => `Masuk pekan kedua, biasanya mulai muncul ujian kecil. Saat situasi yang sering bikin goyah${ctx.triggerText ? ` (seperti ${ctx.triggerText})` : ''} datang, ingat lagi tujuanmu menjaga "${ctx.commitment}".`,
+            (ctx) => `Hari ini, coba berani bikin satu batas yang sehat—entah soal waktu layar, energi, atau ekspektasi. Menjaga batas bukan berarti egois, tapi menjaga bensinmu tetap ada.`,
+            (ctx) => `Kalau pikiran mulai penuh asumsi hari ini, berhenti sebentar dan tanya: mana yang benar-benar fakta, dan mana yang cuma tebakan kepalaku sendiri?`,
+            (ctx) => `Hari ini cuacanya atau harimu mungkin tidak ideal, tapi coba tetap hadir ${ctx.minutes} menit saja. Konsistensi kecil di hari biasa jauh lebih berarti daripada semangat meledak sesekali.`,
+            (ctx) => `Perhatikan momen hari ini ketika kamu memilih bertahan sebentar alih-alih langsung kabur atau menunda. Itu bukti nyata otot ${ctx.pillar}-mu sedang bekerja.`,
+            (ctx) => `Jujur ke diri sendiri: bagian mana dari rencana ini yang paling sering bikin kamu menghindar? Kita perbaiki porsinya pelan-pelan, nggak perlu dipaksa.`,
+            (ctx) => `Menutup pekan kedua—ambil napas panjang dan tulis satu pelajaran yang paling terasa dari gesekan minggu ini untuk komitmen "${ctx.commitment}".`
           ]
         },
         3: {
-          label: 'Konsolidasi Ritme',
-          tasks: [
-            'Jalankan langkah harian secara konsisten tanpa menuntut kesempurnaan.',
-            'Sesuaikan porsi tugas harian bila energi sedang turun agar tetap berlanjut.',
-            'Bangun rutinitas pemicu (jam/tempat/sinyal) yang memudahkan memulai.',
-            'Amati apakah cara pandangmu mulai bergeser dibanding minggu pertama.',
-            'Selesaikan satu bagian spesifik yang sempat kamu tunda beberapa hari lalu.',
-            'Jaga kejernihan batin saat hasil belum terlihat secara instan.',
-            'Rekap konsistensi Pekan 3 dan perbaiki satu titik yang masih bolong.'
+          stageCode: 'Fase III · Hari 15–21',
+          label: 'Merapikan ritme & menguatkan pijakan',
+          prompts: [
+            (ctx) => `Sudah pertengahan jalan. Hari ini jalani saja langkah ${ctx.minutes} menitmu dengan tenang, tanpa menuntut semuanya harus sempurna.`,
+            (ctx) => `Kalau energi hari ini sedang turun, turunkan sedikit ekspektasinya tapi tetap jaga benang merahnya. Yang penting tetap nyambung sama "${ctx.commitment}".`,
+            (ctx) => `Coba kaitkan langkahmu hari ini dengan jam atau momen yang sudah akrab di harimu. Kebiasaan lebih gampang tumbuh kalau menempel pada rutinitas yang sudah ada.`,
+            (ctx) => `Coba bandingkan caramu merespons hari ini dengan minggu pertama. Ada pergeseran kecil nggak? Sekecil apa pun, itu tetap gerak maju.`,
+            (ctx) => `Hari ini, pilih satu hal kecil yang sempat tertunda beberapa hari lalu dan selesaikan tuntas dalam ${ctx.minutes} menit.`,
+            (ctx) => `Kalau hasilnya belum kelihatan sesuai harapan, tetap tenang ya. Akar yang kuat memang tumbuh lebih dulu di bawah tanah sebelum kelihatan di permukaan.`,
+            (ctx) => `Akhir pekan ketiga: cek lagi apa yang sudah berjalan mulus dan satu titik mana yang masih perlu dirapikan minggu depan.`
           ]
         },
         4: {
-          label: 'Sintesis & Arah Baru',
-          tasks: [
-            'Bandingkan responmu hari ini dengan cara merespons di awal bulan.',
-            'Uji komitmenmu pada target yang sedikit lebih terarah dari minggu sebelumnya.',
-            'Tulis bukti konkret bahwa kebiasaan ini mulai membentuk pola baru.',
-            'Saring kebiasaan yang paling memberi dampak dan lepaskan yang tidak perlu.',
-            'Bagikan/ceritakan refleksi singkat di ruang tepercaya bila diperlukan.',
-            'Susun draf arah gerak setelah Hari ke-30 berdasarkan apa yang terbukti berhasil.',
-            'Tutup siklus 30 hari dengan evaluasi menyeluruh: apa yang bertahan dan ke mana Karsa mengarah.'
+          stageCode: 'Fase IV · Hari 22–30',
+          label: 'Menyatukan arah & melangkah lebih matang',
+          prompts: [
+            (ctx) => `Hari ke-22—lihat lagi seberapa jauh kamu sudah berjalan sejak awal memulai "${ctx.commitment}". Hargai prosesnya, meski belum sempurna.`,
+            (ctx) => `Hari ini coba beri tantangan yang sedikit lebih terarah dalam ${ctx.minutes} menit, tetap sesuai kapasitasmu di titik ${ctx.pillar}.`,
+            (ctx) => `Tuliskan minimal satu bukti nyata bahwa kebiasaan ini mulai memberi warna baru pada harimu.`,
+            (ctx) => `Dari semua yang sudah dicoba selama tiga minggu lebih, simpan cara yang paling cocok buatmu dan lepaskan yang terasa memberatkan.`,
+            (ctx) => `Kalau kamu punya teman cerita atau ruang aman untuk berbagi, coba ceritakan satu hal yang kamu pelajari selama proses ini.`,
+            (ctx) => `Mulai bayangkan ke mana arah langkahmu setelah hari ke-30 nanti—apa yang ingin kamu pertahankan dan apa yang ingin kamu kembangkan?`,
+            (ctx) => `Hari ke-30: tutup siklus ini dengan rasa terima kasih pada dirimu sendiri. Lihat kembali komitmen "${ctx.commitment}" dan tentukan langkah berikutnya dengan kepala jernih.`
           ]
         }
       };
 
       function build30DayItems(commitment, pillar, minutes, triggerText, startDateStr) {
         const baseDate = new Date(startDateStr ? `${startDateStr}T00:00:00` : Date.now());
-        const triggerNote = triggerText ? ` (mengingat pemicu: "${triggerText}")` : '';
         const items = [];
 
         for (let day = 1; day <= 30; day++) {
@@ -1152,12 +1218,21 @@
           d.setDate(baseDate.getDate() + (day - 1));
           const isoDate = d.toISOString().slice(0, 10);
 
+          const promptFn = blueprint.prompts[idxInWeek];
+          const actionText = promptFn({
+            commitment,
+            pillar,
+            minutes,
+            triggerText
+          });
+
           items.push({
             day_number: day,
             week,
             scheduled_date: isoDate,
+            stage_code: blueprint.stageCode,
             phase_label: blueprint.label,
-            action_prompt: `[${minutes} mnt · ${pillar}] ${blueprint.tasks[idxInWeek]}${idxInWeek === 0 ? triggerNote : ''} — Kaitkan dengan komitmen: "${commitment}".`,
+            action_prompt: actionText,
             completed: false
           });
         }
@@ -1175,11 +1250,52 @@
         });
       }
 
+      function renderProgressFramework(plan) {
+        const totalDays = plan.days.length || 30;
+        const doneDays = plan.days.filter(d => d.completed).length;
+        const pct = Math.round((doneDays / totalDays) * 100);
+
+        progressMetricText.textContent = `${doneDays} / ${totalDays} hari selesai · ${pct}%`;
+        progressBarTrack.setAttribute('aria-valuenow', String(pct));
+        progressBarFill.style.width = `${pct}%`;
+
+        const stageCardsHtml = [1, 2, 3, 4].map(w => {
+          const bp = WEEK_BLUEPRINTS[w];
+          const itemsInWeek = plan.days.filter(d => d.week === w);
+          const doneInWeek = itemsInWeek.filter(d => d.completed).length;
+          const isAllDone = itemsInWeek.length > 0 && doneInWeek === itemsInWeek.length;
+          const isCurrent = activeWeek === w;
+
+          return `
+            <button
+              type="button"
+              class="stage-node ${isCurrent ? 'is-current' : ''} ${isAllDone ? 'is-completed' : ''}"
+              data-jump-week="${w}"
+            >
+              <span class="stage-node-kicker">${bp.stageCode}</span>
+              <span class="stage-node-name">${bp.label}</span>
+              <span class="stage-node-count">${doneInWeek}/${itemsInWeek.length} langkah selesai</span>
+            </button>
+          `;
+        }).join('');
+
+        stageMapGrid.innerHTML = stageCardsHtml;
+        stageMapGrid.querySelectorAll('[data-jump-week]').forEach(node => {
+          node.addEventListener('click', () => {
+            renderDailyWeek(Number(node.dataset.jumpWeek));
+          });
+        });
+      }
+
       function renderDailyWeek(weekNum) {
         activeWeek = weekNum;
         weekTabs.forEach(tab => {
           tab.classList.toggle('is-active', Number(tab.dataset.week) === weekNum);
         });
+
+        if (currentPlan) {
+          renderProgressFramework(currentPlan);
+        }
 
         if (!currentPlan || !Array.isArray(currentPlan.days)) return;
         const weekDays = currentPlan.days.filter(item => item.week === weekNum);
@@ -1187,12 +1303,12 @@
         dailyListContainer.innerHTML = weekDays.map(item => `
           <article class="day-card ${item.completed ? 'is-done' : ''}" data-day="${item.day_number}">
             <div class="day-info">
-              <div class="day-header-line">HARI ${item.day_number} / 30 · ${item.scheduled_date} · PEKAN ${item.week}</div>
+              <div class="day-header-line">Hari ${item.day_number} dari 30 · ${item.scheduled_date} · ${item.stage_code || 'Pekan ' + item.week}</div>
               <h3 class="day-theme">${item.phase_label}</h3>
               <p class="day-task">${item.action_prompt}</p>
             </div>
             <button type="button" class="day-check-btn" data-toggle-day="${item.day_number}">
-              ${item.completed ? '✓ Selesai' : 'Tandai Selesai'}
+              ${item.completed ? '✓ Sudah Dijalani' : 'Tandai Selesai'}
             </button>
           </article>
         `).join('');
@@ -1205,13 +1321,14 @@
       function renderWorkspace(plan, shouldScroll = false) {
         currentPlan = plan;
         const doneCount = plan.days.filter(d => d.completed).length;
-        activePillarBadge.textContent = `KOMITMEN AKTIF · TITIK ${String(plan.pillar).toUpperCase()}`;
+        activePillarBadge.textContent = `Komitmen aktif · Titik ${plan.pillar}`;
         activeStatementText.textContent = `“${plan.commitment_text}”`;
         activeMetaText.textContent =
-          `Kapasitas: ${plan.daily_minutes} menit/hari · Mulai: ${plan.started_at} · Progress: ${doneCount}/30 hari selesai` +
-          (plan.trigger_context ? ` · Pemicu: ${plan.trigger_context}` : '');
+          `Ritme ${plan.daily_minutes} menit/hari · Dimulai ${plan.started_at} · ${doneCount}/30 hari rampung` +
+          (plan.trigger_context ? ` · Catatan pemicu: ${plan.trigger_context}` : '');
 
         workspace.classList.add('is-visible');
+        renderProgressFramework(plan);
         renderDailyWeek(activeWeek);
 
         try {
@@ -1243,7 +1360,7 @@
             .eq('day_number', dayNumber);
 
           if (error) {
-            statusNote.textContent = 'Perubahan harianmu sudah tercatat di perangkat ini.';
+            statusNote.textContent = 'Catatan harianmu sudah tersimpan di perangkat ini.';
           }
         }
       }
@@ -1270,7 +1387,7 @@
         }
 
         saveBtn.disabled = true;
-        statusNote.textContent = 'Menyusun peta 30 hari untuk komitmenmu...';
+        statusNote.textContent = 'Merangkai peta 30 hari untuk langkahmu...';
 
         const { data: createdCommitment, error: commitErr } = await sb
           .from('three_theory_commitments')
@@ -1339,12 +1456,22 @@
             if (logs && logs.length > 0) {
               const hydratedDays = logs.map(row => {
                 const week = row.day_number <= 7 ? 1 : row.day_number <= 14 ? 2 : row.day_number <= 21 ? 3 : 4;
+                const idxInWeek = (row.day_number - 1) % 7;
+                const bp = WEEK_BLUEPRINTS[week];
+                const friendlyPrompt = bp.prompts[idxInWeek]({
+                  commitment: latestCommit.commitment_text,
+                  pillar: latestCommit.pillar,
+                  minutes: latestCommit.daily_minutes,
+                  triggerText: latestCommit.trigger_context || ''
+                });
+
                 return {
                   day_number: row.day_number,
                   week,
                   scheduled_date: row.scheduled_date,
-                  phase_label: WEEK_BLUEPRINTS[week].label,
-                  action_prompt: row.action_prompt,
+                  stage_code: bp.stageCode,
+                  phase_label: bp.label,
+                  action_prompt: friendlyPrompt,
                   completed: Boolean(row.completed)
                 };
               });
@@ -1394,7 +1521,7 @@
         const text = (commitmentInput?.value || '').trim();
         const triggerText = (triggerInput?.value || '').trim();
         if (!text) {
-          statusNote.textContent = 'Tuliskan dulu kalimat komitmen utamamu sebelum menyusun peta 30 hari.';
+          statusNote.textContent = 'Coba tuliskan dulu kalimat komitmenmu sebelum kita susun peta 30 harinya.';
           commitmentInput?.focus();
           return;
         }
