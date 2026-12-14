@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Architect's Desk Admin — Dyandra's Journey</title>
+  <title>Architect's Desk Login — Dyandra's Journey</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,20 +25,25 @@
       color: var(--text-ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
       line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       -webkit-font-smoothing: antialiased;
     }
-    .wrapper { max-width: 980px; margin: 0 auto; padding: 28px 24px 80px; }
+    .wrapper {
+      max-width: 940px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 24px 36px;
+    }
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
-      padding-bottom: 20px;
-      margin-bottom: 32px;
-      border-bottom: 1px solid var(--border-soft);
     }
-    .brand-group { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
     .signature-logo {
       font-family: 'Caveat', cursive;
       font-size: 2.15rem;
@@ -48,666 +53,202 @@
       transform: rotate(-3deg);
       display: inline-block;
     }
-    .desk-badge {
+    .back-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--text-ink); }
+
+    .login-main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 16px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 12px 30px rgba(20, 20, 20, 0.04);
+    }
+    .eyebrow {
       font-family: monospace;
       font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-blue);
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .btn-ghost {
-      background: var(--bg-card);
-      color: var(--text-ink);
-      border: 1px solid var(--border-soft);
-      text-decoration: none;
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .btn-ghost:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
-    .btn-dark {
-      background: var(--text-ink);
-      color: #FFFFFF;
-      border: none;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .btn-leaf {
-      background: var(--accent-leaf);
-      color: #FFFFFF;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .btn-danger {
-      background: transparent;
-      color: #991B1B;
-      border: 1px solid #FECACA;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .btn-danger:hover { background: #FEF2F2; }
-
-    .top-summary {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 18px;
-    }
-    .stat-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: 8px;
     }
-    .stat-val {
+    .login-title {
       font-family: 'Newsreader', serif;
-      font-size: 1.5rem;
-      color: var(--text-ink);
-    }
-
-    .tabs-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-    .tab-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-family: inherit;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-    .tab-btn.active, .tab-btn:hover {
-      background: var(--text-ink);
-      color: #FFFFFF;
-      border-color: var(--text-ink);
-    }
-
-    .panel-section { display: none; }
-    .panel-section.active { display: block; }
-
-    .grid-two {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
-      align-items: start;
-    }
-    .card-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 24px;
-    }
-    .card-title {
-      font-family: 'Newsreader', serif;
-      font-size: 1.45rem;
+      font-size: 2rem;
       font-weight: 400;
-      margin-bottom: 6px;
+      line-height: 1.15;
+      margin-bottom: 10px;
     }
-    .card-sub {
-      font-size: 0.84rem;
+    .login-desc {
+      font-size: 0.9rem;
       color: var(--text-muted);
-      margin-bottom: 18px;
+      margin-bottom: 22px;
+      text-align: justify;
     }
-    .field { margin-bottom: 13px; }
+    .field { margin-bottom: 14px; }
     .field label {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--accent-blue);
-      margin-bottom: 5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
     }
-    .control {
+    .input-control {
       width: 100%;
       background: var(--bg-page);
       border: 1px solid var(--border-soft);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 11px 14px;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--text-ink);
+      transition: border-color 0.2s, background-color 0.2s;
     }
-    textarea.control { min-height: 120px; resize: vertical; }
-
-    .item-stack { display: flex; flex-direction: column; gap: 12px; }
-    .list-row {
-      background: var(--bg-page);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 15px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .row-cat {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent-blue);
-      margin-bottom: 3px;
-    }
-    .row-title {
-      font-family: 'Newsreader', serif;
-      font-size: 1.16rem;
-      color: var(--text-ink);
-      margin-bottom: 4px;
-    }
-    .row-meta { font-size: 0.78rem; color: var(--text-muted); }
-
-    .flight-select {
+    .input-control:focus {
+      outline: none;
+      border-color: var(--accent-blue);
       background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-family: monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--text-ink);
     }
-
-    .toast-banner {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
+    .hint-box {
+      background: var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .hint-box code {
+      font-family: monospace;
+      color: var(--text-ink);
+      font-weight: 700;
+    }
+    .btn-submit {
+      width: 100%;
       background: var(--text-ink);
       color: #FFFFFF;
-      padding: 10px 16px;
+      border: none;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(8px);
-      transition: opacity 0.25s, transform 0.25s;
-      z-index: 999;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
     }
-    .toast-banner.show { opacity: 1; transform: translateY(0); }
+    .btn-submit:hover { opacity: 0.92; }
+    .btn-submit:active { transform: scale(0.99); }
+    .error-msg {
+      display: none;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: #991B1B;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      padding: 9px 12px;
+      border-radius: 10px;
+    }
+    .footer-note {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
   </style>
 </head>
 <body>
   <div class="wrapper">
     <header>
-      <div class="brand-group">
-        <a href="index.html" class="signature-logo">dyandra</a>
-        <span class="desk-badge">ARCHITECT'S DESK</span>
-      </div>
-      <div class="header-actions">
-        <a href="index.html" class="btn-ghost">Lihat Situs Utama ↗</a>
-        <button type="button" class="btn-ghost" id="exportJsonBtn">Ekspor JSON</button>
-        <button type="button" class="btn-dark" id="logoutBtn">Keluar</button>
-      </div>
+      <a href="index.html" class="signature-logo">dyandra</a>
+      <a href="index.html" class="back-link">← Kembali ke Beranda</a>
     </header>
-
-    <section class="top-summary">
-      <div class="stat-card">
-        <span class="stat-label">EDITOR AKTIF</span>
-        <div class="stat-val" id="editorDisplay">Dyandra Wydeta</div>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">TOTAL TULISAN</span>
-        <div class="stat-val" id="articleCount">0</div>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">DAUN POHON HARAPAN</span>
-        <div class="stat-val" id="wishCount">0</div>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">RUTE KEBERANGKATAN</span>
-        <div class="stat-val">11 Flights</div>
-      </div>
-    </section>
-
-    <div class="tabs-bar">
-      <button type="button" class="tab-btn active" data-tab="tab-tulisan">Corner Tulisan</button>
-      <button type="button" class="tab-btn" data-tab="tab-rute">Status Departure</button>
-      <button type="button" class="tab-btn" data-tab="tab-harapan">Pohon Harapan</button>
-      <button type="button" class="tab-btn" data-tab="tab-pengaturan">Keamanan &amp; Cadangan</button>
-    </div>
-
-    <!-- TAB 1: TULISAN -->
-    <section class="panel-section active" id="tab-tulisan">
-      <div class="grid-two">
-        <div class="card-box">
-          <h2 class="card-title">Tambah Tulisan Baru</h2>
-          <p class="card-sub">Simpan catatan atau esai baru ke penyimpanan lokal admin.</p>
-          <form id="articleForm">
-            <div class="field">
-              <label for="artTitle">Judul Tulisan</label>
-              <input type="text" id="artTitle" class="control" placeholder="Contoh: Catatan Kecil tentang Konsistensi" required />
-            </div>
-            <div class="field">
-              <label for="artCategory">Kategori</label>
-              <select id="artCategory" class="control">
-                <option value="English Corner">English Corner</option>
-                <option value="Psychology Notes">Psychology Notes</option>
-                <option value="Refleksi & Esai">Refleksi &amp; Esai</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="artReadTime">Estimasi Baca</label>
-              <input type="text" id="artReadTime" class="control" value="5 menit baca" required />
-            </div>
-            <div class="field">
-              <label for="artBody">Isi Tulisan (Mendukung Markdown)</label>
-              <textarea id="artBody" class="control" placeholder="Tulis paragraf refleksi atau catatanmu di sini..." required></textarea>
-            </div>
-            <button type="submit" class="btn-dark">Simpan Tulisan</button>
-          </form>
-        </div>
-
-        <div class="card-box">
-          <h2 class="card-title">Daftar Tulisan Tersimpan</h2>
-          <p class="card-sub">Kelola atau hapus entri tulisan yang sudah tercatat.</p>
-          <div class="item-stack" id="adminArticleList"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: DEPARTURE -->
-    <section class="panel-section" id="tab-rute">
-      <div class="card-box">
-        <h2 class="card-title">Status Papan Keberangkatan</h2>
-        <p class="card-sub">Perbarui status setiap langkah perjalanan (DEPARTED, ARRIVED, BOARDING, SCHEDULED, FINAL DEST).</p>
-        <div class="item-stack" id="departureStatusList"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3: POHON HARAPAN -->
-    <section class="panel-section" id="tab-harapan">
-      <div class="grid-two">
-        <div class="card-box">
-          <h2 class="card-title">Gantung Daun Harapan</h2>
-          <p class="card-sub">Tambahkan target 1 tahun baru ke Pohon Harapan.</p>
-          <form id="adminWishForm">
-            <div class="field">
-              <label for="admWishName">Nama / Inisial</label>
-              <input type="text" id="admWishName" class="control" placeholder="Dyandra" />
-            </div>
-            <div class="field">
-              <label for="admWishPeriod">Periode</label>
-              <input type="text" id="admWishPeriod" class="control" value="2026–2027" required />
-            </div>
-            <div class="field">
-              <label for="admWishGoal">Target Utama</label>
-              <input type="text" id="admWishGoal" class="control" placeholder="Persiapan studi & riset psikologi" required />
-            </div>
-            <div class="field">
-              <label for="admWishHabit">Kebiasaan Baru</label>
-              <input type="text" id="admWishHabit" class="control" placeholder="Menulis & membaca rutin" required />
-            </div>
-            <div class="field">
-              <label for="admWishRelease">Dilepaskan</label>
-              <input type="text" id="admWishRelease" class="control" placeholder="Ragu berlebihan" required />
-            </div>
-            <button type="submit" class="btn-leaf">Tempelkan Daun</button>
-          </form>
-        </div>
-
-        <div class="card-box">
-          <h2 class="card-title">Daftar Daun Harapan</h2>
-          <p class="card-sub">Pantau atau bersihkan daun yang sudah terpasang.</p>
-          <div class="item-stack" id="adminWishList"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: PENGATURAN -->
-    <section class="panel-section" id="tab-pengaturan">
-      <div class="grid-two">
-        <div class="card-box">
-          <h2 class="card-title">Ubah Kode Akses Login</h2>
-          <p class="card-sub">Ganti PIN akses masuk halaman <code>login.html</code> di browser ini.</p>
-          <form id="pinChangeForm">
-            <div class="field">
-              <label for="newPinInput">Kode Akses Baru</label>
-              <input type="password" id="newPinInput" class="control" minlength="6" placeholder="Minimal 6 karakter" required />
-            </div>
-            <button type="submit" class="btn-dark">Perbarui Kode Akses</button>
-          </form>
-        </div>
-
-        <div class="card-box">
-          <h2 class="card-title">Impor Cadangan JSON</h2>
-          <p class="card-sub">Pulihkan data dari file JSON hasil ekspor sebelumnya.</p>
-          <div class="field">
-            <label for="importJsonInput">Pilih File JSON</label>
-            <input type="file" id="importJsonInput" accept="application/json" class="control" />
-          </div>
-        </div>
-      </div>
-    </section>
   </div>
 
-  <div class="toast-banner" id="toastBanner">Tersimpan</div>
+  <main class="login-main">
+    <div class="login-card">
+      <span class="eyebrow">ARCHITECT'S DESK · ACCESS</span>
+      <h1 class="login-title">Masuk ke Ruang Kelola.</h1>
+      <p class="login-desc">
+        Halaman khusus untuk mengelola catatan tulisan, target di Pohon Harapan, status rute perjalanan, dan arsip konten sebelum diperbarui ke situs utama.
+      </p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="editorName">Identitas Editor</label>
+          <input type="text" id="editorName" class="input-control" value="Dyandra Wydeta" required />
+        </div>
+        <div class="field">
+          <label for="accessPin">Kode Akses / PIN</label>
+          <input type="password" id="accessPin" class="input-control" placeholder="Masukkan kode akses" required />
+        </div>
+
+        <div class="hint-box">
+          Kode akses awal bawaan: <code>DYANDRA2026</code> (bisa kamu ubah langsung di dalam panel <strong>admin.html</strong>).
+        </div>
+
+        <button type="submit" class="btn-submit">Masuk ke Admin Panel →</button>
+        <div class="error-msg" id="errorMsg">Kode akses belum tepat. Silakan periksa kembali.</div>
+      </form>
+    </div>
+  </main>
+
+  <div class="wrapper">
+    <div class="footer-note">
+      <span>Dyandra's Journey — Architect's Desk</span>
+      <span>Sesi lokal browser (client-side)</span>
+    </div>
+  </div>
 
   <script>
     const SESSION_KEY = 'dyandra_admin_auth_v1';
     const PIN_KEY = 'dyandra_admin_pin_v1';
     const EDITOR_KEY = 'dyandra_admin_editor_v1';
-    const ARTICLES_KEY = 'dyandra_admin_articles_v1';
-    const WISHES_KEY = 'dyandra_admin_wishes_v1';
-    const FLIGHTS_KEY = 'dyandra_admin_flights_v1';
+    const DEFAULT_PIN = 'DYANDRA2026';
 
-    if (sessionStorage.getItem(SESSION_KEY) !== 'true') {
-      window.location.replace('login.html');
+    // Jika sudah login di sesi ini, langsung arahkan ke admin.html
+    if (sessionStorage.getItem(SESSION_KEY) === 'true') {
+      window.location.replace('admin.html');
     }
 
-    const defaultArticles = [
-      {
-        title: 'Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris',
-        category: 'English Corner',
-        read_time: '5 menit baca',
-        body: 'Mulailah dengan melatih chunking—mengingat frasa utuh agar tidak menyusun kalimat dari nol.'
-      },
-      {
-        title: 'Mengapa Kita Sering Takut Gagal Sebelum Benar-Benar Mencoba?',
-        category: 'Psychology Notes',
-        read_time: '6 menit baca',
-        body: 'Kegagalan bukanlah vonis atas nilai dirimu, melainkan data umpan balik.'
-      },
-      {
-        title: 'Seni Berpikir Lambat di Tengah Dunia yang Serba Terburu-buru',
-        category: 'Refleksi & Esai',
-        read_time: '5 menit baca',
-        body: 'Keputusan jernih lahir saat ada jeda antara stimulus dan respons.'
-      }
-    ];
+    const form = document.getElementById('loginForm');
+    const errorMsg = document.getElementById('errorMsg');
 
-    const defaultWishes = [
-      {
-        title: 'Dyandra',
-        period: '2026–2027',
-        goal: 'Mempersiapkan studi & riset psikologi menuju UK.',
-        habit: 'Menulis catatan reflektif & membaca tiap pagi.',
-        release: 'Menunda langkah karena ragu berlebihan.'
-      }
-    ];
-
-    const defaultFlights = [
-      { code: 'DW 01', airline: 'Sparkline', to: 'Benih mimpi di kepala', remark: 'DEPARTED' },
-      { code: 'DW 02', airline: 'Quiet Compass', to: 'Suara ragu & jarak pandang sempit', remark: 'DEPARTED' },
-      { code: 'DW 03', airline: 'Emberward', to: 'Retakan yang menguji daya tahan', remark: 'DEPARTED' },
-      { code: 'DW 04', airline: 'Iron Calm', to: 'Tekanan yang menempa keteguhan', remark: 'DEPARTED' },
-      { code: 'DW 05', airline: 'Reclaim Air', to: 'Bangkit & mengambil alih kendali', remark: 'ARRIVED' },
-      { code: 'DW 06', airline: 'Motion Wings', to: 'Langkah nyata, tulisan, & jejak karya', remark: 'ARRIVED' },
-      { code: 'DW 07', airline: 'Mindward', to: 'Membaca pola pikir & jiwa manusia', remark: 'BOARDING' },
-      { code: 'DW 08', airline: 'Blueprint Line', to: 'Merangkai berkas & peta ke luar negeri', remark: 'BOARDING' },
-      { code: 'DW 09', airline: 'Albion Way', to: 'Cakrawala studi & ruang baru di UK', remark: 'SCHEDULED' },
-      { code: 'DW 10', airline: 'Global Voice', to: 'Berbicara & berdiplomasi di panggung UN', remark: 'SCHEDULED' },
-      { code: 'DW 11', airline: 'Inner Harbor', to: 'Menjaga anak kecil yang dulu tertinggal', remark: 'FINAL DEST' }
-    ];
-
-    function loadJson(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-
-    function saveJson(key, val) {
-      localStorage.setItem(key, JSON.stringify(val));
-    }
-
-    let articles = loadJson(ARTICLES_KEY, defaultArticles);
-    let wishes = loadJson(WISHES_KEY, defaultWishes);
-    let flights = loadJson(FLIGHTS_KEY, defaultFlights);
-
-    function esc(s) {
-      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toastBanner');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
-    }
-
-    function updateStats() {
-      document.getElementById('editorDisplay').textContent = localStorage.getItem(EDITOR_KEY) || 'Dyandra Wydeta';
-      document.getElementById('articleCount').textContent = articles.length;
-      document.getElementById('wishCount').textContent = wishes.length;
-    }
-
-    function renderAdminArticles() {
-      const box = document.getElementById('adminArticleList');
-      box.innerHTML = '';
-      if (!articles.length) {
-        box.innerHTML = '<p class="row-meta">Belum ada tulisan tersimpan.</p>';
-        return;
-      }
-      articles.forEach((a, idx) => {
-        const row = document.createElement('div');
-        row.className = 'list-row';
-        row.innerHTML = `
-          <div>
-            <div class="row-cat">${esc(a.category)} · ${esc(a.read_time)}</div>
-            <div class="row-title">${esc(a.title)}</div>
-            <div class="row-meta">${esc(a.body.slice(0, 95))}${a.body.length > 95 ? '...' : ''}</div>
-          </div>
-          <button type="button" class="btn-danger" data-del-art="${idx}">Hapus</button>
-        `;
-        box.appendChild(row);
-      });
-
-      box.querySelectorAll('[data-del-art]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          articles.splice(Number(btn.dataset.delArt), 1);
-          saveJson(ARTICLES_KEY, articles);
-          renderAdminArticles();
-          updateStats();
-          showToast('Tulisan dihapus');
-        });
-      });
-    }
-
-    function renderFlights() {
-      const box = document.getElementById('departureStatusList');
-      box.innerHTML = '';
-      const statuses = ['DEPARTED', 'ARRIVED', 'BOARDING', 'SCHEDULED', 'FINAL DEST'];
-      flights.forEach((f, idx) => {
-        const row = document.createElement('div');
-        row.className = 'list-row';
-        const options = statuses.map(st => `<option value="${st}" ${f.remark === st ? 'selected' : ''}>${st}</option>`).join('');
-        row.innerHTML = `
-          <div>
-            <div class="row-cat">${esc(f.code)} · ${esc(f.airline)}</div>
-            <div class="row-title">${esc(f.to)}</div>
-          </div>
-          <select class="flight-select" data-flight-idx="${idx}">${options}</select>
-        `;
-        box.appendChild(row);
-      });
-
-      box.querySelectorAll('[data-flight-idx]').forEach(sel => {
-        sel.addEventListener('change', () => {
-          flights[Number(sel.dataset.flightIdx)].remark = sel.value;
-          saveJson(FLIGHTS_KEY, flights);
-          showToast('Status keberangkatan diperbarui');
-        });
-      });
-    }
-
-    function renderAdminWishes() {
-      const box = document.getElementById('adminWishList');
-      box.innerHTML = '';
-      if (!wishes.length) {
-        box.innerHTML = '<p class="row-meta">Belum ada daun harapan.</p>';
-        return;
-      }
-      wishes.forEach((w, idx) => {
-        const row = document.createElement('div');
-        row.className = 'list-row';
-        row.innerHTML = `
-          <div>
-            <div class="row-cat">${esc(w.title)} · ${esc(w.period)}</div>
-            <div class="row-title">${esc(w.goal)}</div>
-            <div class="row-meta">Kebiasaan: ${esc(w.habit)} · Dilepaskan: ${esc(w.release)}</div>
-          </div>
-          <button type="button" class="btn-danger" data-del-wish="${idx}">Hapus</button>
-        `;
-        box.appendChild(row);
-      });
-
-      box.querySelectorAll('[data-del-wish]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          wishes.splice(Number(btn.dataset.delWish), 1);
-          saveJson(WISHES_KEY, wishes);
-          renderAdminWishes();
-          updateStats();
-          showToast('Daun harapan dihapus');
-        });
-      });
-    }
-
-    // Tab switching
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.panel-section').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
-      });
-    });
-
-    // Add article
-    document.getElementById('articleForm').addEventListener('submit', (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const title = document.getElementById('artTitle').value.trim();
-      const category = document.getElementById('artCategory').value;
-      const read_time = document.getElementById('artReadTime').value.trim() || '5 menit baca';
-      const body = document.getElementById('artBody').value.trim();
-      if (!title || !body) return;
-      articles.unshift({ title, category, read_time, body });
-      saveJson(ARTICLES_KEY, articles);
-      renderAdminArticles();
-      updateStats();
-      e.target.reset();
-      document.getElementById('artReadTime').value = '5 menit baca';
-      showToast('Tulisan baru disimpan');
-    });
+      const editor = document.getElementById('editorName').value.trim() || 'Dyandra Wydeta';
+      const pin = document.getElementById('accessPin').value.trim();
+      const activePin = localStorage.getItem(PIN_KEY) || DEFAULT_PIN;
 
-    // Add wish
-    document.getElementById('adminWishForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const title = document.getElementById('admWishName').value.trim() || 'Dyandra';
-      const period = document.getElementById('admWishPeriod').value.trim() || '2026–2027';
-      const goal = document.getElementById('admWishGoal').value.trim();
-      const habit = document.getElementById('admWishHabit').value.trim();
-      const release = document.getElementById('admWishRelease').value.trim();
-      if (!goal || !habit || !release) return;
-      wishes.unshift({ title, period, goal, habit, release });
-      saveJson(WISHES_KEY, wishes);
-      renderAdminWishes();
-      updateStats();
-      e.target.reset();
-      document.getElementById('admWishPeriod').value = '2026–2027';
-      showToast('Daun harapan ditempelkan');
+      if (pin === activePin) {
+        errorMsg.style.display = 'none';
+        sessionStorage.setItem(SESSION_KEY, 'true');
+        localStorage.setItem(EDITOR_KEY, editor);
+        window.location.href = 'admin.html';
+      } else {
+        errorMsg.style.display = 'block';
+      }
     });
-
-    // Change PIN
-    document.getElementById('pinChangeForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const pin = document.getElementById('newPinInput').value.trim();
-      if (pin.length < 6) return;
-      localStorage.setItem(PIN_KEY, pin);
-      e.target.reset();
-      showToast('Kode akses berhasil diperbarui');
-    });
-
-    // Export JSON
-    document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        editor: localStorage.getItem(EDITOR_KEY) || 'Dyandra Wydeta',
-        articles,
-        wishes,
-        flights
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'dyandra-journey-backup.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Cadangan JSON diunduh');
-    });
-
-    // Import JSON
-    document.getElementById('importJsonInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(reader.result);
-          if (Array.isArray(data.articles)) { articles = data.articles; saveJson(ARTICLES_KEY, articles); }
-          if (Array.isArray(data.wishes)) { wishes = data.wishes; saveJson(WISHES_KEY, wishes); }
-          if (Array.isArray(data.flights)) { flights = data.flights; saveJson(FLIGHTS_KEY, flights); }
-          renderAdminArticles();
-          renderFlights();
-          renderAdminWishes();
-          updateStats();
-          showToast('Data JSON berhasil dipulihkan');
-        } catch {
-          showToast('Format file JSON tidak valid');
-        }
-      };
-      reader.readAsText(file);
-    });
-
-    // Logout
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      sessionStorage.removeItem(SESSION_KEY);
-      window.location.href = 'login.html';
-    });
-
-    updateStats();
-    renderAdminArticles();
-    renderFlights();
-    renderAdminWishes();
   </script>
 </body>
 </html>
