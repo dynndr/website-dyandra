@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top 5 Weekly Leaderboard — Dyandra's Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --text-ink: #141414;
+      --text-muted: #5C5B57;
+      --accent-blue: #3B5B78;
+      --accent-gold: #8C6D3F;
+      --accent-leaf: #4A6B53;
+      --border-soft: #E6E3DC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-page);
+      color: var(--text-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrapper { max-width: 780px; margin: 0 auto; padding: 28px 24px 72px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .signature-logo {
+      font-family: 'Caveat', cursive;
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      transform: rotate(-3deg);
+      display: inline-block;
+    }
+    .back-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+    .eyebrow {
+      font-family: monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-leaf);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .title {
+      font-family: 'Newsreader', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .subtitle { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 24px; }
+    .board-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 26px rgba(20, 20, 20, 0.03);
+    }
+    .rank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 12px;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+    .rank-row:last-child { border-bottom: none; }
+    .rank-left { display: flex; align-items: center; gap: 14px; }
+    .rank-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: monospace;
+      font-weight: 800;
+      font-size: 0.85rem;
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+    }
+    .rank-1 .rank-badge {
+      background: rgba(140, 109, 63, 0.14);
+      color: var(--accent-gold);
+      border-color: var(--accent-gold);
+    }
+    .member-name { font-family: 'Newsreader', serif; font-size: 1.2rem; color: var(--text-ink); }
+    .member-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .score-pill {
+      font-family: monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-leaf);
+      background: #F6F8F5;
+      border: 1px solid rgba(74, 107, 83, 0.25);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <a href="index.html" class="signature-logo">dyandra</a>
+      <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+    </header>
+
+    <span class="eyebrow">WEEKLY BLOSSOM STANDINGS · TOP 5</span>
+    <h1 class="title">5 Besar Weekly Target.</h1>
+    <p class="subtitle">
+      Peringkat 5 teratas berdasarkan persentase dan jumlah weekly target yang berhasil dipenuhi.
+    </p>
+
+    <div class="board-card" id="topFiveList"></div>
+  </div>
+
+  <script>
+    const LEADERBOARD_KEY = 'dyandra_leaderboard_scores_v1';
+    const seedMembers = [
+      { id: 'seed-1', name: 'Nadia Kusuma', completed: 4, total: 4, pct: 100 },
+      { id: 'seed-2', name: 'Raka Pratama', completed: 3, total: 4, pct: 75 },
+      { id: 'seed-3', name: 'Alya Rahma', completed: 2, total: 3, pct: 67 },
+      { id: 'seed-4', name: 'Bima Wijaya', completed: 2, total: 4, pct: 50 },
+      { id: 'seed-5', name: 'Salsa Kirana', completed: 1, total: 4, pct: 25 }
+    ];
+
+    let stored = [];
+    try { stored = JSON.parse(localStorage.getItem(LEADERBOARD_KEY) || '[]'); } catch {}
+
+    const mapById = new Map();
+    seedMembers.forEach(m => mapById.set(m.id, m));
+    (Array.isArray(stored) ? stored : []).forEach(m => {
+      if (m && m.name) mapById.set(m.id || m.name.toLowerCase(), m);
+    });
+
+    const top5 = Array.from(mapById.values())
+      .sort((a, b) => (b.pct - a.pct) || (b.completed - a.completed))
+      .slice(0, 5);
+
+    const container = document.getElementById('topFiveList');
+    container.innerHTML = top5.map((m, idx) => `
+      <div class="rank-row ${idx === 0 ? 'rank-1' : ''}">
+        <div class="rank-left">
+          <span class="rank-badge">#${idx + 1}</span>
+          <div>
+            <div class="member-name">${String(m.name).replace(/</g, '&lt;')}</div>
+            <div class="member-sub">${m.completed} / ${m.total} weekly target terpenuhi</div>
+          </div>
+        </div>
+        <span class="score-pill">${m.pct}% mekar</span>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>
