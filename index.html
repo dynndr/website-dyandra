@@ -21,6 +21,9 @@
       --border-soft: #E6E3DC;
       --tape-color: rgba(235, 224, 195, 0.92);
       --safe-bg: #F3F1EC;
+      --diary-leather: #6E4B35;
+      --diary-leather-dark: #4F3424;
+      --diary-gold: #D4B475;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -339,121 +342,188 @@
       margin-bottom: 18px;
     }
 
-    /* Buku Diari / Paspor Mini Sebelum Tentang Dyandra */
-    .diary-passport-wrap { margin-bottom: 74px; }
-    .passport-cover-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-left: 6px solid var(--accent-blue);
-      border-radius: 6px 14px 14px 6px;
-      padding: 14px 20px;
+    /* Buku Diari Cokelat Beranimasi Sebelum Tentang Dyandra */
+    .diary-book-section { margin-bottom: 74px; }
+    .diary-perspective {
+      perspective: 1400px;
+      max-width: 780px;
+    }
+    .brown-diary-cover {
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(145deg, var(--diary-leather), var(--diary-leather-dark));
+      color: #F7F1E5;
+      border: 1px solid #3B2518;
+      border-left: 14px solid #3E2719;
+      border-radius: 6px 16px 16px 6px;
+      padding: 22px 22px 22px 20px;
       cursor: pointer;
       font-family: inherit;
-      color: var(--text-ink);
-      box-shadow: 0 8px 20px rgba(20, 20, 20, 0.05);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-align: left;
+      position: relative;
+      box-shadow:
+        inset 3px 0 6px rgba(255, 235, 200, 0.12),
+        0 14px 28px rgba(45, 28, 18, 0.22);
+      transform-origin: left center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
     }
-    .passport-cover-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(20, 20, 20, 0.08);
+    .brown-diary-cover::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 8px;
+      border-left: 1px dashed rgba(212, 180, 117, 0.45);
     }
-    .passport-badge {
+    .brown-diary-cover:hover {
+      transform: translateY(-3px) rotateY(-5deg);
+      box-shadow:
+        inset 3px 0 8px rgba(255, 235, 200, 0.16),
+        0 18px 34px rgba(45, 28, 18, 0.28);
+    }
+    .diary-cover-badge {
+      display: inline-block;
       font-family: monospace;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent-blue);
+      color: var(--diary-gold);
+      border: 1px solid rgba(212, 180, 117, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
-    .passport-cover-title {
+    .diary-cover-heading {
       font-family: 'Newsreader', serif;
-      font-size: 1.15rem;
-      font-weight: 500;
+      font-size: 1.38rem;
+      line-height: 1.25;
+      color: #FFFDF9;
+      margin-bottom: 6px;
     }
-    .passport-spread {
+    .diary-cover-sub {
+      font-size: 0.8rem;
+      color: rgba(247, 241, 229, 0.78);
+    }
+
+    .diary-open-book {
       display: none;
-      margin-top: 16px;
+      background: #EFE7D6;
+      border: 1px solid #D7CBB5;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 18px 38px rgba(45, 28, 18, 0.14);
+      transform-origin: left center;
+      transform: rotateY(-14deg) scale(0.97);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    .diary-open-book.is-open {
+      display: block;
+    }
+    .diary-open-book.is-visible {
+      transform: rotateY(0deg) scale(1);
+      opacity: 1;
+    }
+    .diary-pages-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 12px 28px rgba(20, 20, 20, 0.06);
-      grid-template-columns: 1fr 1.25fr;
-      gap: 24px;
-      align-items: center;
-    }
-    .passport-spread.open { display: grid; }
-    @media (max-width: 680px) {
-      .passport-spread.open { grid-template-columns: 1fr; }
-    }
-    .passport-left-page {
-      background: var(--bg-page);
-      border: 1px dashed var(--border-soft);
       border-radius: 12px;
-      padding: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+    @media (min-width: 681px) {
+      .diary-pages-grid::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 44.44%;
+        width: 14px;
+        background: linear-gradient(90deg, rgba(60, 38, 24, 0.03), rgba(60, 38, 24, 0.14) 50%, rgba(60, 38, 24, 0.03));
+        pointer-events: none;
+        z-index: 2;
+      }
+    }
+    @media (max-width: 680px) {
+      .diary-pages-grid { grid-template-columns: 1fr; }
+    }
+    .diary-page-left {
+      background: #FAF7F0;
+      border-right: 1px dashed #DFD6C5;
+      padding: 20px;
       text-align: center;
     }
-    .passport-photo-frame {
+    @media (max-width: 680px) {
+      .diary-page-left {
+        border-right: none;
+        border-bottom: 1px dashed #DFD6C5;
+      }
+    }
+    .diary-photo-frame {
       width: 100%;
       max-width: 240px;
       aspect-ratio: 3 / 4;
-      margin: 0 auto 8px;
+      margin: 0 auto 10px;
       border-radius: 8px;
       overflow: hidden;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(20, 20, 20, 0.08);
       background: #ECE9E1;
     }
-    .passport-photo-frame img {
+    .diary-photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 20%;
       display: block;
     }
-    .passport-photo-cap {
+    .diary-photo-cap {
       font-family: 'Caveat', cursive;
-      font-size: 1.15rem;
-      color: var(--text-muted);
+      font-size: 1.18rem;
+      color: var(--diary-leather);
     }
-    .passport-right-page {
+    .diary-page-right {
+      background: var(--bg-card);
+      padding: 20px 24px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding: 4px 6px;
     }
-    .passport-spread-head {
+    .diary-page-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--border-soft);
-      padding-bottom: 8px;
+      padding-bottom: 10px;
     }
-    .passport-spread-label {
+    .diary-page-tag {
       font-family: monospace;
       font-size: 0.7rem;
+      font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent-gold);
-      font-weight: 700;
+      color: var(--diary-leather);
     }
-    .passport-close-btn {
-      background: transparent;
-      border: 1px solid var(--border-soft);
+    .diary-close-btn {
+      background: #F6F1E7;
+      border: 1px solid #DFD6C5;
       border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.74rem;
-      color: var(--text-muted);
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      color: var(--diary-leather-dark);
       cursor: pointer;
       font-family: inherit;
+      font-weight: 600;
     }
-    .passport-field {
+    .diary-entry-item {
       border-bottom: 1px dashed var(--border-soft);
       padding-bottom: 8px;
     }
-    .passport-field:last-child { border-bottom: none; padding-bottom: 0; }
-    .passport-key {
+    .diary-entry-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .diary-entry-label {
       font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.12em;
@@ -462,9 +532,9 @@
       display: block;
       margin-bottom: 2px;
     }
-    .passport-val {
+    .diary-entry-val {
       font-family: 'Newsreader', serif;
-      font-size: 1.15rem;
+      font-size: 1.14rem;
       color: var(--text-ink);
     }
 
@@ -1107,40 +1177,45 @@
       </div>
     </section>
 
-    <section class="diary-passport-wrap" aria-label="Buku diari dan paspor mini">
-      <button type="button" class="passport-cover-btn" id="passportToggleBtn" aria-expanded="false" aria-controls="passportSpread">
-        <span class="passport-badge">PASSPORT / DIARY</span>
-        <span class="passport-cover-title">Tekan untuk membuka buku diari &amp; lembar identitas</span>
-      </button>
+    <section class="diary-book-section" aria-label="Buku diari cokelat beranimasi">
+      <div class="diary-perspective">
+        <button type="button" class="brown-diary-cover" id="diaryCoverBtn" aria-expanded="false" aria-controls="diaryOpenBook">
+          <span class="diary-cover-badge">BROWN DIARY</span>
+          <div class="diary-cover-heading">Buku Diari Cokelat Dyandra</div>
+          <div class="diary-cover-sub">Tekan buku untuk membuka halaman &amp; melihat isinya</div>
+        </button>
 
-      <div class="passport-spread" id="passportSpread">
-        <div class="passport-left-page">
-          <div class="passport-photo-frame">
-            <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta" onerror="this.outerHTML='<div style=\'padding:16px;font-size:0.78rem;color:#5C5B57\'>Unggah fotomu ke folder situs sebagai <strong>Dyandra Image.jpeg</strong></div>'">
-          </div>
-          <div class="passport-photo-cap">dyandra · between the pages</div>
-        </div>
+        <div class="diary-open-book" id="diaryOpenBook" role="region" aria-label="Isi buku diari terbuka">
+          <div class="diary-pages-grid">
+            <div class="diary-page-left">
+              <div class="diary-photo-frame">
+                <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta" onerror="this.outerHTML='<div style=\'padding:16px;font-size:0.78rem;color:#5C5B57\'>Unggah fotomu ke folder situs sebagai <strong>Dyandra Image.jpeg</strong></div>'">
+              </div>
+              <div class="diary-photo-cap">dyandra · between the pages</div>
+            </div>
 
-        <div class="passport-right-page">
-          <div class="passport-spread-head">
-            <span class="passport-spread-label">EDITORIAL TRAVEL LOG</span>
-            <button type="button" class="passport-close-btn" id="passportCloseBtn">Tutup buku</button>
-          </div>
-          <div class="passport-field">
-            <span class="passport-key">NAMA / NAME</span>
-            <span class="passport-val">Dyandra Wydeta</span>
-          </div>
-          <div class="passport-field">
-            <span class="passport-key">STUDI / STUDY</span>
-            <span class="passport-val">Bahasa Inggris · Universitas Sumatera Utara &amp; Arah Studi Psikologi</span>
-          </div>
-          <div class="passport-field">
-            <span class="passport-key">ASAL / ORIGIN</span>
-            <span class="passport-val">Deli Serdang, Sumatera Utara</span>
-          </div>
-          <div class="passport-field">
-            <span class="passport-key">TUJUAN / DESTINATION</span>
-            <span class="passport-val">United Kingdom (Oxford, Cambridge, Edinburgh), South Korea &amp; Beyond</span>
+            <div class="diary-page-right">
+              <div class="diary-page-top">
+                <span class="diary-page-tag">DIARY ENTRY · OPEN SPREAD</span>
+                <button type="button" class="diary-close-btn" id="diaryCloseBtn">Tutup buku</button>
+              </div>
+              <div class="diary-entry-item">
+                <span class="diary-entry-label">NAMA / NAME</span>
+                <span class="diary-entry-val">Dyandra Wydeta</span>
+              </div>
+              <div class="diary-entry-item">
+                <span class="diary-entry-label">STUDI / STUDY</span>
+                <span class="diary-entry-val">Bahasa Inggris · Universitas Sumatera Utara &amp; Arah Studi Psikologi</span>
+              </div>
+              <div class="diary-entry-item">
+                <span class="diary-entry-label">ASAL / ORIGIN</span>
+                <span class="diary-entry-val">Deli Serdang, Sumatera Utara</span>
+              </div>
+              <div class="diary-entry-item">
+                <span class="diary-entry-label">TUJUAN / DESTINATION</span>
+                <span class="diary-entry-val">United Kingdom (Oxford, Cambridge, Edinburgh), South Korea &amp; Beyond</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1504,24 +1579,38 @@
       return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    /* Toggle Buku Diari / Paspor Mini */
-    (function initDiaryPassport() {
-      const toggleBtn = document.getElementById('passportToggleBtn');
-      const closeBtn = document.getElementById('passportCloseBtn');
-      const spread = document.getElementById('passportSpread');
-      if (!toggleBtn || !spread) return;
+    /* Animasi Buka & Tutup Buku Diari Cokelat */
+    (function initBrownDiaryAnimation() {
+      const coverBtn = document.getElementById('diaryCoverBtn');
+      const openBook = document.getElementById('diaryOpenBook');
+      const closeBtn = document.getElementById('diaryCloseBtn');
+      if (!coverBtn || !openBook) return;
 
-      toggleBtn.addEventListener('click', () => {
-        const isOpen = spread.classList.toggle('open');
-        toggleBtn.setAttribute('aria-expanded', String(isOpen));
-      });
+      let hideTimer = null;
 
-      if (closeBtn) {
-        closeBtn.addEventListener('click', () => {
-          spread.classList.remove('open');
-          toggleBtn.setAttribute('aria-expanded', 'false');
+      function openDiary() {
+        if (hideTimer) clearTimeout(hideTimer);
+        coverBtn.style.display = 'none';
+        coverBtn.setAttribute('aria-expanded', 'true');
+        openBook.classList.add('is-open');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            openBook.classList.add('is-visible');
+          });
         });
       }
+
+      function closeDiary() {
+        openBook.classList.remove('is-visible');
+        coverBtn.setAttribute('aria-expanded', 'false');
+        hideTimer = setTimeout(() => {
+          openBook.classList.remove('is-open');
+          coverBtn.style.display = '';
+        }, 460);
+      }
+
+      coverBtn.addEventListener('click', openDiary);
+      if (closeBtn) closeBtn.addEventListener('click', closeDiary);
     })();
 
     /* Peta Titik Dunia Lega + Titik Biru Menyala Deli Serdang + Rute & Pesawat Berjejak */
@@ -1619,24 +1708,27 @@
         ctx.rotate(angle);
         ctx.fillStyle = '#141414';
         ctx.beginPath();
-        ctx.moveTo(8.5, 0);
-        ctx.lineTo(2, 2.3);
-        ctx.lineTo(-5.5, 2.3);
-        ctx.lineTo(-8.5, 6);
-        ctx.lineTo(-10, 6);
-        ctx.lineTo(-8, 1.6);
-        ctx.lineTo(-11, 1.6);
-        ctx.lineTo(-13, 3.6);
-        ctx.lineTo(-14.2, 3.6);
-        ctx.lineTo(-12.6, 0);
-        ctx.lineTo(-14.2, -3.6);
-        ctx.lineTo(-13, -3.6);
-        ctx.lineTo(-11, -1.6);
-        ctx.lineTo(-8, -1.6);
-        ctx.lineTo(-10, -6);
-        ctx.lineTo(-8.5, -6);
-        ctx.lineTo(-5.5, -2.3);
-        ctx.lineTo(2, -2.3);
+        // Hidung lancip ke kanan (+x)
+        ctx.moveTo(10.5, 0);
+        // Badan & sayap utama menyapu ke belakang-luar
+        ctx.lineTo(2.5, 2.1);
+        ctx.lineTo(-4.5, 9.5);
+        ctx.lineTo(-7.2, 9.5);
+        ctx.lineTo(-4.2, 2.0);
+        // Badan belakang & sayap ekor (stabilizer)
+        ctx.lineTo(-8.8, 1.8);
+        ctx.lineTo(-11.5, 5.2);
+        ctx.lineTo(-13.2, 5.2);
+        ctx.lineTo(-11.4, 0.9);
+        ctx.lineTo(-13.5, 0);
+        ctx.lineTo(-11.4, -0.9);
+        ctx.lineTo(-13.2, -5.2);
+        ctx.lineTo(-11.5, -5.2);
+        ctx.lineTo(-8.8, -1.8);
+        ctx.lineTo(-4.2, -2.0);
+        ctx.lineTo(-7.2, -9.5);
+        ctx.lineTo(-4.5, -9.5);
+        ctx.lineTo(2.5, -2.1);
         ctx.closePath();
         ctx.fill();
         ctx.restore();
