@@ -100,7 +100,7 @@
     }
     .nav-pill:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
 
-    .page-head { margin-bottom: 22px; }
+    .page-head { margin-bottom: 20px; }
     .page-label {
       font-size: 0.72rem;
       font-weight: 700;
@@ -148,56 +148,172 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* Ringkasan Desk Utama */
-    .overview-grid {
+    /* Main Desk Layout */
+    .main-desk-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .main-desk-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.03);
+    }
+    .card h2 {
+      font-family: 'Newsreader', serif;
+      font-size: 1.45rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .card-note { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    .narrative-prose p {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+    .narrative-prose strong { color: var(--text-ink); font-weight: 600; }
+
+    .alchemist-quote {
+      background: var(--safe-bg);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      margin: 18px 0;
+    }
+    .alchemist-quote p {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.04rem;
+      color: var(--text-ink);
+      line-height: 1.65;
+      margin-bottom: 6px;
+    }
+    .alchemist-quote cite {
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-style: normal;
+      color: var(--accent-gold);
+      letter-spacing: 0.06em;
+    }
+
+    .feature-map-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 560px) {
+      .feature-map-list { grid-template-columns: 1fr; }
+    }
+    .feature-map-item {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .feature-map-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      margin-bottom: 3px;
+    }
+    .feature-map-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Companion & MBTI Box */
+    .companion-banner {
+      background: var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .companion-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .companion-name-badge {
+      font-family: 'Newsreader', serif;
+      font-size: 1.18rem;
+      font-weight: 500;
+      color: var(--text-ink);
+    }
+    .mbti-chip {
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--accent-blue);
+    }
+    .companion-speech {
+      font-family: 'Newsreader', serif;
+      font-size: 0.98rem;
+      color: var(--text-ink);
+      line-height: 1.6;
+    }
+
+    .form-stack { display: flex; flex-direction: column; gap: 12px; }
+    .field-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .text-input, .select-input {
+      width: 100%;
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-ink);
+    }
+    .btn-dark {
+      background: var(--text-ink);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Weekly Target + Dandelion Layout */
+    .weekly-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 20px;
       align-items: start;
     }
     @media (max-width: 780px) {
-      .overview-grid { grid-template-columns: 1fr; }
+      .weekly-grid { grid-template-columns: 1fr; }
     }
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.03);
-    }
-    .card h2 {
-      font-family: 'Newsreader', serif;
-      font-size: 1.42rem;
-      font-weight: 400;
-      margin-bottom: 6px;
-    }
-    .card-note { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px; }
-
-    .stat-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .stat-box {
-      background: var(--bg-page);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .stat-num {
-      font-family: 'Newsreader', serif;
-      font-size: 1.5rem;
-      color: var(--text-ink);
-      line-height: 1.1;
-    }
-    .stat-lbl {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* Visual Bunga Dandelion Besar Bertahap */
     .dandelion-stage {
       background: linear-gradient(180deg, #FBF9F4 0%, #F2EFE7 100%);
       border: 1px solid var(--border-soft);
@@ -244,28 +360,9 @@
       font-weight: 700;
     }
 
-    /* Form & Item List */
+    /* Item List */
     .inline-form { display: flex; gap: 8px; margin-bottom: 14px; }
-    .text-input {
-      flex: 1;
-      background: var(--bg-page);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 0.88rem;
-    }
-    .btn-dark {
-      background: var(--text-ink);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 15px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .inline-form .text-input { flex: 1; }
     .item-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .check-item {
       display: flex;
@@ -352,41 +449,135 @@
 
     <div class="page-head">
       <span class="page-label">PERSONAL MEMBER SPACE</span>
-      <h1 class="page-title" id="memberPageTitle">Ringkasan Desk</h1>
-      <p class="page-sub" id="memberPageSub">Pantau ringkasan langkah, wishlist tahunan, target mingguan, dan progresmu lintas perangkat.</p>
+      <h1 class="page-title" id="memberPageTitle">Main Desk</h1>
+      <p class="page-sub" id="memberPageSub">Ruang utama untuk membaca arah, menata ritme, dan menjaga konsistensi langkahmu.</p>
     </div>
 
     <div class="member-tabs" role="tablist" aria-label="Menu Halaman Member">
-      <button type="button" class="member-tab-btn active" data-tab="desk" role="tab">Ringkasan Desk</button>
+      <button type="button" class="member-tab-btn active" data-tab="desk" role="tab">Main Desk</button>
       <button type="button" class="member-tab-btn" data-tab="wishlist" role="tab">Wishlist</button>
       <button type="button" class="member-tab-btn" data-tab="weekly" role="tab">Weekly Target</button>
       <button type="button" class="member-tab-btn" data-tab="progress" role="tab">Progress</button>
     </div>
 
-    <!-- TAB 1: RINGKASAN DESK (TAMPILAN UTAMA) -->
+    <!-- TAB 1: MAIN DESK (TAMPILAN UTAMA) -->
     <section class="tab-panel active" id="panel-desk" role="tabpanel">
-      <div class="overview-grid">
-        <div class="card">
-          <h2>Ringkasan Akun &amp; Wishlist</h2>
-          <p class="card-note">Gambaran cepat target mingguan dan daftar wishlist yang sedang kamu tuju.</p>
+      <div class="main-desk-grid">
+        <div class="card narrative-prose">
+          <h2>Tentang Ruang Member Ini</h2>
+          <p>
+            Ruang ini dirancang bukan sekadar untuk menumpuk daftar tugas, melainkan sebagai <strong>meja pijakan</strong> tempat gagasan, niat tahunan, dan langkah mingguan bertemu dengan kesadaran. Banyak orang punya rencana besar, tetapi kehilangan ritme di tengah hari-hari biasa; karena itu, ruang ini memisahkan <strong>arah jangka panjang</strong> dari <strong>tindakan kecil yang bisa dikerjakan minggu ini</strong>.
+          </p>
+          <p>
+            Setiap catatan dan ceklis yang kamu simpan di sini terhubung lintas perangkat melalui akunmu, sehingga prosesmu tetap utuh ke mana pun kamu berpindah—sambil memberi ruang bagi karakter pendamping dan tipe MBTI-mu untuk membantu menjaga ketajaman arah.
+          </p>
 
-          <div class="stat-row">
-            <div class="stat-box">
-              <div class="stat-num" id="statWeeklyPct">0%</div>
-              <div class="stat-lbl">Weekly Target</div>
+          <blockquote class="alchemist-quote">
+            <p>“And, when you want something, all the universe conspires in helping you to achieve it.”</p>
+            <cite>— Paulo Coelho, The Alchemist</cite>
+          </blockquote>
+
+          <h3 style="font-family:'Newsreader',serif;font-size:1.2rem;font-weight:400;margin-top:6px;">Fitur di Ruang Member</h3>
+          <ul class="feature-map-list">
+            <li class="feature-map-item">
+              <div class="feature-map-title">Main Desk</div>
+              <div class="feature-map-desc">Narasi orientasi, kutipan pegangan, MBTI pribadi, dan kustomisasi karakter pendamping.</div>
+            </li>
+            <li class="feature-map-item">
+              <div class="feature-map-title">Wishlist</div>
+              <div class="feature-map-desc">Daftar target &amp; impian tahunan yang ingin kamu wujudkan pelan namun pasti.</div>
+            </li>
+            <li class="feature-map-item">
+              <div class="feature-map-title">Weekly Target</div>
+              <div class="feature-map-desc">Ceklis target mingguan beserta bunga dandelion yang tumbuh seiring progresmu.</div>
+            </li>
+            <li class="feature-map-item">
+              <div class="feature-map-title">Progress</div>
+              <div class="feature-map-desc">Diagram batang persentase 0%–100% untuk membaca ketercapaianmu secara objektif.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>MBTI &amp; Karakter Pendamping</h2>
+          <p class="card-note">Sesuaikan tipe MBTI dan karakter pendamping agar arahan di desk terasa selaras dengan caramu bekerja.</p>
+
+          <div class="companion-banner">
+            <div class="companion-top">
+              <span class="companion-name-badge" id="companionDisplayName">Geez</span>
+              <span class="mbti-chip" id="mbtiDisplayBadge">MBTI: Belum diatur</span>
             </div>
-            <div class="stat-box">
-              <div class="stat-num" id="statWeeklyCount">0/0</div>
-              <div class="stat-lbl">Target Selesai</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num" id="statWishlistCount">0</div>
-              <div class="stat-lbl">Wishlist Aktif</div>
-            </div>
+            <p class="companion-speech" id="companionSpeechText"></p>
           </div>
 
-          <h3 style="font-family:'Newsreader',serif;font-size:1.15rem;font-weight:400;margin-bottom:8px;">Wishlist Terkini</h3>
-          <ul class="item-list" id="overviewWishlistList"></ul>
+          <form class="form-stack" id="companionSettingsForm">
+            <div>
+              <label class="field-label" for="mbtiSelect">MBTI Pribadi Member</label>
+              <select id="mbtiSelect" class="select-input">
+                <option value="">— Pilih tipe MBTI (opsional) —</option>
+                <option value="INTJ">INTJ — Architect</option>
+                <option value="INTP">INTP — Logician</option>
+                <option value="ENTJ">ENTJ — Commander</option>
+                <option value="ENTP">ENTP — Debater</option>
+                <option value="INFJ">INFJ — Advocate</option>
+                <option value="INFP">INFP — Mediator</option>
+                <option value="ENFJ">ENFJ — Protagonist</option>
+                <option value="ENFP">ENFP — Campaigner</option>
+                <option value="ISTJ">ISTJ — Logistician</option>
+                <option value="ISFJ">ISFJ — Defender</option>
+                <option value="ESTJ">ESTJ — Executive</option>
+                <option value="ESFJ">ESFJ — Consul</option>
+                <option value="ISTP">ISTP — Virtuoso</option>
+                <option value="ISFP">ISFP — Adventurer</option>
+                <option value="ESTP">ESTP — Entrepreneur</option>
+                <option value="ESFP">ESFP — Entertainer</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-label" for="companionNameInput">Nama Karakter Pendamping</label>
+              <input type="text" id="companionNameInput" class="text-input" maxlength="32" placeholder="Misal: Geez, Atlas, Juno" />
+            </div>
+
+            <div>
+              <label class="field-label" for="companionStyleSelect">Gaya &amp; Peran Pendamping</label>
+              <select id="companionStyleSelect" class="select-input">
+                <option value="calm-direct">Tenang &amp; Lugas — Fokus pada fakta dan langkah berikutnya</option>
+                <option value="sharp-strategist">Tajam &amp; Strategis — Menjaga prioritas dan struktur</option>
+                <option value="grounded-calm">Realistis &amp; Menenangkan — Mengajak melangkah tanpa panik</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-dark">Simpan Pengaturan Desk</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WISHLIST -->
+    <section class="tab-panel" id="panel-wishlist" role="tabpanel">
+      <div class="card">
+        <h2>Wishlist Tahunan</h2>
+        <p class="card-note">Catat pencapaian, buku, tempat, atau target besar yang ingin kamu wujudkan tahun ini.</p>
+        <form class="inline-form" id="wishlistForm">
+          <input type="text" id="wishlistInput" class="text-input" placeholder="Tambah wishlist baru..." required />
+          <button type="submit" class="btn-dark">Tambah</button>
+        </form>
+        <ul class="item-list" id="wishlistFullList"></ul>
+      </div>
+    </section>
+
+    <!-- TAB 3: WEEKLY TARGET + DANDELION -->
+    <section class="tab-panel" id="panel-weekly" role="tabpanel">
+      <div class="weekly-grid">
+        <div class="card">
+          <h2>Weekly Target</h2>
+          <p class="card-note">Centang target mingguanmu untuk menumbuhkan dandelion dan memperbarui progres ke 100%.</p>
+          <form class="inline-form" id="weeklyForm">
+            <input type="text" id="weeklyInput" class="text-input" placeholder="Tambah target mingguan baru..." required />
+            <button type="submit" class="btn-dark">Tambah</button>
+          </form>
+          <ul class="item-list" id="weeklyFullList"></ul>
         </div>
 
         <div class="card">
@@ -406,50 +597,19 @@
                 <path d="M84 198 L156 198 L148 234 C147 238 144 240 140 240 L100 240 C96 240 93 238 92 234 Z" fill="url(#potGrad)" />
                 <ellipse cx="120" cy="198" rx="34" ry="4" fill="#5A3C28" opacity="0.45" />
 
-                <!-- Bagian tanaman yang tumbuh bertahap -->
+                <!-- Tanaman yang tumbuh bertahap -->
                 <g class="dandelion-plant-group" id="dandelionPlantGroup">
-                  <!-- Batang utama (tumbuh ke atas saat progres > 0%) -->
                   <path id="dandelionStem" d="M120 196 Q120 196 120 196" fill="none" stroke="#4A6B53" stroke-width="3.6" stroke-linecap="round" />
-
-                  <!-- Daun kecil di pangkal batang -->
                   <path id="dandelionLeafLeft" d="M120 176 Q96 168 88 180 Q104 185 120 178" fill="#5D8066" opacity="0" />
                   <path id="dandelionLeafRight" d="M120 164 Q144 156 152 168 Q136 173 120 166" fill="#5D8066" opacity="0" />
-
-                  <!-- Kepala dandelion (seed head / pappus) -->
                   <g id="dandelionHead" transform="translate(120, 74)" opacity="0"></g>
                 </g>
               </svg>
             </div>
             <p class="dandelion-guide">Ceklis satu weekly targetmu hari ini—bunga akan tumbuh dengan sendirinya.</p>
-            <div class="dandelion-pct" id="dandelionStageLabel">0% · Pot siap ditanami</div>
+            <div class="dandelion-pct" id="dandelionStageLabel">0% · Pot kosong</div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: WISHLIST -->
-    <section class="tab-panel" id="panel-wishlist" role="tabpanel">
-      <div class="card">
-        <h2>Wishlist Tahunan</h2>
-        <p class="card-note">Catat pencapaian, buku, tempat, atau target besar yang ingin kamu wujudkan tahun ini.</p>
-        <form class="inline-form" id="wishlistForm">
-          <input type="text" id="wishlistInput" class="text-input" placeholder="Tambah wishlist baru..." required />
-          <button type="submit" class="btn-dark">Tambah</button>
-        </form>
-        <ul class="item-list" id="wishlistFullList"></ul>
-      </div>
-    </section>
-
-    <!-- TAB 3: WEEKLY TARGET -->
-    <section class="tab-panel" id="panel-weekly" role="tabpanel">
-      <div class="card">
-        <h2>Weekly Target</h2>
-        <p class="card-note">Centang target mingguanmu untuk menumbuhkan dandelion dan memperbarui progres ke 100%.</p>
-        <form class="inline-form" id="weeklyForm">
-          <input type="text" id="weeklyInput" class="text-input" placeholder="Tambah target mingguan baru..." required />
-          <button type="submit" class="btn-dark">Tambah</button>
-        </form>
-        <ul class="item-list" id="weeklyFullList"></ul>
       </div>
     </section>
 
@@ -503,8 +663,8 @@
 
     const TAB_META = {
       desk: {
-        title: 'Ringkasan Desk',
-        sub: 'Pantau ringkasan langkah, wishlist tahunan, target mingguan, dan progresmu lintas perangkat.'
+        title: 'Main Desk',
+        sub: 'Ruang utama untuk membaca arah, menata ritme, dan menjaga konsistensi langkahmu.'
       },
       wishlist: {
         title: 'Wishlist Tahunan',
@@ -548,6 +708,11 @@
         email: v?.email || '',
         provider: v?.provider || 'Member',
         updated_at: new Date(0).toISOString(),
+        mbti: '',
+        companion: {
+          name: 'Geez',
+          style: 'calm-direct'
+        },
         annualWishes: [
           { text: 'Menyelesaikan target bacaan & tulisan rutin', done: false },
           { text: 'Membangun portofolio & jejaring akademik', done: false }
@@ -560,10 +725,37 @@
       };
     }
 
+    function normalizeDesk(raw, v) {
+      const base = getDefaultDesk(v);
+      const meta = raw?.profile_meta && typeof raw.profile_meta === 'object' ? raw.profile_meta : {};
+      const compRaw = raw?.companion || meta.companion || base.companion;
+      return {
+        name: raw?.name || v?.name || 'Member',
+        email: raw?.email || v?.email || '',
+        provider: raw?.provider || v?.provider || 'Member',
+        mbti: String(raw?.mbti ?? meta.mbti ?? '').trim().toUpperCase(),
+        companion: {
+          name: String(compRaw?.name || 'Geez').trim() || 'Geez',
+          style: String(compRaw?.style || 'calm-direct')
+        },
+        annualWishes: Array.isArray(raw?.annualWishes)
+          ? raw.annualWishes
+          : Array.isArray(raw?.annual_wishes)
+            ? raw.annual_wishes
+            : base.annualWishes,
+        weeklyTargets: Array.isArray(raw?.weeklyTargets)
+          ? raw.weeklyTargets
+          : Array.isArray(raw?.weekly_targets)
+            ? raw.weekly_targets
+            : base.weeklyTargets,
+        updated_at: raw?.updated_at || new Date().toISOString()
+      };
+    }
+
     function readLocalDesk(v) {
       const id = getMemberId(v);
       const store = loadJson(DESK_STORE_KEY, {});
-      return store[id] || getDefaultDesk(v);
+      return normalizeDesk(store[id] || null, v);
     }
 
     function writeLocalDesk(v, data) {
@@ -590,15 +782,7 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const rows = await res.json();
       if (!Array.isArray(rows) || !rows.length) return null;
-      const r = rows[0];
-      return {
-        name: r.name || v.name || 'Member',
-        email: r.email || v.email || '',
-        provider: r.provider || v.provider || 'Member',
-        annualWishes: Array.isArray(r.annual_wishes) ? r.annual_wishes : [],
-        weeklyTargets: Array.isArray(r.weekly_targets) ? r.weekly_targets : [],
-        updated_at: r.updated_at || new Date().toISOString()
-      };
+      return normalizeDesk(rows[0], v);
     }
 
     async function pushToSupabase(v, data) {
@@ -612,10 +796,17 @@
         provider: data.provider || v.provider || 'Member',
         annual_wishes: data.annualWishes || [],
         weekly_targets: data.weeklyTargets || [],
+        profile_meta: {
+          mbti: data.mbti || '',
+          companion: {
+            name: data.companion?.name || 'Geez',
+            style: data.companion?.style || 'calm-direct'
+          }
+        },
         updated_at: nowIso
       };
-      const url = `${SUPABASE_URL}/rest/v1/member_desks?on_conflict=member_id`;
-      const res = await fetch(url, {
+
+      let res = await fetch(`${SUPABASE_URL}/rest/v1/member_desks?on_conflict=member_id`, {
         method: 'POST',
         headers: {
           apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -625,6 +816,23 @@
         },
         body: JSON.stringify(payload)
       });
+
+      /* Fallback bila kolom profile_meta belum ditambahkan di tabel */
+      if (!res.ok) {
+        const fallbackPayload = { ...payload };
+        delete fallbackPayload.profile_meta;
+        res = await fetch(`${SUPABASE_URL}/rest/v1/member_desks?on_conflict=member_id`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+            'Content-Type': 'application/json',
+            Prefer: 'resolution=merge-duplicates,return=representation'
+          },
+          body: JSON.stringify(fallbackPayload)
+        });
+      }
+
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const updated = { ...data, updated_at: nowIso };
       writeLocalDesk(v, updated);
@@ -636,6 +844,29 @@
     function setSyncStatus(text) {
       const el = document.getElementById('syncStatusPill');
       if (el) el.textContent = text;
+    }
+
+    function buildCompanionNote(d, wPct) {
+      const mbtiTag = d.mbti ? ` (${d.mbti})` : '';
+      const style = d.companion?.style || 'calm-direct';
+      if (style === 'sharp-strategist') {
+        return `Progres mingguanmu di ${wPct}%${mbtiTag}. Pilih satu target bernilai dampak tertinggi dan selesaikan tuntas sebelum menambah beban baru.`;
+      }
+      if (style === 'grounded-calm') {
+        return `Posisi mingguanmu di ${wPct}%${mbtiTag}. Tidak perlu terburu-buru; jaga napas, ceklis satu langkah kecil hari ini, dan biarkan ritmemu terjaga.`;
+      }
+      return `Target mingguanmu berada di ${wPct}%${mbtiTag}. Tetap berpijak pada rencana: satu ceklis nyata lebih bernilai daripada niat yang terus ditunda.`;
+    }
+
+    function renderCompanionCard(wPct) {
+      const compName = desk.companion?.name || 'Geez';
+      document.getElementById('companionDisplayName').textContent = compName;
+      document.getElementById('mbtiDisplayBadge').textContent = desk.mbti ? `MBTI: ${desk.mbti}` : 'MBTI: Belum diatur';
+      document.getElementById('companionSpeechText').textContent = buildCompanionNote(desk, wPct);
+
+      document.getElementById('mbtiSelect').value = desk.mbti || '';
+      document.getElementById('companionNameInput').value = compName;
+      document.getElementById('companionStyleSelect').value = desk.companion?.style || 'calm-direct';
     }
 
     function buildDandelionSeeds(count) {
@@ -744,22 +975,8 @@
 
       const overallPct = Math.round((wPct + lPct) / 2);
 
-      document.getElementById('statWeeklyPct').textContent = `${wPct}%`;
-      document.getElementById('statWeeklyCount').textContent = `${wDone}/${wTotal}`;
-      document.getElementById('statWishlistCount').textContent = String(lTotal);
-
+      renderCompanionCard(wPct);
       renderDandelion(wPct);
-
-      const ovWish = document.getElementById('overviewWishlistList');
-      if (ovWish) {
-        ovWish.innerHTML = desk.annualWishes.length
-          ? desk.annualWishes.map(item => `
-              <li class="check-item ${item.done ? 'done' : ''}">
-                <div class="check-left"><span>${item.done ? '✓' : '•'}</span><span>${esc(item.text)}</span></div>
-              </li>
-            `).join('')
-          : '<li class="empty-note">Belum ada wishlist yang ditambahkan.</li>';
-      }
 
       const fullWish = document.getElementById('wishlistFullList');
       if (fullWish) {
@@ -830,6 +1047,21 @@
 
     document.querySelectorAll('.member-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
+
+    document.getElementById('companionSettingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const mbtiVal = document.getElementById('mbtiSelect').value.trim().toUpperCase();
+      const compNameVal = document.getElementById('companionNameInput').value.trim() || 'Geez';
+      const compStyleVal = document.getElementById('companionStyleSelect').value || 'calm-direct';
+
+      desk.mbti = mbtiVal;
+      desk.companion = {
+        name: compNameVal,
+        style: compStyleVal
+      };
+
+      await saveAndSync();
     });
 
     document.getElementById('wishlistForm').addEventListener('submit', async (e) => {
