@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grammar Intensive — Dyandra's Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #05070C;
+      --bg-black: #080B12;
+      --bg-navy-deep: #0C1524;
+      --bg-navy-card: #101C30;
+      --bg-navy-elevated: #162640;
+      --border-hairline: rgba(168, 196, 232, 0.15);
+      --border-editorial: rgba(168, 196, 232, 0.30);
+      --text-primary: #F4F7FC;
+      --text-secondary: #BCC9DF;
+      --text-muted: #7F93B3;
+      --accent-ice: #96BEEE;
+      --accent-blue: #3B82F6;
+      --accent-amber: #DFBC83;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 16% 8%, rgba(30, 58, 110, 0.24), transparent 46%),
+        radial-gradient(circle at 86% 24%, rgba(19, 38, 72, 0.30), transparent 50%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-black) 38%, var(--bg-navy-deep) 100%);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.82;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 24px 88px;
+    }
+
+    /* Header Editorial */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .signature-logo {
+      font-family: 'Caveat', cursive;
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+      transform: rotate(-3deg);
+      display: inline-block;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding-bottom: 3px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      border-bottom-color: var(--accent-ice);
+    }
+
+    .nav-link--back {
+      color: var(--text-primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-editorial);
+      background: rgba(16, 28, 48, 0.72);
+    }
+
+    /* Hook Masthead */
+    .hook-mast {
+      padding: 12px 4px 46px;
+      margin-bottom: 58px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .mast-tag {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--accent-amber);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .hook-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2.1rem, 4.4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      max-width: 720px;
+    }
+
+    .hook-title em {
+      font-style: italic;
+      color: var(--accent-ice);
+    }
+
+    .hook-copy {
+      max-width: 680px;
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      line-height: 1.88;
+      margin-bottom: 14px;
+    }
+
+    .hook-copy:last-of-type {
+      margin-bottom: 24px;
+    }
+
+    .meta-strip {
+      display: flex;
+      gap: 10px 18px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-hairline);
+    }
+
+    .meta-strip strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Bagian Editorial */
+    .section-block {
+      margin-bottom: 68px;
+    }
+
+    .section-label {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--accent-amber);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.3rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--accent-ice);
+    }
+
+    .prose-card {
+      background: rgba(16, 28, 48, 0.56);
+      border-top: 1px solid var(--border-editorial);
+      border-bottom: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 28px 26px;
+    }
+
+    .prose-body {
+      max-width: 690px;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      line-height: 1.9;
+    }
+
+    .prose-body p {
+      margin-bottom: 16px;
+    }
+
+    .prose-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-body strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* What Cards */
+    .what-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .what-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .what-card {
+      background: rgba(16, 28, 48, 0.64);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 22px 20px;
+    }
+
+    .what-card-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.32rem;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .what-card-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* How Timeline List */
+    .how-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .how-item {
+      background: rgba(11, 19, 34, 0.85);
+      border: 1px solid var(--border-hairline);
+      border-radius: 15px;
+      padding: 18px 20px;
+    }
+
+    .how-week {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--accent-amber);
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    .how-heading {
+      font-family: 'Newsreader', serif;
+      font-size: 1.24rem;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .how-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.78;
+    }
+
+    /* Cara Daftar + Tombol GForm */
+    .enroll-box {
+      background: linear-gradient(165deg, rgba(16, 28, 48, 0.88) 0%, rgba(8, 12, 22, 0.96) 100%);
+      border: 1px solid var(--border-editorial);
+      border-radius: 22px;
+      padding: 32px 28px;
+      margin-bottom: 34px;
+    }
+
+    .enroll-steps {
+      margin: 16px 0 22px 20px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.85;
+    }
+
+    .enroll-steps li {
+      margin-bottom: 8px;
+    }
+
+    .enroll-steps strong {
+      color: var(--text-primary);
+    }
+
+    .quota-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gform-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: #F4F7FC;
+      color: #080B12;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-gform-primary:hover {
+      transform: translateY(-1px);
+      background: #DCE8FA;
+    }
+
+    .btn-secondary-link {
+      text-decoration: none;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-secondary-link:hover {
+      color: var(--text-primary);
+      border-color: var(--border-editorial);
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="wrapper">
+    <header>
+      <a href="index.html" class="signature-logo">dyandra</a>
+      <nav class="header-nav" aria-label="Navigasi Grammar Intensive">
+        <a href="#narasi" class="nav-link">Narasi</a>
+        <a href="#why" class="nav-link">Kenapa Aku</a>
+        <a href="#what" class="nav-link">Yang Beda</a>
+        <a href="#how" class="nav-link">Alur Kelas</a>
+        <a href="#daftar-grammar" class="nav-link">Daftar</a>
+        <a href="index.html" class="nav-link nav-link--back">← Beranda</a>
+      </nav>
+    </header>
+
+    <!-- 1. HOOK -->
+    <section class="hook-mast" aria-label="Hook Grammar Intensive">
+      <span class="mast-tag">English Learning Studio · Grammar Intensive</span>
+      <h1 class="hook-title">
+        Udah tau mau ngomong apa, tapi pas nyusun kalimat langsung <em>ngerem sendiri</em>?
+      </h1>
+      <p class="hook-copy">
+        Sering nggak sih pas mau nulis kalimat bahasa Inggris, di kepala sebenarnya udah kebayang maksudnya—tapi pas sampai bagian <em>grammar</em>, mendadak rem tangan ketarik?
+      </p>
+      <p class="hook-copy">
+        Bukan karena kamu nggak pinter. Kadang masalahnya sesederhana: kamu ragu ini pakainya bentuk lampau, kebiasaan, atau rencana, terus akhirnya kalimatnya ketahan di kepala.
+      </p>
+
+      <div class="meta-strip">
+        <span>Level: <strong>A1/A2 → B1+</strong></span>
+        <span>·</span>
+        <span>Ritme: <strong>4x / bulan · 90 menit / sesi</strong></span>
+        <span>·</span>
+        <span>Kelompok kecil: <strong>6–10 orang</strong></span>
+        <span>·</span>
+        <span>Tarif: <strong>75rb / bulan</strong></span>
+      </div>
+    </section>
+
+    <!-- 2. NARASI -->
+    <section class="section-block" id="narasi">
+      <span class="section-label">narasi · kenapa sering ketahan di sini</span>
+      <h2 class="section-title">Paham arti katanya, tapi <em>ragu saat merangkai</em>.</h2>
+
+      <div class="prose-card">
+        <div class="prose-body">
+          <p>
+            Jujur aja, banyak orang di level A1 atau A2 itu paham arti kata per kata. Kalau baca pelan-pelan atau nebak konteks, masih masuk. Tapi begitu disuruh nyusun kalimat sendiri yang lebih panjang, tiba-tiba berantakan—entah ketuker waktu kejadiannya, salah nempelin kata kerja bantu, atau ngerasa kalimatnya aneh pas dibaca ulang.
+          </p>
+          <p>
+            Yang bikin capek, selama ini <em>grammar</em> sering banget dikenalin kayak tumpukan rumus atau istilah teknis yang bikin kening berkerut duluan. Padahal inti kalimat itu cuma soal cara kita ngerangkai makna biar orang lain nangkap maksudnya dengan jelas. Kalau fondasinya masih goyah di level dasar–menengah awal, naik ke level yang lebih luwes macam B1+ rasanya kayak naik tangga yang anak tangganya bolong.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WHY -->
+    <section class="section-block" id="why">
+      <span class="section-label">why · kenapa belajar sama aku</span>
+      <h2 class="section-title">Nggak perlu ngafalin kamus istilah—yang penting <em>masuk akal & kepakai</em>.</h2>
+
+      <div class="prose-card">
+        <div class="prose-body">
+          <p>
+            Aku nggak bakal maksa kamu ngafalin kamus istilah tata bahasa yang bikin ngantuk. Di kelas ini, kita fokus ke logika yang beneran kepakai—kenapa sebuah pola dipakai, kapan berubah, dan gimana caranya kamu ngecek kalimatmu sendiri tanpa panik.
+          </p>
+          <p>
+            Aku juga nggak mau bikin suasana kelas yang kaku atau bikin kamu malu kalau salah. Salah di tahap belajar itu wajar banget; yang penting kita tau salahnya di mana, diberesin bareng-bareng, lalu pelan-pelan naik level dari A1/A2 ke B1+ dengan pijakan yang lebih kuat.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WHAT -->
+    <section class="section-block" id="what">
+      <span class="section-label">what · apa yang bikin beda</span>
+      <h2 class="section-title">Ruang belajar yang dirancang biar <em>nggak tenggelam</em>.</h2>
+
+      <div class="what-grid">
+        <article class="what-card">
+          <h3 class="what-card-title">Kelompok Kecil (6–10 Orang)</h3>
+          <p class="what-card-desc">
+            Ruang yang cukup intim biar kamu nggak sungkan nanya dan tetap kebagian perhatian, tapi tetap hidup karena ada teman diskusi.
+          </p>
+        </article>
+
+        <article class="what-card">
+          <h3 class="what-card-title">4x Pertemuan · 90 Menit / Sesi</h3>
+          <p class="what-card-desc">
+            Durasi yang cukup lega buat bahas satu fokus pola, bedah contoh nyata, dan latihan—nggak buru-buru, nggak kepanjangan.
+          </p>
+        </article>
+
+        <article class="what-card">
+          <h3 class="what-card-title">Fokus Geser dari A1/A2 ke B1+</h3>
+          <p class="what-card-desc">
+            Merapikan struktur dasar dan menaikkan ketepatan kalimatmu ke tingkat menengah yang lebih luwes lewat latihan yang beneran kepakai.
+          </p>
+        </article>
+
+        <article class="what-card">
+          <h3 class="what-card-title">75rb per Bulan</h3>
+          <p class="what-card-desc">
+            Akses bulanan yang jelas dan terjangkau buat bangun kebiasaan belajar yang konsisten tanpa bikin dompet tercekik.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. HOW -->
+    <section class="section-block" id="how">
+      <span class="section-label">how · gimana alur belajarnya</span>
+      <h2 class="section-title">Empat pekan yang <em>nggak bikin numpuk</em> di kepala.</h2>
+
+      <div class="how-list">
+        <article class="how-item">
+          <span class="how-week">Pekan 1</span>
+          <h3 class="how-heading">Merapikan Fondasi Kalimat</h3>
+          <p class="how-desc">
+            Kita lurusin dulu struktur dasar dan pola waktu yang paling sering kepeleset di level A1/A2.
+          </p>
+        </article>
+
+        <article class="how-item">
+          <span class="how-week">Pekan 2</span>
+          <h3 class="how-heading">Menyambungkan Gagasan</h3>
+          <p class="how-desc">
+            Belajar ngerangkai kalimat lebih utuh dan natural biar nggak terpotong-potong.
+          </p>
+        </article>
+
+        <article class="how-item">
+          <span class="how-week">Pekan 3</span>
+          <h3 class="how-heading">Latihan & Bedah Kesalahan Umum</h3>
+          <p class="how-desc">
+            Ngecek pola jebakan yang sering bikin ragu, langsung lewat contoh kalimat sehari-hari.
+          </p>
+        </article>
+
+        <article class="how-item">
+          <span class="how-week">Pekan 4</span>
+          <h3 class="how-heading">Naik ke Ritme B1+</h3>
+          <p class="how-desc">
+            Latihan menyusun kalimat yang lebih variatif dan terarah supaya makin mantap dipakai.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. CARA DAFTAR + TOMBOL GFORM -->
+    <section class="enroll-box" id="daftar-grammar" aria-label="Cara Daftar Grammar Intensive">
+      <span class="section-label">cara daftar · mulai dari sini</span>
+      <h2 class="section-title">Kalau ritmenya pas buatmu, <em>yuk daftar</em>.</h2>
+
+      <ol class="enroll-steps">
+        <li><strong>Klik tombol pendaftaran</strong> di bawah untuk membuka Google Form.</li>
+        <li><strong>Isi data diri singkat</strong>, level atau kondisi belajarmu sekarang, serta kesiapan jadwal.</li>
+        <li><strong>Tunggu info lanjutan</strong> dan konfirmasi slot kelas sebelum sesi dimulai.</li>
+      </ol>
+
+      <p class="quota-note">
+        Karena kuotanya dijaga di 6–10 orang per kelompok, slot bakal disesuaikan dengan urutan dan kecocokan batch ya.
+      </p>
+
+      <div class="cta-row">
+        <a
+          href="GANTI_DENGAN_LINK_GFORM_GRAMMAR"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-gform-primary"
+        >
+          Daftar Grammar Intensive (Google Form) →
+        </a>
+        <a href="index.html" class="btn-secondary-link">← Kembali ke Beranda</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Dyandra Wydeta · Grammar Intensive</span>
+      <a href="#top">Kembali ke atas ↑</a>
+    </footer>
+  </div>
+</body>
+</html>
