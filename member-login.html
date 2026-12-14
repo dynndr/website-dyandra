@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
       --bg-page: #FAF9F6;
@@ -41,7 +42,8 @@
       display: inline-block;
     }
     .back-link { text-decoration: none; color: var(--text-muted); font-size: 0.86rem; font-weight: 500; }
-    .main-center { display: flex; justify-content: center; align-items: center; padding: 32px 16px; }
+    .back-link:hover { color: var(--accent-blue); }
+    .main-center { display: flex; justify-content: center; align-items: center; padding: 24px 16px 36px; }
     .auth-card {
       width: 100%;
       max-width: 440px;
@@ -61,8 +63,18 @@
       display: block;
       margin-bottom: 8px;
     }
-    .auth-title { font-family: 'Newsreader', serif; font-size: 2rem; font-weight: 400; line-height: 1.15; margin-bottom: 10px; }
-    .auth-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; }
+    .auth-title {
+      font-family: 'Newsreader', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .auth-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
     .btn-google {
       width: 100%;
       background: var(--bg-card);
@@ -78,6 +90,7 @@
       justify-content: center;
       gap: 10px;
       cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
     }
     .btn-google:hover { border-color: var(--accent-blue); background: var(--bg-page); }
     .divider {
@@ -91,9 +104,22 @@
       text-transform: uppercase;
       color: var(--text-muted);
     }
-    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border-soft); }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-soft);
+    }
     .field { margin-bottom: 13px; }
-    .field label { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; }
+    .field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
     .input-control {
       width: 100%;
       background: var(--bg-page);
@@ -125,8 +151,22 @@
       margin-top: 16px;
     }
     .active-box.show { display: block; }
-    .status-note { margin-top: 12px; font-size: 0.8rem; color: var(--accent-leaf); min-height: 18px; }
-    .footer-note { border-top: 1px solid var(--border-soft); padding-top: 18px; display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); }
+    .status-note {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--accent-leaf);
+      min-height: 18px;
+    }
+    .footer-note {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
   </style>
 </head>
 <body>
@@ -189,6 +229,7 @@
   </div>
 
   <script>
+    const GOOGLE_CLIENT_ID = '353586376346-o6jiihddqclnnorapitqu558kib6p2qg.apps.googleusercontent.com';
     const VISITOR_KEY = 'dyandra_visitor_profile_v1';
     const statusNote = document.getElementById('statusNote');
     const activeBox = document.getElementById('activeBox');
@@ -223,9 +264,36 @@
     });
 
     document.getElementById('googleBtn').addEventListener('click', () => {
-      const name = document.getElementById('memberName').value.trim() || 'Pengguna Google';
-      const email = document.getElementById('memberEmail').value.trim();
-      saveProfile(name, email, 'Google');
+      if (!window.google || !google.accounts || !google.accounts.oauth2) {
+        statusNote.textContent = 'Layanan Google belum termuat. Coba muat ulang halaman.';
+        return;
+      }
+
+      const tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: GOOGLE_CLIENT_ID,
+        scope: 'profile email',
+        callback: async (resp) => {
+          if (!resp || !resp.access_token) {
+            statusNote.textContent = 'Login Google dibatalkan atau gagal.';
+            return;
+          }
+          try {
+            const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+              headers: { Authorization: `Bearer ${resp.access_token}` }
+            });
+            const info = await res.json();
+            saveProfile(
+              info.name || info.given_name || 'Pengguna Google',
+              info.email || '',
+              'Google'
+            );
+          } catch {
+            statusNote.textContent = 'Gagal mengambil data profil dari Google.';
+          }
+        }
+      });
+
+      tokenClient.requestAccessToken({ prompt: 'select_account' });
     });
 
     document.getElementById('logoutBtn').addEventListener('click', () => {
