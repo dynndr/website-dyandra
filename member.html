@@ -204,33 +204,68 @@
       letter-spacing: 0.06em;
     }
 
+    /* Kotak-Kotak Judul Interaktif Arah Tiap Menu */
     .desk-feature-index {
       border-top: 1px solid var(--border-soft);
-      padding-top: 16px;
+      padding-top: 18px;
     }
     .desk-feature-index h3 {
       font-family: 'Newsreader', serif;
-      font-size: 1.24rem;
+      font-size: 1.26rem;
       font-weight: 400;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .feature-index-list {
-      list-style: none;
+    .menu-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .menu-guide-grid { grid-template-columns: 1fr; }
+    }
+    .menu-guide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      justify-content: center;
+      min-height: 82px;
+      font-family: inherit;
     }
-    .feature-index-row {
-      display: grid;
-      grid-template-columns: 112px 1fr;
-      gap: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed var(--border-soft);
-      font-size: 0.86rem;
+    .menu-guide-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-blue);
+      box-shadow: 0 8px 18px rgba(20, 20, 20, 0.04);
     }
-    .feature-index-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .feature-index-name { font-weight: 700; color: var(--text-ink); }
-    .feature-index-desc { color: var(--text-muted); }
+    .menu-guide-card.is-open {
+      background: #FFFDF9;
+      border-color: var(--accent-gold);
+      box-shadow: 0 10px 22px rgba(20, 20, 20, 0.05);
+    }
+    .menu-guide-heading {
+      font-family: 'Newsreader', serif;
+      font-size: 1.48rem;
+      font-weight: 500;
+      color: var(--text-ink);
+      line-height: 1.2;
+    }
+    .menu-guide-detail {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .menu-guide-card.is-open .menu-guide-detail {
+      display: block;
+    }
 
     /* Kolom Karakter 16 MBTI Berwarna & Berilustrasi */
     .companion-desk-sheet {
@@ -628,7 +663,7 @@
     }
     .del-btn:hover { color: #991B1B; }
 
-    /* PROGRESS: Diagram Batang + Ringkasan + Fokus Ritme */
+    /* PROGRESS TRACKER */
     .surface-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -758,7 +793,7 @@
       <button type="button" class="member-tab-btn active" data-tab="desk" role="tab">Main Desk</button>
       <button type="button" class="member-tab-btn" data-tab="wishlist" role="tab">Wishlist</button>
       <button type="button" class="member-tab-btn" data-tab="weekly" role="tab">Weekly Target</button>
-      <button type="button" class="member-tab-btn" data-tab="progress" role="tab">Progress</button>
+      <button type="button" class="member-tab-btn" data-tab="progress" role="tab">Progress Tracker</button>
     </div>
 
     <!-- TAB 1: MAIN DESK -->
@@ -780,24 +815,27 @@
 
           <div class="desk-feature-index">
             <h3>Arah Tiap Menu</h3>
-            <ul class="feature-index-list">
-              <li class="feature-index-row">
-                <span class="feature-index-name">Main Desk</span>
-                <span class="feature-index-desc">Narasi pembuka, kutipan pegangan, karakter 16 MBTI berwarna &amp; interaktif, serta pendamping desk.</span>
-              </li>
-              <li class="feature-index-row">
-                <span class="feature-index-name">Wishlist</span>
-                <span class="feature-index-desc">Vision board berlatar dot map gugusan pulau &amp; pesawat bergerak dengan kartu catatan wishlist.</span>
-              </li>
-              <li class="feature-index-row">
-                <span class="feature-index-name">Weekly Target</span>
-                <span class="feature-index-desc">Pot &amp; bunga dandelion besar di atas, daftar target mingguan di bawahnya.</span>
-              </li>
-              <li class="feature-index-row">
-                <span class="feature-index-name">Progress</span>
-                <span class="feature-index-desc">Diagram batang persentase 0%–100%, ringkasan angka, dan saran fokus ritme.</span>
-              </li>
-            </ul>
+            <div class="menu-guide-grid" id="menuGuideGrid">
+              <button type="button" class="menu-guide-card" aria-expanded="false">
+                <span class="menu-guide-heading">Main Desk</span>
+                <span class="menu-guide-detail">Bisa bantu kamu menata ulang pikiran, memilih prioritas utama hari ini, dan ngobrol santai dengan karakter MBTI pendampingmu sebelum mulai beraktivitas.</span>
+              </button>
+
+              <button type="button" class="menu-guide-card" aria-expanded="false">
+                <span class="menu-guide-heading">Wishlist</span>
+                <span class="menu-guide-detail">Bisa bantu kamu menyimpan hal-hal besar maupun kecil yang ingin kamu capai ke depan dalam bentuk catatan kecil supaya arah impianmu tetap kelihatan.</span>
+              </button>
+
+              <button type="button" class="menu-guide-card" aria-expanded="false">
+                <span class="menu-guide-heading">Weekly Target</span>
+                <span class="menu-guide-detail">Bisa bantu kamu memecah niat besar menjadi langkah mingguan yang lebih membumi—setiap target yang selesai ikut menumbuhkan bunga dandelion di atasnya.</span>
+              </button>
+
+              <button type="button" class="menu-guide-card" aria-expanded="false">
+                <span class="menu-guide-heading">Progress Tracker</span>
+                <span class="menu-guide-detail">Bisa bantu kamu melihat seberapa jauh langkahmu sudah berjalan minggu ini tanpa bikin stres, sekaligus memberi tahu bagian mana yang paling pas disentuh berikutnya.</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -810,35 +848,26 @@
           <div class="mbti-stage" id="mbtiStageBox">
             <button type="button" class="mbti-face-btn" id="mbtiFaceBtn" aria-label="Klik karakter MBTI untuk mengubah ekspresi dan respon">
               <svg id="mbtiFaceSvg" viewBox="0 0 200 200" aria-hidden="true">
-                <!-- Latar khas karakter MBTI -->
                 <circle id="mbtiAuraCircle" cx="100" cy="102" r="82" fill="#F3F1EC" stroke="#3B5B78" stroke-width="2" />
                 <ellipse id="mbtiGroundShadow" cx="100" cy="176" rx="54" ry="8" fill="#3B5B78" opacity="0.14" />
 
-                <!-- Rambut belakang & karakter -->
                 <g id="mbtiHairBack"></g>
 
                 <g id="mbtiCharacterPivot">
-                  <!-- Bahu & outfit berkarakter -->
                   <path id="mbtiShouldersPath" d="M44 172 C46 144, 72 138, 100 138 C128 138, 154 144, 156 172 Z" fill="#3B5B78" stroke="#141414" stroke-width="2.4" stroke-linejoin="round" />
                   <path d="M84 134 L84 148 M116 134 L116 148" stroke="#141414" stroke-width="2.4" stroke-linecap="round" />
                   <path id="mbtiNeckPiece" d="M82 142 L100 154 L118 142" fill="none" stroke="#FFFDF9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
 
-                  <!-- Wajah -->
                   <path id="mbtiFaceContour" d="M56 82 C56 46, 144 46, 144 82 C144 120, 126 144, 100 144 C74 144, 56 120, 56 82 Z" fill="#FFFDF9" stroke="#141414" stroke-width="2.5" />
 
-                  <!-- Telinga + anting/aksen -->
                   <path d="M56 88 C49 88, 49 106, 57 106" fill="#FFFDF9" stroke="#141414" stroke-width="2.3" stroke-linecap="round" />
                   <path d="M144 88 C151 88, 151 106, 143 106" fill="#FFFDF9" stroke="#141414" stroke-width="2.3" stroke-linecap="round" />
-                  <g id="mbtiEarAcc"></g>
 
-                  <!-- Poni / rambut depan -->
                   <g id="mbtiHairFront"></g>
 
-                  <!-- Alis ekspresif -->
                   <path id="mbtiLeftBrow" d="M66 77 Q77 72 87 77" fill="none" stroke="#141414" stroke-width="2.7" stroke-linecap="round" />
                   <path id="mbtiRightBrow" d="M113 77 Q123 72 134 77" fill="none" stroke="#141414" stroke-width="2.7" stroke-linecap="round" />
 
-                  <!-- Mata + pupil + kelopak kedip -->
                   <g id="mbtiEyesGroup">
                     <ellipse cx="77" cy="92" rx="9.5" ry="7" fill="#FFFFFF" stroke="#141414" stroke-width="2.1" />
                     <ellipse cx="123" cy="92" rx="9.5" ry="7" fill="#FFFFFF" stroke="#141414" stroke-width="2.1" />
@@ -862,15 +891,12 @@
                     </g>
                   </g>
 
-                  <!-- Pipi & hidung -->
                   <ellipse id="mbtiCheekLeft" cx="65" cy="105" rx="6" ry="3.2" fill="#3B5B78" opacity="0.16" />
                   <ellipse id="mbtiCheekRight" cx="135" cy="105" rx="6" ry="3.2" fill="#3B5B78" opacity="0.16" />
                   <path d="M100 92 L97.5 107 L103 109" fill="none" stroke="#5C5B57" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
 
-                  <!-- Ekspresi mulut -->
                   <path id="mbtiMouthPath" d="M85 122 Q100 128 115 122" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" />
 
-                  <!-- Aksen / properti khas tipe & mode -->
                   <g id="mbtiPropsGroup"></g>
                 </g>
               </svg>
@@ -927,7 +953,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: WISHLIST (VISION BOARD DOT MAP PULAU + PESAWAT GERAK + WISHLIST NOTES) -->
+    <!-- TAB 2: WISHLIST -->
     <section class="tab-panel" id="panel-wishlist" role="tabpanel">
       <div class="vision-board-canvas" id="visionBoardCanvas">
         <canvas id="visionMapCanvas"></canvas>
@@ -960,7 +986,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: WEEKLY TARGET (POT & DANDELION BESAR DI ATAS, DAFTAR DI BAWAH) -->
+    <!-- TAB 3: WEEKLY TARGET -->
     <section class="tab-panel" id="panel-weekly" role="tabpanel">
       <div class="weekly-top-stage">
         <div class="dandelion-hero-wrap">
@@ -999,10 +1025,10 @@
       </div>
     </section>
 
-    <!-- TAB 4: PROGRESS (DIAGRAM BATANG + RINGKASAN + FOKUS RITME) -->
+    <!-- TAB 4: PROGRESS TRACKER -->
     <section class="tab-panel" id="panel-progress" role="tabpanel">
       <div class="surface-card">
-        <h2>Progres &amp; Diagram Batang</h2>
+        <h2>Progress Tracker</h2>
         <p class="section-note">Rekap capaian target mingguan dan wishlist dari 0% hingga 100%.</p>
 
         <div class="progress-summary-strip">
@@ -1046,7 +1072,7 @@
 
           <div>
             <div class="bar-row-head">
-              <span>Overall Member Progress</span>
+              <span>Overall Progress Tracker</span>
               <span class="bar-row-sub" id="barOverallLabel">0%</span>
             </div>
             <div class="bar-track">
@@ -1084,7 +1110,7 @@
         sub: 'Pantau pertumbuhan bunga dandelion di atas dan kelola daftar target mingguanmu di bawah.'
       },
       progress: {
-        title: 'Progress & Diagram Batang',
+        title: 'Progress Tracker',
         sub: 'Baca persentase ketercapaian target mingguan dan wishlist menuju 100%.'
       }
     };
@@ -1116,7 +1142,6 @@
       }
     };
 
-    /* Palet warna & karakter khas per MBTI */
     const MBTI_COLOR_CHARACTERS = {
       INTJ: {
         aura: '#ECEAF6', stageBg: '#F6F4FB', color: '#5A4B8C', hair: '#221E33', bangs: 'swept',
@@ -1416,6 +1441,19 @@
       if (el) el.textContent = text;
     }
 
+    /* Interaksi Klik pada Kotak-Kotak Arah Tiap Menu */
+    (function initMenuGuideCards() {
+      const grid = document.getElementById('menuGuideGrid');
+      if (!grid) return;
+      grid.querySelectorAll('.menu-guide-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const nextOpen = !card.classList.contains('is-open');
+          card.classList.toggle('is-open', nextOpen);
+          card.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        });
+      });
+    })();
+
     function buildPropSvg(propType, color) {
       if (propType === 'compass') {
         return `<circle cx="154" cy="64" r="10" fill="#FFFDF9" stroke="${color}" stroke-width="2" /><circle cx="154" cy="64" r="3" fill="${color}" />`;
@@ -1435,7 +1473,6 @@
       return `<path d="M156 54 L158.5 61 L165.5 63.5 L158.5 66 L156 73 L153.5 66 L146.5 63.5 L153.5 61 Z" fill="${color}" />`;
     }
 
-    /* Render Karakter 16 MBTI dengan Warna Khas & Perubahan Ekspresi Jelas saat Diklik */
     function renderMbtiCharacter(mbtiCode, mode) {
       const cfg = MBTI_COLOR_CHARACTERS[mbtiCode] || {
         aura: '#F3F1EC', stageBg: '#FAF9F6', color: '#3B5B78', hair: '#252523', bangs: 'soft',
@@ -1481,9 +1518,7 @@
       }
 
       if (hairBack) {
-        hairBack.innerHTML = `
-          <path d="M54 86 C50 42, 150 42, 146 86 C144 64, 130 50, 100 50 C70 50, 56 64, 54 86 Z" fill="${cfg.hair}" />
-        `;
+        hairBack.innerHTML = `<path d="M54 86 C50 42, 150 42, 146 86 C144 64, 130 50, 100 50 C70 50, 56 64, 54 86 Z" fill="${cfg.hair}" />`;
       }
 
       if (hairFront) {
@@ -1588,7 +1623,6 @@
       renderMbtiCharacter(desk.mbti || '', activeMode);
     }
 
-    /* Interaksi Klik, Kedipan Mata & Arah Pandang pada Karakter MBTI */
     (function initMbtiFaceInteractions() {
       const faceBtn = document.getElementById('mbtiFaceBtn');
       const stageBox = document.getElementById('mbtiStageBox');
@@ -1631,7 +1665,6 @@
       }, 3600);
     })();
 
-    /* Background Dot Map Membentuk Gugusan Pulau + Pesawat Bergerak di Vision Board */
     (function initIslandDotMapAndPlane() {
       const canvas = document.getElementById('visionMapCanvas');
       const container = document.getElementById('visionBoardCanvas');
@@ -1785,7 +1818,6 @@
       requestAnimationFrame(render);
     })();
 
-    /* Render Wishlist Notes di Vision Board + Daftar Kelola */
     function renderVisionBoardAndWishlist() {
       const notesGrid = document.getElementById('wishlistNotesGrid');
       const countBadge = document.getElementById('visionBoardCount');
@@ -1842,7 +1874,6 @@
       }
     }
 
-    /* Bunga Dandelion Besar Bertahap di Weekly Target */
     function buildDandelionSeeds(count) {
       const group = document.getElementById('dandelionHead');
       if (!group) return;
