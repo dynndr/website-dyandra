@@ -118,17 +118,17 @@
       font-weight: 500;
     }
 
-    /* Peta Titik Dunia + Polaroid di Atas Peta */
+    /* Peta Titik Dunia Lega + Polaroid Kecil di Atas Peta */
     .dotted-map-stage {
       position: relative;
       width: 100%;
-      min-height: 500px;
-      margin: 28px 0 72px;
-      border-radius: 22px;
+      min-height: 460px;
+      margin: 26px 0 68px;
+      border-radius: 20px;
       overflow: hidden;
-      background: linear-gradient(180deg, #FAF9F6 0%, #F4F2EC 100%);
+      background: #FAF9F6;
       border: 1px solid var(--border-soft);
-      padding: 24px;
+      padding: 28px 24px 24px;
     }
     #dottedWorldCanvas {
       position: absolute;
@@ -141,78 +141,73 @@
     .map-polaroid-layer {
       position: relative;
       z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(155px, 1fr));
-      gap: 20px;
-      align-items: start;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px 18px;
+      align-items: flex-start;
     }
-    @media (max-width: 720px) {
-      .dotted-map-stage { min-height: auto; padding: 18px 14px; }
-      .map-polaroid-layer { grid-template-columns: repeat(2, minmax(130px, 1fr)); gap: 14px; }
-    }
-    .map-polaroid {
+    .mini-polaroid {
+      width: 132px;
       background: var(--bg-card);
-      padding: 8px 8px 12px;
+      padding: 5px 5px 8px;
       border: 1px solid var(--border-soft);
-      box-shadow: 0 10px 24px rgba(20, 20, 20, 0.07);
+      box-shadow: 0 6px 16px rgba(20, 20, 20, 0.06);
       position: relative;
-      transition: transform 0.25s ease;
+      transition: transform 0.22s ease;
     }
-    .map-polaroid:hover { transform: translateY(-4px) rotate(0deg) !important; z-index: 4; }
-    .map-polaroid:nth-child(1) { transform: rotate(-2.5deg); }
-    .map-polaroid:nth-child(2) { transform: rotate(2deg); margin-top: 14px; }
-    .map-polaroid:nth-child(3) { transform: rotate(-1.5deg); margin-top: 4px; }
-    .map-polaroid:nth-child(4) { transform: rotate(1.8deg); margin-top: 10px; }
-    .map-polaroid:nth-child(5) { transform: rotate(-2deg); }
-    .map-polaroid:nth-child(6) { transform: rotate(2.4deg); margin-top: 12px; }
-    .map-tape {
+    .mini-polaroid:hover { transform: translateY(-3px) rotate(0deg) !important; z-index: 5; }
+    .mini-polaroid:nth-child(1) { transform: rotate(-2.5deg); }
+    .mini-polaroid:nth-child(2) { transform: rotate(2deg); margin-top: 10px; }
+    .mini-polaroid:nth-child(3) { transform: rotate(-1.5deg); margin-top: 2px; }
+    .mini-polaroid:nth-child(4) { transform: rotate(2.5deg); margin-top: 12px; }
+    .mini-polaroid:nth-child(5) { transform: rotate(-2deg); margin-top: 6px; }
+    .mini-polaroid:nth-child(6) { transform: rotate(1.8deg); margin-top: 14px; }
+    .mini-polaroid:nth-child(7) { transform: rotate(-2.2deg); margin-top: 4px; }
+    .mini-polaroid:nth-child(8) { transform: rotate(2.2deg); margin-top: 9px; }
+    .mini-polaroid:nth-child(9) { transform: rotate(-1.8deg); margin-top: 11px; }
+    .mini-polaroid:nth-child(10) { transform: rotate(1.5deg); margin-top: 5px; }
+    .mini-tape {
       position: absolute;
-      top: -8px;
+      top: -6px;
       left: 50%;
       transform: translateX(-50%) rotate(-1.5deg);
-      width: 54px;
-      height: 15px;
+      width: 38px;
+      height: 11px;
       background: var(--tape-color);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
     }
-    .map-polaroid-photo {
+    .mini-polaroid-photo {
       width: 100%;
       aspect-ratio: 4 / 3;
       background: #ECE9E1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 0.7rem;
-      text-align: center;
-      padding: 6px;
-      margin-bottom: 8px;
       overflow: hidden;
+      margin-bottom: 5px;
     }
-    .map-polaroid-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .map-polaroid-country {
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent-blue);
-      line-height: 1.2;
+    .mini-polaroid-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
-    .map-polaroid-caption {
+    .mini-polaroid-label {
       font-family: 'Caveat', cursive;
-      font-size: 1.25rem;
+      font-size: 1.02rem;
+      line-height: 1.05;
       color: var(--text-ink);
-      line-height: 1.1;
-      margin-top: 2px;
+      text-align: center;
     }
     .map-origin-note {
       position: relative;
       z-index: 2;
-      margin-top: 20px;
+      margin-top: 18px;
       text-align: right;
       font-family: 'Caveat', cursive;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       color: var(--text-muted);
+    }
+    @media (max-width: 560px) {
+      .mini-polaroid { width: 106px; }
+      .mini-polaroid-label { font-size: 0.92rem; }
     }
 
     /* Polaroid Strip Jejak */
@@ -856,46 +851,64 @@
       <canvas id="dottedWorldCanvas"></canvas>
 
       <div class="map-polaroid-layer">
-        <div class="map-polaroid">
-          <div class="map-tape"></div>
-          <div class="map-polaroid-photo"><img src="negara-uk.jpg" alt="United Kingdom" onerror="this.outerHTML='<span>negara-uk.jpg</span>'"></div>
-          <div class="map-polaroid-country">UNITED KINGDOM</div>
-          <div class="map-polaroid-caption">Oxford &amp; London</div>
+        <div class="mini-polaroid">
+          <div class="mini-tape"></div>
+          <div class="mini-polaroid-photo"><img src="https://media.istockphoto.com/id/2206473200/photo/aerial-view-of-tower-bridge-and-the-city-of-london-at-sunrise-uk.jpg?s=612x612&w=0&k=20&c=a-2u_WE8pGR-d1Ff5PKYujKNvk7-Zvv8LHQq3cBwkRo=" alt="United Kingdom"></div>
+          <div class="mini-polaroid-label">United Kingdom</div>
         </div>
 
-        <div class="map-polaroid">
-          <div class="map-tape"></div>
-          <div class="map-polaroid-photo"><img src="negara-no.jpg" alt="Norwegia" onerror="this.outerHTML='<span>negara-no.jpg</span>'"></div>
-          <div class="map-polaroid-country">NORWEGIA</div>
-          <div class="map-polaroid-caption">Trondheim</div>
+        <div class="mini-polaroid">
+          <div class="mini-tape"></div>
+          <div class="mini-polaroid-photo"><img src="https://cambridgealumnitours.co.uk/wp-content/uploads/sites/1674/2021/11/Oxford-icnoic-arhitecture-pic-.jpg?w=1000&h=1000&zoom=2" alt="Oxford"></div>
+          <div class="mini-polaroid-label">Oxford</div>
         </div>
 
-        <div class="map-polaroid">
-          <div class="map-tape"></div>
-          <div class="map-polaroid-photo"><img src="negara-de.jpg" alt="Jerman" onerror="this.outerHTML='<span>negara-de.jpg</span>'"></div>
-          <div class="map-polaroid-country">JERMAN</div>
-          <div class="map-polaroid-caption">Berlin</div>
+        <div class="mini-polaroid">
+          <div class="mini-tape"></div>
+          <div class="mini-polaroid-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Bridge_of_Sighs%2C_St_John%27s_College%2C_Cambridge%2C_UK_-_Diliff.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Cambridge"></div>
+          <div class="mini-polaroid-label">Cambridge</div>
         </div>
 
-        <div class="map-polaroid">
-          <div class="map-tape"></div>
-          <div class="map-polaroid-photo"><img src="negara-ch.jpg" alt="Swiss" onerror="this.outerHTML='<span>negara-ch.jpg</span>'"></div>
-          <div class="map-polaroid-country">SWISS</div>
-          <div class="map-polaroid-caption">Geneva</div>
+        <div class="mini-polaroid">
+          <div class="mini-tape"></div>
+          <div class="mini-polaroid-photo"><img src="https://www.grayline.com/wp-content/uploads/2026/09/shutterstock_2717490271-scaled.jpg" alt="Edinburgh"></div>
+          <div class="mini-polaroid-label">Edinburgh</div>
         </div>
 
-        <div class="map-polaroid">
-          <div class="map-tape"></div>
-          <div class="map-polaroid-photo"><img src="negara-fr.jpg" alt="Prancis" onerror="this.outerHTML='<span>negara-fr.jpg</span>'"></div>
-          <div class="map-polaroid-country">PRANCIS</div>
-          <div class="map-polaroid-caption">Paris</div>
+        <div class="mini-polaroid">
+          <div class="mini-tape"></div>
+          <div class="mini-polaroid-photo"><img src="https://media.istockphoto.com/id/1137568153/photo/cherry-blossoms-in-spring-seoul-in-korea.jpg?s=612x612&w=0&k=20&c=SP8py_0WQrn4mMFdrd0bvk7-MfRWxJl6C3AsHxJq8ck=" alt="South Korea"></div>
+          <div class="mini-polaroid-label">South Korea</div>
         </div>
 
-        <div class="map-polaroid">
-          <div class="map-tape"></div>
-          <div class="map-polaroid-photo"><img src="negara-us.jpg" alt="Amerika Serikat" onerror="this.outerHTML='<span>negara-us.jpg</span>'"></div>
-          <div class="map-polaroid-country">AMERIKA SERIKAT</div>
-          <div class="map-polaroid-caption">New York</div>
+        <div class="mini-polaroid">
+          <div class="mini-tape"></div>
+          <div class="mini-polaroid-photo"><img src="https://nordivatours.com/wp-content/uploads/2025/05/13-best-fjords-in-Norway-to-see-and-visit-2.jpg" alt="Norwegia"></div>
+          <div class="mini-polaroid-label">Norwegia</div>
+        </div>
+
+        <div class="mini-polaroid">
+          <div class="mini-tape"></div>
+          <div class="mini-polaroid-photo"><img src="https://www.germanymagazine.de/wp-content/uploads/2021/06/Berlin-Landmarks-Foto-5.jpg" alt="Jerman"></div>
+          <div class="mini-polaroid-label">Jerman</div>
+        </div>
+
+        <div class="mini-polaroid">
+          <div class="mini-tape"></div>
+          <div class="mini-polaroid-photo"><img src="https://media.istockphoto.com/id/623930840/photo/switzerland-alps-panorama-at-sunset-from-lake-geneva.jpg?s=612x612&w=0&k=20&c=YnZIdXYauhsGUMrHuSF2A3omu0ahGADDxzWRcunwOBM=" alt="Swiss"></div>
+          <div class="mini-polaroid-label">Swiss</div>
+        </div>
+
+        <div class="mini-polaroid">
+          <div class="mini-tape"></div>
+          <div class="mini-polaroid-photo"><img src="https://www.royalcaribbean.com/media-assets/pmc/content/dam/shore-x/paris-le-havre-leh/lh05-a-taste-of-paris/stock-photo-paris-street-at-night-with-the-arc-de-triomphe-in-paris-france-315886463.jpg?w=1920" alt="Prancis"></div>
+          <div class="mini-polaroid-label">Prancis</div>
+        </div>
+
+        <div class="mini-polaroid">
+          <div class="mini-tape"></div>
+          <div class="mini-polaroid-photo"><img src="https://wp.internationaltraveller.com/wp-content/uploads/2023/07/LittleIslandNYC.jpg?quality=80&w=640" alt="Amerika Serikat"></div>
+          <div class="mini-polaroid-label">Amerika Serikat</div>
         </div>
       </div>
 
@@ -1266,26 +1279,19 @@
       return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    /* Peta Titik Dunia + Rute Lengkung + Pesawat Berjejak */
+    /* Peta Titik Dunia Lega + Rute Lengkung + Pesawat Berjejak */
     (function initDottedWorldStage() {
       const canvas = document.getElementById('dottedWorldCanvas');
       const stage = document.querySelector('.dotted-map-stage');
       if (!canvas || !stage) return;
       const ctx = canvas.getContext('2d');
 
-      // Blok daratan disederhanakan untuk pola titik-titik peta dunia
       const landRects = [
-        // Amerika Utara
-        [0.10, 0.22, 0.20, 0.22],
-        // Amerika Selatan
-        [0.21, 0.52, 0.11, 0.30],
-        // Eropa
-        [0.46, 0.20, 0.12, 0.16],
-        // Afrika
-        [0.47, 0.38, 0.14, 0.32],
-        // Asia
-        [0.58, 0.20, 0.28, 0.34],
-        // Indonesia / Nusantara & Australia
+        [0.09, 0.20, 0.21, 0.24],
+        [0.21, 0.50, 0.11, 0.32],
+        [0.45, 0.18, 0.14, 0.18],
+        [0.47, 0.38, 0.14, 0.34],
+        [0.58, 0.18, 0.29, 0.36],
         [0.72, 0.56, 0.12, 0.10],
         [0.76, 0.70, 0.14, 0.16]
       ];
@@ -1319,22 +1325,26 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         dots = [];
-        const step = 9;
-        for (let y = 12; y < height - 12; y += step) {
-          for (let x = 12; x < width - 12; x += step) {
+        const step = 11;
+        for (let y = 14; y < height - 14; y += step) {
+          for (let x = 14; x < width - 14; x += step) {
             if (isInLand(x / width, y / height)) {
               dots.push({ x, y });
             }
           }
         }
 
-        const origin = { x: width * 0.77, y: height * 0.64 };
+        const origin = { x: width * 0.76, y: height * 0.64 };
         const targets = [
-          { x: width * 0.50, y: height * 0.26 },
-          { x: width * 0.55, y: height * 0.21 },
-          { x: width * 0.57, y: height * 0.30 },
-          { x: width * 0.54, y: height * 0.34 },
-          { x: width * 0.51, y: height * 0.35 },
+          { x: width * 0.49, y: height * 0.25 },
+          { x: width * 0.50, y: height * 0.28 },
+          { x: width * 0.52, y: height * 0.26 },
+          { x: width * 0.48, y: height * 0.21 },
+          { x: width * 0.79, y: height * 0.34 },
+          { x: width * 0.54, y: height * 0.20 },
+          { x: width * 0.57, y: height * 0.29 },
+          { x: width * 0.53, y: height * 0.34 },
+          { x: width * 0.50, y: height * 0.35 },
           { x: width * 0.22, y: height * 0.36 }
         ];
 
@@ -1347,14 +1357,14 @@
         });
 
         mainTrailPts = [];
-        for (let i = 0; i <= 120; i++) {
-          mainTrailPts.push(quadPt(routes[0].p0, routes[0].p1, routes[0].p2, i / 120));
+        for (let i = 0; i <= 110; i++) {
+          mainTrailPts.push(quadPt(routes[0].p0, routes[0].p1, routes[0].p2, i / 110));
         }
-        for (let i = 1; i <= 90; i++) {
+        for (let i = 1; i <= 85; i++) {
           const p0 = routes[0].p2;
-          const p2 = routes[5].p2;
+          const p2 = routes[4].p2;
           const p1 = { x: (p0.x + p2.x) * 0.5, y: Math.min(p0.y, p2.y) - height * 0.12 };
-          mainTrailPts.push(quadPt(p0, p1, p2, i / 90));
+          mainTrailPts.push(quadPt(p0, p1, p2, i / 85));
         }
       }
 
@@ -1364,24 +1374,24 @@
         ctx.rotate(angle);
         ctx.fillStyle = '#141414';
         ctx.beginPath();
-        ctx.moveTo(9, 0);
-        ctx.lineTo(2, 2.5);
-        ctx.lineTo(-6, 2.5);
-        ctx.lineTo(-9, 6.5);
-        ctx.lineTo(-10.5, 6.5);
-        ctx.lineTo(-8.5, 1.8);
-        ctx.lineTo(-11.5, 1.8);
-        ctx.lineTo(-13.5, 4);
-        ctx.lineTo(-14.8, 4);
-        ctx.lineTo(-13.2, 0);
-        ctx.lineTo(-14.8, -4);
-        ctx.lineTo(-13.5, -4);
-        ctx.lineTo(-11.5, -1.8);
-        ctx.lineTo(-8.5, -1.8);
-        ctx.lineTo(-10.5, -6.5);
-        ctx.lineTo(-9, -6.5);
-        ctx.lineTo(-6, -2.5);
-        ctx.lineTo(2, -2.5);
+        ctx.moveTo(8.5, 0);
+        ctx.lineTo(2, 2.3);
+        ctx.lineTo(-5.5, 2.3);
+        ctx.lineTo(-8.5, 6);
+        ctx.lineTo(-10, 6);
+        ctx.lineTo(-8, 1.6);
+        ctx.lineTo(-11, 1.6);
+        ctx.lineTo(-13, 3.6);
+        ctx.lineTo(-14.2, 3.6);
+        ctx.lineTo(-12.6, 0);
+        ctx.lineTo(-14.2, -3.6);
+        ctx.lineTo(-13, -3.6);
+        ctx.lineTo(-11, -1.6);
+        ctx.lineTo(-8, -1.6);
+        ctx.lineTo(-10, -6);
+        ctx.lineTo(-8.5, -6);
+        ctx.lineTo(-5.5, -2.3);
+        ctx.lineTo(2, -2.3);
         ctx.closePath();
         ctx.fill();
         ctx.restore();
@@ -1390,18 +1400,16 @@
       function render() {
         ctx.clearRect(0, 0, width, height);
 
-        // Titik-titik peta dunia tipis
-        ctx.fillStyle = 'rgba(59, 91, 120, 0.22)';
+        ctx.fillStyle = 'rgba(59, 91, 120, 0.16)';
         for (let i = 0; i < dots.length; i++) {
           ctx.beginPath();
-          ctx.arc(dots[i].x, dots[i].y, 1.45, 0, Math.PI * 2);
+          ctx.arc(dots[i].x, dots[i].y, 1.3, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Garis rute putus-putus ke tiap negara
         ctx.save();
-        ctx.strokeStyle = 'rgba(59, 91, 120, 0.34)';
-        ctx.lineWidth = 1.3;
+        ctx.strokeStyle = 'rgba(59, 91, 120, 0.28)';
+        ctx.lineWidth = 1.2;
         ctx.setLineDash([4, 5]);
         routes.forEach((r) => {
           ctx.beginPath();
@@ -1412,27 +1420,25 @@
           ctx.setLineDash([]);
           ctx.fillStyle = '#3B5B78';
           ctx.beginPath();
-          ctx.arc(r.p2.x, r.p2.y, 3, 0, Math.PI * 2);
+          ctx.arc(r.p2.x, r.p2.y, 2.6, 0, Math.PI * 2);
           ctx.fill();
           ctx.setLineDash([4, 5]);
         });
         ctx.restore();
 
-        // Titik asal Deli Serdang
         if (routes[0]) {
           ctx.fillStyle = '#8C6D3F';
           ctx.beginPath();
-          ctx.arc(routes[0].p0.x, routes[0].p0.y, 4.2, 0, Math.PI * 2);
+          ctx.arc(routes[0].p0.x, routes[0].p0.y, 3.8, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Jejak aktif di belakang pesawat
         if (mainTrailPts.length > 1) {
           const idx = Math.floor(progress * (mainTrailPts.length - 1));
-          const trailStart = Math.max(0, idx - 65);
+          const trailStart = Math.max(0, idx - 60);
           ctx.save();
-          ctx.strokeStyle = 'rgba(140, 109, 63, 0.85)';
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(140, 109, 63, 0.8)';
+          ctx.lineWidth = 1.8;
           ctx.beginPath();
           for (let i = trailStart; i <= idx; i++) {
             const pt = mainTrailPts[i];
@@ -1448,7 +1454,7 @@
           drawPlane(curr.x, curr.y, angle);
         }
 
-        progress = (progress + 0.0022) % 1;
+        progress = (progress + 0.002) % 1;
         requestAnimationFrame(render);
       }
 
