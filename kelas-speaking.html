@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversational &amp; Spoken Fluency — Dyandra's Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-studio: #0E1014;
+      --bg-panel: #161A21;
+      --bg-panel-elev: #1C212B;
+      --text-bright: #F8FAFC;
+      --text-soft: #CBD5E1;
+      --text-dim: #8B97AA;
+      --blue-core: #2563EB;
+      --blue-glow: rgba(59, 130, 246, 0.22);
+      --blue-accent: #93C5FD;
+      --blue-bright: #60A5FA;
+      --border-dark: #252B36;
+      --border-blue: rgba(96, 165, 250, 0.26);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 82% 8%, rgba(37, 99, 235, 0.16), transparent 42%),
+        radial-gradient(circle at 12% 35%, rgba(59, 130, 246, 0.08), transparent 45%),
+        var(--bg-studio);
+      color: var(--text-bright);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrapper {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 44px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .signature-logo {
+      font-family: 'Caveat', cursive;
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      text-decoration: none;
+      transform: rotate(-3deg);
+      display: inline-block;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-soft);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-bright);
+      background: var(--bg-panel);
+      border-color: var(--border-dark);
+    }
+
+    .nav-link--primary {
+      background: var(--blue-core);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .nav-link--primary:hover {
+      background: #1D4ED8;
+      color: #FFFFFF;
+    }
+
+    /* Hero 2 Kolom */
+    .hero-section {
+      display: grid;
+      grid-template-columns: 1.22fr 0.82fr;
+      gap: 34px;
+      align-items: center;
+      margin-bottom: 68px;
+    }
+
+    @media (max-width: 800px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+      margin-bottom: 14px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue-bright);
+      box-shadow: 0 0 10px rgba(96, 165, 250, 0.9);
+    }
+
+    .hero-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2.55rem, 5.3vw, 3.95rem);
+      font-weight: 400;
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+      color: var(--text-bright);
+      margin-bottom: 18px;
+    }
+
+    .hero-title em {
+      display: block;
+      font-style: italic;
+      color: var(--blue-accent);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-soft);
+      line-height: 1.78;
+      margin-bottom: 22px;
+      max-width: 560px;
+    }
+
+    .hero-desc strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .meta-pill {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: monospace;
+      font-size: 0.74rem;
+      color: var(--blue-accent);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--blue-core);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      background: #1D4ED8;
+    }
+
+    .btn-secondary {
+      background: var(--bg-panel);
+      color: var(--text-bright);
+      border: 1px solid var(--border-dark);
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blue-bright);
+    }
+
+    /* Panel Studio Visual di Sisi Kanan Hero */
+    .studio-monitor {
+      background: linear-gradient(160deg, #171C26 0%, #10131A 100%);
+      border: 1px solid var(--border-blue);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .monitor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--blue-accent);
+      text-transform: uppercase;
+    }
+
+    .monitor-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #BFDBFE;
+    }
+
+    .wave-stage {
+      background: rgba(14, 16, 20, 0.72);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 18px 14px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      overflow: hidden;
+    }
+
+    .wave-bar {
+      width: 5px;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #93C5FD 0%, #2563EB 100%);
+      animation: wavePulse 1.45s ease-in-out infinite;
+    }
+
+    .wave-bar:nth-child(2n) { animation-delay: 0.14s; height: 34px; }
+    .wave-bar:nth-child(3n) { animation-delay: 0.28s; height: 48px; }
+    .wave-bar:nth-child(4n) { animation-delay: 0.42s; height: 28px; }
+    .wave-bar:nth-child(5n) { animation-delay: 0.56s; height: 54px; }
+    .wave-bar:nth-child(6n) { animation-delay: 0.7s; height: 24px; }
+
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.65; }
+      50% { transform: scaleY(1.15); opacity: 1; }
+    }
+
+    .cue-box {
+      background: var(--bg-panel-elev);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .cue-label {
+      font-family: monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .cue-quote {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #FFFFFF;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .cue-sub {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .cue-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cue-btn {
+      background: transparent;
+      border: 1px solid var(--border-blue);
+      color: var(--blue-accent);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: monospace;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .cue-btn:hover {
+      background: rgba(37, 99, 235, 0.22);
+      color: #FFFFFF;
+    }
+
+    .cue-counter {
+      font-family: monospace;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+
+    /* Bagian Konten */
+    .section-block {
+      margin-bottom: 64px;
+    }
+
+    .section-label {
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text-bright);
+      margin-bottom: 14px;
+    }
+
+    .section-lead {
+      color: var(--text-soft);
+      font-size: 0.96rem;
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    /* Kartu Masalah & Perbandingan Terbalik dengan Grammar */
+    .three-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .dark-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 22px 20px;
+    }
+
+    .dark-card__tag {
+      font-family: monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-bright);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .dark-card__title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.26rem;
+      color: var(--text-bright);
+      margin-bottom: 8px;
+    }
+
+    .dark-card__copy {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      line-height: 1.65;
+    }
+
+    .contrast-box {
+      background: linear-gradient(155deg, #181E29 0%, #12161F 100%);
+      border: 1px solid var(--border-blue);
+      border-radius: 20px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .contrast-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contrast-col h3 {
+      font-family: 'Newsreader', serif;
+      font-size: 1.28rem;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+
+    .contrast-col p {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.65;
+    }
+
+    /* Silabus 4 Pertemuan (90 Menit) */
+    .syllabus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .syllabus-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .session-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .session-num {
+      font-family: monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--blue-accent);
+    }
+
+    .session-topic {
+      font-family: 'Newsreader', serif;
+      font-size: 1.25rem;
+      color: var(--text-bright);
+    }
+
+    .session-detail {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.62;
+    }
+
+    /* Blok Tarif & Pendaftaran */
+    .enroll-card {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.2), transparent 50%),
+        linear-gradient(155deg, #181D27 0%, #101319 100%);
+      border: 1px solid var(--border-blue);
+      border-radius: 22px;
+      padding: 30px 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 760px) {
+      .enroll-card {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+      }
+    }
+
+    .enroll-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.85rem;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      color: #FFFFFF;
+    }
+
+    .enroll-title em {
+      font-style: italic;
+      color: var(--blue-accent);
+    }
+
+    .enroll-copy {
+      font-size: 0.94rem;
+      color: var(--text-soft);
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .enroll-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.88rem;
+      color: #E2E8F0;
+    }
+
+    .enroll-list li::before {
+      content: "✓ ";
+      color: var(--blue-bright);
+      font-weight: 700;
+    }
+
+    .price-box {
+      background: rgba(14, 16, 20, 0.78);
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .price-label {
+      font-family: monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .price-amount {
+      font-family: 'Newsreader', serif;
+      font-size: 2.35rem;
+      font-weight: 600;
+      color: var(--blue-accent);
+      line-height: 1.1;
+    }
+
+    .price-sub {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+    }
+
+    .price-status {
+      margin-top: 10px;
+      font-family: monospace;
+      font-size: 0.74rem;
+      color: var(--text-dim);
+      min-height: 18px;
+    }
+
+    /* FAQ Akordion */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 16px 20px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      font-family: monospace;
+      font-size: 1rem;
+      color: var(--blue-accent);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.is-open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-panel {
+      display: none;
+      padding: 0 20px 16px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      line-height: 1.68;
+    }
+
+    .faq-item.is-open .faq-panel {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-dark);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: var(--text-dim);
+    }
+
+    footer a {
+      color: var(--text-bright);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      color: var(--blue-accent);
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="wrapper">
+    <header>
+      <a href="index.html" class="signature-logo">dyandra</a>
+      <nav class="header-nav" aria-label="Navigasi kelas speaking">
+        <a href="index.html" class="nav-link">← Beranda</a>
+        <a href="grammar-intensive.html" class="nav-link">Grammar Intensive</a>
+        <a href="#sesi-speaking" class="nav-link">Alur Sesi</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#daftar-speaking" class="nav-link nav-link--primary">Daftar Kelas</a>
+      </nav>
+    </header>
+
+    <section class="hero-section" aria-label="Pengantar Conversational & Spoken Fluency">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="live-dot"></span>
+          FLUENCY STUDIO · 6–10 PESERTA · 90 MENIT / SESI
+        </div>
+        <h1 class="hero-title">
+          Conversational &amp;
+          <em>Spoken Fluency</em>
+        </h1>
+        <p class="hero-desc">
+          Ruang praktik berbicara aktif untuk melatih <strong>kelancaran alur</strong>, <strong>pelafalan yang jelas</strong>, dan <strong>spontanitas merespons</strong>—dengan <em>sentence starters</em> yang ramah pemula agar kamu tidak membeku di tengah kalimat.
+        </p>
+
+        <div class="meta-pills">
+          <span class="meta-pill">4x Pertemuan / Bulan</span>
+          <span class="meta-pill">90 Menit / Sesi</span>
+          <span class="meta-pill">6–10 Peserta</span>
+          <span class="meta-pill">75rb / Bulan</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#daftar-speaking" class="btn-primary">Amankan Slot Speaking →</a>
+          <a href="#sesi-speaking" class="btn-secondary">Lihat rincian 4 sesi</a>
+        </div>
+      </div>
+
+      <div class="studio-monitor" aria-label="Panel latihan percakapan">
+        <div class="monitor-top">
+          <span>LIVE SPEAKING CUE</span>
+          <span class="monitor-badge">A1/A2 FRIENDLY</span>
+        </div>
+
+        <div class="wave-stage" aria-hidden="true">
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+        </div>
+
+        <div class="cue-box">
+          <span class="cue-label">WARM-UP STARTER CARD</span>
+          <div class="cue-quote" id="cueQuoteText">"Let me think for a second—for me, one small thing that helps me focus is..."</div>
+          <p class="cue-sub" id="cueSubText">Prompt: How did your morning start today, and what helps you stay calm?</p>
+        </div>
+
+        <div class="cue-controls">
+          <button type="button" class="cue-btn" id="nextCueBtn">Ganti Kartu Prompt ↻</button>
+          <span class="cue-counter" id="cueCounterText">1 / 4</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="perbandingan-kelas">
+      <span class="section-label">01 — KARAKTER KELAS</span>
+      <h2 class="section-title">Berbeda kutub dari Grammar Intensive—saling melengkapi.</h2>
+      <p class="section-lead">
+        Kalau kelas grammar fokus mengurai kerangka kalimat dengan tenang, <strong>Spoken Fluency</strong> fokus menggerakkan suara, menjaga ritme bicara, dan menjaga obrolan tetap jalan meski kosakata masih terbatas.
+      </p>
+
+      <div class="contrast-box">
+        <div class="contrast-col">
+          <h3>Grammar Intensive (Terang &amp; Terstruktur)</h3>
+          <p>
+            Membedah urutan kata, tenses, dan ketepatan pola kalimat di atas kertas maupun latihan terarah agar struktur dasarmu kokoh.
+          </p>
+        </div>
+        <div class="contrast-col">
+          <h3>Spoken Fluency (Gelap-Biru &amp; Aktif Bersuara)</h3>
+          <p>
+            Melatih keberanian membuka suara, merespons cepat, memakai frasa siap pakai, dan memperbaiki pelafalan serta alur obrolan secara langsung.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="sesi-speaking">
+      <span class="section-label">02 — ALUR 4 PERTEMUAN (90 MENIT / SESI)</span>
+      <h2 class="section-title">Rincian aktivitas empat sesi bulanan.</h2>
+      <p class="section-lead">
+        Tiap sesi 90 menit dibagi menjadi pemanasan terpandu (15–18 mnt), fokus speaking (22–25 mnt), praktik pasangan/grup kecil (25 mnt), serta feedback dan takeaway ringan.
+      </p>
+
+      <div class="syllabus-grid">
+        <article class="session-card">
+          <span class="session-num">SESI 01 · 90 MENIT</span>
+          <h3 class="session-topic">Breaking the Freeze &amp; Sentence Starters</h3>
+          <p class="session-detail">
+            Warm-up dengan kartu pertanyaan harian dan starter siap pakai, latihan frasa pembuka/penanggap, serta speed-pairing singkat agar rasa kaku mencair.
+          </p>
+        </article>
+
+        <article class="session-card">
+          <span class="session-num">SESI 02 · 90 MENIT</span>
+          <h3 class="session-topic">Pronunciation, Rhythm &amp; Short Retelling</h3>
+          <p class="session-detail">
+            Pemanasan artikulasi dan tekanan kata, latihan jeda napas alami, serta cerita ulang paragraf pendek dengan kalimat sederhana yang jelas.
+          </p>
+        </article>
+
+        <article class="session-card">
+          <span class="session-num">SESI 03 · 90 MENIT</span>
+          <h3 class="session-topic">Staying in the Flow &amp; Workarounds</h3>
+          <p class="session-detail">
+            Latihan merespons cepat tanpa menghafal naskah, teknik menjelaskan ide saat lupa satu kosakata, dan tanya-jawab lanjutan antarpeserta.
+          </p>
+        </article>
+
+        <article class="session-card">
+          <span class="session-num">SESI 04 · 90 MENIT</span>
+          <h3 class="session-topic">Mini Café Discussion &amp; Fluency Check</h3>
+          <p class="session-detail">
+            Diskusi kelompok kecil bertema keseharian &amp; opini ringan dengan giliran merata, ditutup catatan perkembangan pribadi tiap peserta.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="daftar-speaking">
+      <span class="section-label">03 — PENDAFTARAN FLUENCY STUDIO</span>
+      <div class="enroll-card">
+        <div>
+          <h2 class="enroll-title">Siap melatih suara &amp; alur obrolanmu <em>pelan-pelan</em>?</h2>
+          <p class="enroll-copy">
+            Kelas dibuka untuk kelompok kecil 6–10 orang supaya setiap peserta mendapat giliran bicara yang lega dan catatan perbaikan yang membangun.
+          </p>
+          <ul class="enroll-list">
+            <li>4x pertemuan per bulan (90 menit / sesi)</li>
+            <li>Kelompok kecil 6–10 peserta agar giliran bicara lega</li>
+            <li>Feedback pengucapan, kosakata &amp; alur kalimat</li>
+          </ul>
+        </div>
+
+        <div class="price-box">
+          <span class="price-label">TARIF BULANAN</span>
+          <div class="price-amount">75rb</div>
+          <div class="price-sub">per bulan · 4 sesi (90 mnt)</div>
+          <a
+            href="GANTI_DENGAN_LINK_GFORM_SPEAKING"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+            id="speakingGformBtn"
+            style="width: 100%; justify-content: center;"
+          >
+            Isi Form Pendaftaran →
+          </a>
+          <div class="price-status" id="speakingGformNote" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="faq">
+      <span class="section-label">04 — PERTANYAAN UMUM</span>
+      <h2 class="section-title">Hal-hal yang sering ditanyakan.</h2>
+      <div class="faq-list">
+        <div class="faq-item is-open">
+          <button type="button" class="faq-trigger" aria-expanded="true">
+            <span>Kalau saya masih pemula (A1/A2) dan sering lupa kosakata, apakah tetap bisa ikut?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-panel">
+            Bisa. Sesi dirancang dengan sentence starters tertulis, latihan kalimat pendek-jelas, serta cara menjelaskan ide saat lupa kosakata supaya kamu tidak membeku saat berbicara.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Apakah kesalahan grammar saat ngomong akan langsung dipotong?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-panel">
+            Tidak dipotong di tengah alur bicara. Catatan kosakata, pelafalan, dan alur kalimat dirangkum pada sesi feedback agar kepercayaan diri dan kelancaranmu tetap terjaga.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Bolehkah mengambil Grammar Intensive dan Spoken Fluency sekaligus?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-panel">
+            Boleh. Keduanya saling melengkapi—Grammar Intensive memperkuat kerangka struktur kalimat, sementara Spoken Fluency membiasakan penggunaannya secara spontan dalam percakapan.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 Dyandra Wydeta · Conversational &amp; Spoken Fluency</div>
+      <div>
+        <a href="index.html">Kembali ke Dyandra's Journey</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function initSpeakingPage() {
+      const cues = [
+        {
+          quote: '"Let me think for a second—for me, one small thing that helps me focus is..."',
+          sub: 'Prompt: How did your morning start today, and what helps you stay calm?'
+        },
+        {
+          quote: '"I forgot the word, I mean something we use when we want to..."',
+          sub: 'Prompt: What is one habit or place you really enjoy right now?'
+        },
+        {
+          quote: '"At first I felt a bit nervous, now I feel..."',
+          sub: 'Prompt: How do you usually feel when speaking English with new people?'
+        },
+        {
+          quote: '"Same here—yesterday, I also..."',
+          sub: 'Prompt: What was one simple moment from yesterday worth remembering?'
+        }
+      ];
+
+      let cueIndex = 0;
+      const quoteEl = document.getElementById('cueQuoteText');
+      const subEl = document.getElementById('cueSubText');
+      const counterEl = document.getElementById('cueCounterText');
+      const nextCueBtn = document.getElementById('nextCueBtn');
+
+      function renderCue() {
+        const item = cues[cueIndex];
+        if (quoteEl) quoteEl.textContent = item.quote;
+        if (subEl) subEl.textContent = item.sub;
+        if (counterEl) counterEl.textContent = `${cueIndex + 1} / ${cues.length}`;
+      }
+
+      nextCueBtn?.addEventListener('click', () => {
+        cueIndex = (cueIndex + 1) % cues.length;
+        renderCue();
+      });
+
+      document.querySelectorAll('.faq-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          if (!item) return;
+          const isOpen = item.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+
+      const gformBtn = document.getElementById('speakingGformBtn');
+      const statusNote = document.getElementById('speakingGformNote');
+      if (gformBtn && statusNote) {
+        const href = (gformBtn.getAttribute('href') || '').trim();
+        if (!href || href.includes('GANTI_DENGAN_LINK_GFORM_SPEAKING')) {
+          statusNote.textContent = 'Catatan: ganti href tombol ini dengan link Google Form aktifmu.';
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
