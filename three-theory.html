@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg-void: #05070C;
@@ -22,6 +23,7 @@
       --accent-ice: #8FB8ED;
       --accent-blue: #3B82F6;
       --accent-amber: #D8B47C;
+      --accent-emerald: #34D399;
       --tape-dark: rgba(216, 180, 124, 0.24);
     }
 
@@ -292,7 +294,7 @@
       text-align: left;
     }
 
-    /* Album Foto Masa Kecil: Ukuran Seragam & Aman untuk Wajah */
+    /* Album Foto Masa Kecil */
     .album-intro {
       max-width: 660px;
       color: var(--text-secondary);
@@ -343,7 +345,6 @@
       z-index: 3;
     }
 
-    /* Ketiga bingkai memakai ukuran & rasio sama persis */
     .album-frame {
       width: 100%;
       aspect-ratio: 3 / 4;
@@ -362,18 +363,9 @@
       display: block;
     }
 
-    .album-img--child3 {
-      object-position: 50% 18%;
-    }
-
-    .album-img--child2 {
-      object-position: 50% 50%;
-      transform: scale(1.24);
-    }
-
-    .album-img--child1 {
-      object-position: 62% 35%;
-    }
+    .album-img--child3 { object-position: 50% 18%; }
+    .album-img--child2 { object-position: 50% 50%; transform: scale(1.24); }
+    .album-img--child1 { object-position: 62% 35%; }
 
     .album-meta-row {
       display: flex;
@@ -401,7 +393,7 @@
       line-height: 1.6;
     }
 
-    /* Anatomi Tiga Titik: Sunya, Bara, dan Karsa */
+    /* Anatomi Tiga Titik */
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -409,9 +401,7 @@
     }
 
     @media (max-width: 820px) {
-      .pillars-grid {
-        grid-template-columns: 1fr;
-      }
+      .pillars-grid { grid-template-columns: 1fr; }
     }
 
     .pillar-card {
@@ -422,8 +412,6 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
-      overflow: hidden;
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
@@ -476,50 +464,7 @@
       color: var(--text-muted);
     }
 
-    /* Penerapan Nyata dalam Perjalanan */
-    .practice-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    @media (max-width: 680px) {
-      .practice-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .practice-box {
-      background: rgba(13, 22, 38, 0.78);
-      border: 1px solid var(--border-navy);
-      border-radius: 18px;
-      padding: 22px 22px 24px;
-    }
-
-    .practice-tag {
-      font-family: monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent-ice);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .practice-title {
-      font-family: 'Newsreader', serif;
-      font-size: 1.3rem;
-      color: var(--text-primary);
-      margin-bottom: 8px;
-    }
-
-    .practice-copy {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      line-height: 1.68;
-    }
-
-    /* Ajakan Komitmen & Tombol "Mulai Berkomitmen" di Akhir */
+    /* Komitmen & 30-Day Daily Mapping */
     .commitment-section {
       background:
         radial-gradient(circle at 82% 18%, rgba(59, 130, 246, 0.2), transparent 50%),
@@ -546,18 +491,11 @@
     }
 
     .commitment-lead {
-      max-width: 680px;
+      max-width: 700px;
       font-size: 0.96rem;
       color: var(--text-secondary);
       line-height: 1.78;
       margin-bottom: 22px;
-    }
-
-    .commitment-trigger-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
     }
 
     .btn-commit-primary {
@@ -578,6 +516,11 @@
       background: #DCE8FA;
     }
 
+    .btn-commit-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .commitment-panel {
       display: none;
       margin-top: 24px;
@@ -585,31 +528,30 @@
       border-top: 1px dashed var(--border-strong);
     }
 
-    .commitment-panel.is-open {
-      display: block;
-    }
+    .commitment-panel.is-open { display: block; }
 
-    .pillar-choice-group {
+    .pillar-choice-group,
+    .pace-choice-group {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin: 10px 0 18px;
+      margin: 8px 0 18px;
     }
 
-    .pillar-choice-btn {
+    .choice-pill {
       background: rgba(17, 29, 51, 0.85);
       color: var(--text-secondary);
       border: 1px solid var(--border-navy);
       border-radius: 999px;
       padding: 8px 16px;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.18s ease;
     }
 
-    .pillar-choice-btn.is-selected {
+    .choice-pill.is-selected {
       background: var(--accent-blue);
       color: #FFFFFF;
       border-color: #60A5FA;
@@ -625,10 +567,10 @@
       margin-bottom: 8px;
     }
 
-    .commitment-textarea {
+    .commitment-textarea,
+    .commitment-input {
       width: 100%;
-      min-height: 92px;
-      background: rgba(6, 10, 18, 0.9);
+      background: rgba(6, 10, 18, 0.92);
       color: var(--text-primary);
       border: 1px solid var(--border-strong);
       border-radius: 14px;
@@ -636,26 +578,40 @@
       font-family: inherit;
       font-size: 0.92rem;
       line-height: 1.6;
-      resize: vertical;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    .commitment-textarea:focus {
+    .commitment-textarea { min-height: 86px; resize: vertical; }
+
+    .commitment-textarea:focus,
+    .commitment-input:focus {
       outline: none;
       border-color: var(--accent-ice);
     }
 
-    .commitment-saved-card {
+    .status-note {
+      margin-top: 12px;
+      font-family: monospace;
+      font-size: 0.76rem;
+      color: var(--accent-amber);
+      min-height: 18px;
+    }
+
+    .mapping-workspace {
       display: none;
-      margin-top: 20px;
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .mapping-workspace.is-visible { display: block; }
+
+    .active-commitment-banner {
       background: rgba(17, 29, 51, 0.92);
       border: 1px solid var(--accent-ice);
       border-radius: 18px;
-      padding: 22px;
-    }
-
-    .commitment-saved-card.is-visible {
-      display: block;
+      padding: 20px 22px;
+      margin-bottom: 22px;
     }
 
     .saved-badge {
@@ -671,20 +627,104 @@
     .saved-statement {
       font-family: 'Newsreader', serif;
       font-style: italic;
-      font-size: 1.24rem;
+      font-size: 1.25rem;
       color: #FFFFFF;
-      margin: 8px 0 14px;
+      margin: 6px 0 8px;
       line-height: 1.5;
     }
 
-    .saved-next-links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 12px;
+    .meta-sub {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
     }
 
-    /* Navigasi Sekunder */
+    .week-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .week-tab {
+      background: rgba(13, 22, 38, 0.85);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-navy);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: monospace;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    .week-tab.is-active {
+      background: var(--bg-navy-elevated);
+      color: #FFFFFF;
+      border-color: var(--accent-ice);
+    }
+
+    .daily-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .day-card {
+      background: rgba(10, 17, 30, 0.92);
+      border: 1px solid var(--border-navy);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .day-card.is-done {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(12, 28, 34, 0.72);
+    }
+
+    .day-info { flex: 1 1 420px; }
+
+    .day-header-line {
+      font-family: monospace;
+      font-size: 0.72rem;
+      color: var(--accent-ice);
+      margin-bottom: 4px;
+    }
+
+    .day-theme {
+      font-family: 'Newsreader', serif;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .day-task {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    .day-check-btn {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: monospace;
+      font-size: 0.74rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .day-card.is-done .day-check-btn {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
     .closing-banner {
       background: rgba(13, 22, 38, 0.72);
       border: 1px solid var(--border-navy);
@@ -710,12 +750,6 @@
       color: var(--text-secondary);
     }
 
-    .closing-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
     .btn-outline-navy {
       text-decoration: none;
       background: transparent;
@@ -725,12 +759,6 @@
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 500;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .btn-outline-navy:hover {
-      border-color: var(--accent-ice);
-      background: rgba(22, 37, 66, 0.6);
     }
 
     footer {
@@ -749,10 +777,6 @@
     footer a {
       color: var(--text-secondary);
       text-decoration: none;
-    }
-
-    footer a:hover {
-      color: var(--text-primary);
     }
   </style>
 </head>
@@ -776,20 +800,16 @@
       </div>
 
       <div class="tt-bridge-stage" aria-label="The 3 Theory">
-        <div class="tt-the-slot">
-          <span class="tt-title-italic">The</span>
-        </div>
+        <div class="tt-the-slot"><span class="tt-title-italic">The</span></div>
         <div class="tt-digit">3</div>
-        <div class="tt-theory-slot">
-          <span class="tt-word-right">Theory</span>
-        </div>
+        <div class="tt-theory-slot"><span class="tt-word-right">Theory</span></div>
       </div>
 
       <p class="hero-subtitle">
         Sebuah kerangka membaca perjalanan manusia di luar garis biner menang-kalah yang sempit—bahwa antara diam dan langkah besar, selalu ada titik ketiga tempat pengalaman mentah diolah menjadi arah yang utuh.
       </p>
 
-      <div class="trilogy-badges" aria-label="Tiga Titik Utama">
+      <div class="trilogy-badges">
         <span class="trilogy-chip">I. Sunya</span>
         <span class="trilogy-sep">→</span>
         <span class="trilogy-chip">II. Bara</span>
@@ -799,7 +819,7 @@
     </section>
 
     <section class="section-block" id="asal-usul">
-      <span class="section-kicker">01 — ASAL-USUL & SEJARAH GAGASAN</span>
+      <span class="section-kicker">01 — ASAL-USUL &amp; SEJARAH GAGASAN</span>
       <h2 class="section-title">Kenapa Aku Menemukan <em>The Three Theory</em>.</h2>
 
       <div class="origin-card">
@@ -844,7 +864,7 @@
             <span>ARSIP · 01</span>
             <span>FASE SUNYA</span>
           </div>
-          <h3 class="album-caption-title">Tatapan Polos & Rasa Ingin Tahu</h3>
+          <h3 class="album-caption-title">Tatapan Polos &amp; Rasa Ingin Tahu</h3>
           <p class="album-caption-text">
             Masa ketika dunia masih dibaca lewat mata yang jernih—banyak menangkap sinyal kecil di sekitar sebelum tahu cara menjelaskannya dengan kata-kata.
           </p>
@@ -862,7 +882,7 @@
           </div>
           <div class="album-meta-row">
             <span>ARSIP · 02</span>
-            <span>AKAR & PENOPANG</span>
+            <span>AKAR &amp; PENOPANG</span>
           </div>
           <h3 class="album-caption-title">Berdiri di Atas Akar yang Menguatkan</h3>
           <p class="album-caption-text">
@@ -901,7 +921,7 @@
           <div>
             <span class="pillar-index">TITIK I · OBSERVASI</span>
             <h3 class="pillar-name">Sunya</h3>
-            <span class="pillar-etymology">Keheningan yang jernih & berjarak</span>
+            <span class="pillar-etymology">Keheningan yang jernih &amp; berjarak</span>
             <p class="pillar-desc">
               Ruang pertama sebelum reaksi impulsif mengambil alih. Di titik <strong>Sunya</strong>, diam bukan berarti menyerah atau kosong—melainkan kesediaan untuk berhenti sejenak, mendengar lebih dalam, dan membaca pola di balik peristiwa apa adanya.
             </p>
@@ -913,7 +933,7 @@
           <div>
             <span class="pillar-index">TITIK II · TEMPAAN</span>
             <h3 class="pillar-name">Bara</h3>
-            <span class="pillar-etymology">Gesekan, tekanan, & ujian proses</span>
+            <span class="pillar-etymology">Gesekan, tekanan, &amp; ujian proses</span>
             <p class="pillar-desc">
               Ruang kedua ketika gagasan bertemu realitas. Di titik <strong>Bara</strong>, muncul keraguan, penolakan, atau jeda yang menguji seberapa kokoh fondasi kita. Panasnya tidak dimaksudkan untuk memusnahkan, melainkan menyaring mana yang rapuh dan mana yang layak dipertahankan.
             </p>
@@ -925,7 +945,7 @@
           <div>
             <span class="pillar-index">TITIK III · SINTESIS</span>
             <h3 class="pillar-name">Karsa</h3>
-            <span class="pillar-etymology">Kehendak sadar & arah gerak baru</span>
+            <span class="pillar-etymology">Kehendak sadar &amp; arah gerak baru</span>
             <p class="pillar-desc">
               Titik ketiga yang menjembatani keduanya. Di titik <strong>Karsa</strong>, hasil pengamatan dari Sunya dan pelajaran dari Bara menyatu menjadi keputusan yang jernih—melahirkan langkah nyata yang lebih matang, terukur, dan bermakna.
             </p>
@@ -935,86 +955,80 @@
       </div>
     </section>
 
-    <section class="section-block" id="penerapan">
-      <span class="section-kicker">04 — CARA KERJA DALAM KESUHARIAN</span>
-      <h2 class="section-title">Membaca Hidup Lewat <em>Tiga Ruang</em>.</h2>
-
-      <div class="practice-grid">
-        <div class="practice-box">
-          <span class="practice-tag">SAAT RENCANA TERTUNDA</span>
-          <h3 class="practice-title">Dari Kecewa ke Strategi Baru</h3>
-          <p class="practice-copy">
-            Alih-alih berhenti pada label gagal, <strong>Sunya</strong> mengajak menenangkan kepala, <strong>Bara</strong> membedah celah yang kurang siap, dan <strong>Karsa</strong> menyusun rute alternatif yang lebih tajam.
-          </p>
-        </div>
-
-        <div class="practice-box">
-          <span class="practice-tag">SAAT MENGHADAPI TEKANAN</span>
-          <h3 class="practice-title">Tidak Reaktif, Tetap Bergerak</h3>
-          <p class="practice-copy">
-            Ketika diremehkan atau berada di lingkungan yang bising, <strong>Sunya</strong> menjaga kejernihan batin, <strong>Bara</strong> mengubah rasa sakit menjadi fokus kerja, dan <strong>Karsa</strong> membuktikannya lewat karya nyata.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="commitment-section" id="komitmen-teori" aria-label="Ajakan Komitmen The Three Theory">
-      <span class="section-kicker">05 — KOMITMEN PRIBADI</span>
+    <section class="commitment-section" id="komitmen-teori" aria-label="Komitmen dan 30-Day Daily Mapping">
+      <span class="section-kicker">04 — KOMITMEN &amp; 30-DAY DAILY MAPPING</span>
       <h2 class="commitment-question">
         Siap menjadikan <em>Sunya, Bara, dan Karsa</em> sebagai peganganmu ke depan?
       </h2>
       <p class="commitment-lead">
-        Menggabungkan diri dengan The Three Theory bukan soal ikut-ikutan label, melainkan memilih cara yang lebih jernih dan jujur saat menghadapi proses. Tetapkan satu titik fokus saat ini dan tuliskan satu kalimat komitmen yang ingin kamu pegang.
+        Kunci komitmenmu ke Supabase, lalu susun peta <strong>30-Day Daily Mapping</strong> bertahap 4 pekan sesuai titik fokus, durasi harian, dan situasi pemicu yang kamu hadapi.
       </p>
 
-      <div class="commitment-trigger-row">
-        <button type="button" class="btn-commit-primary" id="startCommitBtn" aria-expanded="false" aria-controls="commitmentPanel">
-          Mulai Berkomitmen
-        </button>
-      </div>
+      <button type="button" class="btn-commit-primary" id="startCommitBtn" aria-expanded="false" aria-controls="commitmentPanel">
+        Mulai Berkomitmen
+      </button>
 
       <div class="commitment-panel" id="commitmentPanel">
-        <span class="commitment-field-label">1. Pilih titik yang paling sedang kamu jalani sekarang</span>
-        <div class="pillar-choice-group" role="group" aria-label="Pilih titik The Three Theory">
-          <button type="button" class="pillar-choice-btn is-selected" data-pillar="Sunya">Sunya · Mengamati & Menjernihkan</button>
-          <button type="button" class="pillar-choice-btn" data-pillar="Bara">Bara · Bertahan & Menempa Diri</button>
-          <button type="button" class="pillar-choice-btn" data-pillar="Karsa">Karsa · Melangkah Sadar & Terarah</button>
+        <span class="commitment-field-label">1. Pilih titik fokus saat ini</span>
+        <div class="pillar-choice-group" role="group" aria-label="Pilih titik">
+          <button type="button" class="choice-pill is-selected" data-group="pillar" data-value="Sunya">Sunya · Mengamati</button>
+          <button type="button" class="choice-pill" data-group="pillar" data-value="Bara">Bara · Menempa</button>
+          <button type="button" class="choice-pill" data-group="pillar" data-value="Karsa">Karsa · Melangkah Sadar</button>
         </div>
 
-        <label for="commitmentInput" class="commitment-field-label">2. Tuliskan satu kalimat komitmenmu</label>
+        <span class="commitment-field-label">2. Pilih kapasitas waktu harian</span>
+        <div class="pace-choice-group" role="group" aria-label="Pilih durasi harian">
+          <button type="button" class="choice-pill is-selected" data-group="minutes" data-value="10">Ringan · 10 menit/hari</button>
+          <button type="button" class="choice-pill" data-group="minutes" data-value="20">Sedang · 20 menit/hari</button>
+          <button type="button" class="choice-pill" data-group="minutes" data-value="30">Fokus · 30 menit/hari</button>
+        </div>
+
+        <label for="triggerInput" class="commitment-field-label">3. Situasi pemicu yang paling sering menguji (opsional)</label>
+        <input
+          type="text"
+          id="triggerInput"
+          class="commitment-input"
+          placeholder="Contoh: saat rencana mundur, saat lelah menjelang malam, atau saat harus mengambil keputusan penting"
+        />
+
+        <label for="commitmentInput" class="commitment-field-label">4. Kalimat komitmen utama</label>
         <textarea
           id="commitmentInput"
           class="commitment-textarea"
-          placeholder="Contoh: Di fase ini aku memilih berhenti bereaksi tergesa, membaca pola dengan tenang, dan melangkah konsisten pada target utamaku."
+          placeholder="Contoh: Aku akan membaca pola sebelum bereaksi dan mengeksekusi satu langkah terukur setiap hari selama 30 hari."
         ></textarea>
 
-        <button type="button" class="btn-commit-primary" id="saveCommitBtn">Kunci Komitmenku</button>
+        <button type="button" class="btn-commit-primary" id="saveCommitBtn">
+          Simpan Komitmen &amp; Susun 30 Hari
+        </button>
+
+        <p class="status-note" id="statusNote" aria-live="polite"></p>
       </div>
 
-      <div class="commitment-saved-card" id="commitmentSavedCard" aria-live="polite">
-        <span class="saved-badge" id="savedPillarBadge">KOMITMEN TERKUNCI · TITIK SUNYĀ</span>
-        <p class="saved-statement" id="savedStatementText"></p>
-        <p style="font-size: 0.88rem; color: var(--text-secondary);">
-          Komitmenmu sudah tersimpan di browser ini sebagai pengingat langkah. Ke mana kamu ingin melangkah setelah ini?
-        </p>
-        <div class="saved-next-links">
-          <a href="pohon-harapan.html" class="btn-outline-navy">Tuliskan di Pohon Harapan →</a>
-          <a href="ruang-aman.html" class="btn-outline-navy">Buka Ruang Aman →</a>
-          <a href="catatan.html" class="btn-outline-navy">Baca Catatan & Esai →</a>
+      <div class="mapping-workspace" id="mappingWorkspace">
+        <div class="active-commitment-banner">
+          <span class="saved-badge" id="activePillarBadge">KOMITMEN AKTIF · SUNYĀ</span>
+          <p class="saved-statement" id="activeStatementText"></p>
+          <p class="meta-sub" id="activeMetaText"></p>
         </div>
+
+        <div class="week-tabs" role="tablist" aria-label="Pilih pekan 30 hari">
+          <button type="button" class="week-tab is-active" data-week="1">Pekan 1 (Hari 1–7 · Kalibrasi)</button>
+          <button type="button" class="week-tab" data-week="2">Pekan 2 (Hari 8–14 · Gesekan)</button>
+          <button type="button" class="week-tab" data-week="3">Pekan 3 (Hari 15–21 · Konsolidasi)</button>
+          <button type="button" class="week-tab" data-week="4">Pekan 4 (Hari 22–30 · Sintesis)</button>
+        </div>
+
+        <div class="daily-list" id="dailyListContainer"></div>
       </div>
     </section>
 
     <section class="closing-banner">
       <div>
         <h2 class="closing-title">Perjalanan ini masih terus ditulis.</h2>
-        <p class="closing-desc">
-          Kembali ke beranda untuk menelusuri rute perjalanan, catatan, dan ruang lainnya di Dyandra's Journey.
-        </p>
+        <p class="closing-desc">Kembali ke beranda untuk menelusuri bagian lain dari Dyandra's Journey.</p>
       </div>
-      <div class="closing-actions">
-        <a href="index.html" class="btn-outline-navy">← Kembali ke Beranda</a>
-      </div>
+      <a href="index.html" class="btn-outline-navy">← Kembali ke Beranda</a>
     </section>
 
     <footer>
@@ -1024,71 +1038,365 @@
   </div>
 
   <script>
-    (function initThreeTheoryCommitment() {
-      const COMMIT_KEY = 'dyandra_three_theory_commitment_v1';
+    (function initSupabaseTheoryEngine() {
+      const SUPABASE_URL = 'https://qeqtadzwlscbfpworefp.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+      const PARTICIPANT_KEY = 'dyandra_tt_participant_code_v1';
+      const LOCAL_SNAPSHOT_KEY = 'dyandra_tt_local_plan_v1';
+
+      const hasSupabaseConfig =
+        SUPABASE_URL.startsWith('https://') &&
+        !SUPABASE_URL.includes('GANTI_DENGAN') &&
+        !SUPABASE_ANON_KEY.includes('GANTI_DENGAN') &&
+        window.supabase &&
+        typeof window.supabase.createClient === 'function';
+
+      const sb = hasSupabaseConfig ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+      function getParticipantCode() {
+        try {
+          let code = localStorage.getItem(PARTICIPANT_KEY);
+          if (!code) {
+            code = 'tt-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36);
+            localStorage.setItem(PARTICIPANT_KEY, code);
+          }
+          return code;
+        } catch (err) {
+          return 'tt-guest-session';
+        }
+      }
+
+      const participantCode = getParticipantCode();
+
       const startBtn = document.getElementById('startCommitBtn');
       const panel = document.getElementById('commitmentPanel');
-      const choiceBtns = document.querySelectorAll('.pillar-choice-btn');
-      const inputEl = document.getElementById('commitmentInput');
+      const choicePills = document.querySelectorAll('.choice-pill');
+      const triggerInput = document.getElementById('triggerInput');
+      const commitmentInput = document.getElementById('commitmentInput');
       const saveBtn = document.getElementById('saveCommitBtn');
-      const savedCard = document.getElementById('commitmentSavedCard');
-      const savedBadge = document.getElementById('savedPillarBadge');
-      const savedText = document.getElementById('savedStatementText');
+      const statusNote = document.getElementById('statusNote');
+      const workspace = document.getElementById('mappingWorkspace');
+      const activePillarBadge = document.getElementById('activePillarBadge');
+      const activeStatementText = document.getElementById('activeStatementText');
+      const activeMetaText = document.getElementById('activeMetaText');
+      const weekTabs = document.querySelectorAll('.week-tab');
+      const dailyListContainer = document.getElementById('dailyListContainer');
 
       let selectedPillar = 'Sunya';
+      let selectedMinutes = 10;
+      let activeWeek = 1;
+      let currentPlan = null;
 
-      function setSelectedPillar(pillar) {
-        selectedPillar = pillar;
-        choiceBtns.forEach(btn => {
-          btn.classList.toggle('is-selected', btn.dataset.pillar === pillar);
+      const WEEK_BLUEPRINTS = {
+        1: {
+          label: 'Kalibrasi & Observasi',
+          tasks: [
+            'Catat 2 momen ketika reaksi spontan muncul sebelum sempat berpikir tenang.',
+            'Tentukan indikator paling kecil bahwa komitmenmu mulai berjalan hari ini.',
+            'Amati pemicu utama di sekitar dan beri label netral tanpa menghakimi diri.',
+            'Latih jeda 60 detik sebelum merespons situasi yang memancing emosi.',
+            'Tinjau ulang komitmenmu dan perjelas satu tindakan nyata paling mudah.',
+            'Catat hambatan kecil pertama yang terasa dan bagaimana kamu menyiasatinya.',
+            'Rangkum pola Pekan 1 dalam 3 kalimat jujur sebelum masuk ke gesekan nyata.'
+          ]
+        },
+        2: {
+          label: 'Gesekan & Batasan',
+          tasks: [
+            'Terapkan komitmenmu tepat di situasi pemicu yang sudah kamu kenali.',
+            'Tetapkan satu batas tegas (waktu, energi, atau ekspektasi) agar tidak terkuras.',
+            'Saat terasa berat atau tertunda, bedakan mana fakta dan mana asumsi.',
+            'Uji satu cara baru untuk menjaga ritme meski kondisi tidak ideal.',
+            'Catat momen ketika kamu memilih bertahan alih-alih menunda lagi.',
+            'Evaluasi bagian mana dari komitmenmu yang paling sering goyah.',
+            'Tutup Pekan 2 dengan mencatat satu pelajaran terpenting dari gesekan minggu ini.'
+          ]
+        },
+        3: {
+          label: 'Konsolidasi Ritme',
+          tasks: [
+            'Jalankan langkah harian secara konsisten tanpa menuntut kesempurnaan.',
+            'Sesuaikan porsi tugas harian bila energi sedang turun agar tetap berlanjut.',
+            'Bangun rutinitas pemicu (jam/tempat/sinyal) yang memudahkan memulai.',
+            'Amati apakah cara pandangmu mulai bergeser dibanding minggu pertama.',
+            'Selesaikan satu bagian spesifik yang sempat kamu tunda beberapa hari lalu.',
+            'Jaga kejernihan batin saat hasil belum terlihat secara instan.',
+            'Rekap konsistensi Pekan 3 dan perbaiki satu titik yang masih bolong.'
+          ]
+        },
+        4: {
+          label: 'Sintesis & Arah Baru',
+          tasks: [
+            'Bandingkan responmu hari ini dengan cara merespons di awal bulan.',
+            'Uji komitmenmu pada target yang sedikit lebih terarah dari minggu sebelumnya.',
+            'Tulis bukti konkret bahwa kebiasaan ini mulai membentuk pola baru.',
+            'Saring kebiasaan yang paling memberi dampak dan lepaskan yang tidak perlu.',
+            'Bagikan/ceritakan refleksi singkat di ruang tepercaya bila diperlukan.',
+            'Susun draf arah gerak setelah Hari ke-30 berdasarkan apa yang terbukti berhasil.',
+            'Tutup siklus 30 hari dengan evaluasi menyeluruh: apa yang bertahan dan ke mana Karsa mengarah.'
+          ]
+        }
+      };
+
+      function build30DayItems(commitment, pillar, minutes, triggerText, startDateStr) {
+        const baseDate = new Date(startDateStr ? `${startDateStr}T00:00:00` : Date.now());
+        const triggerNote = triggerText ? ` (mengingat pemicu: "${triggerText}")` : '';
+        const items = [];
+
+        for (let day = 1; day <= 30; day++) {
+          const week = day <= 7 ? 1 : day <= 14 ? 2 : day <= 21 ? 3 : 4;
+          const idxInWeek = (day - 1) % 7;
+          const blueprint = WEEK_BLUEPRINTS[week];
+          const d = new Date(baseDate);
+          d.setDate(baseDate.getDate() + (day - 1));
+          const isoDate = d.toISOString().slice(0, 10);
+
+          items.push({
+            day_number: day,
+            week,
+            scheduled_date: isoDate,
+            phase_label: blueprint.label,
+            action_prompt: `[${minutes} mnt · ${pillar}] ${blueprint.tasks[idxInWeek]}${idxInWeek === 0 ? triggerNote : ''} — Kaitkan dengan komitmen: "${commitment}".`,
+            completed: false
+          });
+        }
+        return items;
+      }
+
+      function selectChoice(group, val) {
+        if (group === 'pillar') selectedPillar = val;
+        if (group === 'minutes') selectedMinutes = Number(val) || 10;
+
+        choicePills.forEach(btn => {
+          if (btn.dataset.group === group) {
+            btn.classList.toggle('is-selected', btn.dataset.value === String(val));
+          }
         });
       }
 
-      function renderSavedCommitment(data) {
-        if (!data || !data.statement) return;
-        savedBadge.textContent = `KOMITMEN TERKUNCI · TITIK ${String(data.pillar || 'Sunya').toUpperCase()}`;
-        savedText.textContent = `“${data.statement}”`;
-        savedCard.classList.add('is-visible');
+      function renderDailyWeek(weekNum) {
+        activeWeek = weekNum;
+        weekTabs.forEach(tab => {
+          tab.classList.toggle('is-active', Number(tab.dataset.week) === weekNum);
+        });
+
+        if (!currentPlan || !Array.isArray(currentPlan.days)) return;
+        const weekDays = currentPlan.days.filter(item => item.week === weekNum);
+
+        dailyListContainer.innerHTML = weekDays.map(item => `
+          <article class="day-card ${item.completed ? 'is-done' : ''}" data-day="${item.day_number}">
+            <div class="day-info">
+              <div class="day-header-line">HARI ${item.day_number} / 30 · ${item.scheduled_date} · PEKAN ${item.week}</div>
+              <h3 class="day-theme">${item.phase_label}</h3>
+              <p class="day-task">${item.action_prompt}</p>
+            </div>
+            <button type="button" class="day-check-btn" data-toggle-day="${item.day_number}">
+              ${item.completed ? '✓ Selesai' : 'Tandai Selesai'}
+            </button>
+          </article>
+        `).join('');
+
+        dailyListContainer.querySelectorAll('[data-toggle-day]').forEach(btn => {
+          btn.addEventListener('click', () => handleToggleDay(Number(btn.dataset.toggleDay)));
+        });
+      }
+
+      function renderWorkspace(plan) {
+        currentPlan = plan;
+        const doneCount = plan.days.filter(d => d.completed).length;
+        activePillarBadge.textContent = `KOMITMEN AKTIF · TITIK ${String(plan.pillar).toUpperCase()}`;
+        activeStatementText.textContent = `“${plan.commitment_text}”`;
+        activeMetaText.textContent =
+          `Kapasitas: ${plan.daily_minutes} menit/hari · Mulai: ${plan.started_at} · Progress: ${doneCount}/30 hari selesai` +
+          (plan.trigger_context ? ` · Pemicu: ${plan.trigger_context}` : '');
+
+        workspace.classList.add('is-visible');
+        renderDailyWeek(activeWeek);
+
+        try {
+          localStorage.setItem(LOCAL_SNAPSHOT_KEY, JSON.stringify(plan));
+        } catch (err) {}
+      }
+
+      async function handleToggleDay(dayNumber) {
+        if (!currentPlan) return;
+        const target = currentPlan.days.find(d => d.day_number === dayNumber);
+        if (!target) return;
+
+        const nextCompleted = !target.completed;
+        target.completed = nextCompleted;
+        renderWorkspace(currentPlan);
+
+        if (sb && currentPlan.id) {
+          const { error } = await sb
+            .from('three_theory_daily_logs')
+            .update({
+              completed: nextCompleted,
+              completed_at: nextCompleted ? new Date().toISOString() : null
+            })
+            .eq('commitment_id', currentPlan.id)
+            .eq('day_number', dayNumber);
+
+          if (error) {
+            statusNote.textContent = `Perubahan tersimpan lokal; sinkronisasi log Supabase: ${error.message}`;
+          }
+        }
+      }
+
+      async function saveCommitmentToSupabase(commitmentText, pillar, minutes, triggerText) {
+        const startedAt = new Date().toISOString().slice(0, 10);
+        const generatedDays = build30DayItems(commitmentText, pillar, minutes, triggerText, startedAt);
+
+        const localPlan = {
+          id: null,
+          participant_code: participantCode,
+          pillar,
+          commitment_text: commitmentText,
+          daily_minutes: minutes,
+          trigger_context: triggerText || null,
+          started_at: startedAt,
+          days: generatedDays
+        };
+
+        if (!sb) {
+          statusNote.textContent = 'Mode lokal aktif: isi SUPABASE_URL & SUPABASE_ANON_KEY agar tersimpan ke database Supabase.';
+          renderWorkspace(localPlan);
+          return;
+        }
+
+        saveBtn.disabled = true;
+        statusNote.textContent = 'Menyimpan komitmen dan menyusun peta 30 hari ke Supabase...';
+
+        const { data: createdCommitment, error: commitErr } = await sb
+          .from('three_theory_commitments')
+          .insert({
+            participant_code: participantCode,
+            pillar,
+            commitment_text: commitmentText,
+            daily_minutes: minutes,
+            trigger_context: triggerText || null,
+            started_at: startedAt
+          })
+          .select()
+          .single();
+
+        if (commitErr || !createdCommitment) {
+          saveBtn.disabled = false;
+          statusNote.textContent = `Gagal menyimpan ke Supabase (cek RLS policy tabel): ${commitErr ? commitErr.message : 'respons kosong'}`;
+          renderWorkspace(localPlan);
+          return;
+        }
+
+        const logRows = generatedDays.map(d => ({
+          commitment_id: createdCommitment.id,
+          day_number: d.day_number,
+          scheduled_date: d.scheduled_date,
+          action_prompt: d.action_prompt,
+          completed: false
+        }));
+
+        const { error: logsErr } = await sb
+          .from('three_theory_daily_logs')
+          .insert(logRows);
+
+        saveBtn.disabled = false;
+
+        if (logsErr) {
+          statusNote.textContent = `Komitmen tersimpan, namun penyusunan log 30 hari di Supabase terkendala: ${logsErr.message}`;
+          renderWorkspace({ ...localPlan, id: createdCommitment.id });
+          return;
+        }
+
+        statusNote.textContent = 'Komitmen dan 30-Day Daily Mapping berhasil tersimpan ke Supabase.';
+        renderWorkspace({
+          ...localPlan,
+          id: createdCommitment.id
+        });
+      }
+
+      async function loadExistingPlan() {
+        if (sb) {
+          const { data: latestCommit } = await sb
+            .from('three_theory_commitments')
+            .select('*')
+            .eq('participant_code', participantCode)
+            .order('created_at', { ascending: false })
+            .limit(1)
+            .maybeSingle();
+
+          if (latestCommit) {
+            const { data: logs } = await sb
+              .from('three_theory_daily_logs')
+              .select('*')
+              .eq('commitment_id', latestCommit.id)
+              .order('day_number', { ascending: true });
+
+            if (logs && logs.length > 0) {
+              const hydratedDays = logs.map(row => {
+                const week = row.day_number <= 7 ? 1 : row.day_number <= 14 ? 2 : row.day_number <= 21 ? 3 : 4;
+                return {
+                  day_number: row.day_number,
+                  week,
+                  scheduled_date: row.scheduled_date,
+                  phase_label: WEEK_BLUEPRINTS[week].label,
+                  action_prompt: row.action_prompt,
+                  completed: Boolean(row.completed)
+                };
+              });
+
+              selectChoice('pillar', latestCommit.pillar);
+              selectChoice('minutes', latestCommit.daily_minutes);
+              if (latestCommit.trigger_context) triggerInput.value = latestCommit.trigger_context;
+              commitmentInput.value = latestCommit.commitment_text;
+
+              renderWorkspace({
+                ...latestCommit,
+                days: hydratedDays
+              });
+              return;
+            }
+          }
+        }
+
+        try {
+          const cached = JSON.parse(localStorage.getItem(LOCAL_SNAPSHOT_KEY) || 'null');
+          if (cached && cached.commitment_text && Array.isArray(cached.days)) {
+            selectChoice('pillar', cached.pillar || 'Sunya');
+            selectChoice('minutes', cached.daily_minutes || 10);
+            if (cached.trigger_context) triggerInput.value = cached.trigger_context;
+            commitmentInput.value = cached.commitment_text;
+            renderWorkspace(cached);
+          }
+        } catch (err) {}
       }
 
       startBtn?.addEventListener('click', () => {
-        const willOpen = !panel.classList.contains('is-open');
-        panel.classList.toggle('is-open', willOpen);
-        startBtn.setAttribute('aria-expanded', String(willOpen));
-        if (willOpen) {
-          inputEl?.focus();
-        }
+        const nextOpen = !panel.classList.contains('is-open');
+        panel.classList.toggle('is-open', nextOpen);
+        startBtn.setAttribute('aria-expanded', String(nextOpen));
+        if (nextOpen) commitmentInput?.focus();
       });
 
-      choiceBtns.forEach(btn => {
-        btn.addEventListener('click', () => setSelectedPillar(btn.dataset.pillar));
+      choicePills.forEach(btn => {
+        btn.addEventListener('click', () => selectChoice(btn.dataset.group, btn.dataset.value));
+      });
+
+      weekTabs.forEach(tab => {
+        tab.addEventListener('click', () => renderDailyWeek(Number(tab.dataset.week)));
       });
 
       saveBtn?.addEventListener('click', () => {
-        const statement = (inputEl?.value || '').trim();
-        if (!statement) {
-          inputEl?.focus();
+        const text = (commitmentInput?.value || '').trim();
+        const triggerText = (triggerInput?.value || '').trim();
+        if (!text) {
+          statusNote.textContent = 'Tuliskan dulu kalimat komitmen utamamu sebelum menyusun peta 30 hari.';
+          commitmentInput?.focus();
           return;
         }
-        const record = {
-          pillar: selectedPillar,
-          statement,
-          savedAt: new Date().toISOString()
-        };
-        try {
-          localStorage.setItem(COMMIT_KEY, JSON.stringify(record));
-        } catch (err) {}
-        renderSavedCommitment(record);
+        saveCommitmentToSupabase(text, selectedPillar, selectedMinutes, triggerText);
       });
 
-      try {
-        const existing = JSON.parse(localStorage.getItem(COMMIT_KEY) || 'null');
-        if (existing && existing.statement) {
-          setSelectedPillar(existing.pillar || 'Sunya');
-          inputEl.value = existing.statement;
-          renderSavedCommitment(existing);
-        }
-      } catch (err) {}
+      loadExistingPlan();
     })();
   </script>
 </body>
