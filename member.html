@@ -29,19 +29,21 @@
       -webkit-font-smoothing: antialiased;
     }
     .wrapper { max-width: 980px; margin: 0 auto; padding: 28px 24px 76px; }
+
+    /* Header & Navigasi */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border-soft);
     }
     .signature-logo {
       font-family: 'Caveat', cursive;
-      font-size: 2.1rem;
+      font-size: 2.15rem;
       font-weight: 700;
       color: var(--text-ink);
       text-decoration: none;
@@ -101,7 +103,7 @@
     }
     .nav-pill:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
 
-    .page-head { margin-bottom: 20px; }
+    .page-head { margin-bottom: 18px; }
     .page-label {
       font-size: 0.72rem;
       font-weight: 700;
@@ -113,90 +115,86 @@
     }
     .page-title {
       font-family: 'Newsreader', serif;
-      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      font-size: clamp(2.1rem, 4.8vw, 2.95rem);
       font-weight: 400;
-      line-height: 1.1;
+      line-height: 1.08;
       margin-bottom: 6px;
     }
-    .page-sub { font-size: 0.92rem; color: var(--text-muted); }
+    .page-sub { font-size: 0.94rem; color: var(--text-muted); max-width: 640px; }
 
-    /* Navigasi Tab Halaman Member */
+    /* Menu Tab */
     .member-tabs {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
     }
     .member-tab-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--text-muted);
-      padding: 8px 16px;
+      padding: 7px 15px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
       transition: all 0.18s ease;
     }
-    .member-tab-btn.active,
-    .member-tab-btn:hover {
+    .member-tab-btn.active {
       background: var(--text-ink);
       color: #FFFFFF;
-      border-color: var(--text-ink);
+    }
+    .member-tab-btn:hover:not(.active) {
+      border-color: var(--border-soft);
+      color: var(--text-ink);
+      background: var(--bg-card);
     }
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* Main Desk Layout */
-    .main-desk-grid {
+    /* MAIN DESK: Tata Letak Humanize (Narasi Terbuka + Meja Karakter & MBTI) */
+    .main-desk-layout {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 20px;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
       align-items: start;
     }
-    @media (max-width: 780px) {
-      .main-desk-grid { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .main-desk-layout { grid-template-columns: 1fr; gap: 28px; }
     }
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.03);
-    }
-    .card h2 {
+    .desk-narrative-col h2 {
       font-family: 'Newsreader', serif;
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 400;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
+      color: var(--text-ink);
     }
-    .card-note { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; }
-
-    .narrative-prose p {
-      font-size: 0.96rem;
+    .desk-narrative-col p {
+      font-size: 0.98rem;
       color: var(--text-muted);
-      line-height: 1.8;
-      margin-bottom: 14px;
+      line-height: 1.85;
+      margin-bottom: 16px;
       text-align: justify;
     }
-    .narrative-prose strong { color: var(--text-ink); font-weight: 600; }
+    .desk-narrative-col strong { color: var(--text-ink); font-weight: 600; }
 
     .alchemist-quote {
-      background: var(--safe-bg);
-      border-left: 3px solid var(--accent-gold);
-      border-radius: 0 12px 12px 0;
-      padding: 14px 18px;
-      margin: 18px 0;
+      margin: 22px 0 26px;
+      padding: 4px 0 4px 18px;
+      border-left: 2.5px solid var(--accent-gold);
     }
     .alchemist-quote p {
       font-family: 'Newsreader', serif;
       font-style: italic;
-      font-size: 1.04rem;
-      color: var(--text-ink);
-      line-height: 1.65;
-      margin-bottom: 6px;
+      font-size: 1.12rem;
+      color: var(--text-ink) !important;
+      line-height: 1.65 !important;
+      margin-bottom: 6px !important;
+      text-align: left !important;
     }
     .alchemist-quote cite {
       font-family: monospace;
@@ -206,74 +204,137 @@
       letter-spacing: 0.06em;
     }
 
-    .feature-map-list {
+    .desk-feature-index {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 16px;
+    }
+    .desk-feature-index h3 {
+      font-family: 'Newsreader', serif;
+      font-size: 1.22rem;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+    .feature-index-list {
       list-style: none;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
+      flex-direction: column;
       gap: 10px;
-      margin-top: 12px;
     }
-    @media (max-width: 560px) {
-      .feature-map-list { grid-template-columns: 1fr; }
+    .feature-index-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-soft);
+      font-size: 0.86rem;
     }
-    .feature-map-item {
-      background: var(--bg-page);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .feature-map-title {
-      font-size: 0.84rem;
+    .feature-index-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .feature-index-name {
       font-weight: 700;
       color: var(--text-ink);
-      margin-bottom: 3px;
     }
-    .feature-map-desc {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
+    .feature-index-desc { color: var(--text-muted); }
 
-    /* Companion & MBTI Box */
-    .companion-banner {
-      background: var(--safe-bg);
+    /* Kolom Karakter MBTI Interaktif */
+    .companion-desk-sheet {
+      background: #FFFDF9;
       border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
+      border-radius: 18px;
+      padding: 22px 20px;
+      position: relative;
     }
-    .companion-top {
+    .companion-sheet-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
-    .companion-name-badge {
-      font-family: 'Newsreader', serif;
-      font-size: 1.18rem;
-      font-weight: 500;
-      color: var(--text-ink);
+    .companion-hand-tag {
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem;
+      color: var(--accent-gold);
+      line-height: 1;
     }
     .mbti-chip {
       font-family: monospace;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: var(--bg-card);
+      background: var(--bg-page);
       border: 1px solid var(--border-soft);
       color: var(--accent-blue);
     }
+
+    .mbti-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 12px 12px;
+      margin-bottom: 14px;
+    }
+    .mbti-face-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mbti-face-btn:hover { transform: scale(1.03); }
+    .mbti-face-btn.is-reacting { animation: headNod 0.42s ease; }
+    @keyframes headNod {
+      0% { transform: translateY(0) rotate(0deg); }
+      45% { transform: translateY(3px) rotate(1.5deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+    #mbtiFaceSvg {
+      width: 148px;
+      height: 148px;
+      overflow: visible;
+    }
+    .mbti-eye-lid {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.14s ease;
+    }
+    .mbti-eye-lid.is-blinking {
+      transform: scaleY(0.08);
+    }
+    .mbti-tap-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .companion-reply-box {
+      width: 100%;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+      text-align: left;
+    }
+    .companion-speaker {
+      font-family: 'Newsreader', serif;
+      font-weight: 500;
+      font-size: 1.04rem;
+      color: var(--text-ink);
+      margin-bottom: 3px;
+    }
     .companion-speech {
       font-family: 'Newsreader', serif;
-      font-size: 0.98rem;
-      color: var(--text-ink);
-      line-height: 1.6;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.58;
     }
 
-    .form-stack { display: flex; flex-direction: column; gap: 12px; }
+    .form-stack { display: flex; flex-direction: column; gap: 11px; }
     .field-label {
       display: block;
       font-size: 0.7rem;
@@ -281,14 +342,14 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-muted);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .text-input, .select-input {
       width: 100%;
       background: var(--bg-page);
       border: 1px solid var(--border-soft);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       font-family: inherit;
       font-size: 0.88rem;
       color: var(--text-ink);
@@ -306,117 +367,122 @@
       white-space: nowrap;
     }
 
-    /* Vision Board Besar di Atas Tab Wishlist */
-    .vision-board-hero {
-      background:
-        radial-gradient(circle at 18% 15%, rgba(140, 109, 63, 0.06), transparent 42%),
-        radial-gradient(circle at 82% 80%, rgba(59, 91, 120, 0.06), transparent 45%),
-        var(--safe-bg);
-      border: 1px solid var(--border-soft);
+    /* WISHLIST: Vision Board Besar dengan Dotted Map & Pesawat Bergerak + Wishlist Notes */
+    .vision-board-canvas {
+      position: relative;
+      min-height: 360px;
       border-radius: 22px;
-      padding: 26px 24px 30px;
-      margin-bottom: 22px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 10px 24px rgba(20, 20, 20, 0.03);
+      overflow: hidden;
+      background: #FAF9F6;
+      border: 1px solid var(--border-soft);
+      padding: 24px 22px 30px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 26px rgba(20, 20, 20, 0.03);
+    }
+    #visionMapCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .vision-board-foreground {
+      position: relative;
+      z-index: 2;
     }
     .vision-board-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 20px;
       padding-bottom: 12px;
-      border-bottom: 1px dashed rgba(92, 91, 87, 0.28);
+      border-bottom: 1px dashed rgba(59, 91, 120, 0.22);
     }
     .vision-board-title {
       font-family: 'Newsreader', serif;
-      font-size: 1.72rem;
+      font-size: 1.78rem;
       font-weight: 400;
       color: var(--text-ink);
-      line-height: 1.15;
+      line-height: 1.12;
     }
     .vision-board-count {
       font-family: monospace;
       font-size: 0.74rem;
-      color: var(--accent-gold);
-      background: var(--bg-card);
+      color: var(--accent-blue);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--border-soft);
       padding: 4px 10px;
       border-radius: 999px;
     }
-    .vision-polaroid-grid {
+
+    .wishlist-notes-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-      gap: 24px 20px;
-      padding-top: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 22px 18px;
+      padding-top: 6px;
     }
-    .wish-polaroid-card {
+    .wishlist-note-slip {
       position: relative;
-      background: var(--bg-card);
-      padding: 10px 10px 14px;
-      border: 1px solid var(--border-soft);
-      border-radius: 4px;
-      box-shadow: 0 10px 22px rgba(20, 20, 20, 0.07);
+      background: rgba(255, 253, 249, 0.96);
+      border: 1px solid #DFD8C8;
+      border-radius: 4px 4px 12px 12px;
+      padding: 18px 16px 15px;
+      box-shadow: 0 8px 20px rgba(20, 20, 20, 0.06);
       transform: rotate(var(--wish-rot, 0deg));
       transition: transform 0.22s ease, box-shadow 0.22s ease;
       display: flex;
       flex-direction: column;
+      min-height: 146px;
     }
-    .wish-polaroid-card:hover {
+    .wishlist-note-slip:hover {
       transform: rotate(0deg) translateY(-3px);
-      box-shadow: 0 14px 28px rgba(20, 20, 20, 0.11);
-      z-index: 2;
+      box-shadow: 0 14px 26px rgba(20, 20, 20, 0.1);
     }
-    .wish-polaroid-card.is-done {
-      opacity: 0.86;
+    .wishlist-note-slip.is-done {
+      background: rgba(246, 248, 245, 0.94);
     }
-    .wish-polaroid-tape {
+    .note-tape-pin {
       position: absolute;
-      top: -9px;
+      top: -8px;
       left: 50%;
       transform: translateX(-50%) rotate(-1.5deg);
-      width: 58px;
-      height: 16px;
+      width: 52px;
+      height: 14px;
       background: var(--tape-color);
       box-shadow: 0 1px 3px rgba(20, 20, 20, 0.08);
-      pointer-events: none;
     }
-    .wish-polaroid-photo {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #ECE9E1;
-      overflow: hidden;
-      margin-bottom: 10px;
-      border-radius: 2px;
-    }
-    .wish-polaroid-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .wish-polaroid-theme {
+    .note-slip-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
       font-family: monospace;
-      font-size: 0.65rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--accent-blue);
-      margin-bottom: 4px;
+      color: var(--accent-gold);
+      border-bottom: 1px dashed #E5DEC9;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
     }
-    .wish-polaroid-caption {
+    .note-slip-body {
       font-family: 'Newsreader', serif;
-      font-size: 1.04rem;
-      line-height: 1.35;
+      font-size: 1.08rem;
+      line-height: 1.45;
       color: var(--text-ink);
-      margin-bottom: 8px;
+      margin-bottom: 12px;
       word-break: break-word;
     }
-    .wish-polaroid-card.is-done .wish-polaroid-caption {
+    .wishlist-note-slip.is-done .note-slip-body {
       text-decoration: line-through;
       color: var(--text-muted);
     }
-    .wish-polaroid-status {
+    .note-slip-foot {
       margin-top: auto;
       font-family: monospace;
       font-size: 0.68rem;
@@ -424,15 +490,43 @@
       font-weight: 700;
     }
 
-    /* Weekly Target + Dandelion Layout */
+    .wishlist-manage-area {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 22px;
+    }
+    .wishlist-manage-area h2 {
+      font-family: 'Newsreader', serif;
+      font-size: 1.42rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+    .section-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* WEEKLY TARGET + DANDELION */
     .weekly-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
+      gap: 28px;
       align-items: start;
     }
     @media (max-width: 780px) {
       .weekly-grid { grid-template-columns: 1fr; }
+    }
+    .surface-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .surface-card h2 {
+      font-family: 'Newsreader', serif;
+      font-size: 1.42rem;
+      font-weight: 400;
+      margin-bottom: 6px;
     }
     .dandelion-stage {
       background: linear-gradient(180deg, #FBF9F4 0%, #F2EFE7 100%);
@@ -525,17 +619,17 @@
     }
     .del-btn:hover { color: #991B1B; }
 
-    /* Diagram Batang Progres */
+    /* PROGRESS: Diagram Batang */
     .bar-chart-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      margin-top: 12px;
+      gap: 18px;
+      margin-top: 14px;
     }
     .bar-row-head {
       display: flex;
       justify-content: space-between;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       margin-bottom: 6px;
     }
@@ -563,7 +657,7 @@
       background: linear-gradient(90deg, var(--accent-gold), var(--accent-leaf));
     }
     .empty-note {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
       font-style: italic;
     }
@@ -597,16 +691,16 @@
       <button type="button" class="member-tab-btn" data-tab="progress" role="tab">Progress</button>
     </div>
 
-    <!-- TAB 1: MAIN DESK (TAMPILAN UTAMA) -->
+    <!-- TAB 1: MAIN DESK -->
     <section class="tab-panel active" id="panel-desk" role="tabpanel">
-      <div class="main-desk-grid">
-        <div class="card narrative-prose">
+      <div class="main-desk-layout">
+        <div class="desk-narrative-col">
           <h2>Tentang Ruang Member Ini</h2>
           <p>
-            Ruang ini dirancang bukan sekadar untuk menumpuk daftar tugas, melainkan sebagai <strong>meja pijakan</strong> tempat gagasan, niat tahunan, dan langkah mingguan bertemu dengan kesadaran. Banyak orang punya rencana besar, tetapi kehilangan ritme di tengah hari-hari biasa; karena itu, ruang ini memisahkan <strong>arah jangka panjang</strong> dari <strong>tindakan kecil yang bisa dikerjakan minggu ini</strong>.
+            Ruang ini dibuat bukan sekadar untuk menumpuk daftar tugas, melainkan sebagai <strong>meja pijakan</strong> tempat gagasan, niat tahunan, dan langkah mingguan bertemu dengan kesadaran. Banyak orang punya rencana besar, tetapi kehilangan ritme di tengah hari-hari biasa; karena itu, ruang ini memisahkan <strong>arah jangka panjang</strong> dari <strong>tindakan kecil yang bisa dikerjakan minggu ini</strong>.
           </p>
           <p>
-            Setiap catatan dan ceklis yang kamu simpan di sini terhubung lintas perangkat melalui akunmu, sehingga prosesmu tetap utuh ke mana pun kamu berpindah—sambil memberi ruang bagi karakter pendamping dan tipe MBTI-mu untuk membantu menjaga ketajaman arah.
+            Setiap catatan dan ceklis yang kamu simpan di sini tersinkron lintas perangkat melalui akunmu, sehingga prosesmu tetap terjaga ke mana pun kamu berpindah—sambil memberi ruang bagi karakter pendamping dan tipe MBTI-mu untuk menemani ritme kerjamu.
           </p>
 
           <blockquote class="alchemist-quote">
@@ -614,44 +708,70 @@
             <cite>— Paulo Coelho, The Alchemist</cite>
           </blockquote>
 
-          <h3 style="font-family:'Newsreader',serif;font-size:1.2rem;font-weight:400;margin-top:6px;">Fitur di Ruang Member</h3>
-          <ul class="feature-map-list">
-            <li class="feature-map-item">
-              <div class="feature-map-title">Main Desk</div>
-              <div class="feature-map-desc">Narasi orientasi, kutipan pegangan, MBTI pribadi, dan kustomisasi karakter pendamping.</div>
-            </li>
-            <li class="feature-map-item">
-              <div class="feature-map-title">Wishlist</div>
-              <div class="feature-map-desc">Vision board polaroid besar di atas serta daftar wishlist tahunan yang bisa dikelola.</div>
-            </li>
-            <li class="feature-map-item">
-              <div class="feature-map-title">Weekly Target</div>
-              <div class="feature-map-desc">Ceklis target mingguan beserta bunga dandelion yang tumbuh seiring progresmu.</div>
-            </li>
-            <li class="feature-map-item">
-              <div class="feature-map-title">Progress</div>
-              <div class="feature-map-desc">Diagram batang persentase 0%–100% untuk membaca ketercapaianmu secara objektif.</div>
-            </li>
-          </ul>
+          <div class="desk-feature-index">
+            <h3>Arah Tiap Menu</h3>
+            <ul class="feature-index-list">
+              <li class="feature-index-row">
+                <span class="feature-index-name">Main Desk</span>
+                <span class="feature-index-desc">Narasi pembuka, kutipan pegangan, wajah MBTI interaktif, dan karakter pendamping.</span>
+              </li>
+              <li class="feature-index-row">
+                <span class="feature-index-name">Wishlist</span>
+                <span class="feature-index-desc">Vision board berlatar peta titik &amp; pesawat bergerak dengan kartu catatan wishlist.</span>
+              </li>
+              <li class="feature-index-row">
+                <span class="feature-index-name">Weekly Target</span>
+                <span class="feature-index-desc">Ceklis target mingguan bersama bunga dandelion yang tumbuh dari pot kosong.</span>
+              </li>
+              <li class="feature-index-row">
+                <span class="feature-index-name">Progress</span>
+                <span class="feature-index-desc">Diagram batang persentase 0%–100% untuk membaca progres secara jelas.</span>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div class="card">
-          <h2>MBTI &amp; Karakter Pendamping</h2>
-          <p class="card-note">Sesuaikan tipe MBTI dan karakter pendamping agar arahan di desk terasa selaras dengan caramu bekerja.</p>
+        <div class="companion-desk-sheet">
+          <div class="companion-sheet-top">
+            <span class="companion-hand-tag">desk companion</span>
+            <span class="mbti-chip" id="mbtiDisplayBadge">MBTI: Belum diatur</span>
+          </div>
 
-          <div class="companion-banner">
-            <div class="companion-top">
-              <span class="companion-name-badge" id="companionDisplayName">Geez</span>
-              <span class="mbti-chip" id="mbtiDisplayBadge">MBTI: Belum diatur</span>
+          <div class="mbti-stage" id="mbtiStageBox">
+            <button type="button" class="mbti-face-btn" id="mbtiFaceBtn" aria-label="Klik wajah karakter MBTI untuk berganti respons">
+              <svg id="mbtiFaceSvg" viewBox="0 0 160 160" aria-hidden="true">
+                <circle id="mbtiAuraCircle" cx="80" cy="80" r="64" fill="#F3F1EC" stroke="#E6E3DC" stroke-width="1.5" />
+                <g id="mbtiBackAccents"></g>
+                <g id="mbtiHeadGroup">
+                  <path id="mbtiFaceShape" d="M44 66 C44 40, 116 40, 116 66 C116 98, 103 118, 80 118 C57 118, 44 98, 44 66 Z" fill="#FFFDF9" stroke="#141414" stroke-width="2.4" />
+                  <g id="mbtiHairBack"></g>
+                  <g id="mbtiEyeTracking">
+                    <circle id="mbtiLeftEyeDot" cx="64" cy="76" r="4.2" fill="#141414" />
+                    <circle id="mbtiRightEyeDot" cx="96" cy="76" r="4.2" fill="#141414" />
+                    <path id="mbtiLeftLid" class="mbti-eye-lid" d="M56 76 Q64 70 72 76" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" />
+                    <path id="mbtiRightLid" class="mbti-eye-lid" d="M88 76 Q96 70 104 76" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" />
+                  </g>
+                  <path id="mbtiLeftBrow" d="M55 64 Q64 60 72 64" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" />
+                  <path id="mbtiRightBrow" d="M88 64 Q96 60 105 64" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M80 77 L78 88 L82 89" fill="none" stroke="#5C5B57" stroke-width="1.8" stroke-linecap="round" />
+                  <path id="mbtiMouthPath" d="M69 99 Q80 104 91 99" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" />
+                  <g id="mbtiFrontAccents"></g>
+                </g>
+              </svg>
+            </button>
+            <span class="mbti-tap-hint" id="mbtiModeLabel">Klik wajah untuk respon · Mode: Fokus</span>
+
+            <div class="companion-reply-box">
+              <div class="companion-speaker" id="companionDisplayName">Geez</div>
+              <p class="companion-speech" id="companionSpeechText"></p>
             </div>
-            <p class="companion-speech" id="companionSpeechText"></p>
           </div>
 
           <form class="form-stack" id="companionSettingsForm">
             <div>
-              <label class="field-label" for="mbtiSelect">MBTI Pribadi Member</label>
+              <label class="field-label" for="mbtiSelect">Tipe MBTI Pribadi</label>
               <select id="mbtiSelect" class="select-input">
-                <option value="">— Pilih tipe MBTI (opsional) —</option>
+                <option value="">— Pilih MBTI (opsional) —</option>
                 <option value="INTJ">INTJ — Architect</option>
                 <option value="INTP">INTP — Logician</option>
                 <option value="ENTJ">ENTJ — Commander</option>
@@ -677,37 +797,40 @@
             </div>
 
             <div>
-              <label class="field-label" for="companionStyleSelect">Gaya &amp; Peran Pendamping</label>
+              <label class="field-label" for="companionStyleSelect">Gaya Pendamping</label>
               <select id="companionStyleSelect" class="select-input">
-                <option value="calm-direct">Tenang &amp; Lugas — Fokus pada fakta dan langkah berikutnya</option>
-                <option value="sharp-strategist">Tajam &amp; Strategis — Menjaga prioritas dan struktur</option>
-                <option value="grounded-calm">Realistis &amp; Menenangkan — Mengajak melangkah tanpa panik</option>
+                <option value="calm-direct">Tenang &amp; Lugas</option>
+                <option value="sharp-strategist">Tajam &amp; Strategis</option>
+                <option value="grounded-calm">Realistis &amp; Menenangkan</option>
               </select>
             </div>
 
-            <button type="submit" class="btn-dark">Simpan Pengaturan Desk</button>
+            <button type="submit" class="btn-dark">Simpan ke Desk</button>
           </form>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: WISHLIST (VISION BOARD POLAROID BESAR DI ATAS) -->
+    <!-- TAB 2: WISHLIST (VISION BOARD DOTTED MAP + PESAWAT GERAK + WISHLIST NOTES) -->
     <section class="tab-panel" id="panel-wishlist" role="tabpanel">
-      <div class="vision-board-hero">
-        <div class="vision-board-head">
-          <h2 class="vision-board-title">Wishlist Vision Board</h2>
-          <span class="vision-board-count" id="visionBoardCount">0 Polaroid</span>
+      <div class="vision-board-canvas" id="visionBoardCanvas">
+        <canvas id="visionMapCanvas"></canvas>
+        <div class="vision-board-foreground">
+          <div class="vision-board-head">
+            <h2 class="vision-board-title">Wishlist Vision Board</h2>
+            <span class="vision-board-count" id="visionBoardCount">0 Notes</span>
+          </div>
+          <div class="wishlist-notes-grid" id="wishlistNotesGrid"></div>
         </div>
-        <div class="vision-polaroid-grid" id="wishlistVisionBoard"></div>
       </div>
 
-      <div class="card">
+      <div class="wishlist-manage-area">
         <h2>Tambah &amp; Kelola Wishlist Tahunan</h2>
-        <p class="card-note">Setiap wishlist yang kamu tambahkan otomatis menempel di Vision Board di atas dengan gambar yang menyesuaikan temanya.</p>
+        <p class="section-note">Masukkan satu wishlist baru—otomatis muncul sebagai kartu catatan di Vision Board di atas.</p>
         <form class="inline-form" id="wishlistForm">
           <input type="text" id="wishlistInput" class="text-input" placeholder="Tulis wishlist baru, misal: Persiapan studi psikologi & IELTS..." required />
-          <select id="wishlistThemeSelect" class="select-input" aria-label="Tema gambar polaroid">
-            <option value="auto">Tema: Otomatis dari teks</option>
+          <select id="wishlistThemeSelect" class="select-input" aria-label="Kategori wishlist">
+            <option value="auto">Kategori: Otomatis dari teks</option>
             <option value="study">Studi &amp; Riset</option>
             <option value="writing">Menulis &amp; Karya</option>
             <option value="travel">Perjalanan &amp; Kota</option>
@@ -715,7 +838,7 @@
             <option value="wellness">Kesehatan &amp; Ritme</option>
             <option value="general">Reflektif Umum</option>
           </select>
-          <button type="submit" class="btn-dark">Tempelkan</button>
+          <button type="submit" class="btn-dark">Tempelkan Note</button>
         </form>
         <ul class="item-list" id="wishlistFullList"></ul>
       </div>
@@ -724,9 +847,9 @@
     <!-- TAB 3: WEEKLY TARGET + DANDELION -->
     <section class="tab-panel" id="panel-weekly" role="tabpanel">
       <div class="weekly-grid">
-        <div class="card">
+        <div class="surface-card">
           <h2>Weekly Target</h2>
-          <p class="card-note">Centang target mingguanmu untuk menumbuhkan dandelion dan memperbarui progres ke 100%.</p>
+          <p class="section-note">Centang target mingguanmu untuk menumbuhkan dandelion dan memperbarui progres ke 100%.</p>
           <form class="inline-form" id="weeklyForm">
             <input type="text" id="weeklyInput" class="text-input" placeholder="Tambah target mingguan baru..." required />
             <button type="submit" class="btn-dark">Tambah</button>
@@ -734,7 +857,7 @@
           <ul class="item-list" id="weeklyFullList"></ul>
         </div>
 
-        <div class="card">
+        <div class="surface-card">
           <h2>Bunga Dandelion</h2>
           <div class="dandelion-stage">
             <div class="dandelion-svg-wrap">
@@ -746,12 +869,10 @@
                   </linearGradient>
                 </defs>
 
-                <!-- Pot kosong sebagai dasar -->
                 <rect x="78" y="186" width="84" height="12" rx="4" fill="#9E6846" />
                 <path d="M84 198 L156 198 L148 234 C147 238 144 240 140 240 L100 240 C96 240 93 238 92 234 Z" fill="url(#potGrad)" />
                 <ellipse cx="120" cy="198" rx="34" ry="4" fill="#5A3C28" opacity="0.45" />
 
-                <!-- Tanaman yang tumbuh bertahap -->
                 <g class="dandelion-plant-group" id="dandelionPlantGroup">
                   <path id="dandelionStem" d="M120 196 Q120 196 120 196" fill="none" stroke="#4A6B53" stroke-width="3.6" stroke-linecap="round" />
                   <path id="dandelionLeafLeft" d="M120 176 Q96 168 88 180 Q104 185 120 178" fill="#5D8066" opacity="0" />
@@ -769,9 +890,9 @@
 
     <!-- TAB 4: PROGRESS (DIAGRAM BATANG 0% - 100%) -->
     <section class="tab-panel" id="panel-progress" role="tabpanel">
-      <div class="card">
+      <div class="surface-card">
         <h2>Diagram Batang Progres</h2>
-        <p class="card-note">Persentase penyelesaian target mingguan dan wishlist dihitung otomatis dari 0% hingga 100%.</p>
+        <p class="section-note">Persentase penyelesaian target mingguan dan wishlist dihitung otomatis dari 0% hingga 100%.</p>
 
         <div class="bar-chart-list">
           <div>
@@ -822,7 +943,7 @@
       },
       wishlist: {
         title: 'Wishlist & Vision Board',
-        sub: 'Susun impian tahunanmu dan lihat polaroid-nya tertempel langsung di Vision Board.'
+        sub: 'Susun impian tahunanmu dan lihat catatan wishlist menempel di Vision Board.'
       },
       weekly: {
         title: 'Weekly Target',
@@ -834,75 +955,54 @@
       }
     };
 
-    /* Kurasi Gambar Polaroid per Tema Wishlist */
     const WISH_THEME_CONFIG = {
       study: {
         label: 'Studi & Riset',
-        keywords: ['kuliah', 'kampus', 'studi', 'psikologi', 'ielts', 'beasiswa', 'uk', 'oxford', 'cambridge', 'london', 'buku', 'belajar', 'riset', 'skripsi', 'tes', 'ujian'],
-        accent: '#3B5B78',
-        tag: 'STUDY & HORIZON',
-        images: [
-          'https://upload.wikimedia.org/wikipedia/commons/6/60/Bridge_of_Sighs%2C_St_John%27s_College%2C_Cambridge%2C_UK_-_Diliff.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original',
-          'https://cambridgealumnitours.co.uk/wp-content/uploads/sites/1674/2021/11/Oxford-icnoic-arhitecture-pic-.jpg?w=1000&h=1000&zoom=2',
-          'https://media.istockphoto.com/id/2206473200/photo/aerial-view-of-tower-bridge-and-the-city-of-london-at-sunrise-uk.jpg?s=612x612&w=0&k=20&c=a-2u_WE8pGR-d1Ff5PKYujKNvk7-Zvv8LHQq3cBwkRo='
-        ]
+        keywords: ['kuliah', 'kampus', 'studi', 'psikologi', 'ielts', 'beasiswa', 'uk', 'oxford', 'cambridge', 'london', 'buku', 'belajar', 'riset', 'skripsi', 'tes', 'ujian']
       },
       writing: {
         label: 'Menulis & Karya',
-        keywords: ['tulis', 'menulis', 'nulis', 'esai', 'puisi', 'novel', 'cerita', 'jurnal', 'artikel', 'naskah', 'konten', 'literasi', 'karya'],
-        accent: '#8C6D3F',
-        tag: 'WORDS & NOTES',
-        images: [
-          'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?auto=format&fit=crop&w=800&q=80'
-        ]
+        keywords: ['tulis', 'menulis', 'nulis', 'esai', 'puisi', 'novel', 'cerita', 'jurnal', 'artikel', 'naskah', 'konten', 'literasi', 'karya']
       },
       travel: {
         label: 'Perjalanan & Kota',
-        keywords: ['jalan', 'trip', 'wisata', 'kota', 'negara', 'luar negeri', 'terbang', 'pesawat', 'peta', 'seoul', 'oslo', 'berlin', 'paris', 'new york', 'zurich', 'edinburgh'],
-        accent: '#3B5B78',
-        tag: 'BEYOND HORIZON',
-        images: [
-          'https://media.istockphoto.com/id/1137568153/photo/cherry-blossoms-in-spring-seoul-in-korea.jpg?s=612x612&w=0&k=20&c=SP8py_0WQrn4mMFdrd0bvk7-MfRWxJl6C3AsHxJq8ck=',
-          'https://nordivatours.com/wp-content/uploads/2025/05/13-best-fjords-in-Norway-to-see-and-visit-2.jpg',
-          'https://www.royalcaribbean.com/media-assets/pmc/content/dam/shore-x/paris-le-havre-leh/lh05-a-taste-of-paris/stock-photo-paris-street-at-night-with-the-arc-de-triomphe-in-paris-france-315886463.jpg?w=1920'
-        ]
+        keywords: ['jalan', 'trip', 'wisata', 'kota', 'negara', 'luar negeri', 'terbang', 'pesawat', 'peta', 'seoul', 'oslo', 'berlin', 'paris', 'new york', 'zurich', 'edinburgh']
       },
       career: {
         label: 'Karier & Proyek',
-        keywords: ['kerja', 'karier', 'karir', 'proyek', 'portofolio', 'magang', 'aiesec', 'komunitas', 'presentasi', 'bisnis', 'lomba', 'organisasi', 'kepemimpinan'],
-        accent: '#4A6B53',
-        tag: 'CRAFT & IMPACT',
-        images: [
-          'https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80'
-        ]
+        keywords: ['kerja', 'karier', 'karir', 'proyek', 'portofolio', 'magang', 'aiesec', 'komunitas', 'presentasi', 'bisnis', 'lomba', 'organisasi', 'kepemimpinan']
       },
       wellness: {
         label: 'Kesehatan & Ritme',
-        keywords: ['olahraga', 'lari', 'jogging', 'tidur', 'istirahat', 'kesehatan', 'mental', 'tenang', 'fokus', 'kebiasaan', 'rutin', 'pagi', 'sehat'],
-        accent: '#4A6B53',
-        tag: 'STEADY RHYTHM',
-        images: [
-          'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=800&q=80'
-        ]
+        keywords: ['olahraga', 'lari', 'jogging', 'tidur', 'istirahat', 'kesehatan', 'mental', 'tenang', 'fokus', 'kebiasaan', 'rutin', 'pagi', 'sehat']
       },
       general: {
         label: 'Reflektif Umum',
-        keywords: [],
-        accent: '#8C6D3F',
-        tag: 'YEARLY VISION',
-        images: [
-          'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'
-        ]
+        keywords: []
       }
     };
+
+    const MBTI_VISUAL_PROFILES = {
+      INTJ: { aura: '#EEF2F6', accent: '#3B5B78', hair: '#23272D', lb: '54 63 L72 65', rb: '88 65 L106 63', mouth: 'M71 101 Q80 100 89 101', glasses: true, spark: false },
+      INTP: { aura: '#EEF2F6', accent: '#3B5B78', hair: '#353B45', lb: '54 64 L72 64', rb: '88 61 L106 64', mouth: 'M72 101 Q80 99 87 102', glasses: true, spark: true },
+      ENTJ: { aura: '#EAEFF4', accent: '#2E4A66', hair: '#181A1F', lb: '54 61 L72 65', rb: '88 65 L106 61', mouth: 'M70 100 Q80 105 90 100', glasses: false, spark: false },
+      ENTP: { aura: '#EFF3F7', accent: '#3B5B78', hair: '#2A3038', lb: '54 63 Q63 59 72 64', rb: '88 60 Q97 57 106 63', mouth: 'M70 100 Q81 107 91 98', glasses: false, spark: true },
+      INFJ: { aura: '#EFF4F0', accent: '#4A6B53', hair: '#2C332E', lb: '55 64 Q64 61 72 65', rb: '88 65 Q96 61 105 64', mouth: 'M72 100 Q80 104 88 100', glasses: false, spark: false },
+      INFP: { aura: '#F6F2EA', accent: '#8C6D3F', hair: '#4A3B2C', lb: '55 65 Q64 62 72 65', rb: '88 65 Q96 62 105 65', mouth: 'M73 100 Q80 104 87 100', glasses: false, spark: true },
+      ENFJ: { aura: '#F5EFE6', accent: '#8C6D3F', hair: '#362A20', lb: '54 62 Q64 59 72 64', rb: '88 64 Q96 59 106 62', mouth: 'M69 99 Q80 108 91 99', glasses: false, spark: false },
+      ENFP: { aura: '#F7F1E3', accent: '#8C6D3F', hair: '#4E3A28', lb: '54 60 Q64 56 72 63', rb: '88 63 Q96 56 106 60', mouth: 'M68 99 Q80 109 92 99', glasses: false, spark: true },
+      ISTJ: { aura: '#F2F0EB', accent: '#5C5B57', hair: '#1E1E1C', lb: '54 64 L72 64', rb: '88 64 L106 64', mouth: 'M72 101 L88 101', glasses: true, spark: false },
+      ISFJ: { aura: '#F1F4F1', accent: '#4A6B53', hair: '#3A352F', lb: '55 64 Q64 61 72 65', rb: '88 65 Q96 61 105 64', mouth: 'M71 100 Q80 105 89 100', glasses: false, spark: false },
+      ESTJ: { aura: '#EFECE6', accent: '#3B5B78', hair: '#191918', lb: '54 62 L72 65', rb: '88 65 L106 62', mouth: 'M70 101 L90 101', glasses: false, spark: false },
+      ESFJ: { aura: '#F6F0E6', accent: '#8C6D3F', hair: '#3B2F26', lb: '54 62 Q64 59 72 64', rb: '88 64 Q96 59 106 62', mouth: 'M69 99 Q80 108 91 99', glasses: false, spark: false },
+      ISTP: { aura: '#EFF2F0', accent: '#4A6B53', hair: '#222624', lb: '54 64 L72 65', rb: '88 65 L106 64', mouth: 'M72 101 Q80 100 88 101', glasses: false, spark: false },
+      ISFP: { aura: '#F5F1EC', accent: '#4A6B53', hair: '#3C322A', lb: '55 64 Q64 61 72 65', rb: '88 65 Q96 61 105 64', mouth: 'M72 100 Q80 104 88 100', glasses: false, spark: true },
+      ESTP: { aura: '#F3EFE6', accent: '#8C6D3F', hair: '#25221E', lb: '54 62 Q64 58 72 64', rb: '88 64 Q96 58 106 62', mouth: 'M69 100 Q80 107 91 99', glasses: false, spark: true },
+      ESFP: { aura: '#F7EFE4', accent: '#8C6D3F', hair: '#453425', lb: '54 60 Q64 56 72 63', rb: '88 63 Q96 56 106 60', mouth: 'M68 99 Q80 109 92 99', glasses: false, spark: true }
+    };
+
+    const FACE_MODES = ['focus', 'ack', 'reflect'];
+    let currentFaceModeIdx = 0;
 
     function esc(s) {
       return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -945,26 +1045,6 @@
       });
 
       return bestKey;
-    }
-
-    function makeFallbackPolaroidSvg(themeKey, labelText) {
-      const cfg = WISH_THEME_CONFIG[themeKey] || WISH_THEME_CONFIG.general;
-      const safeLabel = String(labelText || cfg.label).slice(0, 28).replace(/[<>&"]/g, '');
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
-        <rect width="600" height="450" fill="#F3F1EC"/>
-        <circle cx="485" cy="95" r="95" fill="${cfg.accent}" opacity="0.14"/>
-        <text x="42" y="72" font-family="monospace" font-size="18" font-weight="700" fill="${cfg.accent}">${cfg.tag}</text>
-        <text x="42" y="235" font-family="Georgia, serif" font-size="30" fill="#141414">${safeLabel}</text>
-      </svg>`;
-      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-    }
-
-    function getWishPolaroidImage(item) {
-      const themeKey = WISH_THEME_CONFIG[item?.theme] ? item.theme : detectWishTheme(item?.text || '');
-      const cfg = WISH_THEME_CONFIG[themeKey] || WISH_THEME_CONFIG.general;
-      const pool = cfg.images && cfg.images.length ? cfg.images : WISH_THEME_CONFIG.general.images;
-      const idx = hashString(`${item?.id || ''}|${item?.text || ''}|${themeKey}`) % pool.length;
-      return pool[idx];
     }
 
     function normalizeWishItem(raw, idx = 0) {
@@ -1137,63 +1217,333 @@
       if (el) el.textContent = text;
     }
 
-    function buildCompanionNote(d, wPct) {
-      const mbtiTag = d.mbti ? ` (${d.mbti})` : '';
+    /* Render Wajah Ilustrasi MBTI Interaktif */
+    function renderMbtiFace(mbtiCode, mode) {
+      const prof = MBTI_VISUAL_PROFILES[mbtiCode] || {
+        aura: '#F3F1EC',
+        accent: '#3B5B78',
+        hair: '#2B2B29',
+        lb: '55 64 Q64 61 72 64',
+        rb: '88 64 Q96 61 105 64',
+        mouth: 'M71 100 Q80 104 89 100',
+        glasses: false,
+        spark: false
+      };
+
+      const aura = document.getElementById('mbtiAuraCircle');
+      const hairBack = document.getElementById('mbtiHairBack');
+      const lBrow = document.getElementById('mbtiLeftBrow');
+      const rBrow = document.getElementById('mbtiRightBrow');
+      const mouth = document.getElementById('mbtiMouthPath');
+      const frontAcc = document.getElementById('mbtiFrontAccents');
+      const modeLbl = document.getElementById('mbtiModeLabel');
+
+      if (aura) {
+        aura.setAttribute('fill', prof.aura);
+        aura.setAttribute('stroke', prof.accent);
+      }
+
+      if (hairBack) {
+        hairBack.innerHTML = `
+          <path d="M43 68 C42 36, 118 36, 117 68 C115 50, 102 44, 80 44 C58 44, 45 50, 43 68 Z" fill="${prof.hair}" />
+          <path d="M52 46 Q68 58 76 45 M84 45 Q94 58 108 46" fill="none" stroke="${prof.hair}" stroke-width="3" stroke-linecap="round" />
+        `;
+      }
+
+      if (lBrow) lBrow.setAttribute('d', prof.lb);
+      if (rBrow) rBrow.setAttribute('d', prof.rb);
+
+      if (mouth) {
+        if (mode === 'ack') {
+          mouth.setAttribute('d', 'M70 99 Q80 108 90 99');
+        } else if (mode === 'reflect') {
+          mouth.setAttribute('d', 'M73 101 Q80 102 87 101');
+        } else {
+          mouth.setAttribute('d', prof.mouth);
+        }
+        mouth.setAttribute('stroke', prof.accent);
+      }
+
+      if (frontAcc) {
+        let accHtml = '';
+        if (prof.glasses) {
+          accHtml += `
+            <rect x="53" y="69" width="22" height="14" rx="4" fill="none" stroke="${prof.accent}" stroke-width="1.6" />
+            <rect x="85" y="69" width="22" height="14" rx="4" fill="none" stroke="${prof.accent}" stroke-width="1.6" />
+            <line x1="75" y1="75" x2="85" y2="75" stroke="${prof.accent}" stroke-width="1.6" />
+          `;
+        }
+        if (prof.spark) {
+          accHtml += `<circle cx="116" cy="52" r="3" fill="${prof.accent}" opacity="0.75" />`;
+        }
+        frontAcc.innerHTML = accHtml;
+      }
+
+      if (modeLbl) {
+        const modeText = mode === 'ack' ? 'Respons' : mode === 'reflect' ? 'Jeda' : 'Fokus';
+        modeLbl.textContent = `Klik wajah untuk respon · Mode: ${modeText}`;
+      }
+    }
+
+    function buildCompanionNote(d, wPct, mode) {
+      const mbtiTag = d.mbti ? ` [${d.mbti}]` : '';
       const style = d.companion?.style || 'calm-direct';
+
+      if (mode === 'ack') {
+        if (style === 'sharp-strategist') return `Tercatat${mbtiTag}. Progres mingguanmu di ${wPct}%—kunci satu langkah berikutnya dan eksekusi.`;
+        if (style === 'grounded-calm') return `Baik${mbtiTag}, langkahmu di ${wPct}% sudah berjalan. Lanjutkan pelan-pelan tanpa terburu-buru.`;
+        return `Sudah dicatat${mbtiTag}. Posisimu di ${wPct}%—satu ceklis selesai lebih baik daripada menunda.`;
+      }
+
+      if (mode === 'reflect') {
+        if (style === 'sharp-strategist') return `Jeda sejenak${mbtiTag}: pastikan energi yang kamu pakai hari ini benar-benar menuju target utama.`;
+        if (style === 'grounded-calm') return `Tarik napas pelan${mbtiTag}. Menjaga ritme juga bagian dari proses, bukan sekadar kejar tayang.`;
+        return `Evaluasi singkat${mbtiTag}: jika ada target yang terasa berat, pecah menjadi langkah yang lebih masuk akal.`;
+      }
+
       if (style === 'sharp-strategist') {
-        return `Progres mingguanmu di ${wPct}%${mbtiTag}. Pilih satu target bernilai dampak tertinggi dan selesaikan tuntas sebelum menambah beban baru.`;
+        return `Progres mingguanmu di ${wPct}%${mbtiTag}. Pilih satu target bernilai dampak tertinggi dan selesaikan tuntas.`;
       }
       if (style === 'grounded-calm') {
-        return `Posisi mingguanmu di ${wPct}%${mbtiTag}. Tidak perlu terburu-buru; jaga napas, ceklis satu langkah kecil hari ini, dan biarkan ritmemu terjaga.`;
+        return `Posisi mingguanmu di ${wPct}%${mbtiTag}. Jaga ketenangan, ceklis satu langkah kecil hari ini, dan biarkan ritmemu tumbuh.`;
       }
-      return `Target mingguanmu berada di ${wPct}%${mbtiTag}. Tetap berpijak pada rencana: satu ceklis nyata lebih bernilai daripada niat yang terus ditunda.`;
+      return `Target mingguanmu berada di ${wPct}%${mbtiTag}. Tetap berpijak pada rencana dan selesaikan satu langkah nyata hari ini.`;
     }
 
     function renderCompanionCard(wPct) {
       const compName = desk.companion?.name || 'Geez';
+      const activeMode = FACE_MODES[currentFaceModeIdx] || 'focus';
+
       document.getElementById('companionDisplayName').textContent = compName;
       document.getElementById('mbtiDisplayBadge').textContent = desk.mbti ? `MBTI: ${desk.mbti}` : 'MBTI: Belum diatur';
-      document.getElementById('companionSpeechText').textContent = buildCompanionNote(desk, wPct);
+      document.getElementById('companionSpeechText').textContent = buildCompanionNote(desk, wPct, activeMode);
 
       document.getElementById('mbtiSelect').value = desk.mbti || '';
       document.getElementById('companionNameInput').value = compName;
       document.getElementById('companionStyleSelect').value = desk.companion?.style || 'calm-direct';
+
+      renderMbtiFace(desk.mbti || '', activeMode);
     }
 
+    /* Kedipan Mata & Gerak Pandang Halus pada Wajah MBTI */
+    (function initMbtiFaceInteractions() {
+      const faceBtn = document.getElementById('mbtiFaceBtn');
+      const stageBox = document.getElementById('mbtiStageBox');
+      const leftEye = document.getElementById('mbtiLeftEyeDot');
+      const rightEye = document.getElementById('mbtiRightEyeDot');
+      const leftLid = document.getElementById('mbtiLeftLid');
+      const rightLid = document.getElementById('mbtiRightLid');
+
+      faceBtn?.addEventListener('click', () => {
+        currentFaceModeIdx = (currentFaceModeIdx + 1) % FACE_MODES.length;
+        faceBtn.classList.remove('is-reacting');
+        void faceBtn.offsetWidth;
+        faceBtn.classList.add('is-reacting');
+
+        const wTotal = desk.weeklyTargets.length;
+        const wDone = desk.weeklyTargets.filter(x => x.done).length;
+        const wPct = wTotal ? Math.round((wDone / wTotal) * 100) : 0;
+        renderCompanionCard(wPct);
+      });
+
+      stageBox?.addEventListener('mousemove', (e) => {
+        const rect = stageBox.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+        const dx = Math.max(-2.4, Math.min(2.4, nx * 2.4));
+        const dy = Math.max(-1.8, Math.min(1.8, ny * 1.8));
+        if (leftEye) leftEye.setAttribute('transform', `translate(${dx.toFixed(1)}, ${dy.toFixed(1)})`);
+        if (rightEye) rightEye.setAttribute('transform', `translate(${dx.toFixed(1)}, ${dy.toFixed(1)})`);
+      });
+
+      stageBox?.addEventListener('mouseleave', () => {
+        if (leftEye) leftEye.removeAttribute('transform');
+        if (rightEye) rightEye.removeAttribute('transform');
+      });
+
+      setInterval(() => {
+        if (!leftLid || !rightLid) return;
+        leftLid.classList.add('is-blinking');
+        rightLid.classList.add('is-blinking');
+        setTimeout(() => {
+          leftLid.classList.remove('is-blinking');
+          rightLid.classList.remove('is-blinking');
+        }, 160);
+      }, 3800);
+    })();
+
+    /* Background Dotted Map + Pesawat Bergerak di Vision Board Wishlist */
+    (function initVisionBoardMapAndPlane() {
+      const canvas = document.getElementById('visionMapCanvas');
+      const container = document.getElementById('visionBoardCanvas');
+      if (!canvas || !container) return;
+      const ctx = canvas.getContext('2d');
+
+      let w = 0;
+      let h = 0;
+      let dots = [];
+      let planeT = 0.15;
+      let lastTime = 0;
+
+      const landRects = [
+        [0.08, 0.22, 0.22, 0.26],
+        [0.20, 0.52, 0.12, 0.30],
+        [0.43, 0.18, 0.16, 0.20],
+        [0.46, 0.40, 0.15, 0.32],
+        [0.58, 0.20, 0.28, 0.36],
+        [0.74, 0.64, 0.14, 0.18]
+      ];
+
+      function isLand(nx, ny) {
+        return landRects.some(([x0, y0, rw, rh]) => nx >= x0 && nx <= x0 + rw && ny >= y0 && ny <= y0 + rh);
+      }
+
+      function resize() {
+        const rect = container.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = Math.max(280, rect.width);
+        h = Math.max(260, rect.height);
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        dots = [];
+        const step = 14;
+        for (let y = 14; y < h - 14; y += step) {
+          for (let x = 14; x < w - 14; x += step) {
+            if (isLand(x / w, y / h)) {
+              dots.push({ x, y });
+            }
+          }
+        }
+      }
+
+      function curvePoint(t) {
+        const p0 = { x: w * 0.12, y: h * 0.72 };
+        const p1 = { x: w * 0.50, y: h * 0.16 };
+        const p2 = { x: w * 0.88, y: h * 0.54 };
+        const inv = 1 - t;
+        return {
+          x: inv * inv * p0.x + 2 * inv * t * p1.x + t * t * p2.x,
+          y: inv * inv * p0.y + 2 * inv * t * p1.y + t * t * p2.y
+        };
+      }
+
+      function drawPlane(x, y, angle) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.fillStyle = 'rgba(20, 20, 20, 0.75)';
+        ctx.beginPath();
+        ctx.moveTo(9.5, 0);
+        ctx.lineTo(2, 2);
+        ctx.lineTo(-4, 8.5);
+        ctx.lineTo(-6.2, 8.5);
+        ctx.lineTo(-3.6, 1.8);
+        ctx.lineTo(-8, 1.6);
+        ctx.lineTo(-10.5, 4.6);
+        ctx.lineTo(-12, 4.6);
+        ctx.lineTo(-10.2, 0.8);
+        ctx.lineTo(-12.2, 0);
+        ctx.lineTo(-10.2, -0.8);
+        ctx.lineTo(-12, -4.6);
+        ctx.lineTo(-10.5, -4.6);
+        ctx.lineTo(-8, -1.6);
+        ctx.lineTo(-3.6, -1.8);
+        ctx.lineTo(-6.2, -8.5);
+        ctx.lineTo(-4, -8.5);
+        ctx.lineTo(2, -2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function render(now) {
+        const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+        lastTime = now;
+
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.fillStyle = 'rgba(59, 91, 120, 0.14)';
+        for (let i = 0; i < dots.length; i++) {
+          ctx.beginPath();
+          ctx.arc(dots[i].x, dots[i].y, 1.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const p0 = { x: w * 0.12, y: h * 0.72 };
+        const p1 = { x: w * 0.50, y: h * 0.16 };
+        const p2 = { x: w * 0.88, y: h * 0.54 };
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(59, 91, 120, 0.22)';
+        ctx.lineWidth = 1.15;
+        ctx.setLineDash([4, 5]);
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y);
+        ctx.stroke();
+        ctx.restore();
+
+        planeT = (planeT + dt * 0.065) % 1;
+        const curr = curvePoint(planeT);
+        const next = curvePoint(Math.min(1, planeT + 0.01));
+        const prev = curvePoint(Math.max(0, planeT - 0.01));
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(59, 91, 120, 0.55)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        const steps = 22;
+        for (let s = 0; s <= steps; s++) {
+          const st = Math.max(0, planeT - (s / steps) * 0.14);
+          const pt = curvePoint(st);
+          if (s === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        const angle = Math.atan2(next.y - prev.y, next.x - prev.x);
+        drawPlane(curr.x, curr.y, angle);
+
+        requestAnimationFrame(render);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      requestAnimationFrame(render);
+    })();
+
+    /* Render Wishlist Notes di Vision Board + Daftar Kelola */
     function renderVisionBoardAndWishlist() {
-      const board = document.getElementById('wishlistVisionBoard');
+      const notesGrid = document.getElementById('wishlistNotesGrid');
       const countBadge = document.getElementById('visionBoardCount');
       const fullWish = document.getElementById('wishlistFullList');
 
       const list = desk.annualWishes || [];
       if (countBadge) {
-        countBadge.textContent = `${list.length} Polaroid`;
+        countBadge.textContent = `${list.length} ${list.length === 1 ? 'Note' : 'Notes'}`;
       }
 
-      if (board) {
+      if (notesGrid) {
         if (!list.length) {
-          board.innerHTML = '<p class="empty-note">Belum ada polaroid di Vision Board. Masukkan wishlist pertama di bawah ini.</p>';
+          notesGrid.innerHTML = '<p class="empty-note">Belum ada note di Vision Board. Tulis wishlist pertama di bawah ini.</p>';
         } else {
-          board.innerHTML = list.map((item) => {
+          notesGrid.innerHTML = list.map((item, idx) => {
             const themeKey = WISH_THEME_CONFIG[item.theme] ? item.theme : detectWishTheme(item.text);
-            const cfg = WISH_THEME_CONFIG[themeKey] || WISH_THEME_CONFIG.general;
-            const imgSrc = getWishPolaroidImage(item);
-            const fallbackSrc = makeFallbackPolaroidSvg(themeKey, item.text);
+            const themeLabel = (WISH_THEME_CONFIG[themeKey] || WISH_THEME_CONFIG.general).label;
+            const codeNum = String(idx + 1).padStart(2, '0');
 
             return `
-              <article class="wish-polaroid-card ${item.done ? 'is-done' : ''}" style="--wish-rot:${Number(item.rot || 0)}deg;">
-                <span class="wish-polaroid-tape" aria-hidden="true"></span>
-                <div class="wish-polaroid-photo">
-                  <img
-                    src="${esc(imgSrc)}"
-                    alt="${esc(item.text)}"
-                    loading="lazy"
-                    onerror="this.onerror=null;this.src='${fallbackSrc}';"
-                  />
+              <article class="wishlist-note-slip ${item.done ? 'is-done' : ''}" style="--wish-rot:${Number(item.rot || 0)}deg;">
+                <span class="note-tape-pin" aria-hidden="true"></span>
+                <div class="note-slip-meta">
+                  <span>${esc(themeLabel)}</span>
+                  <span>#${codeNum}</span>
                 </div>
-                <div class="wish-polaroid-theme">${esc(cfg.label)}</div>
-                <p class="wish-polaroid-caption">${esc(item.text)}</p>
-                <div class="wish-polaroid-status">${item.done ? '✓ TERCAPAI' : '• DALAM PROSES'}</div>
+                <p class="note-slip-body">${esc(item.text)}</p>
+                <div class="note-slip-foot">${item.done ? '✓ TERCAPAI' : '• DALAM PROSES'}</div>
               </article>
             `;
           }).join('');
@@ -1222,6 +1572,7 @@
       }
     }
 
+    /* Bunga Dandelion Bertahap di Weekly Target */
     function buildDandelionSeeds(count) {
       const group = document.getElementById('dandelionHead');
       if (!group) return;
@@ -1382,6 +1733,7 @@
       });
       document.getElementById('memberPageTitle').textContent = TAB_META[key].title;
       document.getElementById('memberPageSub').textContent = TAB_META[key].sub;
+      window.dispatchEvent(new Event('resize'));
     }
 
     document.querySelectorAll('.member-tab-btn').forEach(btn => {
@@ -1399,6 +1751,7 @@
         name: compNameVal,
         style: compStyleVal
       };
+      currentFaceModeIdx = 0;
 
       await saveAndSync();
     });
