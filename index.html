@@ -23,7 +23,6 @@
       --safe-bg: #F3F1EC;
       --diary-leather: #6E4B35;
       --diary-leather-dark: #4F3424;
-      --diary-gold: #D4B475;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -161,12 +160,20 @@
       color: var(--accent-blue);
     }
 
-    /* Peta Titik Dunia Lega + Polaroid Mini Editorial Tersebar */
+    /* My Dream Maps */
+    .dream-maps-wrap { margin: 28px 0 68px; }
+    .dream-maps-heading {
+      font-family: 'Newsreader', serif;
+      font-size: 1.85rem;
+      font-weight: 400;
+      color: var(--text-ink);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
     .dotted-map-stage {
       position: relative;
       width: 100%;
       height: 490px;
-      margin: 26px 0 68px;
       border-radius: 20px;
       overflow: hidden;
       background: #FAF9F6;
@@ -183,7 +190,7 @@
     .editorial-polaroid {
       position: absolute;
       z-index: 2;
-      width: 84px;
+      width: 90px;
       background: var(--bg-card);
       padding: 4px 4px 6px;
       border: 1px solid var(--border-soft);
@@ -209,7 +216,7 @@
       aspect-ratio: 4 / 3;
       background: #ECE9E1;
       overflow: hidden;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
     .editorial-polaroid-photo img {
       width: 100%;
@@ -217,11 +224,23 @@
       object-fit: cover;
       display: block;
     }
-    .editorial-polaroid-cap {
+    .editorial-polaroid-city {
       font-family: 'Caveat', cursive;
-      font-size: 0.84rem;
-      line-height: 1;
+      font-size: 0.92rem;
+      line-height: 1.05;
       color: var(--text-ink);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .editorial-polaroid-country {
+      font-size: 0.54rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.15;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
@@ -238,8 +257,9 @@
     }
     @media (max-width: 640px) {
       .dotted-map-stage { height: 420px; }
-      .editorial-polaroid { width: 64px; padding: 3px 3px 5px; }
-      .editorial-polaroid-cap { font-size: 0.72rem; }
+      .editorial-polaroid { width: 68px; padding: 3px 3px 5px; }
+      .editorial-polaroid-city { font-size: 0.78rem; }
+      .editorial-polaroid-country { font-size: 0.48rem; }
     }
 
     /* Polaroid Strip Jejak */
@@ -342,72 +362,57 @@
       margin-bottom: 18px;
     }
 
-    /* Buku Diari Cokelat Beranimasi Sebelum Tentang Dyandra */
+    /* Buku Diari Cokelat Polos Editorial Seukuran Buku Terbuka */
     .diary-book-section { margin-bottom: 74px; }
     .diary-perspective {
-      perspective: 1400px;
+      perspective: 1500px;
       max-width: 780px;
     }
     .brown-diary-cover {
       width: 100%;
-      max-width: 340px;
+      min-height: 360px;
       background: linear-gradient(145deg, var(--diary-leather), var(--diary-leather-dark));
-      color: #F7F1E5;
       border: 1px solid #3B2518;
-      border-left: 14px solid #3E2719;
-      border-radius: 6px 16px 16px 6px;
-      padding: 22px 22px 22px 20px;
+      border-left: 18px solid #3C2618;
+      border-radius: 8px 18px 18px 8px;
       cursor: pointer;
-      font-family: inherit;
-      text-align: left;
       position: relative;
       box-shadow:
-        inset 3px 0 6px rgba(255, 235, 200, 0.12),
-        0 14px 28px rgba(45, 28, 18, 0.22);
+        inset 3px 0 8px rgba(255, 235, 200, 0.12),
+        0 16px 32px rgba(45, 28, 18, 0.18);
       transform-origin: left center;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .brown-diary-cover::before {
+      content: "";
+      position: absolute;
+      inset: 14px 14px 14px 18px;
+      border: 1px solid rgba(255, 240, 212, 0.14);
+      border-radius: 4px 12px 12px 4px;
+      pointer-events: none;
     }
     .brown-diary-cover::after {
       content: "";
       position: absolute;
-      top: 10px;
-      bottom: 10px;
-      left: 8px;
-      border-left: 1px dashed rgba(212, 180, 117, 0.45);
+      top: 12px;
+      bottom: 12px;
+      left: 10px;
+      border-left: 1px dashed rgba(255, 240, 212, 0.25);
+      pointer-events: none;
     }
     .brown-diary-cover:hover {
-      transform: translateY(-3px) rotateY(-5deg);
+      transform: translateY(-2px) rotateY(-2deg);
       box-shadow:
-        inset 3px 0 8px rgba(255, 235, 200, 0.16),
-        0 18px 34px rgba(45, 28, 18, 0.28);
+        inset 3px 0 10px rgba(255, 235, 200, 0.16),
+        0 20px 38px rgba(45, 28, 18, 0.24);
     }
-    .diary-cover-badge {
-      display: inline-block;
-      font-family: monospace;
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--diary-gold);
-      border: 1px solid rgba(212, 180, 117, 0.45);
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .diary-cover-heading {
-      font-family: 'Newsreader', serif;
-      font-size: 1.38rem;
-      line-height: 1.25;
-      color: #FFFDF9;
-      margin-bottom: 6px;
-    }
-    .diary-cover-sub {
-      font-size: 0.8rem;
-      color: rgba(247, 241, 229, 0.78);
+    @media (max-width: 680px) {
+      .brown-diary-cover { min-height: 460px; }
     }
 
     .diary-open-book {
       display: none;
+      width: 100%;
       background: #EFE7D6;
       border: 1px solid #D7CBB5;
       border-radius: 18px;
@@ -418,9 +423,7 @@
       opacity: 0;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
-    .diary-open-book.is-open {
-      display: block;
-    }
+    .diary-open-book.is-open { display: block; }
     .diary-open-book.is-visible {
       transform: rotateY(0deg) scale(1);
       opacity: 1;
@@ -546,15 +549,14 @@
     }
     .bio-box p { margin-bottom: 18px; }
     .bio-box strong { color: var(--text-ink); font-weight: 600; }
-    .bio-motto {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 1.12rem;
+    .bio-punchline {
       color: var(--text-ink);
+      font-weight: 600;
       margin-top: 6px;
+      margin-bottom: 0 !important;
     }
 
-    /* Departure Board Semi-Realistis */
+    /* Departure Board */
     .departure-board {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -614,11 +616,29 @@
     .airline-cell {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       font-weight: 700;
       color: var(--text-ink);
     }
-    .airline-logo { width: 18px; height: 18px; flex-shrink: 0; }
+    .airline-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      border: 1px solid currentColor;
+      line-height: 1.1;
+      flex-shrink: 0;
+    }
+    .mark-blue { color: var(--accent-blue); background: rgba(59, 91, 120, 0.07); }
+    .mark-muted { color: var(--text-muted); background: rgba(92, 91, 87, 0.07); }
+    .mark-gold { color: var(--accent-gold); background: rgba(140, 109, 63, 0.08); }
+    .mark-ink { color: var(--text-ink); background: rgba(20, 20, 20, 0.06); }
+    .mark-leaf { color: var(--accent-leaf); background: rgba(74, 107, 83, 0.08); }
     .rem-departed { color: var(--text-muted); }
     .rem-arrived { color: var(--accent-leaf); font-weight: 700; }
     .rem-boarding { color: var(--accent-blue); font-weight: 700; }
@@ -1091,70 +1111,83 @@
       </div>
     </section>
 
-    <section class="dotted-map-stage" aria-label="Peta dunia titik-titik dengan polaroid mini editorial dan titik biru bercahaya Deli Serdang">
-      <canvas id="dottedWorldCanvas"></canvas>
+    <section class="dream-maps-wrap" aria-label="My dream maps">
+      <h2 class="dream-maps-heading">my dream maps</h2>
+      <div class="dotted-map-stage">
+        <canvas id="dottedWorldCanvas"></canvas>
 
-      <div class="editorial-polaroid" style="left: 44%; top: 18%; --rot: -3deg;">
-        <div class="mini-tape"></div>
-        <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/2206473200/photo/aerial-view-of-tower-bridge-and-the-city-of-london-at-sunrise-uk.jpg?s=612x612&w=0&k=20&c=a-2u_WE8pGR-d1Ff5PKYujKNvk7-Zvv8LHQq3cBwkRo=" alt="United Kingdom"></div>
-        <div class="editorial-polaroid-cap">United Kingdom</div>
+        <div class="editorial-polaroid" style="left: 44%; top: 18%; --rot: -3deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/2206473200/photo/aerial-view-of-tower-bridge-and-the-city-of-london-at-sunrise-uk.jpg?s=612x612&w=0&k=20&c=a-2u_WE8pGR-d1Ff5PKYujKNvk7-Zvv8LHQq3cBwkRo=" alt="London, United Kingdom"></div>
+          <div class="editorial-polaroid-city">London</div>
+          <div class="editorial-polaroid-country">United Kingdom</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 58%; top: 24%; --rot: 2.5deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://cambridgealumnitours.co.uk/wp-content/uploads/sites/1674/2021/11/Oxford-icnoic-arhitecture-pic-.jpg?w=1000&h=1000&zoom=2" alt="Oxford, United Kingdom"></div>
+          <div class="editorial-polaroid-city">Oxford</div>
+          <div class="editorial-polaroid-country">United Kingdom</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 69%; top: 17%; --rot: -2deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Bridge_of_Sighs%2C_St_John%27s_College%2C_Cambridge%2C_UK_-_Diliff.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Cambridge, United Kingdom"></div>
+          <div class="editorial-polaroid-city">Cambridge</div>
+          <div class="editorial-polaroid-country">United Kingdom</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 34%; top: 34%; --rot: 3deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://www.grayline.com/wp-content/uploads/2026/09/shutterstock_2717490271-scaled.jpg" alt="Edinburgh, United Kingdom"></div>
+          <div class="editorial-polaroid-city">Edinburgh</div>
+          <div class="editorial-polaroid-country">United Kingdom</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 81%; top: 31%; --rot: -2.5deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/1137568153/photo/cherry-blossoms-in-spring-seoul-in-korea.jpg?s=612x612&w=0&k=20&c=SP8py_0WQrn4mMFdrd0bvk7-MfRWxJl6C3AsHxJq8ck=" alt="Seoul, South Korea"></div>
+          <div class="editorial-polaroid-city">Seoul</div>
+          <div class="editorial-polaroid-country">South Korea</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 50%; top: 45%; --rot: 2deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://nordivatours.com/wp-content/uploads/2025/05/13-best-fjords-in-Norway-to-see-and-visit-2.jpg" alt="Oslo, Norwegia"></div>
+          <div class="editorial-polaroid-city">Oslo</div>
+          <div class="editorial-polaroid-country">Norwegia</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 22%; top: 53%; --rot: -2deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://www.germanymagazine.de/wp-content/uploads/2021/06/Berlin-Landmarks-Foto-5.jpg" alt="Berlin, Jerman"></div>
+          <div class="editorial-polaroid-city">Berlin</div>
+          <div class="editorial-polaroid-country">Jerman</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 63%; top: 56%; --rot: 2.5deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/623930840/photo/switzerland-alps-panorama-at-sunset-from-lake-geneva.jpg?s=612x612&w=0&k=20&c=YnZIdXYauhsGUMrHuSF2A3omu0ahGADDxzWRcunwOBM=" alt="Zurich, Swiss"></div>
+          <div class="editorial-polaroid-city">Zurich</div>
+          <div class="editorial-polaroid-country">Swiss</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 36%; top: 72%; --rot: -1.8deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://www.royalcaribbean.com/media-assets/pmc/content/dam/shore-x/paris-le-havre-leh/lh05-a-taste-of-paris/stock-photo-paris-street-at-night-with-the-arc-de-triomphe-in-paris-france-315886463.jpg?w=1920" alt="Paris, Prancis"></div>
+          <div class="editorial-polaroid-city">Paris</div>
+          <div class="editorial-polaroid-country">Prancis</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 56%; top: 76%; --rot: 2.2deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://wp.internationaltraveller.com/wp-content/uploads/2023/07/LittleIslandNYC.jpg?quality=80&w=640" alt="New York, Amerika Serikat"></div>
+          <div class="editorial-polaroid-city">New York</div>
+          <div class="editorial-polaroid-country">Amerika Serikat</div>
+        </div>
+
+        <div class="map-origin-tag">Deli Serdang ✈</div>
       </div>
-
-      <div class="editorial-polaroid" style="left: 58%; top: 24%; --rot: 2.5deg;">
-        <div class="mini-tape"></div>
-        <div class="editorial-polaroid-photo"><img src="https://cambridgealumnitours.co.uk/wp-content/uploads/sites/1674/2021/11/Oxford-icnoic-arhitecture-pic-.jpg?w=1000&h=1000&zoom=2" alt="Oxford"></div>
-        <div class="editorial-polaroid-cap">Oxford</div>
-      </div>
-
-      <div class="editorial-polaroid" style="left: 69%; top: 17%; --rot: -2deg;">
-        <div class="mini-tape"></div>
-        <div class="editorial-polaroid-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Bridge_of_Sighs%2C_St_John%27s_College%2C_Cambridge%2C_UK_-_Diliff.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Cambridge"></div>
-        <div class="editorial-polaroid-cap">Cambridge</div>
-      </div>
-
-      <div class="editorial-polaroid" style="left: 34%; top: 34%; --rot: 3deg;">
-        <div class="mini-tape"></div>
-        <div class="editorial-polaroid-photo"><img src="https://www.grayline.com/wp-content/uploads/2026/09/shutterstock_2717490271-scaled.jpg" alt="Edinburgh"></div>
-        <div class="editorial-polaroid-cap">Edinburgh</div>
-      </div>
-
-      <div class="editorial-polaroid" style="left: 81%; top: 31%; --rot: -2.5deg;">
-        <div class="mini-tape"></div>
-        <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/1137568153/photo/cherry-blossoms-in-spring-seoul-in-korea.jpg?s=612x612&w=0&k=20&c=SP8py_0WQrn4mMFdrd0bvk7-MfRWxJl6C3AsHxJq8ck=" alt="South Korea"></div>
-        <div class="editorial-polaroid-cap">South Korea</div>
-      </div>
-
-      <div class="editorial-polaroid" style="left: 50%; top: 45%; --rot: 2deg;">
-        <div class="mini-tape"></div>
-        <div class="editorial-polaroid-photo"><img src="https://nordivatours.com/wp-content/uploads/2025/05/13-best-fjords-in-Norway-to-see-and-visit-2.jpg" alt="Norwegia"></div>
-        <div class="editorial-polaroid-cap">Norwegia</div>
-      </div>
-
-      <div class="editorial-polaroid" style="left: 22%; top: 53%; --rot: -2deg;">
-        <div class="mini-tape"></div>
-        <div class="editorial-polaroid-photo"><img src="https://www.germanymagazine.de/wp-content/uploads/2021/06/Berlin-Landmarks-Foto-5.jpg" alt="Jerman"></div>
-        <div class="editorial-polaroid-cap">Jerman</div>
-      </div>
-
-      <div class="editorial-polaroid" style="left: 63%; top: 56%; --rot: 2.5deg;">
-        <div class="mini-tape"></div>
-        <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/623930840/photo/switzerland-alps-panorama-at-sunset-from-lake-geneva.jpg?s=612x612&w=0&k=20&c=YnZIdXYauhsGUMrHuSF2A3omu0ahGADDxzWRcunwOBM=" alt="Swiss"></div>
-        <div class="editorial-polaroid-cap">Swiss</div>
-      </div>
-
-      <div class="editorial-polaroid" style="left: 36%; top: 72%; --rot: -1.8deg;">
-        <div class="mini-tape"></div>
-        <div class="editorial-polaroid-photo"><img src="https://www.royalcaribbean.com/media-assets/pmc/content/dam/shore-x/paris-le-havre-leh/lh05-a-taste-of-paris/stock-photo-paris-street-at-night-with-the-arc-de-triomphe-in-paris-france-315886463.jpg?w=1920" alt="Prancis"></div>
-        <div class="editorial-polaroid-cap">Prancis</div>
-      </div>
-
-      <div class="editorial-polaroid" style="left: 56%; top: 76%; --rot: 2.2deg;">
-        <div class="mini-tape"></div>
-        <div class="editorial-polaroid-photo"><img src="https://wp.internationaltraveller.com/wp-content/uploads/2023/07/LittleIslandNYC.jpg?quality=80&w=640" alt="Amerika Serikat"></div>
-        <div class="editorial-polaroid-cap">Amerika Serikat</div>
-      </div>
-
-      <div class="map-origin-tag">Deli Serdang · titik biru menyala ✈</div>
     </section>
 
     <section class="polaroid-section" id="jejak">
@@ -1177,13 +1210,9 @@
       </div>
     </section>
 
-    <section class="diary-book-section" aria-label="Buku diari cokelat beranimasi">
+    <section class="diary-book-section" aria-label="Buku diari cokelat">
       <div class="diary-perspective">
-        <button type="button" class="brown-diary-cover" id="diaryCoverBtn" aria-expanded="false" aria-controls="diaryOpenBook">
-          <span class="diary-cover-badge">BROWN DIARY</span>
-          <div class="diary-cover-heading">Buku Diari Cokelat Dyandra</div>
-          <div class="diary-cover-sub">Tekan buku untuk membuka halaman &amp; melihat isinya</div>
-        </button>
+        <button type="button" class="brown-diary-cover" id="diaryCoverBtn" aria-expanded="false" aria-controls="diaryOpenBook" aria-label="Buka buku diari"></button>
 
         <div class="diary-open-book" id="diaryOpenBook" role="region" aria-label="Isi buku diari terbuka">
           <div class="diary-pages-grid">
@@ -1205,7 +1234,7 @@
               </div>
               <div class="diary-entry-item">
                 <span class="diary-entry-label">STUDI / STUDY</span>
-                <span class="diary-entry-val">Bahasa Inggris · Universitas Sumatera Utara &amp; Arah Studi Psikologi</span>
+                <span class="diary-entry-val">Bahasa Inggris</span>
               </div>
               <div class="diary-entry-item">
                 <span class="diary-entry-label">ASAL / ORIGIN</span>
@@ -1213,7 +1242,7 @@
               </div>
               <div class="diary-entry-item">
                 <span class="diary-entry-label">TUJUAN / DESTINATION</span>
-                <span class="diary-entry-val">United Kingdom (Oxford, Cambridge, Edinburgh), South Korea &amp; Beyond</span>
+                <span class="diary-entry-val">Beyond the Horizon</span>
               </div>
             </div>
           </div>
@@ -1234,7 +1263,7 @@
         <p>
           Langkahku mungkin masih berawal di sini, dengan segala keterbatasan dan proses yang tidak selalu mulus, tetapi mataku tertuju jauh ke depan—pada <strong>studi psikologi</strong>, ruang-ruang diskusi yang lebih luas, hingga cakrawala <strong>United Kingdom</strong> yang sedang kusiapkan dari hari ke hari. Aku ingin bertumbuh bukan sekadar untuk sampai di satu titik, melainkan untuk menjadi pribadi yang cukup <strong>matang, jernih, dan berani menghadirkan dampak nyata</strong>.
         </p>
-        <p class="bio-motto">
+        <p class="bio-punchline">
           Dari diam yang mengamati, menjadi langkah yang menggerakkan.
         </p>
       </div>
@@ -1245,7 +1274,7 @@
       <h2 class="section-title">Papan Keberangkatan Langkah &amp; Arah.</h2>
       <div class="departure-board">
         <div class="board-head">
-          <span class="board-title">DEPARTURE BOARD · SEMI-REALISTIC LOG</span>
+          <span class="board-title">DEPARTURES</span>
           <span class="board-terminal">TERMINAL DY · DS → HORIZON</span>
         </div>
         <div class="board-table-wrap">
@@ -1263,7 +1292,7 @@
             <tbody>
               <tr>
                 <td>01</td>
-                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="#3B5B78" stroke-width="1.6"/><polygon points="10,4.5 11.7,8.3 15.5,10 11.7,11.7 10,15.5 8.3,11.7 4.5,10 8.3,8.3" fill="#3B5B78"/></svg><span>Sparkline</span></span></td>
+                <td><span class="airline-cell"><span class="airline-mark mark-blue">SPK</span><span>Sparkline</span></span></td>
                 <td>DW 01</td>
                 <td>Benih mimpi di kepala</td>
                 <td>G01</td>
@@ -1271,7 +1300,7 @@
               </tr>
               <tr>
                 <td>02</td>
-                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3" fill="none" stroke="#5C5B57" stroke-width="1.5"/><line x1="6" y1="10" x2="14" y2="10" stroke="#5C5B57" stroke-width="1.5"/></svg><span>Quiet Compass</span></span></td>
+                <td><span class="airline-cell"><span class="airline-mark mark-muted">QTC</span><span>Quiet Compass</span></span></td>
                 <td>DW 02</td>
                 <td>Suara ragu &amp; jarak pandang sempit</td>
                 <td>G02</td>
@@ -1279,7 +1308,7 @@
               </tr>
               <tr>
                 <td>03</td>
-                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><polygon points="10,3 17,16 3,16" fill="none" stroke="#8C6D3F" stroke-width="1.5"/><circle cx="10" cy="12" r="2" fill="#8C6D3F"/></svg><span>Emberward</span></span></td>
+                <td><span class="airline-cell"><span class="airline-mark mark-gold">EMB</span><span>Emberward</span></span></td>
                 <td>DW 03</td>
                 <td>Retakan yang menguji daya tahan</td>
                 <td>G03</td>
@@ -1287,7 +1316,7 @@
               </tr>
               <tr>
                 <td>04</td>
-                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" transform="rotate(45 10 10)" fill="none" stroke="#141414" stroke-width="1.5"/><circle cx="10" cy="10" r="2" fill="#141414"/></svg><span>Iron Calm</span></span></td>
+                <td><span class="airline-cell"><span class="airline-mark mark-ink">IRC</span><span>Iron Calm</span></span></td>
                 <td>DW 04</td>
                 <td>Tekanan yang menempa keteguhan</td>
                 <td>G04</td>
@@ -1295,7 +1324,7 @@
               </tr>
               <tr>
                 <td>05</td>
-                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#4A6B53" stroke-width="1.5"/><path d="M6.5 10.5 L9 13 L13.8 7.5" fill="none" stroke="#4A6B53" stroke-width="1.7"/></svg><span>Reclaim Air</span></span></td>
+                <td><span class="airline-cell"><span class="airline-mark mark-leaf">RCL</span><span>Reclaim Air</span></span></td>
                 <td>DW 05</td>
                 <td>Bangkit &amp; mengambil alih kendali</td>
                 <td>G05</td>
@@ -1303,7 +1332,7 @@
               </tr>
               <tr>
                 <td>06</td>
-                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><path d="M4 14 L10 5 L16 14" fill="none" stroke="#4A6B53" stroke-width="1.6"/><line x1="6.5" y1="11" x2="13.5" y2="11" stroke="#4A6B53" stroke-width="1.5"/></svg><span>Motion Wings</span></span></td>
+                <td><span class="airline-cell"><span class="airline-mark mark-leaf">MTW</span><span>Motion Wings</span></span></td>
                 <td>DW 06</td>
                 <td>Langkah nyata, tulisan, &amp; jejak karya</td>
                 <td>G06</td>
@@ -1311,7 +1340,7 @@
               </tr>
               <tr>
                 <td>07</td>
-                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#3B5B78" stroke-width="1.5"/><circle cx="10" cy="10" r="3" fill="#3B5B78"/></svg><span>Mindward</span></span></td>
+                <td><span class="airline-cell"><span class="airline-mark mark-blue">MND</span><span>Mindward</span></span></td>
                 <td>DW 07</td>
                 <td>Membaca pola pikir &amp; jiwa manusia</td>
                 <td>G07</td>
@@ -1319,7 +1348,7 @@
               </tr>
               <tr>
                 <td>08</td>
-                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><rect x="3.5" y="5" width="13" height="10" rx="2" fill="none" stroke="#3B5B78" stroke-width="1.5"/><line x1="3.5" y1="9" x2="16.5" y2="9" stroke="#3B5B78" stroke-width="1.3"/></svg><span>Blueprint Line</span></span></td>
+                <td><span class="airline-cell"><span class="airline-mark mark-blue">BPL</span><span>Blueprint Line</span></span></td>
                 <td>DW 08</td>
                 <td>Merangkai berkas &amp; peta ke luar negeri</td>
                 <td>G08</td>
@@ -1327,7 +1356,7 @@
               </tr>
               <tr>
                 <td>09</td>
-                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#8C6D3F" stroke-width="1.5"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" fill="none" stroke="#8C6D3F" stroke-width="1.2"/></svg><span>Albion Way</span></span></td>
+                <td><span class="airline-cell"><span class="airline-mark mark-gold">ALB</span><span>Albion Way</span></span></td>
                 <td>DW 09</td>
                 <td>Cakrawala studi &amp; ruang baru di UK</td>
                 <td>G09</td>
@@ -1335,7 +1364,7 @@
               </tr>
               <tr>
                 <td>10</td>
-                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#8C6D3F" stroke-width="1.5"/><line x1="10" y1="2.5" x2="10" y2="17.5" stroke="#8C6D3F" stroke-width="1.2"/><line x1="2.5" y1="10" x2="17.5" y2="10" stroke="#8C6D3F" stroke-width="1.2"/></svg><span>Global Voice</span></span></td>
+                <td><span class="airline-cell"><span class="airline-mark mark-gold">GLV</span><span>Global Voice</span></span></td>
                 <td>DW 10</td>
                 <td>Berbicara &amp; berdiplomasi di panggung UN</td>
                 <td>G10</td>
@@ -1343,7 +1372,7 @@
               </tr>
               <tr>
                 <td>11</td>
-                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><path d="M10 16.5 C10 16.5 3.5 12 3.5 7.5 A3.5 3.5 0 0 1 10 5.5 A3.5 3.5 0 0 1 16.5 7.5 C16.5 12 10 16.5 10 16.5 Z" fill="none" stroke="#141414" stroke-width="1.5"/></svg><span>Inner Harbor</span></span></td>
+                <td><span class="airline-cell"><span class="airline-mark mark-ink">INH</span><span>Inner Harbor</span></span></td>
                 <td>DW 11</td>
                 <td>Menjaga anak kecil yang dulu tertinggal</td>
                 <td>G11</td>
