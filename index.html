@@ -32,12 +32,12 @@
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
-    .wrapper { max-width: 900px; margin: 0 auto; padding: 28px 24px 72px; }
+    .wrapper { max-width: 920px; margin: 0 auto; padding: 28px 24px 72px; }
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 48px;
+      margin-bottom: 44px;
       flex-wrap: wrap;
       gap: 16px;
     }
@@ -61,17 +61,8 @@
     }
     nav a:hover { opacity: 1; color: var(--accent-blue); }
 
-    /* Hero + Peta Dunia Leaflet Deli Serdang -> Beyond the Horizon */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.15fr 0.95fr;
-      gap: 28px;
-      align-items: center;
-      margin-bottom: 48px;
-    }
-    @media (max-width: 780px) {
-      .hero { grid-template-columns: 1fr; }
-    }
+    /* Hero + Peta Lebar */
+    .hero-top { margin-bottom: 24px; }
     .location-pill {
       display: inline-flex;
       align-items: center;
@@ -81,7 +72,7 @@
       text-transform: uppercase;
       letter-spacing: 0.14em;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .location-dot {
       width: 7px;
@@ -91,11 +82,11 @@
     }
     .hero-title {
       font-family: 'Newsreader', serif;
-      font-size: clamp(2.6rem, 6vw, 4.1rem);
+      font-size: clamp(2.7rem, 6.2vw, 4.3rem);
       font-weight: 400;
       line-height: 0.98;
       letter-spacing: -0.03em;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .hero-title span {
       display: block;
@@ -103,10 +94,10 @@
       color: var(--accent-blue);
     }
     .hero-desc {
-      max-width: 580px;
+      max-width: 640px;
       font-size: 1rem;
       color: var(--text-muted);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .cta-group { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     .btn-primary {
@@ -129,58 +120,65 @@
       font-weight: 500;
     }
 
-    .map-card {
+    .wide-map-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: 20px;
       padding: 18px 18px 14px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
-      position: relative;
+      margin-bottom: 22px;
     }
     .map-card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       font-family: monospace;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       letter-spacing: 0.08em;
       color: var(--text-muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .map-card-badge { color: var(--accent-blue); font-weight: 700; }
-    #routeMap {
+    #worldJourneyMap {
       width: 100%;
-      height: 225px;
+      height: 310px;
       border-radius: 14px;
       border: 1px solid var(--border-soft);
       overflow: hidden;
       z-index: 1;
     }
+    @media (max-width: 600px) {
+      #worldJourneyMap { height: 240px; }
+    }
     .leaflet-container {
-      background: #EFECE6;
+      background: #E8ECEF;
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
-    .plane-div-icon {
-      font-size: 16px;
+    .plane-marker-wrap {
+      font-size: 18px;
       line-height: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #141414;
-      text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95);
     }
     .map-card-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-top: 10px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
     .map-card-foot strong { color: var(--text-ink); }
 
-    /* Polaroid Strip */
-    .polaroid-section { margin: 36px 0 64px; }
+    /* Polaroid Strip Negara & Jejak */
+    .polaroid-section { margin: 24px 0 68px; }
     .strip-header {
       display: flex;
       justify-content: space-between;
@@ -189,7 +187,7 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    .strip-caption { font-family: 'Caveat', cursive; font-size: 1.4rem; color: var(--text-muted); }
+    .strip-caption { font-family: 'Caveat', cursive; font-size: 1.45rem; color: var(--text-muted); }
     .scroll-hint { font-size: 0.74rem; color: var(--text-muted); }
     .polaroid-track {
       display: flex;
@@ -237,9 +235,11 @@
       align-items: center;
       justify-content: center;
       color: var(--text-muted);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       margin-bottom: 10px;
       overflow: hidden;
+      text-align: center;
+      padding: 6px;
     }
     .polaroid-photo img { width: 100%; height: 100%; object-fit: cover; }
     .polaroid-tag {
@@ -255,7 +255,7 @@
       font-size: 0.98rem;
       line-height: 1.25;
       color: var(--text-ink);
-      padding-right: 34px;
+      padding-right: 36px;
     }
 
     /* Sections */
@@ -356,11 +356,7 @@
       font-weight: 700;
       color: var(--text-ink);
     }
-    .airline-logo {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
+    .airline-logo { width: 18px; height: 18px; flex-shrink: 0; }
     .rem-departed { color: var(--text-muted); }
     .rem-arrived { color: var(--accent-leaf); font-weight: 700; }
     .rem-boarding { color: var(--accent-blue); font-weight: 700; }
@@ -800,41 +796,90 @@
       </nav>
     </header>
 
-    <section class="hero">
-      <div>
-        <div class="location-pill">
-          <span class="location-dot"></span>
-          DELI SERDANG → BEYOND THE HORIZON
-        </div>
-        <h1 class="hero-title">
-          dyandra's
-          <span>journey</span>
-        </h1>
-        <p class="hero-desc">
-          Seorang pemimpi yang merancang masa depan lewat strategi, kata-kata, dan pemahaman akan jiwa manusia. Di ruang ini kamu bisa belajar bahasa Inggris, membaca catatan psikologi, menumbuhkan target mingguan, merancang mimpi setahun, dan menitipkan ceritamu tanpa takut dihakimi.
-        </p>
-        <div class="cta-group">
-          <a href="#corner-tulisan" class="btn-primary">Baca catatan & esai →</a>
-          <a href="#departure-board" class="btn-secondary">Lihat rute perjalanan</a>
-        </div>
+    <section class="hero-top">
+      <div class="location-pill">
+        <span class="location-dot"></span>
+        DELI SERDANG → BEYOND THE HORIZON
       </div>
+      <h1 class="hero-title">
+        dyandra's
+        <span>journey</span>
+      </h1>
+      <p class="hero-desc">
+        Seorang pemimpi yang merancang masa depan lewat strategi, kata-kata, dan pemahaman akan jiwa manusia. Di ruang ini kamu bisa belajar bahasa Inggris, membaca catatan psikologi, menumbuhkan target mingguan, merancang mimpi setahun, dan menitipkan ceritamu tanpa takut dihakimi.
+      </p>
+      <div class="cta-group">
+        <a href="#corner-tulisan" class="btn-primary">Baca catatan &amp; esai →</a>
+        <a href="#departure-board" class="btn-secondary">Lihat rute perjalanan</a>
+      </div>
+    </section>
 
-      <div class="map-card" aria-label="Peta dunia rute Deli Serdang ke Beyond the Horizon">
-        <div class="map-card-top">
-          <span>FLIGHT ROUTE · DS → HORIZON</span>
-          <span class="map-card-badge">BEYOND THE HORIZON</span>
+    <section class="wide-map-card" aria-label="Peta lebar negara tujuan dengan pesawat bergerak dan jejak">
+      <div class="map-card-top">
+        <span>FLIGHT TRACK · DELI SERDANG → DESTINATIONS</span>
+        <span class="map-card-badge">ACTIVE FLIGHT TRAIL</span>
+      </div>
+      <div id="worldJourneyMap"></div>
+      <div class="map-card-foot">
+        <span>Origin: <strong>Deli Serdang</strong></span>
+        <span>Horizon: <strong>UK · Europe · Beyond</strong></span>
+      </div>
+    </section>
+
+    <section class="polaroid-section" id="negara-polaroid">
+      <div class="strip-header">
+        <span class="strip-caption">polaroid negara tujuan &amp; cakrawala ↗</span>
+        <span class="scroll-hint">Geser ke samping (6 negara) →</span>
+      </div>
+      <div class="polaroid-track">
+        <div class="polaroid-card">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="negara-uk.jpg" alt="United Kingdom" onerror="this.outerHTML='<span>negara-uk.jpg<br>United Kingdom</span>'"></div>
+          <div class="polaroid-tag">UNITED KINGDOM</div>
+          <div class="polaroid-place">Studi, Riset &amp; Ruang Akademik</div>
+          <span class="archive-stamp">DST-01</span>
         </div>
-        <div id="routeMap"></div>
-        <div class="map-card-foot">
-          <span>Origin: <strong>Deli Serdang</strong></span>
-          <span>Destination: <strong>Beyond the Horizon</strong></span>
+        <div class="polaroid-card">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="negara-no.jpg" alt="Norwegia" onerror="this.outerHTML='<span>negara-no.jpg<br>Norwegia</span>'"></div>
+          <div class="polaroid-tag">NORWEGIA</div>
+          <div class="polaroid-place">Forum &amp; Dialog Sosial Global</div>
+          <span class="archive-stamp">DST-02</span>
+        </div>
+        <div class="polaroid-card">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="negara-de.jpg" alt="Jerman" onerror="this.outerHTML='<span>negara-de.jpg<br>Jerman</span>'"></div>
+          <div class="polaroid-tag">JERMAN</div>
+          <div class="polaroid-place">Pertukaran &amp; Lintas Budaya</div>
+          <span class="archive-stamp">DST-03</span>
+        </div>
+        <div class="polaroid-card">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="negara-ch.jpg" alt="Swiss" onerror="this.outerHTML='<span>negara-ch.jpg<br>Swiss</span>'"></div>
+          <div class="polaroid-tag">SWISS</div>
+          <div class="polaroid-place">Pegunungan Alpen &amp; Diplomasi</div>
+          <span class="archive-stamp">DST-04</span>
+        </div>
+        <div class="polaroid-card">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="negara-fr.jpg" alt="Prancis" onerror="this.outerHTML='<span>negara-fr.jpg<br>Prancis</span>'"></div>
+          <div class="polaroid-tag">PRANCIS</div>
+          <div class="polaroid-place">Sastra, Gagasan &amp; Kebudayaan</div>
+          <span class="archive-stamp">DST-05</span>
+        </div>
+        <div class="polaroid-card">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="negara-us.jpg" alt="Amerika Serikat" onerror="this.outerHTML='<span>negara-us.jpg<br>Amerika Serikat</span>'"></div>
+          <div class="polaroid-tag">AMERIKA SERIKAT</div>
+          <div class="polaroid-place">Meja Diskusi &amp; Suara Global</div>
+          <span class="archive-stamp">DST-06</span>
         </div>
       </div>
     </section>
 
     <section class="polaroid-section" id="jejak">
       <div class="strip-header">
-        <span class="strip-caption">arsip langkah & jejak pertumbuhan ↗</span>
+        <span class="strip-caption">arsip langkah &amp; jejak pertumbuhan ↗</span>
         <span class="scroll-hint">Geser ke samping (11 arsip) →</span>
       </div>
       <div class="polaroid-track">
@@ -842,18 +887,18 @@
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto2.jpg" alt="SejutaCita International" onerror="this.outerHTML='<span>foto2.jpg</span>'"></div><div class="polaroid-tag">INT'L WRITING</div><div class="polaroid-place">SejutaCita International Future Leaders</div><span class="archive-stamp">ARC-02</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto3.jpg" alt="Inspirasi Muda Nusantara" onerror="this.outerHTML='<span>foto3.jpg</span>'"></div><div class="polaroid-tag">DELEGATE</div><div class="polaroid-place">Inspirasi Muda Nusantara</div><span class="archive-stamp">ARC-03</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto4.jpg" alt="Olimpiade Sosiologi" onerror="this.outerHTML='<span>foto4.jpg</span>'"></div><div class="polaroid-tag">RUNNER-UP</div><div class="polaroid-place">Olimpiade Nasional Sosiologi (INASO)</div><span class="archive-stamp">ARC-04</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto5.jpg" alt="OSIS MAN 1 Deli Serdang" onerror="this.outerHTML='<span>foto5.jpg</span>'"></div><div class="polaroid-tag">OSIS · 2024/2025</div><div class="polaroid-place">Koord. Pendidikan, Riset & Teknologi</div><span class="archive-stamp">ARC-05</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto5.jpg" alt="OSIS MAN 1 Deli Serdang" onerror="this.outerHTML='<span>foto5.jpg</span>'"></div><div class="polaroid-tag">OSIS · 2024/2025</div><div class="polaroid-place">Koord. Pendidikan, Riset &amp; Teknologi</div><span class="archive-stamp">ARC-05</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto6.jpg" alt="English Club" onerror="this.outerHTML='<span>foto6.jpg</span>'"></div><div class="polaroid-tag">LEADERSHIP</div><div class="polaroid-place">Leader of English Club MAN 1 DS</div><span class="archive-stamp">ARC-06</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto7.jpg" alt="Ketua Panitia" onerror="this.outerHTML='<span>foto7.jpg</span>'"></div><div class="polaroid-tag">2023–2024</div><div class="polaroid-place">Ketua Panitia Acara Sekolah</div><span class="archive-stamp">ARC-07</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto8.jpg" alt="Founder Komunitas" onerror="this.outerHTML='<span>foto8.jpg</span>'"></div><div class="polaroid-tag">FOUNDER</div><div class="polaroid-place">Phoenix Aurora & EduCreators</div><span class="archive-stamp">ARC-08</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto9.jpg" alt="Social Connect" onerror="this.outerHTML='<span>foto9.jpg</span>'"></div><div class="polaroid-tag">MENTAL HEALTH</div><div class="polaroid-place">Social Connect & Youth Int'l Connect</div><span class="archive-stamp">ARC-09</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto8.jpg" alt="Founder Komunitas" onerror="this.outerHTML='<span>foto8.jpg</span>'"></div><div class="polaroid-tag">FOUNDER</div><div class="polaroid-place">Phoenix Aurora &amp; EduCreators</div><span class="archive-stamp">ARC-08</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto9.jpg" alt="Social Connect" onerror="this.outerHTML='<span>foto9.jpg</span>'"></div><div class="polaroid-tag">MENTAL HEALTH</div><div class="polaroid-place">Social Connect &amp; Youth Int'l Connect</div><span class="archive-stamp">ARC-09</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto10.jpg" alt="AIESEC in USU" onerror="this.outerHTML='<span>foto10.jpg</span>'"></div><div class="polaroid-tag">BMKT DEPT</div><div class="polaroid-place">AIESEC in Universitas Sumatera Utara</div><span class="archive-stamp">ARC-10</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto11.jpg" alt="USU" onerror="this.outerHTML='<span>foto11.jpg</span>'"></div><div class="polaroid-tag">D3 ENGLISH</div><div class="polaroid-place">Universitas Sumatera Utara (USU)</div><span class="archive-stamp">ARC-11</span></div>
       </div>
     </section>
 
     <section class="section-block" id="tentang">
-      <span class="section-label">01 — TENTANG & BENANG MERAH</span>
+      <span class="section-label">01 — TENTANG &amp; BENANG MERAH</span>
       <h2 class="section-title">Tentang Dyandra.</h2>
       <div class="bio-box">
         <p>
@@ -872,8 +917,8 @@
     </section>
 
     <section class="section-block" id="departure-board">
-      <span class="section-label">02 — DEPARTURE BOARD & HORIZON</span>
-      <h2 class="section-title">Papan Keberangkatan Langkah & Arah.</h2>
+      <span class="section-label">02 — DEPARTURE BOARD &amp; HORIZON</span>
+      <h2 class="section-title">Papan Keberangkatan Langkah &amp; Arah.</h2>
       <div class="departure-board">
         <div class="board-head">
           <span class="board-title">DEPARTURE BOARD · SEMI-REALISTIC LOG</span>
@@ -894,12 +939,7 @@
             <tbody>
               <tr>
                 <td>01</td>
-                <td>
-                  <span class="airline-cell">
-                    <svg class="airline-logo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="#3B5B78" stroke-width="1.6"/><polygon points="10,4.5 11.7,8.3 15.5,10 11.7,11.7 10,15.5 8.3,11.7 4.5,10 8.3,8.3" fill="#3B5B78"/></svg>
-                    <span>Sparkline</span>
-                  </span>
-                </td>
+                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="#3B5B78" stroke-width="1.6"/><polygon points="10,4.5 11.7,8.3 15.5,10 11.7,11.7 10,15.5 8.3,11.7 4.5,10 8.3,8.3" fill="#3B5B78"/></svg><span>Sparkline</span></span></td>
                 <td>DW 01</td>
                 <td>Benih mimpi di kepala</td>
                 <td>G01</td>
@@ -907,25 +947,15 @@
               </tr>
               <tr>
                 <td>02</td>
-                <td>
-                  <span class="airline-cell">
-                    <svg class="airline-logo" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3" fill="none" stroke="#5C5B57" stroke-width="1.5"/><line x1="6" y1="10" x2="14" y2="10" stroke="#5C5B57" stroke-width="1.5"/></svg>
-                    <span>Quiet Compass</span>
-                  </span>
-                </td>
+                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3" fill="none" stroke="#5C5B57" stroke-width="1.5"/><line x1="6" y1="10" x2="14" y2="10" stroke="#5C5B57" stroke-width="1.5"/></svg><span>Quiet Compass</span></span></td>
                 <td>DW 02</td>
-                <td>Suara ragu & jarak pandang sempit</td>
+                <td>Suara ragu &amp; jarak pandang sempit</td>
                 <td>G02</td>
                 <td class="rem-departed">DEPARTED</td>
               </tr>
               <tr>
                 <td>03</td>
-                <td>
-                  <span class="airline-cell">
-                    <svg class="airline-logo" viewBox="0 0 20 20"><polygon points="10,3 17,16 3,16" fill="none" stroke="#8C6D3F" stroke-width="1.5"/><circle cx="10" cy="12" r="2" fill="#8C6D3F"/></svg>
-                    <span>Emberward</span>
-                  </span>
-                </td>
+                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><polygon points="10,3 17,16 3,16" fill="none" stroke="#8C6D3F" stroke-width="1.5"/><circle cx="10" cy="12" r="2" fill="#8C6D3F"/></svg><span>Emberward</span></span></td>
                 <td>DW 03</td>
                 <td>Retakan yang menguji daya tahan</td>
                 <td>G03</td>
@@ -933,12 +963,7 @@
               </tr>
               <tr>
                 <td>04</td>
-                <td>
-                  <span class="airline-cell">
-                    <svg class="airline-logo" viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" transform="rotate(45 10 10)" fill="none" stroke="#141414" stroke-width="1.5"/><circle cx="10" cy="10" r="2" fill="#141414"/></svg>
-                    <span>Iron Calm</span>
-                  </span>
-                </td>
+                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" transform="rotate(45 10 10)" fill="none" stroke="#141414" stroke-width="1.5"/><circle cx="10" cy="10" r="2" fill="#141414"/></svg><span>Iron Calm</span></span></td>
                 <td>DW 04</td>
                 <td>Tekanan yang menempa keteguhan</td>
                 <td>G04</td>
@@ -946,90 +971,55 @@
               </tr>
               <tr>
                 <td>05</td>
-                <td>
-                  <span class="airline-cell">
-                    <svg class="airline-logo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#4A6B53" stroke-width="1.5"/><path d="M6.5 10.5 L9 13 L13.8 7.5" fill="none" stroke="#4A6B53" stroke-width="1.7"/></svg>
-                    <span>Reclaim Air</span>
-                  </span>
-                </td>
+                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#4A6B53" stroke-width="1.5"/><path d="M6.5 10.5 L9 13 L13.8 7.5" fill="none" stroke="#4A6B53" stroke-width="1.7"/></svg><span>Reclaim Air</span></span></td>
                 <td>DW 05</td>
-                <td>Bangkit & mengambil alih kendali</td>
+                <td>Bangkit &amp; mengambil alih kendali</td>
                 <td>G05</td>
                 <td class="rem-arrived">ARRIVED</td>
               </tr>
               <tr>
                 <td>06</td>
-                <td>
-                  <span class="airline-cell">
-                    <svg class="airline-logo" viewBox="0 0 20 20"><path d="M4 14 L10 5 L16 14" fill="none" stroke="#4A6B53" stroke-width="1.6"/><line x1="6.5" y1="11" x2="13.5" y2="11" stroke="#4A6B53" stroke-width="1.5"/></svg>
-                    <span>Motion Wings</span>
-                  </span>
-                </td>
+                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><path d="M4 14 L10 5 L16 14" fill="none" stroke="#4A6B53" stroke-width="1.6"/><line x1="6.5" y1="11" x2="13.5" y2="11" stroke="#4A6B53" stroke-width="1.5"/></svg><span>Motion Wings</span></span></td>
                 <td>DW 06</td>
-                <td>Langkah nyata, tulisan, & jejak karya</td>
+                <td>Langkah nyata, tulisan, &amp; jejak karya</td>
                 <td>G06</td>
                 <td class="rem-arrived">ARRIVED</td>
               </tr>
               <tr>
                 <td>07</td>
-                <td>
-                  <span class="airline-cell">
-                    <svg class="airline-logo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#3B5B78" stroke-width="1.5"/><circle cx="10" cy="10" r="3" fill="#3B5B78"/></svg>
-                    <span>Mindward</span>
-                  </span>
-                </td>
+                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#3B5B78" stroke-width="1.5"/><circle cx="10" cy="10" r="3" fill="#3B5B78"/></svg><span>Mindward</span></span></td>
                 <td>DW 07</td>
-                <td>Membaca pola pikir & jiwa manusia</td>
+                <td>Membaca pola pikir &amp; jiwa manusia</td>
                 <td>G07</td>
                 <td class="rem-boarding">BOARDING</td>
               </tr>
               <tr>
                 <td>08</td>
-                <td>
-                  <span class="airline-cell">
-                    <svg class="airline-logo" viewBox="0 0 20 20"><rect x="3.5" y="5" width="13" height="10" rx="2" fill="none" stroke="#3B5B78" stroke-width="1.5"/><line x1="3.5" y1="9" x2="16.5" y2="9" stroke="#3B5B78" stroke-width="1.3"/></svg>
-                    <span>Blueprint Line</span>
-                  </span>
-                </td>
+                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><rect x="3.5" y="5" width="13" height="10" rx="2" fill="none" stroke="#3B5B78" stroke-width="1.5"/><line x1="3.5" y1="9" x2="16.5" y2="9" stroke="#3B5B78" stroke-width="1.3"/></svg><span>Blueprint Line</span></span></td>
                 <td>DW 08</td>
-                <td>Merangkai berkas & peta ke luar negeri</td>
+                <td>Merangkai berkas &amp; peta ke luar negeri</td>
                 <td>G08</td>
                 <td class="rem-boarding">BOARDING</td>
               </tr>
               <tr>
                 <td>09</td>
-                <td>
-                  <span class="airline-cell">
-                    <svg class="airline-logo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#8C6D3F" stroke-width="1.5"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" fill="none" stroke="#8C6D3F" stroke-width="1.2"/></svg>
-                    <span>Albion Way</span>
-                  </span>
-                </td>
+                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#8C6D3F" stroke-width="1.5"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" fill="none" stroke="#8C6D3F" stroke-width="1.2"/></svg><span>Albion Way</span></span></td>
                 <td>DW 09</td>
-                <td>Cakrawala studi & ruang baru di UK</td>
+                <td>Cakrawala studi &amp; ruang baru di UK</td>
                 <td>G09</td>
                 <td class="rem-scheduled">SCHEDULED</td>
               </tr>
               <tr>
                 <td>10</td>
-                <td>
-                  <span class="airline-cell">
-                    <svg class="airline-logo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#8C6D3F" stroke-width="1.5"/><line x1="10" y1="2.5" x2="10" y2="17.5" stroke="#8C6D3F" stroke-width="1.2"/><line x1="2.5" y1="10" x2="17.5" y2="10" stroke="#8C6D3F" stroke-width="1.2"/></svg>
-                    <span>Global Voice</span>
-                  </span>
-                </td>
+                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#8C6D3F" stroke-width="1.5"/><line x1="10" y1="2.5" x2="10" y2="17.5" stroke="#8C6D3F" stroke-width="1.2"/><line x1="2.5" y1="10" x2="17.5" y2="10" stroke="#8C6D3F" stroke-width="1.2"/></svg><span>Global Voice</span></span></td>
                 <td>DW 10</td>
-                <td>Berbicara & berdiplomasi di panggung UN</td>
+                <td>Berbicara &amp; berdiplomasi di panggung UN</td>
                 <td>G10</td>
                 <td class="rem-scheduled">SCHEDULED</td>
               </tr>
               <tr>
                 <td>11</td>
-                <td>
-                  <span class="airline-cell">
-                    <svg class="airline-logo" viewBox="0 0 20 20"><path d="M10 16.5 C10 16.5 3.5 12 3.5 7.5 A3.5 3.5 0 0 1 10 5.5 A3.5 3.5 0 0 1 16.5 7.5 C16.5 12 10 16.5 10 16.5 Z" fill="none" stroke="#141414" stroke-width="1.5"/></svg>
-                    <span>Inner Harbor</span>
-                  </span>
-                </td>
+                <td><span class="airline-cell"><svg class="airline-logo" viewBox="0 0 20 20"><path d="M10 16.5 C10 16.5 3.5 12 3.5 7.5 A3.5 3.5 0 0 1 10 5.5 A3.5 3.5 0 0 1 16.5 7.5 C16.5 12 10 16.5 10 16.5 Z" fill="none" stroke="#141414" stroke-width="1.5"/></svg><span>Inner Harbor</span></span></td>
                 <td>DW 11</td>
                 <td>Menjaga anak kecil yang dulu tertinggal</td>
                 <td>G11</td>
@@ -1043,7 +1033,7 @@
 
     <section class="section-block" id="field-notes">
       <span class="section-label">03 — FIELD NOTES ON HUMAN BEHAVIOR</span>
-      <h2 class="section-title">Catatan Pola Pikiran & Perilaku.</h2>
+      <h2 class="section-title">Catatan Pola Pikiran &amp; Perilaku.</h2>
       <div class="three-grid">
         <div class="note-card">
           <span class="note-code">OBSERVATION #01</span>
@@ -1057,14 +1047,14 @@
         </div>
         <div class="note-card">
           <span class="note-code">OBSERVATION #03</span>
-          <h3 class="note-heading">Bahasa & Ruang Aman</h3>
+          <h3 class="note-heading">Bahasa &amp; Ruang Aman</h3>
           <p class="note-copy">Kata-kata yang tepat mampu menenangkan pikiran yang kalut sekaligus membuka pintu kesempatan yang lebih luas.</p>
         </div>
       </div>
     </section>
 
     <section class="section-block" id="letter-self">
-      <span class="section-label">04 — LETTER TO YOUNGER & FUTURE SELF</span>
+      <span class="section-label">04 — LETTER TO YOUNGER &amp; FUTURE SELF</span>
       <h2 class="section-title">Surat Kapsul Waktu untuk Diri Sendiri.</h2>
       <div class="letter-card">
         <p>
@@ -1082,23 +1072,23 @@
       <h2 class="section-title">Fokus yang Sedang Berjalan.</h2>
       <div class="three-grid">
         <div class="desk-card">
-          <span class="desk-tag">LANGUAGE & STUDY</span>
-          <div class="desk-title">Bahasa Inggris, IELTS & Fondasi Psikologi</div>
+          <span class="desk-tag">LANGUAGE &amp; STUDY</span>
+          <div class="desk-title">Bahasa Inggris, IELTS &amp; Fondasi Psikologi</div>
         </div>
         <div class="desk-card">
-          <span class="desk-tag">WRITING & MENTORING</span>
-          <div class="desk-title">Esai Reflektif, Mengajar & Ruang Literasi</div>
+          <span class="desk-tag">WRITING &amp; MENTORING</span>
+          <div class="desk-title">Esai Reflektif, Mengajar &amp; Ruang Literasi</div>
         </div>
         <div class="desk-card">
           <span class="desk-tag">NEXT HORIZON</span>
-          <div class="desk-title">Persiapan Study Abroad · UK & Global Voice</div>
+          <div class="desk-title">Persiapan Study Abroad · UK &amp; Global Voice</div>
         </div>
       </div>
     </section>
 
     <section class="section-block" id="corner-tulisan">
       <span class="section-label">06 — CORNER TULISAN</span>
-      <h2 class="section-title">Catatan, Esai & Materi Belajar.</h2>
+      <h2 class="section-title">Catatan, Esai &amp; Materi Belajar.</h2>
       <p style="color: var(--text-muted); max-width: 620px;">
         Klik judul tulisan mana pun untuk membacanya secara utuh.
       </p>
@@ -1106,14 +1096,14 @@
         <button type="button" class="filter-pill active" data-cat="ALL">Semua Tulisan</button>
         <button type="button" class="filter-pill" data-cat="English Corner">English Corner</button>
         <button type="button" class="filter-pill" data-cat="Psychology Notes">Psychology Notes</button>
-        <button type="button" class="filter-pill" data-cat="Refleksi & Esai">Refleksi & Esai</button>
+        <button type="button" class="filter-pill" data-cat="Refleksi & Esai">Refleksi &amp; Esai</button>
       </div>
       <div class="editorial-list" id="editorialList"></div>
     </section>
 
     <section class="section-block" id="pohon-harapan">
       <span class="section-label">07 — POHON HARAPAN</span>
-      <h2 class="section-title">Rancang Setahunmu & Gantung di Pohon Harapan.</h2>
+      <h2 class="section-title">Rancang Setahunmu &amp; Gantung di Pohon Harapan.</h2>
       <p style="color: var(--text-muted); max-width: 640px;">
         Tuliskan target 1 tahunmu di sebelah kiri lalu tempelkan sebagai daun harapan di Pohon Harapan.
       </p>
@@ -1162,7 +1152,7 @@
         </p>
         <div class="mood-bar" id="moodBar">
           <button type="button" class="mood-btn" data-mood="Overthinking">Sedang Overthinking</button>
-          <button type="button" class="mood-btn" data-mood="Lelah">Lelah & Butuh Jeda</button>
+          <button type="button" class="mood-btn" data-mood="Lelah">Lelah &amp; Butuh Jeda</button>
           <button type="button" class="mood-btn" data-mood="Berharap">Penuh Harapan</button>
           <button type="button" class="mood-btn" data-mood="Kecewa">Baru Mengalami Kegagalan</button>
         </div>
@@ -1171,9 +1161,9 @@
           <div class="safe-row">
             <input type="text" name="alias" id="aliasInput" class="safe-input" placeholder="Nama samaran (kosongkan jika ingin Anonim)" />
             <select name="category" id="categoryInput" class="safe-select">
-              <option value="Mimpi & Harapan">Kategori: Mimpi & Harapan</option>
-              <option value="Kegagalan & Pelajaran">Kategori: Kegagalan & Pelajaran</option>
-              <option value="Isi Kepala & Curhatan">Kategori: Isi Kepala & Curhatan</option>
+              <option value="Mimpi & Harapan">Kategori: Mimpi &amp; Harapan</option>
+              <option value="Kegagalan & Pelajaran">Kategori: Kegagalan &amp; Pelajaran</option>
+              <option value="Isi Kepala & Curhatan">Kategori: Isi Kepala &amp; Curhatan</option>
             </select>
           </div>
           <textarea name="message" id="storyInput" class="safe-textarea" placeholder="Tulis apa pun yang ingin kamu letakkan di sini dengan jujur..." required></textarea>
@@ -1181,7 +1171,7 @@
         </form>
         <div class="wall-list" id="storyWall">
           <div class="wall-card">
-            <div class="wall-meta"><span>Anonim · Mimpi & Harapan</span><span>Ruang Aman</span></div>
+            <div class="wall-meta"><span>Anonim · Mimpi &amp; Harapan</span><span>Ruang Aman</span></div>
             <p class="wall-text">"Aku punya mimpi kuliah ke luar negeri, padahal sekarang rasanya jalan menuju ke sana masih panjang. Semoga pelan-pelan aku bisa menyusun langkahnya."</p>
           </div>
         </div>
@@ -1248,84 +1238,116 @@
   <script>
     const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mdezgkld';
     function esc(s) {
-      return String(s).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    (function initRouteMap() {
+    (function initWideWorldMap() {
       if (typeof L === 'undefined') return;
 
-      const idCoord = [-2.5, 118.0];
-      const ukCoord = [54.0, -2.5];
-
-      const map = L.map('routeMap', {
-        zoomControl: false,
+      const map = L.map('worldJourneyMap', {
+        zoomControl: true,
         attributionControl: false,
         scrollWheelZoom: false
       });
 
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 6,
-        minZoom: 1
+        minZoom: 2
       }).addTo(map);
 
-      const arcPoints = [];
-      const steps = 60;
-      for (let i = 0; i <= steps; i++) {
-        const t = i / steps;
-        const lat = idCoord[0] + (ukCoord[0] - idCoord[0]) * t + Math.sin(Math.PI * t) * 14;
-        const lng = idCoord[1] + (ukCoord[1] - idCoord[1]) * t;
-        arcPoints.push([lat, lng]);
+      const origin = [3.5952, 98.6722]; // Deli Serdang / North Sumatra
+      const destinations = [
+        { name: 'United Kingdom', coord: [53.5, -1.8], color: '#8C6D3F' },
+        { name: 'Norwegia', coord: [60.39, 5.32], color: '#3B5B78' },
+        { name: 'Jerman', coord: [51.16, 10.45], color: '#3B5B78' },
+        { name: 'Swiss', coord: [46.81, 8.22], color: '#3B5B78' },
+        { name: 'Prancis', coord: [48.85, 2.35], color: '#3B5B78' },
+        { name: 'Amerika Serikat', coord: [40.71, -74.0], color: '#8C6D3F' }
+      ];
+
+      function buildArc(start, end, lift = 12, steps = 50) {
+        const pts = [];
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const lat = start[0] + (end[0] - start[0]) * t + Math.sin(Math.PI * t) * lift;
+          const lng = start[1] + (end[1] - start[1]) * t;
+          pts.push([lat, lng]);
+        }
+        return pts;
       }
 
-      L.polyline(arcPoints, {
-        color: '#3B5B78',
-        weight: 2,
-        dashArray: '5, 6',
-        opacity: 0.9
-      }).addTo(map);
+      // Garis jejak rute dari Deli Serdang ke tiap negara tujuan
+      const allTrails = [];
+      destinations.forEach((d) => {
+        const arc = buildArc(origin, d.coord, d.coord[1] < 0 ? 18 : 11, 50);
+        allTrails.push(...arc);
+        L.polyline(arc, {
+          color: '#3B5B78',
+          weight: 1.7,
+          dashArray: '5, 6',
+          opacity: 0.78
+        }).addTo(map);
 
-      L.circleMarker(idCoord, {
-        radius: 5,
+        L.circleMarker(d.coord, {
+          radius: 5,
+          color: '#141414',
+          weight: 1.4,
+          fillColor: d.color,
+          fillOpacity: 1
+        }).addTo(map).bindTooltip(d.name, { permanent: false });
+      });
+
+      L.circleMarker(origin, {
+        radius: 6,
         color: '#141414',
-        weight: 1.5,
+        weight: 1.6,
         fillColor: '#3B5B78',
         fillOpacity: 1
       }).addTo(map).bindTooltip('Deli Serdang', { permanent: false });
 
-      L.circleMarker(ukCoord, {
-        radius: 5.5,
-        color: '#141414',
-        weight: 1.5,
-        fillColor: '#8C6D3F',
-        fillOpacity: 1
-      }).addTo(map).bindTooltip('Beyond the Horizon', { permanent: false });
+      // Rute utama pesawat melintas dari Deli Serdang -> UK -> AS
+      const flightPath = [
+        ...buildArc(origin, [53.5, -1.8], 12, 60),
+        ...buildArc([53.5, -1.8], [40.71, -74.0], 8, 45)
+      ];
+
+      // Jejak tergambar mengikuti posisi pesawat
+      const activeTrail = L.polyline([], {
+        color: '#8C6D3F',
+        weight: 2.6,
+        opacity: 0.92
+      }).addTo(map);
 
       const planeIcon = L.divIcon({
-        className: 'plane-div-icon',
-        html: '<span id="movingPlane" style="display:inline-block;transition:transform 0.12s linear;">✈</span>',
-        iconSize: [20, 20],
-        iconAnchor: [10, 10]
+        className: 'plane-marker-wrap',
+        html: '<span id="movingWorldPlane" style="display:inline-block;transition:transform 0.12s linear;">✈</span>',
+        iconSize: [22, 22],
+        iconAnchor: [11, 11]
       });
 
-      const planeMarker = L.marker(arcPoints[0], { icon: planeIcon }).addTo(map);
-      map.fitBounds(L.latLngBounds(arcPoints), { padding: [22, 22] });
+      const planeMarker = L.marker(flightPath[0], { icon: planeIcon }).addTo(map);
+      map.fitBounds(L.latLngBounds([origin, ...destinations.map(x => x.coord)]), { padding: [24, 24] });
 
-      let idx = 0;
+      let stepIdx = 0;
       setInterval(() => {
-        const current = arcPoints[idx];
-        const next = arcPoints[(idx + 1) % arcPoints.length];
-        planeMarker.setLatLng(current);
+        if (stepIdx === 0) {
+          activeTrail.setLatLngs([]);
+        }
+        const curr = flightPath[stepIdx];
+        const next = flightPath[(stepIdx + 1) % flightPath.length];
+        planeMarker.setLatLng(curr);
+        activeTrail.addLatLng(curr);
 
-        const dy = next[0] - current[0];
-        const dx = next[1] - current[1];
-        const angleDeg = (Math.atan2(-dy, dx) * 180) / Math.PI;
-        const el = document.getElementById('movingPlane');
+        const dy = next[0] - curr[0];
+        const dx = next[1] - curr[1];
+        const angle = (Math.atan2(-dy, dx) * 180) / Math.PI;
+        const el = document.getElementById('movingWorldPlane');
         if (el) {
-          el.style.transform = `rotate(${angleDeg}deg)`;
+          el.style.transform = `rotate(${angle}deg)`;
         }
 
-        idx = (idx + 1) % arcPoints.length;
-      }, 130);
+        stepIdx = (stepIdx + 1) % flightPath.length;
+      }, 120);
     })();
 
     const articles = [
