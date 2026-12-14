@@ -1497,7 +1497,9 @@
   <script>
     const SUPABASE_URL = 'https://kfbhxztnzpebfbnqrrbb.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtmYmh4enRuenBlYmZibnFycmJiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUwMTQyNDgsImV4cCI6MjA5MDU5MDI0OH0.1a4J1uF14h82221Q3b2q9gU3J7o_g218J267B393K6s';
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const supabaseClient = (window.supabase && typeof window.supabase.createClient === 'function')
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
 
     const profileMenuWrap = document.getElementById('profile-menu-wrap');
     const profilePillBtn = document.getElementById('profile-pill-btn');
@@ -1532,12 +1534,17 @@
     if (menuLogoutBtn) {
       menuLogoutBtn.addEventListener('click', async () => {
         closeProfileMenu();
-        await supabaseClient.auth.signOut();
+        try {
+          if (supabaseClient) await supabaseClient.auth.signOut();
+        } catch (err) {
+          console.warn('Sign out dilewati:', err.message);
+        }
         window.location.href = 'login.html';
       });
     }
 
     async function syncMemberDeskActivity(actionType, detailText, pointsDelta = 15) {
+      if (!supabaseClient) return;
       try {
         const { data: { session } } = await supabaseClient.auth.getSession();
         if (!session || !session.user) return;
@@ -1579,24 +1586,26 @@
     }
 
     (async () => {
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      if (!session) {
-        window.location.href = 'login.html';
-        return;
+      if (!supabaseClient) return;
+      try {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (!session || !session.user) return;
+        const user = session.user;
+        const displayName = user.user_metadata?.full_name || user.email?.split('@')[0] || 'Member';
+        const handle = user.email ? '@' + user.email.split('@')[0] : '@member';
+
+        const navLabel = document.getElementById('nav-user-label');
+        const navAvatar = document.getElementById('nav-avatar');
+        const menuName = document.getElementById('menu-user-name');
+        const menuHandle = document.getElementById('menu-user-handle');
+
+        if (navLabel) navLabel.textContent = displayName.split(' ')[0];
+        if (navAvatar) navAvatar.textContent = displayName.charAt(0).toUpperCase();
+        if (menuName) menuName.textContent = displayName;
+        if (menuHandle) menuHandle.textContent = handle;
+      } catch (err) {
+        console.warn('Pengecekan sesi opsional dilewati:', err.message);
       }
-      const user = session.user;
-      const displayName = user.user_metadata?.full_name || user.email?.split('@')[0] || 'Member';
-      const handle = user.email ? '@' + user.email.split('@')[0] : '@member';
-
-      const navLabel = document.getElementById('nav-user-label');
-      const navAvatar = document.getElementById('nav-avatar');
-      const menuName = document.getElementById('menu-user-name');
-      const menuHandle = document.getElementById('menu-user-handle');
-
-      if (navLabel) navLabel.textContent = displayName.split(' ')[0];
-      if (navAvatar) navAvatar.textContent = displayName.charAt(0).toUpperCase();
-      if (menuName) menuName.textContent = displayName;
-      if (menuHandle) menuHandle.textContent = handle;
     })();
 
     const destinations = [
@@ -2079,16 +2088,19 @@
     });
 
     async function loadWritingsFromSupabase() {
+      if (!supabaseClient) return;
       try {
         const { data, error } = await supabaseClient
           .from('writings')
           .select('*')
           .order('created_at', { ascending: false });
-        if (!error && Array.isArray(data) && data.length > 0) allWritings = data;
+        if (!error && Array.isArray(data) && data.length > 0) {
+          allWritings = data;
+          renderWritings();
+        }
       } catch (err) {
         console.warn('Memakai tulisan bawaan:', err.message);
       }
-      renderWritings();
     }
 
     const wishCloud = document.getElementById('wish-leaves-cloud');
@@ -2117,6 +2129,7 @@
     }
 
     async function loadWishes() {
+      if (!supabaseClient) return;
       try {
         const { data, error } = await supabaseClient
           .from('wishes')
@@ -2125,12 +2138,10 @@
           .limit(14);
         if (!error && Array.isArray(data) && data.length > 0) {
           renderWishes(data);
-          return;
         }
       } catch (err) {
         console.warn('Memakai harapan bawaan:', err.message);
       }
-      renderWishes(fallbackWishes);
     }
 
     wishForm.addEventListener('submit', async (e) => {
@@ -2145,6 +2156,7 @@
       wishStatus.textContent = 'Menempelkan harapan ke pohon...';
 
       try {
+        if (!supabaseClient) throw new Error('Supabase tidak tersedia');
         const { error } = await supabaseClient
           .from('wishes')
           .insert([{ author: authorVal, wish: wishVal }]);
