@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk Member — Dyandra's Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --text-ink: #141414;
+      --text-muted: #5C5B57;
+      --accent-blue: #3B5B78;
+      --accent-leaf: #4A6B53;
+      --border-soft: #E6E3DC;
+      --safe-bg: #F3F1EC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-page);
+      color: var(--text-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .wrapper { max-width: 940px; width: 100%; margin: 0 auto; padding: 28px 24px 36px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .signature-logo {
+      font-family: 'Caveat', cursive;
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      transform: rotate(-3deg);
+      display: inline-block;
+    }
+    .back-link { text-decoration: none; color: var(--text-muted); font-size: 0.86rem; font-weight: 500; }
+    .main-center { display: flex; justify-content: center; align-items: center; padding: 32px 16px; }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 12px 30px rgba(20, 20, 20, 0.04);
+    }
+    .eyebrow {
+      font-family: monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .auth-title { font-family: 'Newsreader', serif; font-size: 2rem; font-weight: 400; line-height: 1.15; margin-bottom: 10px; }
+    .auth-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; }
+    .btn-google {
+      width: 100%;
+      background: var(--bg-card);
+      color: var(--text-ink);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .btn-google:hover { border-color: var(--accent-blue); background: var(--bg-page); }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border-soft); }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; }
+    .input-control {
+      width: 100%;
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary {
+      width: 100%;
+      background: var(--text-ink);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .active-box {
+      display: none;
+      background: var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 15px;
+      margin-top: 16px;
+    }
+    .active-box.show { display: block; }
+    .status-note { margin-top: 12px; font-size: 0.8rem; color: var(--accent-leaf); min-height: 18px; }
+    .footer-note { border-top: 1px solid var(--border-soft); padding-top: 18px; display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <a href="index.html" class="signature-logo">dyandra</a>
+      <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+    </header>
+  </div>
+
+  <main class="main-center">
+    <div class="auth-card">
+      <span class="eyebrow">MEMBER ACCESS · PERSONAL DESK</span>
+      <h1 class="auth-title">Masuk ke Akun Member.</h1>
+      <p class="auth-desc">
+        Setelah masuk, ikon profilmu di pojok kanan atas halaman utama akan membuka Member Desk pribadi (Wish List Tahunan &amp; Weekly Target Dandelion).
+      </p>
+
+      <button type="button" class="btn-google" id="googleBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.11C3.23 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.61H1.26C.46 8.2 0 10.04 0 12s.46 3.8 1.26 5.39l4.02-3.11z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.23 2.7 1.26 6.61l4.02 3.11c.95-2.85 3.6-4.97 6.72-4.97z"/>
+        </svg>
+        <span>Lanjutkan dengan Google</span>
+      </button>
+
+      <div class="divider">atau masuk dengan nama</div>
+
+      <form id="memberForm">
+        <div class="field">
+          <label for="memberName">Nama Member</label>
+          <input type="text" id="memberName" class="input-control" placeholder="Contoh: Dyandra" required />
+        </div>
+        <div class="field">
+          <label for="memberEmail">Email (Opsional)</label>
+          <input type="email" id="memberEmail" class="input-control" placeholder="nama@email.com" />
+        </div>
+        <button type="submit" class="btn-primary">Masuk &amp; Aktifkan Member Desk →</button>
+      </form>
+
+      <div class="status-note" id="statusNote"></div>
+
+      <div class="active-box" id="activeBox">
+        <div id="activeText" style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="index.html" style="background:var(--text-ink);color:#fff;text-decoration:none;padding:7px 14px;border-radius:999px;font-size:0.78rem;font-weight:600;">Buka Beranda</a>
+          <button type="button" id="logoutBtn" style="background:#fff;border:1px solid var(--border-soft);padding:7px 14px;border-radius:999px;font-size:0.78rem;cursor:pointer;">Keluar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="wrapper">
+    <div class="footer-note">
+      <span>Dyandra's Journey — Member Login</span>
+      <span>Tersimpan di browser</span>
+    </div>
+  </div>
+
+  <script>
+    const VISITOR_KEY = 'dyandra_visitor_profile_v1';
+    const statusNote = document.getElementById('statusNote');
+    const activeBox = document.getElementById('activeBox');
+    const activeText = document.getElementById('activeText');
+
+    function loadProfile() {
+      try { return JSON.parse(localStorage.getItem(VISITOR_KEY) || 'null'); } catch { return null; }
+    }
+
+    function refreshView() {
+      const p = loadProfile();
+      if (!p || !p.name) {
+        activeBox.classList.remove('show');
+        return;
+      }
+      activeBox.classList.add('show');
+      activeText.textContent = `Akun aktif: ${p.name}${p.email ? ' (' + p.email + ')' : ''}`;
+    }
+
+    function saveProfile(name, email = '', provider = 'Member') {
+      localStorage.setItem(VISITOR_KEY, JSON.stringify({ name, email, provider }));
+      refreshView();
+      statusNote.textContent = `Berhasil masuk sebagai ${name}.`;
+    }
+
+    document.getElementById('memberForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('memberName').value.trim();
+      const email = document.getElementById('memberEmail').value.trim();
+      if (!name) return;
+      saveProfile(name, email, 'Akun Member');
+    });
+
+    document.getElementById('googleBtn').addEventListener('click', () => {
+      const name = document.getElementById('memberName').value.trim() || 'Pengguna Google';
+      const email = document.getElementById('memberEmail').value.trim();
+      saveProfile(name, email, 'Google');
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem(VISITOR_KEY);
+      refreshView();
+      statusNote.textContent = 'Sesi member keluar.';
+    });
+
+    refreshView();
+  </script>
+</body>
+</html>
