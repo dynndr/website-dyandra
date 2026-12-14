@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Desk — Dyandra's Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --text-ink: #141414;
+      --text-muted: #5C5B57;
+      --accent-blue: #3B5B78;
+      --accent-gold: #8C6D3F;
+      --accent-leaf: #4A6B53;
+      --border-soft: #E6E3DC;
+      --safe-bg: #F3F1EC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrapper { max-width: 960px; margin: 0 auto; padding: 28px 24px 72px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .signature-logo {
+      font-family: 'Caveat', cursive;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      transform: rotate(-3deg);
+      display: inline-block;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .member-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-ink);
+    }
+    .member-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-leaf);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sync-pill {
+      font-family: monospace;
+      font-size: 0.72rem;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+    }
+    .nav-pill {
+      text-decoration: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .nav-pill:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+    .page-head { margin-bottom: 22px; }
+    .page-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .page-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .page-sub { font-size: 0.92rem; color: var(--text-muted); }
+
+    /* Navigasi Tab Halaman Member */
+    .member-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .member-tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .member-tab-btn.active,
+    .member-tab-btn:hover {
+      background: var(--text-ink);
+      color: #FFFFFF;
+      border-color: var(--text-ink);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Ringkasan Desk Utama */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .overview-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.03);
+    }
+    .card h2 {
+      font-family: 'Newsreader', serif;
+      font-size: 1.42rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+    .card-note { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat-num {
+      font-family: 'Newsreader', serif;
+      font-size: 1.5rem;
+      color: var(--text-ink);
+      line-height: 1.1;
+    }
+    .stat-lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Visual Bunga Dandelion Besar Bertahap */
+    .dandelion-stage {
+      background: linear-gradient(180deg, #FBF9F4 0%, #F2EFE7 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px 16px 16px;
+      text-align: center;
+    }
+    .dandelion-svg-wrap {
+      width: 240px;
+      height: 250px;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #dandelionSvg {
+      width: 240px;
+      height: 250px;
+      overflow: visible;
+    }
+    .dandelion-plant-group {
+      transform-origin: 120px 192px;
+    }
+    .dandelion-plant-group.is-breezing {
+      animation: gentleBreeze 3.6s ease-in-out infinite;
+    }
+    @keyframes gentleBreeze {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(2.4deg); }
+      70% { transform: rotate(-1.8deg); }
+    }
+    .dandelion-guide {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--text-ink);
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+    .dandelion-pct {
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--accent-leaf);
+      font-weight: 700;
+    }
+
+    /* Form & Item List */
+    .inline-form { display: flex; gap: 8px; margin-bottom: 14px; }
+    .text-input {
+      flex: 1;
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .btn-dark {
+      background: var(--text-ink);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .item-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+    }
+    .check-left { display: flex; align-items: center; gap: 9px; flex: 1; }
+    .check-item input[type="checkbox"] { accent-color: var
