@@ -208,55 +208,21 @@
     }
 
     /* Hero + Pesawat Kertas Biru di Sebelah Opening */
+    
+    /* Hero + Pesawat Kertas Biru 3D Besar di Area Opening */
     .hero-top {
-      position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 168px;
-      align-items: center;
+      grid-template-columns: minmax(0, 1.08fr) minmax(300px, 1.02fr);
       gap: 20px;
+      align-items: center;
       margin-bottom: 24px;
     }
-    .hero-content { min-width: 0; }
-    .hero-plane-aside {
-      position: relative;
-      height: 160px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-    .blue-paper-plane-svg {
-      width: 148px;
-      height: 148px;
-      overflow: visible;
-      filter: drop-shadow(0 10px 18px rgba(37, 99, 235, 0.16));
-      animation: bluePlaneDrift 4.8s ease-in-out infinite;
-    }
-    @keyframes bluePlaneDrift {
-      0%, 100% {
-        transform: translate(0px, 6px) rotate(-6deg);
-      }
-      50% {
-        transform: translate(6px, -8px) rotate(3deg);
-      }
-    }
-    @media (max-width: 720px) {
+    @media (max-width: 820px) {
       .hero-top {
         grid-template-columns: 1fr;
-      }
-      .hero-plane-aside {
-        position: absolute;
-        top: 6px;
-        right: 0;
-        width: 112px;
-        height: 112px;
-      }
-      .blue-paper-plane-svg {
-        width: 96px;
-        height: 96px;
+        gap: 14px;
       }
     }
-
     .location-pill {
       display: inline-flex;
       align-items: center;
@@ -362,6 +328,73 @@
       transform: translateY(-2px);
       border-color: var(--accent-blue);
       color: var(--accent-blue);
+    }
+
+    .hero-plane-stage {
+      position: relative;
+      width: 100%;
+      min-height: 350px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 4px;
+      user-select: none;
+    }
+    .hero-paper-plane-3d {
+      width: 100%;
+      max-width: 465px;
+      height: auto;
+      position: relative;
+      z-index: 2;
+      animation: heroWindFloat 5.4s ease-in-out infinite;
+      transform-origin: center center;
+    }
+    .hero-plane-shadow {
+      width: 68%;
+      max-width: 295px;
+      height: 24px;
+      margin-top: 4px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(20, 36, 58, 0.24) 0%, rgba(20, 36, 58, 0.08) 54%, rgba(20, 36, 58, 0) 76%);
+      filter: blur(6px);
+      animation: heroShadowBreathe 5.4s ease-in-out infinite;
+    }
+    @media (max-width: 820px) {
+      .hero-plane-stage {
+        min-height: 250px;
+      }
+      .hero-paper-plane-3d {
+        max-width: 360px;
+      }
+      .hero-plane-shadow {
+        max-width: 225px;
+      }
+    }
+    @keyframes heroWindFloat {
+      0%, 100% {
+        transform: translate3d(0px, 0px, 0px) rotate(-2deg);
+      }
+      35% {
+        transform: translate3d(7px, -12px, 0px) rotate(1.8deg);
+      }
+      70% {
+        transform: translate3d(-4px, -5px, 0px) rotate(-3.2deg);
+      }
+    }
+    @keyframes heroShadowBreathe {
+      0%, 100% {
+        transform: translateX(0px) scale(1);
+        opacity: 0.85;
+      }
+      35% {
+        transform: translateX(-6px) scale(0.84);
+        opacity: 0.58;
+      }
+      70% {
+        transform: translateX(4px) scale(0.92);
+        opacity: 0.72;
+      }
     }
 
     /* My Dream Maps */
