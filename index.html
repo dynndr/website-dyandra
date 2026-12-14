@@ -35,22 +35,14 @@
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
-    .wrapper { max-width: 940px; margin: 0 auto; padding: 18px 24px 72px; }
-
-    /* Header Sticky Agar Tombol Profil, Leaderboard & Garis Tiga Selalu Mudah Ditekan */
+    .wrapper { max-width: 940px; margin: 0 auto; padding: 28px 24px 72px; }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 160;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 34px;
-      padding: 12px 0;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
       gap: 16px;
-      background: rgba(250, 249, 246, 0.9);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(230, 227, 220, 0.65);
     }
     .signature-logo {
       font-family: 'Caveat', cursive;
@@ -60,30 +52,17 @@
       text-decoration: none;
       transform: rotate(-3deg);
       display: inline-block;
-      line-height: 1;
     }
-    .header-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      position: relative;
-    }
-    .leaderboard-link {
+    nav { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    nav a {
       text-decoration: none;
       color: var(--text-ink);
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      transition: border-color 0.2s, color 0.2s;
-      white-space: nowrap;
+      font-size: 0.88rem;
+      font-weight: 500;
+      opacity: 0.78;
+      transition: opacity 0.2s, color 0.2s;
     }
-    .leaderboard-link:hover {
-      border-color: var(--accent-blue);
-      color: var(--accent-blue);
-    }
+    nav a:hover { opacity: 1; color: var(--accent-blue); }
 
     /* Menu Vertikal Profil Member */
     .profile-menu-wrap {
@@ -101,16 +80,13 @@
       border: 1px solid var(--border-soft);
       font-size: 0.8rem;
       font-weight: 600;
-      color: var(--text-ink);
-      text-decoration: none;
+      opacity: 1 !important;
       cursor: pointer;
-      white-space: nowrap;
-      transition: border-color 0.2s, color 0.2s;
     }
     .profile-pill:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
     .profile-avatar {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: var(--accent-leaf);
       color: #FFFFFF;
@@ -119,7 +95,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
     }
     .profile-caret {
       font-size: 0.65rem;
@@ -131,13 +106,13 @@
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      min-width: 215px;
+      min-width: 205px;
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: 14px;
       padding: 6px;
       box-shadow: 0 14px 30px rgba(20, 20, 20, 0.1);
-      z-index: 180;
+      z-index: 120;
       flex-direction: column;
       gap: 2px;
     }
@@ -176,6 +151,7 @@
       color: var(--text-ink);
       cursor: pointer;
       text-align: left;
+      opacity: 1 !important;
       transition: background 0.15s, color 0.15s;
     }
     .profile-menu-item:hover {
@@ -195,146 +171,8 @@
       color: var(--accent-gold);
     }
 
-    /* Tombol Garis Tiga & Drawer Navigasi Section */
-    .hamburger-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-    }
-    .hamburger-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      color: var(--text-ink);
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .hamburger-btn:hover {
-      border-color: var(--accent-blue);
-      background: var(--safe-bg);
-    }
-    .hamburger-line {
-      width: 15px;
-      height: 1.8px;
-      border-radius: 2px;
-      background: var(--text-ink);
-      display: block;
-    }
-    .nav-drawer-panel {
-      display: none;
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      width: 245px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 10px;
-      box-shadow: 0 16px 34px rgba(20, 20, 20, 0.12);
-      z-index: 190;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .hamburger-wrap.open .nav-drawer-panel {
-      display: flex;
-    }
-    .nav-drawer-label {
-      font-family: monospace;
-      font-size: 0.64rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      padding: 4px 10px 6px;
-      border-bottom: 1px dashed var(--border-soft);
-      margin-bottom: 4px;
-    }
-    .nav-drawer-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-decoration: none;
-      color: var(--text-ink);
-      font-size: 0.85rem;
-      font-weight: 500;
-      padding: 8px 10px;
-      border-radius: 9px;
-      transition: background 0.15s, color 0.15s;
-    }
-    .nav-drawer-link:hover {
-      background: var(--safe-bg);
-      color: var(--accent-blue);
-    }
-    .nav-drawer-link span.drawer-hint {
-      font-family: monospace;
-      font-size: 0.68rem;
-      color: var(--text-muted);
-    }
-
-    /* Hero + Pesawat Kertas 3D Klasik di Sebelah Judul */
+    /* Hero */
     .hero-top { margin-bottom: 24px; }
-    .hero-headline-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(200px, 0.8fr);
-      align-items: center;
-      gap: 24px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 720px) {
-      .hero-headline-row {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-    }
-    .hero-plane-stage {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 175px;
-      perspective: 900px;
-    }
-    .hero-plane-stage::after {
-      content: "";
-      position: absolute;
-      bottom: 8px;
-      width: 118px;
-      height: 13px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse, rgba(20, 20, 20, 0.14) 0%, rgba(20, 20, 20, 0) 72%);
-      animation: planeShadowDrift 5.4s ease-in-out infinite;
-    }
-    .paper-plane-3d-svg {
-      width: min(235px, 60vw);
-      height: auto;
-      overflow: visible;
-      filter: drop-shadow(0 16px 20px rgba(20, 20, 20, 0.13));
-      animation: paperPlaneBreeze 5.4s ease-in-out infinite;
-      transform-origin: center;
-    }
-    @keyframes paperPlaneBreeze {
-      0%, 100% {
-        transform: translate3d(0px, 0px, 0px) rotate3d(1, 0.3, -0.15, 5deg) rotate(-5deg);
-      }
-      35% {
-        transform: translate3d(7px, -10px, 12px) rotate3d(1, -0.35, 0.2, -7deg) rotate(-2deg);
-      }
-      70% {
-        transform: translate3d(-5px, -5px, -8px) rotate3d(-0.6, 0.45, 0.15, 6deg) rotate(-8deg);
-      }
-    }
-    @keyframes planeShadowDrift {
-      0%, 100% { transform: scale(1); opacity: 0.72; }
-      35% { transform: scale(0.84) translateX(7px); opacity: 0.45; }
-      70% { transform: scale(0.92) translateX(-5px); opacity: 0.58; }
-    }
-
     .location-pill {
       display: inline-flex;
       align-items: center;
@@ -359,6 +197,7 @@
       font-weight: 400;
       line-height: 0.98;
       letter-spacing: -0.03em;
+      margin-bottom: 16px;
     }
     .hero-title span {
       display: block;
@@ -496,15 +335,32 @@
     .editorial-polaroid-photo {
       width: 100%;
       aspect-ratio: 4 / 3;
-      background: #ECE9E1;
+      background: linear-gradient(135deg, #E8EEF5 0%, #F2ECE1 100%);
       overflow: hidden;
       margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .editorial-polaroid-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+    .dream-fallback-badge {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: monospace;
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      background: linear-gradient(145deg, #E6EEF6 0%, #F4EFE6 100%);
     }
     .editorial-polaroid-city {
       font-family: 'Caveat', cursive;
@@ -626,7 +482,7 @@
     }
 
     /* Sections */
-    .section-block { margin-bottom: 78px; scroll-margin-top: 84px; }
+    .section-block { margin-bottom: 78px; }
     .section-label {
       font-size: 0.72rem;
       font-weight: 700;
@@ -1090,78 +946,85 @@
       line-height: 1.65;
     }
 
-    /* The Three Theory: "The" (kiri-atas dekat 3), "3" (jembatan tengah), "Theory" (kanan-bawah) */
+    /* The Three Theory */
     .three-theory-card {
       background:
-        radial-gradient(circle at 35% 32%, rgba(125, 168, 224, 0.16), transparent 48%),
+        radial-gradient(circle at 20% 20%, rgba(125, 168, 224, 0.14), transparent 48%),
         linear-gradient(155deg, #162842 0%, var(--navy-deep) 60%, #0D1829 100%);
       color: var(--navy-soft);
       border-radius: 24px;
-      padding: 34px 32px 30px;
+      padding: 34px 36px;
       border: 1px solid rgba(186, 208, 238, 0.22);
       box-shadow: 0 18px 38px rgba(13, 24, 41, 0.18);
     }
-    .tt-bridge-cluster {
-      max-width: 440px;
-      margin: 0 auto 18px;
+    .tt-bridge-stage {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 10px;
+      max-width: 470px;
+      margin: 0 auto 20px;
+      gap: 4px;
     }
-    .tt-word-top-left {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
-      line-height: 1;
-      color: #E2ECF9;
-      text-align: right;
+    .tt-the-slot {
       align-self: start;
-      padding-top: 8px;
+      justify-self: end;
+      padding-top: 10px;
       padding-right: 4px;
     }
-    .tt-center-digit {
+    .tt-title-italic {
       font-family: 'Newsreader', serif;
-      font-size: clamp(4.8rem, 11vw, 7.4rem);
+      font-style: italic;
+      font-size: clamp(2rem, 4.2vw, 2.85rem);
+      line-height: 1;
+      color: #F4F7FC;
+    }
+    .tt-digit {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(4.8rem, 11vw, 7.6rem);
       line-height: 0.88;
       color: #FFFFFF;
       text-align: center;
-      text-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      padding: 0 6px;
     }
-    .tt-word-bottom-right {
-      font-family: 'Newsreader', serif;
-      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
-      line-height: 1;
-      color: #E2ECF9;
-      text-align: left;
+    .tt-theory-slot {
       align-self: end;
-      padding-bottom: 8px;
+      justify-self: start;
+      padding-bottom: 6px;
       padding-left: 4px;
     }
-    .tt-definition {
-      max-width: 560px;
-      margin: 0 auto 24px;
-      text-align: center;
+    .tt-word-right {
       font-family: 'Newsreader', serif;
-      font-size: 1.08rem;
-      line-height: 1.72;
-      color: #D5E1F0;
+      font-size: clamp(2rem, 4.2vw, 2.85rem);
+      line-height: 1;
+      color: #F4F7FC;
     }
-    .tt-action-row {
+    .tt-center {
+      text-align: center;
+      padding-bottom: 22px;
+    }
+    .tt-desc {
+      max-width: 570px;
+      margin: 0 auto;
+      font-size: 0.96rem;
+      line-height: 1.78;
+      color: #D2DEEE;
+    }
+    .tt-foot {
       display: flex;
       justify-content: center;
-      align-items: center;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(186, 208, 238, 0.22);
     }
     .tt-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 11px 22px;
+      gap: 6px;
+      padding: 10px 22px;
       border-radius: 999px;
       background: #FFFFFF;
       color: var(--navy-deep);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       transition: transform 0.2s ease, background 0.2s ease;
     }
@@ -1657,9 +1520,9 @@
       display: block;
     }
     .paper-plane-mover {
-      offset-path: path("M 36 58 C 175 10, 275 86, 470 36 C 635 -4, 735 76, 904 28");
+      offset-path: path("M 36 52 C 185 24, 305 68, 470 42 C 625 18, 745 64, 904 34");
       offset-rotate: auto;
-      animation: glideAlongPath 7.5s ease-in-out infinite alternate;
+      animation: glideAlongPath 8.5s ease-in-out infinite alternate;
     }
     @keyframes glideAlongPath {
       0% { offset-distance: 0%; }
@@ -1844,12 +1707,19 @@
   <div class="wrapper">
     <header>
       <a href="index.html" class="signature-logo">dyandra</a>
+      <nav>
+        <a href="#tentang">Tentang</a>
+        <a href="#departure-board">Departure</a>
+        <a href="#the-three-theory">Three Theory</a>
+        <a href="#kelas-bahasa">Kelas</a>
+        <a href="#corner-tulisan">Catatan</a>
+        <a href="#pohon-harapan">Mimpi & Harapan</a>
+        <a href="#ruang-aman">Ruang Aman</a>
 
-      <div class="header-actions">
         <div class="profile-menu-wrap" id="profileMenuWrap">
-          <a href="member-login.html" id="headerProfileBtn" class="profile-pill" title="Profil & Member Desk" aria-haspopup="menu" aria-expanded="false">
+          <a href="member-login.html" id="headerProfileBtn" class="profile-pill" title="Menu Member" aria-haspopup="menu" aria-expanded="false">
             <span class="profile-avatar" id="headerProfileAvatar">M</span>
-            <span id="headerProfileName">Member Desk</span>
+            <span id="headerProfileName">Masuk</span>
             <span class="profile-caret" id="headerProfileCaret" aria-hidden="true">▾</span>
           </a>
           <div class="profile-dropdown-menu" id="profileDropdownMenu" role="menu">
@@ -1881,51 +1751,8 @@
           </div>
         </div>
 
-        <a href="leaderboard.html" class="leaderboard-link">Leaderboard</a>
-
-        <div class="hamburger-wrap" id="hamburgerWrap">
-          <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navDrawerPanel">
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-          </button>
-          <div class="nav-drawer-panel" id="navDrawerPanel" role="menu">
-            <div class="nav-drawer-label">NAVIGASI HALAMAN</div>
-            <a href="#tentang" class="nav-drawer-link" role="menuitem">
-              <span>Tentang</span>
-              <span class="drawer-hint">01</span>
-            </a>
-            <a href="#departure-board" class="nav-drawer-link" role="menuitem">
-              <span>Departure</span>
-              <span class="drawer-hint">02</span>
-            </a>
-            <a href="#field-notes" class="nav-drawer-link" role="menuitem">
-              <span>Field Notes</span>
-              <span class="drawer-hint">03</span>
-            </a>
-            <a href="#the-three-theory" class="nav-drawer-link" role="menuitem">
-              <span>Three Theory</span>
-              <span class="drawer-hint">04</span>
-            </a>
-            <a href="#kelas-bahasa" class="nav-drawer-link" role="menuitem">
-              <span>Kelas</span>
-              <span class="drawer-hint">07</span>
-            </a>
-            <a href="#corner-tulisan" class="nav-drawer-link" role="menuitem">
-              <span>Catatan</span>
-              <span class="drawer-hint">08</span>
-            </a>
-            <a href="#pohon-harapan" class="nav-drawer-link" role="menuitem">
-              <span>Mimpi &amp; Harapan</span>
-              <span class="drawer-hint">09</span>
-            </a>
-            <a href="#ruang-aman" class="nav-drawer-link" role="menuitem">
-              <span>Ruang Aman</span>
-              <span class="drawer-hint">10</span>
-            </a>
-          </div>
-        </div>
-      </div>
+        <a href="leaderboard.html">Top 5</a>
+      </nav>
     </header>
 
     <section class="hero-top">
@@ -1933,47 +1760,10 @@
         <span class="location-dot"></span>
         DELI SERDANG → BEYOND THE HORIZON
       </div>
-
-      <div class="hero-headline-row">
-        <h1 class="hero-title">
-          dyandra's
-          <span>journey</span>
-        </h1>
-
-        <div class="hero-plane-stage" aria-label="Pesawat kertas 3D terbang tertiup angin">
-          <svg class="paper-plane-3d-svg" viewBox="0 0 240 160" fill="none" role="img" aria-label="Pesawat kertas 3D">
-            <defs>
-              <linearGradient id="planeTopWing" x1="26" y1="36" x2="206" y2="74" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFFFFF"/>
-                <stop offset="70%" stop-color="#F7F5EF"/>
-                <stop offset="100%" stop-color="#E7E1D4"/>
-              </linearGradient>
-              <linearGradient id="planeSpineFold" x1="68" y1="68" x2="206" y2="74" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#E8E1D2"/>
-                <stop offset="100%" stop-color="#C8BEAA"/>
-              </linearGradient>
-              <linearGradient id="planeLeftUnderWing" x1="26" y1="64" x2="86" y2="96" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#D7CFC0"/>
-                <stop offset="100%" stop-color="#B9AE99"/>
-              </linearGradient>
-              <linearGradient id="planeBottomKeel" x1="72" y1="84" x2="108" y2="112" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#C5B9A4"/>
-                <stop offset="100%" stop-color="#9E927C"/>
-              </linearGradient>
-            </defs>
-
-            <path d="M 18 106 Q 44 100 66 108" stroke="#3B5B78" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="3 4" opacity="0.35"/>
-            <path d="M 176 34 Q 202 28 222 36" stroke="#3B5B78" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="3 4" opacity="0.32"/>
-
-            <polygon points="26,48 206,74 84,84" fill="url(#planeTopWing)" stroke="#C8BEAA" stroke-width="0.9" stroke-linejoin="round"/>
-            <polygon points="84,84 206,74 102,94" fill="url(#planeSpineFold)" stroke="#B7AC96" stroke-width="0.8" stroke-linejoin="round"/>
-            <polygon points="26,48 84,84 74,94" fill="url(#planeLeftUnderWing)" stroke="#AFA38B" stroke-width="0.8" stroke-linejoin="round"/>
-            <polygon points="74,94 102,94 86,112" fill="url(#planeBottomKeel)" stroke="#9A8E77" stroke-width="0.8" stroke-linejoin="round"/>
-            <line x1="26" y1="48" x2="102" y2="94" stroke="#9B8E76" stroke-width="1.05"/>
-          </svg>
-        </div>
-      </div>
-
+      <h1 class="hero-title">
+        dyandra's
+        <span>journey</span>
+      </h1>
       <p class="hero-desc">
         Seorang pemimpi yang merancang masa depan lewat <strong>strategi</strong>, <strong>kata-kata</strong>, dan pemahaman akan <strong>jiwa manusia</strong>. Di ruang ini kamu bisa belajar <strong>bahasa Inggris</strong>, membaca <strong>catatan psikologi</strong>, menumbuhkan target mingguan, merancang mimpi setahun, dan menitipkan ceritamu di <strong>ruang aman</strong> tanpa takut dihakimi.
       </p>
@@ -1985,7 +1775,7 @@
       <div class="follow-strip">
         <span class="follow-label">IKUTIN PERJALANANKU</span>
         <div class="follow-icons">
-          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram" title="Instagram">
+          <a href="https://www.instagram.com/dynndr_" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram" title="Instagram">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
           </a>
           <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn" title="LinkedIn">
@@ -2005,70 +1795,70 @@
 
         <div class="editorial-polaroid" style="left: 44%; top: 18%; --rot: -3deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-london.jpg" alt="London, UK"></div>
+          <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/2206473200/photo/aerial-view-of-tower-bridge-and-the-city-of-london-at-sunrise-uk.jpg?s=612x612&w=0&k=20&c=a-2u_WE8pGR-d1Ff5PKYujKNvk7-Zvv8LHQq3cBwkRo=" alt="London, UK" loading="lazy" onerror="this.outerHTML='<div class=\'dream-fallback-badge\'>LDN · UK</div>'"></div>
           <div class="editorial-polaroid-city">London</div>
           <div class="editorial-polaroid-country">UK</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 58%; top: 24%; --rot: 2.5deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-oxford.jpg" alt="Oxford, UK"></div>
+          <div class="editorial-polaroid-photo"><img src="https://cambridgealumnitours.co.uk/wp-content/uploads/sites/1674/2021/11/Oxford-icnoic-arhitecture-pic-.jpg?w=1000&h=1000&zoom=2" alt="Oxford, UK" loading="lazy" onerror="this.outerHTML='<div class=\'dream-fallback-badge\'>OXF · UK</div>'"></div>
           <div class="editorial-polaroid-city">Oxford</div>
           <div class="editorial-polaroid-country">UK</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 69%; top: 17%; --rot: -2deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-cambridge.jpg" alt="Cambridge, UK"></div>
+          <div class="editorial-polaroid-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Bridge_of_Sighs%2C_St_John%27s_College%2C_Cambridge%2C_UK_-_Diliff.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Cambridge, UK" loading="lazy" onerror="this.outerHTML='<div class=\'dream-fallback-badge\'>CAM · UK</div>'"></div>
           <div class="editorial-polaroid-city">Cambridge</div>
           <div class="editorial-polaroid-country">UK</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 34%; top: 34%; --rot: 3deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-edinburgh.jpg" alt="Edinburgh, UK"></div>
+          <div class="editorial-polaroid-photo"><img src="https://www.grayline.com/wp-content/uploads/2026/09/shutterstock_2717490271-scaled.jpg" alt="Edinburgh, UK" loading="lazy" onerror="this.outerHTML='<div class=\'dream-fallback-badge\'>EDI · UK</div>'"></div>
           <div class="editorial-polaroid-city">Edinburgh</div>
           <div class="editorial-polaroid-country">UK</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 81%; top: 31%; --rot: -2.5deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-seoul.jpg" alt="Seoul, South Korea"></div>
+          <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/1137568153/photo/cherry-blossoms-in-spring-seoul-in-korea.jpg?s=612x612&w=0&k=20&c=SP8py_0WQrn4mMFdrd0bvk7-MfRWxJl6C3AsHxJq8ck=" alt="Seoul, South Korea" loading="lazy" onerror="this.outerHTML='<div class=\'dream-fallback-badge\'>SEL · KR</div>'"></div>
           <div class="editorial-polaroid-city">Seoul</div>
           <div class="editorial-polaroid-country">South Korea</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 50%; top: 45%; --rot: 2deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-oslo.jpg" alt="Oslo, Norwegia"></div>
+          <div class="editorial-polaroid-photo"><img src="https://nordivatours.com/wp-content/uploads/2025/05/13-best-fjords-in-Norway-to-see-and-visit-2.jpg" alt="Oslo, Norwegia" loading="lazy" onerror="this.outerHTML='<div class=\'dream-fallback-badge\'>OSL · NO</div>'"></div>
           <div class="editorial-polaroid-city">Oslo</div>
           <div class="editorial-polaroid-country">Norwegia</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 22%; top: 53%; --rot: -2deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-berlin.jpg" alt="Berlin, Jerman"></div>
+          <div class="editorial-polaroid-photo"><img src="https://www.germanymagazine.de/wp-content/uploads/2021/06/Berlin-Landmarks-Foto-5.jpg" alt="Berlin, Jerman" loading="lazy" onerror="this.outerHTML='<div class=\'dream-fallback-badge\'>BER · DE</div>'"></div>
           <div class="editorial-polaroid-city">Berlin</div>
           <div class="editorial-polaroid-country">Jerman</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 63%; top: 56%; --rot: 2.5deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-zurich.jpg" alt="Zurich, Swiss"></div>
+          <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/623930840/photo/switzerland-alps-panorama-at-sunset-from-lake-geneva.jpg?s=612x612&w=0&k=20&c=YnZIdXYauhsGUMrHuSF2A3omu0ahGADDxzWRcunwOBM=" alt="Zurich, Swiss" loading="lazy" onerror="this.outerHTML='<div class=\'dream-fallback-badge\'>ZRH · CH</div>'"></div>
           <div class="editorial-polaroid-city">Zurich</div>
           <div class="editorial-polaroid-country">Swiss</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 36%; top: 72%; --rot: -1.8deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-paris.jpg" alt="Paris, Prancis"></div>
+          <div class="editorial-polaroid-photo"><img src="https://www.royalcaribbean.com/media-assets/pmc/content/dam/shore-x/paris-le-havre-leh/lh05-a-taste-of-paris/stock-photo-paris-street-at-night-with-the-arc-de-triomphe-in-paris-france-315886463.jpg?w=1920" alt="Paris, Prancis" loading="lazy" onerror="this.outerHTML='<div class=\'dream-fallback-badge\'>PAR · FR</div>'"></div>
           <div class="editorial-polaroid-city">Paris</div>
           <div class="editorial-polaroid-country">Prancis</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 56%; top: 76%; --rot: 2.2deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-ny.jpg" alt="New York, USA"></div>
+          <div class="editorial-polaroid-photo"><img src="https://wp.internationaltraveller.com/wp-content/uploads/2023/07/LittleIslandNYC.jpg?quality=80&w=640" alt="New York, USA" loading="lazy" onerror="this.outerHTML='<div class=\'dream-fallback-badge\'>NYC · US</div>'"></div>
           <div class="editorial-polaroid-city">New York</div>
           <div class="editorial-polaroid-country">USA</div>
         </div>
@@ -2083,17 +1873,17 @@
         <span class="scroll-hint">Geser ke samping (11 arsip) →</span>
       </div>
       <div class="polaroid-track">
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto1.jpg" alt="Duta Siswa"></div><div class="polaroid-tag">DUTA PENDIDIKAN</div><div class="polaroid-place">Duta Siswa Pendidikan Deli Serdang</div><span class="archive-stamp">ARC-01</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto2.jpg" alt="SejutaCita International"></div><div class="polaroid-tag">INT'L WRITING</div><div class="polaroid-place">SejutaCita International Future Leaders</div><span class="archive-stamp">ARC-02</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto3.jpg" alt="Inspirasi Muda Nusantara"></div><div class="polaroid-tag">DELEGATE</div><div class="polaroid-place">Inspirasi Muda Nusantara</div><span class="archive-stamp">ARC-03</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto4.jpg" alt="Olimpiade Sosiologi"></div><div class="polaroid-tag">RUNNER-UP</div><div class="polaroid-place">Olimpiade Nasional Sosiologi (INASO)</div><span class="archive-stamp">ARC-04</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto5.jpg" alt="OSIS MAN 1 Deli Serdang"></div><div class="polaroid-tag">OSIS · 2024/2025</div><div class="polaroid-place">Koord. Pendidikan, Riset & Teknologi</div><span class="archive-stamp">ARC-05</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto6.jpg" alt="English Club"></div><div class="polaroid-tag">LEADERSHIP</div><div class="polaroid-place">Leader of English Club MAN 1 DS</div><span class="archive-stamp">ARC-06</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto7.jpg" alt="Ketua Panitia"></div><div class="polaroid-tag">2023–2024</div><div class="polaroid-place">Ketua Panitia Acara Sekolah</div><span class="archive-stamp">ARC-07</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto8.jpg" alt="Founder Komunitas"></div><div class="polaroid-tag">FOUNDER</div><div class="polaroid-place">Phoenix Aurora & EduCreators</div><span class="archive-stamp">ARC-08</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto9.jpg" alt="Social Connect"></div><div class="polaroid-tag">MENTAL HEALTH</div><div class="polaroid-place">Social Connect & Youth Int'l Connect</div><span class="archive-stamp">ARC-09</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto10.jpg" alt="AIESEC in USU"></div><div class="polaroid-tag">BMKT DEPT</div><div class="polaroid-place">AIESEC in Universitas Sumatera Utara</div><span class="archive-stamp">ARC-10</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto11.jpg" alt="USU"></div><div class="polaroid-tag">D3 ENGLISH</div><div class="polaroid-place">Universitas Sumatera Utara (USU)</div><span class="archive-stamp">ARC-11</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto1.jpg" alt="Duta Siswa" onerror="this.outerHTML='<span>foto1.jpg</span>'"></div><div class="polaroid-tag">DUTA PENDIDIKAN</div><div class="polaroid-place">Duta Siswa Pendidikan Deli Serdang</div><span class="archive-stamp">ARC-01</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto2.jpg" alt="SejutaCita International" onerror="this.outerHTML='<span>foto2.jpg</span>'"></div><div class="polaroid-tag">INT'L WRITING</div><div class="polaroid-place">SejutaCita International Future Leaders</div><span class="archive-stamp">ARC-02</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto3.jpg" alt="Inspirasi Muda Nusantara" onerror="this.outerHTML='<span>foto3.jpg</span>'"></div><div class="polaroid-tag">DELEGATE</div><div class="polaroid-place">Inspirasi Muda Nusantara</div><span class="archive-stamp">ARC-03</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto4.jpg" alt="Olimpiade Sosiologi" onerror="this.outerHTML='<span>foto4.jpg</span>'"></div><div class="polaroid-tag">RUNNER-UP</div><div class="polaroid-place">Olimpiade Nasional Sosiologi (INASO)</div><span class="archive-stamp">ARC-04</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto5.jpg" alt="OSIS MAN 1 Deli Serdang" onerror="this.outerHTML='<span>foto5.jpg</span>'"></div><div class="polaroid-tag">OSIS · 2024/2025</div><div class="polaroid-place">Koord. Pendidikan, Riset & Teknologi</div><span class="archive-stamp">ARC-05</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto6.jpg" alt="English Club" onerror="this.outerHTML='<span>foto6.jpg</span>'"></div><div class="polaroid-tag">LEADERSHIP</div><div class="polaroid-place">Leader of English Club MAN 1 DS</div><span class="archive-stamp">ARC-06</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto7.jpg" alt="Ketua Panitia" onerror="this.outerHTML='<span>foto7.jpg</span>'"></div><div class="polaroid-tag">2023–2024</div><div class="polaroid-place">Ketua Panitia Acara Sekolah</div><span class="archive-stamp">ARC-07</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto8.jpg" alt="Founder Komunitas" onerror="this.outerHTML='<span>foto8.jpg</span>'"></div><div class="polaroid-tag">FOUNDER</div><div class="polaroid-place">Phoenix Aurora & EduCreators</div><span class="archive-stamp">ARC-08</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto9.jpg" alt="Social Connect" onerror="this.outerHTML='<span>foto9.jpg</span>'"></div><div class="polaroid-tag">MENTAL HEALTH</div><div class="polaroid-place">Social Connect & Youth Int'l Connect</div><span class="archive-stamp">ARC-09</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto10.jpg" alt="AIESEC in USU" onerror="this.outerHTML='<span>foto10.jpg</span>'"></div><div class="polaroid-tag">BMKT DEPT</div><div class="polaroid-place">AIESEC in Universitas Sumatera Utara</div><span class="archive-stamp">ARC-10</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto11.jpg" alt="USU" onerror="this.outerHTML='<span>foto11.jpg</span>'"></div><div class="polaroid-tag">D3 ENGLISH</div><div class="polaroid-place">Universitas Sumatera Utara (USU)</div><span class="archive-stamp">ARC-11</span></div>
       </div>
     </section>
 
@@ -2155,7 +1945,7 @@
             <div class="diary-page-left">
               <span class="diary-rare-banner">RARE ENTRY · HALAMAN AWAL</span>
               <div class="diary-photo-frame">
-                <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta">
+                <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta" onerror="this.outerHTML='<div style=\'padding:16px;font-size:0.78rem;color:#5C5B57\'>Unggah fotomu ke folder situs sebagai <strong>Dyandra Image.jpeg</strong></div>'">
               </div>
               <div class="diary-photo-cap">dyandra · di sela bab yang ditulis</div>
             </div>
@@ -2262,18 +2052,24 @@
 
     <section class="section-block" id="the-three-theory">
       <span class="section-label">04 — THE THREE THEORY</span>
-      <h2 class="section-title">Ruang Ketiga di Setiap Proses.</h2>
+      <h2 class="section-title">Jembatan Makna di Titik Ketiga.</h2>
       <div class="three-theory-card">
-        <div class="tt-bridge-cluster" aria-label="The Three Theory">
-          <div class="tt-word-top-left">The</div>
-          <div class="tt-center-digit">3</div>
-          <div class="tt-word-bottom-right">Theory</div>
+        <div class="tt-bridge-stage" aria-label="The 3 Theory">
+          <div class="tt-the-slot">
+            <span class="tt-title-italic">The</span>
+          </div>
+          <div class="tt-digit">3</div>
+          <div class="tt-theory-slot">
+            <span class="tt-word-right">Theory</span>
+          </div>
         </div>
-        <p class="tt-definition">
-          <em>The Three Theory</em> adalah gagasan bahwa hidup tidak berhenti pada biner menang atau kalah—selalu ada ruang ketiga tempat kesadaran, makna, dan arah baru tumbuh dari setiap pengalaman.
-        </p>
-        <div class="tt-action-row">
-          <a href="three-theory.html" class="tt-btn">Buka Halaman Three Theory →</a>
+        <div class="tt-center">
+          <p class="tt-desc">
+            The Three Theory adalah cara membaca perjalanan hidup di luar garis menang-kalah yang kaku: bahwa setiap hasil selalu melahirkan pelajaran, dan setiap jeda di tengah proses menyimpan arah baru untuk bertumbuh lebih utuh.
+          </p>
+        </div>
+        <div class="tt-foot">
+          <a href="three-theory.html" class="tt-btn">Buka Halaman The Three Theory →</a>
         </div>
       </div>
     </section>
@@ -2434,8 +2230,8 @@
           <div class="wall-dreams-heading">mimpi-mimpi di dinding kamarku:</div>
           <ul class="wall-dreams-list">
             <li><span class="dream-check-done">✓</span> <span class="dream-crossed">menemukan diriku</span></li>
-            <li><span class="dream-check-done">✓</span> <span class="dream-crossed">berprestasi &amp; berkarya lewat tulisan</span></li>
-            <li><span class="dream-box-pending">□</span> <span>fasih berbahasa Inggris &amp; menembus standar global</span></li>
+            <li><span class="dream-check-done">✓</span> <span class="dream-crossed">berprestasi & berkarya lewat tulisan</span></li>
+            <li><span class="dream-box-pending">□</span> <span>fasih berbahasa Inggris & menembus standar global</span></li>
             <li><span class="dream-box-pending">□</span> <span>menekuni jalur psikologi</span></li>
             <li><span class="dream-box-pending">□</span> <span>menjejakkan langkah studi ke luar negeri / UK</span></li>
             <li class="dream-next-item"><span class="dream-box-pending">□</span> <span>mimpimu selanjutnya...</span></li>
@@ -2472,13 +2268,14 @@
 
         <div class="flight-path-stage" aria-hidden="true">
           <svg class="flight-path-svg" viewBox="0 0 940 92" fill="none">
-            <path d="M 36 58 C 175 10, 275 86, 470 36 C 635 -4, 735 76, 904 28" stroke="#3B5B78" stroke-width="1.6" stroke-dasharray="5 6" opacity="0.55"/>
-            <circle cx="36" cy="58" r="4" fill="#3B5B78"/>
-            <circle cx="470" cy="36" r="4" fill="#8C6D3F"/>
-            <circle cx="904" cy="28" r="4" fill="#4A6B53"/>
+            <path d="M 36 52 C 185 24, 305 68, 470 42 C 625 18, 745 64, 904 34" stroke="#3B5B78" stroke-width="1.5" stroke-dasharray="5 6" opacity="0.5"/>
+            <circle cx="36" cy="52" r="3.8" fill="#3B5B78"/>
+            <circle cx="470" cy="42" r="3.8" fill="#8C6D3F"/>
+            <circle cx="904" cy="34" r="3.8" fill="#4A6B53"/>
             <g class="paper-plane-mover">
-              <polygon points="12,0 -10,-7 -5,0 -10,7" fill="#141414"/>
-              <line x1="-5" y1="0" x2="12" y2="0" stroke="#FAF9F6" stroke-width="1"/>
+              <polygon points="14,0 -11,-7 -6,0 -11,7" fill="#141414"/>
+              <polygon points="14,0 -11,-7 -6,0" fill="#3B5B78" opacity="0.45"/>
+              <line x1="-6" y1="0" x2="14" y2="0" stroke="#FAF9F6" stroke-width="0.9"/>
             </g>
           </svg>
         </div>
@@ -2496,7 +2293,7 @@
           </div>
           <div class="safe-phase-item">
             <span class="safe-phase-step">FASE 03 · MELANGKAH</span>
-            <h4 class="safe-phase-name">Menyimpan &amp; Meneruskan</h4>
+            <h4 class="safe-phase-name">Menyimpan & Meneruskan</h4>
             <p class="safe-phase-copy">Meletakkan cerita di tempatnya agar langkah berikutnya bisa diambil dengan kepala yang lebih ringan.</p>
           </div>
         </div>
@@ -2516,7 +2313,7 @@
           <div class="follow-strip">
             <span class="follow-label">IKUTIN PERJALANANKU</span>
             <div class="follow-icons">
-              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram" title="Instagram">
+              <a href="https://www.instagram.com/dynndr_" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram" title="Instagram">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
               </a>
               <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn" title="LinkedIn">
@@ -2542,7 +2339,7 @@
         <div>
           <div class="footer-col-title">TULISAN & KELAS</div>
           <ul class="footer-links">
-            <li><a href="catatan.html">Semua Catatan &amp; Substack</a></li>
+            <li><a href="catatan.html">Semua Catatan & Substack</a></li>
             <li><a href="materi-bahasa-inggris.html">Materi Bahasa Inggris</a></li>
             <li><a href="kelas-grammar.html">Kelas Grammar</a></li>
             <li><a href="kelas-speaking.html">Kelas Speaking</a></li>
@@ -2554,7 +2351,7 @@
           <ul class="footer-links">
             <li><a href="pohon-harapan.html">Halaman Pohon Harapan</a></li>
             <li><a href="ruang-aman.html">Halaman Ruang Aman</a></li>
-            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="leaderboard.html">Top 5 Weekly Target</a></li>
             <li><a href="member-login.html">Masuk Member</a></li>
           </ul>
         </div>
@@ -2600,7 +2397,11 @@
       );
 
     function esc(s) {
-      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(s ?? '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
     }
 
     function renderMarkdownSafe(md) {
@@ -2634,37 +2435,6 @@
         .replace(/\s+/g, ' ')
         .trim();
     }
-
-    /* Toggle Menu Garis Tiga (☰) */
-    (function initHamburgerDrawer() {
-      const wrap = document.getElementById('hamburgerWrap');
-      const btn = document.getElementById('hamburgerBtn');
-      const panel = document.getElementById('navDrawerPanel');
-      if (!wrap || !btn || !panel) return;
-
-      function setDrawerOpen(isOpen) {
-        wrap.classList.toggle('open', isOpen);
-        btn.setAttribute('aria-expanded', String(isOpen));
-      }
-
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        document.getElementById('profileMenuWrap')?.classList.remove('open');
-        setDrawerOpen(!wrap.classList.contains('open'));
-      });
-
-      panel.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => setDrawerOpen(false));
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!wrap.contains(e.target)) setDrawerOpen(false);
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') setDrawerOpen(false);
-      });
-    })();
 
     /* Helper Sinkronisasi Member Desk (Lokal + Supabase member_desks) */
     function getMemberId(visitor) {
@@ -2838,47 +2608,21 @@
       if (closeBtn) closeBtn.addEventListener('click', closeDiary);
     })();
 
-    /* Peta Titik Dunia dengan Pola Bold di Pulau Kalimantan & UK + 5 Pesawat */
+    /* Peta Titik Dunia Lega + 5 Pesawat Mulus Tanpa Sudut Patah */
     (function initDottedWorldStage() {
       const canvas = document.getElementById('dottedWorldCanvas');
       const stage = document.querySelector('.dotted-map-stage');
       if (!canvas || !stage) return;
       const ctx = canvas.getContext('2d');
 
-      function pointInPolygon(x, y, poly) {
-        let inside = false;
-        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-          const xi = poly[i][0], yi = poly[i][1];
-          const xj = poly[j][0], yj = poly[j][1];
-          const intersect = ((yi > y) !== (yj > y)) &&
-            (x < ((xj - xi) * (y - yi)) / ((yj - yi) || 1e-9) + xi);
-          if (intersect) inside = !inside;
-        }
-        return inside;
-      }
-
-      const kalimantanPoly = [
-        [0.752, 0.536], [0.788, 0.532], [0.808, 0.558],
-        [0.798, 0.598], [0.765, 0.604], [0.744, 0.574]
-      ];
-      const ukMainPoly = [
-        [0.424, 0.172], [0.452, 0.172], [0.459, 0.236],
-        [0.445, 0.278], [0.421, 0.270], [0.419, 0.214]
-      ];
-      const irelandPoly = [
-        [0.401, 0.224], [0.417, 0.224], [0.416, 0.266], [0.399, 0.262]
-      ];
-
-      const baseLandPolygons = [
-        [[0.07, 0.20], [0.29, 0.19], [0.31, 0.31], [0.24, 0.44], [0.16, 0.42], [0.09, 0.30]],
-        [[0.21, 0.50], [0.31, 0.54], [0.33, 0.65], [0.26, 0.83], [0.22, 0.77], [0.20, 0.58]],
-        [[0.46, 0.23], [0.58, 0.22], [0.59, 0.35], [0.47, 0.36]],
-        [[0.47, 0.39], [0.59, 0.41], [0.61, 0.58], [0.55, 0.72], [0.50, 0.68], [0.46, 0.50]],
-        [[0.60, 0.19], [0.87, 0.20], [0.86, 0.45], [0.74, 0.52], [0.62, 0.45]],
-        [[0.685, 0.555], [0.735, 0.585], [0.775, 0.615], [0.768, 0.624], [0.728, 0.596], [0.680, 0.565]],
-        [[0.812, 0.556], [0.828, 0.562], [0.822, 0.598], [0.808, 0.594]],
-        [[0.842, 0.582], [0.882, 0.586], [0.880, 0.614], [0.840, 0.610]],
-        [[0.76, 0.70], [0.89, 0.70], [0.88, 0.85], [0.77, 0.85]]
+      const landRects = [
+        [0.09, 0.20, 0.21, 0.24],
+        [0.21, 0.50, 0.11, 0.32],
+        [0.45, 0.18, 0.14, 0.18],
+        [0.47, 0.38, 0.14, 0.34],
+        [0.58, 0.18, 0.29, 0.36],
+        [0.72, 0.56, 0.12, 0.10],
+        [0.76, 0.70, 0.14, 0.16]
       ];
 
       let width = 0;
@@ -2888,13 +2632,8 @@
       let planes = [];
       let lastTime = 0;
 
-      function getDotType(nx, ny) {
-        if (pointInPolygon(nx, ny, kalimantanPoly)) return 'bold';
-        if (pointInPolygon(nx, ny, ukMainPoly) || pointInPolygon(nx, ny, irelandPoly)) return 'bold';
-        for (let i = 0; i < baseLandPolygons.length; i++) {
-          if (pointInPolygon(nx, ny, baseLandPolygons[i])) return 'normal';
-        }
-        return null;
+      function isInLand(nx, ny) {
+        return landRects.some(([x0, y0, w, h]) => nx >= x0 && nx <= x0 + w && ny >= y0 && ny <= y0 + h);
       }
 
       function quadPt(p0, p1, p2, t) {
@@ -2905,7 +2644,7 @@
         };
       }
 
-      function sampleCurve(p0, p1, p2, steps = 100) {
+      function sampleCurve(p0, p1, p2, steps = 120) {
         const pts = [];
         for (let i = 0; i <= steps; i++) {
           pts.push(quadPt(p0, p1, p2, i / steps));
@@ -2923,15 +2662,16 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         dots = [];
-        const step = 11.5;
-        for (let y = 12; y < height - 12; y += step) {
-          for (let x = 12; x < width - 12; x += step) {
-            const type = getDotType(x / width, y / height);
-            if (type) dots.push({ x, y, type });
+        const step = 13;
+        for (let y = 14; y < height - 14; y += step) {
+          for (let x = 14; x < width - 14; x += step) {
+            if (isInLand(x / width, y / height)) {
+              dots.push({ x, y });
+            }
           }
         }
 
-        const origin = { x: width * 0.775, y: height * 0.57 };
+        const origin = { x: width * 0.75, y: height * 0.60 };
         const targets = [
           { x: width * 0.44, y: height * 0.18 },
           { x: width * 0.58, y: height * 0.24 },
@@ -2962,9 +2702,13 @@
         ];
 
         planes = fivePlans.map(([segA, segB], idx) => {
-          const a = sampleCurve(segA.p0, segA.p1, segA.p2, 80);
-          const b = sampleCurve(segB.p0, segB.p1, segB.p2, 80).slice(1);
-          return { pts: a.concat(b), t: idx * 0.18, speed: 0.085 + idx * 0.008 };
+          const a = sampleCurve(segA.p0, segA.p1, segA.p2, 100);
+          const b = sampleCurve(segB.p0, segB.p1, segB.p2, 100).slice(1);
+          return {
+            pts: a.concat(b),
+            t: idx * 0.18,
+            speed: 0.085 + idx * 0.008
+          };
         });
       }
 
@@ -2974,26 +2718,21 @@
         ctx.rotate(angle);
         ctx.fillStyle = '#141414';
         ctx.beginPath();
-        ctx.moveTo(10.5, 0);
-        ctx.lineTo(2.5, 2.1);
-        ctx.lineTo(-4.5, 9.5);
-        ctx.lineTo(-7.2, 9.5);
-        ctx.lineTo(-4.2, 2.0);
-        ctx.lineTo(-8.8, 1.8);
-        ctx.lineTo(-11.5, 5.2);
-        ctx.lineTo(-13.2, 5.2);
-        ctx.lineTo(-11.4, 0.9);
-        ctx.lineTo(-13.5, 0);
-        ctx.lineTo(-11.4, -0.9);
-        ctx.lineTo(-13.2, -5.2);
-        ctx.lineTo(-11.5, -5.2);
-        ctx.lineTo(-8.8, -1.8);
-        ctx.lineTo(-4.2, -2.0);
-        ctx.lineTo(-7.2, -9.5);
-        ctx.lineTo(-4.5, -9.5);
-        ctx.lineTo(2.5, -2.1);
+        ctx.moveTo(11, 0);
+        ctx.lineTo(-9.5, -7.2);
+        ctx.lineTo(-5.8, -1.6);
+        ctx.lineTo(-10.5, 0);
+        ctx.lineTo(-5.8, 1.6);
+        ctx.lineTo(-9.5, 7.2);
         ctx.closePath();
         ctx.fill();
+
+        ctx.strokeStyle = 'rgba(250, 249, 246, 0.72)';
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(-6, 0);
+        ctx.lineTo(10.5, 0);
+        ctx.stroke();
         ctx.restore();
       }
 
@@ -3003,19 +2742,11 @@
 
         ctx.clearRect(0, 0, width, height);
 
+        ctx.fillStyle = 'rgba(59, 91, 120, 0.15)';
         for (let i = 0; i < dots.length; i++) {
-          const d = dots[i];
-          if (d.type === 'bold') {
-            ctx.fillStyle = 'rgba(59, 91, 120, 0.56)';
-            ctx.beginPath();
-            ctx.arc(d.x, d.y, 2.35, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.fillStyle = 'rgba(59, 91, 120, 0.16)';
-            ctx.beginPath();
-            ctx.arc(d.x, d.y, 1.25, 0, Math.PI * 2);
-            ctx.fill();
-          }
+          ctx.beginPath();
+          ctx.arc(dots[i].x, dots[i].y, 1.25, 0, Math.PI * 2);
+          ctx.fill();
         }
 
         ctx.save();
@@ -3068,10 +2799,10 @@
         planes.forEach((pl) => {
           pl.t = (pl.t + pl.speed * dt) % 1;
           const pts = pl.pts;
-          if (pts.length < 2) return;
+          if (pts.length < 4) return;
 
           const idx = Math.min(pts.length - 1, Math.floor(pl.t * (pts.length - 1)));
-          const trailStart = Math.max(0, idx - 28);
+          const trailStart = Math.max(0, idx - 32);
 
           if (idx > trailStart) {
             ctx.save();
@@ -3088,8 +2819,8 @@
           }
 
           const curr = pts[idx];
-          const next = pts[Math.min(pts.length - 1, idx + 1)];
-          const prev = pts[Math.max(0, idx - 1)];
+          const next = pts[Math.min(pts.length - 1, idx + 3)];
+          const prev = pts[Math.max(0, idx - 3)];
           const angle = Math.atan2(next.y - prev.y, next.x - prev.x);
           drawPlane(curr.x, curr.y, angle);
         });
@@ -3302,7 +3033,7 @@
       const switchBtn = document.getElementById('switchMemberAccountBtn');
 
       if (!visitor || !visitor.name) {
-        if (nameEl) nameEl.textContent = 'Member Desk';
+        if (nameEl) nameEl.textContent = 'Masuk';
         if (caretEl) caretEl.style.display = 'none';
         if (pill) pill.href = 'member-login.html';
         return;
@@ -3348,7 +3079,6 @@
       pill?.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        document.getElementById('hamburgerWrap')?.classList.remove('open');
         const willOpen = !wrap?.classList.contains('open');
         setMenuOpen(willOpen);
       });
