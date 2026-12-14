@@ -9,19 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-void: #05070C;
-      --bg-black: #080B12;
-      --bg-navy-deep: #0C1524;
-      --bg-navy-card: #101C30;
-      --bg-navy-elevated: #162640;
-      --border-hairline: rgba(168, 196, 232, 0.15);
-      --border-editorial: rgba(168, 196, 232, 0.30);
-      --text-primary: #F4F7FC;
-      --text-secondary: #BCC9DF;
-      --text-muted: #7F93B3;
-      --accent-ice: #96BEEE;
-      --accent-blue: #3B82F6;
-      --accent-amber: #DFBC83;
+      --bg-page: #FAF9F6;
+      --bg-cream-warm: #F5F1E8;
+      --bg-card: #FFFFFF;
+      --text-ink: #141414;
+      --text-muted: #5C5B57;
+      --accent-blue: #3B5B78;
+      --accent-blue-soft: #E8EFF5;
+      --accent-gold: #8C6D3F;
+      --accent-leaf: #4A6B53;
+      --border-soft: #E6E3DC;
+      --window-frame: #F3EFE6;
+      --window-rim: #DDD4C3;
     }
 
     *, *::before, *::after {
@@ -35,40 +34,34 @@
     }
 
     body {
-      background:
-        radial-gradient(circle at 16% 8%, rgba(30, 58, 110, 0.24), transparent 46%),
-        radial-gradient(circle at 86% 24%, rgba(19, 38, 72, 0.30), transparent 50%),
-        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-black) 38%, var(--bg-navy-deep) 100%);
-      color: var(--text-primary);
+      background-color: var(--bg-page);
+      color: var(--text-ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.82;
-      min-height: 100vh;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
 
     .wrapper {
-      max-width: 860px;
+      max-width: 940px;
       margin: 0 auto;
-      padding: 28px 24px 88px;
+      padding: 28px 24px 80px;
     }
 
-    /* Header Editorial */
+    /* Header */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 44px;
       gap: 16px;
       flex-wrap: wrap;
-      padding-bottom: 20px;
-      margin-bottom: 52px;
-      border-bottom: 1px solid var(--border-hairline);
     }
 
     .signature-logo {
       font-family: 'Caveat', cursive;
       font-size: 2.15rem;
       font-weight: 700;
-      color: var(--text-primary);
+      color: var(--text-ink);
       text-decoration: none;
       transform: rotate(-3deg);
       display: inline-block;
@@ -77,305 +70,667 @@
     .header-nav {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .nav-link {
       text-decoration: none;
+      color: var(--text-muted);
       font-size: 0.84rem;
       font-weight: 500;
-      color: var(--text-secondary);
-      padding-bottom: 3px;
-      border-bottom: 1px solid transparent;
-      transition: color 0.2s, border-color 0.2s;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
     .nav-link:hover {
-      color: var(--text-primary);
-      border-bottom-color: var(--accent-ice);
+      color: var(--text-ink);
+      background: var(--bg-card);
+      border-color: var(--border-soft);
     }
 
-    .nav-link--back {
-      color: var(--text-primary);
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-editorial);
-      background: rgba(16, 28, 48, 0.72);
-    }
-
-    /* Hook Masthead */
-    .hook-mast {
-      padding: 12px 4px 46px;
-      margin-bottom: 58px;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .mast-tag {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 0.98rem;
-      color: var(--accent-amber);
-      margin-bottom: 14px;
-      display: block;
-    }
-
-    .hook-title {
-      font-family: 'Newsreader', serif;
-      font-size: clamp(2.1rem, 4.4vw, 3rem);
-      font-weight: 400;
-      line-height: 1.15;
-      color: var(--text-primary);
-      margin-bottom: 20px;
-      max-width: 720px;
-    }
-
-    .hook-title em {
-      font-style: italic;
-      color: var(--accent-ice);
-    }
-
-    .hook-copy {
-      max-width: 680px;
-      font-size: 1.02rem;
-      color: var(--text-secondary);
-      line-height: 1.88;
-      margin-bottom: 14px;
-    }
-
-    .hook-copy:last-of-type {
-      margin-bottom: 24px;
-    }
-
-    .meta-strip {
-      display: flex;
-      gap: 10px 18px;
-      flex-wrap: wrap;
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      padding-top: 14px;
-      border-top: 1px dashed var(--border-hairline);
-    }
-
-    .meta-strip strong {
-      color: var(--text-primary);
+    .nav-link--primary {
+      background: var(--text-ink);
+      color: #FFFFFF;
       font-weight: 600;
     }
 
-    /* Bagian Editorial */
-    .section-block {
+    .nav-link--primary:hover {
+      color: #FFFFFF;
+      background: #242424;
+      border-color: var(--text-ink);
+    }
+
+    /* Hero 2 Kolom: Kiri Teks, Kanan Jendela Pesawat Pagi */
+    .hero-section {
+      display: grid;
+      grid-template-columns: 1.25fr 0.78fr;
+      gap: 36px;
+      align-items: center;
       margin-bottom: 68px;
     }
 
-    .section-label {
+    @media (max-width: 800px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 14px;
+    }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+    }
+
+    .hero-title {
       font-family: 'Newsreader', serif;
+      font-size: clamp(2.6rem, 5.4vw, 4rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--text-ink);
+      margin-bottom: 18px;
+    }
+
+    .hero-title em {
+      display: block;
       font-style: italic;
-      font-size: 0.98rem;
-      color: var(--accent-amber);
-      margin-bottom: 6px;
+      color: var(--accent-blue);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.78;
+      margin-bottom: 22px;
+      max-width: 560px;
+    }
+
+    .hero-desc strong {
+      color: var(--text-ink);
+      font-weight: 600;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .meta-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: monospace;
+      font-size: 0.74rem;
+      color: var(--text-ink);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--text-ink);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-ink);
+      border: 1px solid var(--border-soft);
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-blue);
+    }
+
+    /* Bingkai Jendela Pesawat Pagi & Animasi Burung */
+    .cabin-window-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cabin-outer-bezel {
+      width: 100%;
+      max-width: 290px;
+      aspect-ratio: 3 / 4;
+      background: linear-gradient(160deg, #FBF8F1 0%, var(--window-frame) 100%);
+      border: 1px solid var(--window-rim);
+      border-radius: 145px 145px 110px 110px;
+      padding: 18px;
+      box-shadow:
+        0 16px 34px rgba(20, 20, 20, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    @media (max-width: 800px) {
+      .cabin-outer-bezel {
+        max-width: 245px;
+        aspect-ratio: 4 / 4.6;
+      }
+    }
+
+    .cabin-inner-recess {
+      width: 100%;
+      height: 100%;
+      background: #E7E0D2;
+      border-radius: 130px 130px 96px 96px;
+      padding: 8px;
+      box-shadow: inset 0 4px 12px rgba(20, 20, 20, 0.08);
+    }
+
+    .cabin-glass {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 124px 124px 90px 90px;
+      overflow: hidden;
+      background: linear-gradient(
+        180deg,
+        #DCE7EE 0%,
+        #EDE8DC 52%,
+        #FBF5E8 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    /* Cahaya matahari pagi lembut */
+    .morning-sun-glow {
+      position: absolute;
+      top: 16%;
+      right: 14%;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 248, 224, 0.95) 0%, rgba(255, 244, 210, 0.35) 55%, rgba(255, 244, 210, 0) 75%);
+      pointer-events: none;
+    }
+
+    /* Awan tipis pagi */
+    .morning-cloud {
+      position: absolute;
+      background: rgba(255, 253, 248, 0.72);
+      border-radius: 999px;
+      filter: blur(1px);
+      pointer-events: none;
+    }
+
+    .morning-cloud--1 {
+      width: 110px;
+      height: 22px;
+      top: 34%;
+      left: -18px;
+      animation: driftCloudSlow 22s linear infinite;
+    }
+
+    .morning-cloud--2 {
+      width: 86px;
+      height: 16px;
+      top: 62%;
+      right: -12px;
+      animation: driftCloudReverse 28s linear infinite;
+    }
+
+    @keyframes driftCloudSlow {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(28px); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes driftCloudReverse {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(-24px); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Burung berterbangan di dalam bingkai kaca */
+    .sky-bird {
+      position: absolute;
+      left: -34px;
+      color: #46505C;
+      opacity: 0.85;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .sky-bird svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .bird-wing-left,
+    .bird-wing-right {
+      transform-box: fill-box;
+    }
+
+    .bird-wing-left {
+      transform-origin: 100% 60%;
+      animation: flapLeft 0.72s ease-in-out infinite;
+    }
+
+    .bird-wing-right {
+      transform-origin: 0% 60%;
+      animation: flapRight 0.72s ease-in-out infinite;
+    }
+
+    @keyframes flapLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-28deg); }
+    }
+
+    @keyframes flapRight {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(28deg); }
+    }
+
+    .sky-bird--1 {
+      width: 22px;
+      height: 12px;
+      top: 24%;
+      animation: flyAcrossOne 11.5s linear infinite;
+      animation-delay: -2s;
+    }
+
+    .sky-bird--2 {
+      width: 17px;
+      height: 10px;
+      top: 31%;
+      color: #636B74;
+      animation: flyAcrossTwo 13s linear infinite;
+      animation-delay: -5.5s;
+    }
+
+    .sky-bird--3 {
+      width: 24px;
+      height: 13px;
+      top: 44%;
+      color: #3D4956;
+      animation: flyAcrossThree 14.5s linear infinite;
+      animation-delay: -9s;
+    }
+
+    .sky-bird--4 {
+      width: 15px;
+      height: 9px;
+      top: 52%;
+      color: #6E747A;
+      animation: flyAcrossFour 12.2s linear infinite;
+      animation-delay: -3.5s;
+    }
+
+    @keyframes flyAcrossOne {
+      0% { transform: translate3d(-10px, 6px, 0); }
+      50% { transform: translate3d(145px, -6px, 0); }
+      100% { transform: translate3d(305px, 4px, 0); }
+    }
+
+    @keyframes flyAcrossTwo {
+      0% { transform: translate3d(-10px, 0px, 0); }
+      50% { transform: translate3d(145px, -9px, 0); }
+      100% { transform: translate3d(305px, -2px, 0); }
+    }
+
+    @keyframes flyAcrossThree {
+      0% { transform: translate3d(-10px, -4px, 0); }
+      50% { transform: translate3d(145px, 8px, 0); }
+      100% { transform: translate3d(305px, 0px, 0); }
+    }
+
+    @keyframes flyAcrossFour {
+      0% { transform: translate3d(-10px, 5px, 0); }
+      50% { transform: translate3d(145px, -5px, 0); }
+      100% { transform: translate3d(305px, 3px, 0); }
+    }
+
+    /* Pantulan lembut kaca kabin */
+    .cabin-glass-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 42%);
+      pointer-events: none;
+    }
+
+    .cabin-caption {
+      font-family: monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Bagian Konten */
+    .section-block {
+      margin-bottom: 64px;
+    }
+
+    .section-label {
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
       display: block;
     }
 
     .section-title {
       font-family: 'Newsreader', serif;
-      font-size: clamp(1.8rem, 3.5vw, 2.3rem);
+      font-size: clamp(1.75rem, 3.4vw, 2.25rem);
       font-weight: 400;
-      line-height: 1.2;
-      color: var(--text-primary);
-      margin-bottom: 18px;
+      line-height: 1.15;
+      color: var(--text-ink);
+      margin-bottom: 14px;
     }
 
-    .section-title em {
-      font-style: italic;
-      color: var(--accent-ice);
+    .section-lead {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 680px;
+      margin-bottom: 24px;
     }
 
-    .prose-card {
-      background: rgba(16, 28, 48, 0.56);
-      border-top: 1px solid var(--border-editorial);
-      border-bottom: 1px solid var(--border-hairline);
-      border-radius: 16px;
-      padding: 28px 26px;
+    /* 3 Kartu Nilai / Keunggulan */
+    .three-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
     }
 
-    .prose-body {
-      max-width: 690px;
-      color: var(--text-secondary);
-      font-size: 0.98rem;
-      line-height: 1.9;
+    .soft-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 22px 20px;
     }
 
-    .prose-body p {
-      margin-bottom: 16px;
+    .soft-card__tag {
+      font-family: monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      display: block;
+      margin-bottom: 6px;
     }
 
-    .prose-body p:last-child {
-      margin-bottom: 0;
+    .soft-card__title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.26rem;
+      color: var(--text-ink);
+      margin-bottom: 8px;
     }
 
-    .prose-body strong {
-      color: var(--text-primary);
-      font-weight: 600;
+    .soft-card__copy {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
     }
 
-    /* What Cards */
-    .what-grid {
+    /* Silabus 4 Pertemuan */
+    .syllabus-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
 
-    @media (max-width: 720px) {
-      .what-grid {
+    @media (max-width: 680px) {
+      .syllabus-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .what-card {
-      background: rgba(16, 28, 48, 0.64);
-      border: 1px solid var(--border-hairline);
-      border-radius: 16px;
-      padding: 22px 20px;
+    .session-card {
+      background: var(--bg-cream-warm);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .what-card-title {
+    .session-num {
+      font-family: monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-blue);
+    }
+
+    .session-topic {
       font-family: 'Newsreader', serif;
-      font-size: 1.32rem;
-      color: var(--text-primary);
+      font-size: 1.25rem;
+      color: var(--text-ink);
+    }
+
+    .session-detail {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Ringkasan Paket & Pendaftaran */
+    .enroll-card {
+      background: linear-gradient(155deg, #FFFDF9 0%, #F4EFE4 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 30px 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 760px) {
+      .enroll-card {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+      }
+    }
+
+    .enroll-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.85rem;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .enroll-title em {
+      font-style: italic;
+      color: var(--accent-blue);
+    }
+
+    .enroll-copy {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .enroll-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.88rem;
+      color: var(--text-ink);
+    }
+
+    .enroll-list li::before {
+      content: "✓ ";
+      color: var(--accent-leaf);
+      font-weight: 700;
+    }
+
+    .price-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .price-label {
+      font-family: monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: block;
       margin-bottom: 6px;
     }
 
-    .what-card-desc {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.75;
-    }
-
-    /* How Timeline List */
-    .how-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .how-item {
-      background: rgba(11, 19, 34, 0.85);
-      border: 1px solid var(--border-hairline);
-      border-radius: 15px;
-      padding: 18px 20px;
-    }
-
-    .how-week {
+    .price-amount {
       font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 0.95rem;
-      color: var(--accent-amber);
-      margin-bottom: 3px;
+      font-size: 2.35rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      line-height: 1.1;
+    }
+
+    .price-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .price-status {
+      margin-top: 10px;
+      font-family: monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      min-height: 18px;
+    }
+
+    /* FAQ Akordion */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 16px 20px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      font-family: monospace;
+      font-size: 1rem;
+      color: var(--accent-blue);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.is-open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-panel {
+      display: none;
+      padding: 0 20px 16px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.68;
+    }
+
+    .faq-item.is-open .faq-panel {
       display: block;
     }
 
-    .how-heading {
-      font-family: 'Newsreader', serif;
-      font-size: 1.24rem;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .how-desc {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.78;
-    }
-
-    /* Cara Daftar + Tombol GForm */
-    .enroll-box {
-      background: linear-gradient(165deg, rgba(16, 28, 48, 0.88) 0%, rgba(8, 12, 22, 0.96) 100%);
-      border: 1px solid var(--border-editorial);
-      border-radius: 22px;
-      padding: 32px 28px;
-      margin-bottom: 34px;
-    }
-
-    .enroll-steps {
-      margin: 16px 0 22px 20px;
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      line-height: 1.85;
-    }
-
-    .enroll-steps li {
-      margin-bottom: 8px;
-    }
-
-    .enroll-steps strong {
-      color: var(--text-primary);
-    }
-
-    .quota-note {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      font-style: italic;
-      margin-bottom: 24px;
-    }
-
-    .cta-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn-gform-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      background: #F4F7FC;
-      color: #080B12;
-      border-radius: 999px;
-      padding: 12px 24px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .btn-gform-primary:hover {
-      transform: translateY(-1px);
-      background: #DCE8FA;
-    }
-
-    .btn-secondary-link {
-      text-decoration: none;
-      color: var(--text-secondary);
-      border: 1px solid var(--border-hairline);
-      border-radius: 999px;
-      padding: 11px 18px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      transition: color 0.2s, border-color 0.2s;
-    }
-
-    .btn-secondary-link:hover {
-      color: var(--text-primary);
-      border-color: var(--border-editorial);
-    }
-
+    /* Footer */
     footer {
-      margin-top: 64px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--border-soft);
+      padding-top: 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.82rem;
+      gap: 14px;
+      font-size: 0.84rem;
       color: var(--text-muted);
     }
 
     footer a {
-      color: var(--text-secondary);
+      color: var(--text-ink);
       text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      color: var(--accent-blue);
     }
   </style>
 </head>
@@ -383,182 +738,259 @@
   <div class="wrapper">
     <header>
       <a href="index.html" class="signature-logo">dyandra</a>
-      <nav class="header-nav" aria-label="Navigasi Grammar Intensive">
-        <a href="#narasi" class="nav-link">Narasi</a>
-        <a href="#why" class="nav-link">Kenapa Aku</a>
-        <a href="#what" class="nav-link">Yang Beda</a>
-        <a href="#how" class="nav-link">Alur Kelas</a>
-        <a href="#daftar-grammar" class="nav-link">Daftar</a>
-        <a href="index.html" class="nav-link nav-link--back">← Beranda</a>
+      <nav class="header-nav" aria-label="Navigasi halaman kelas">
+        <a href="index.html" class="nav-link">← Beranda</a>
+        <a href="#kurikulum" class="nav-link">Kurikulum</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#daftar-grammar" class="nav-link nav-link--primary">Daftar Kelas</a>
       </nav>
     </header>
 
-    <!-- 1. HOOK -->
-    <section class="hook-mast" aria-label="Hook Grammar Intensive">
-      <span class="mast-tag">English Learning Studio · Grammar Intensive</span>
-      <h1 class="hook-title">
-        Udah tau mau ngomong apa, tapi pas nyusun kalimat langsung <em>ngerem sendiri</em>?
-      </h1>
-      <p class="hook-copy">
-        Sering nggak sih pas mau nulis kalimat bahasa Inggris, di kepala sebenarnya udah kebayang maksudnya—tapi pas sampai bagian <em>grammar</em>, mendadak rem tangan ketarik?
-      </p>
-      <p class="hook-copy">
-        Bukan karena kamu nggak pinter. Kadang masalahnya sesederhana: kamu ragu ini pakainya bentuk lampau, kebiasaan, atau rencana, terus akhirnya kalimatnya ketahan di kepala.
-      </p>
+    <section class="hero-section" aria-label="Pengantar Grammar Intensive">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="hero-dot"></span>
+          GRAMMAR INTENSIVE · SMALL GROUP · 90 MENIT / SESI
+        </div>
+        <h1 class="hero-title">
+          Grammar Intensive
+          <em>Struktur jernih, kalimat yakin.</em>
+        </h1>
+        <p class="hero-desc">
+          Ruang belajar terarah untuk membedah <strong>pola kalimat</strong>, <strong>tenses inti</strong>, dan <strong>logika penyusunan kalimat</strong> bahasa Inggris—dirancang dalam kelompok kecil agar kamu paham alasan di balik aturan, bukan sekadar menghafal rumus.
+        </p>
 
-      <div class="meta-strip">
-        <span>Level: <strong>A1/A2 → B1+</strong></span>
-        <span>·</span>
-        <span>Ritme: <strong>4x / bulan · 90 menit / sesi</strong></span>
-        <span>·</span>
-        <span>Kelompok kecil: <strong>6–10 orang</strong></span>
-        <span>·</span>
-        <span>Tarif: <strong>75rb / bulan</strong></span>
+        <div class="meta-pills">
+          <span class="meta-pill">Level: A1/A2 → B1+</span>
+          <span class="meta-pill">4x Pertemuan / Bulan</span>
+          <span class="meta-pill">90 Menit / Sesi</span>
+          <span class="meta-pill">6–10 Peserta</span>
+          <span class="meta-pill">75rb / Bulan</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#daftar-grammar" class="btn-primary">Amankan Slot Kelas →</a>
+          <a href="#kurikulum" class="btn-secondary">Lihat alur 4 sesi</a>
+        </div>
+      </div>
+
+      <div class="cabin-window-card">
+        <div class="cabin-outer-bezel">
+          <div class="cabin-inner-recess">
+            <div class="cabin-glass" role="img" aria-label="Pemandangan langit pagi lembut melalui jendela pesawat dengan burung terbang melintas">
+              <div class="morning-sun-glow"></div>
+              <div class="morning-cloud morning-cloud--1"></div>
+              <div class="morning-cloud morning-cloud--2"></div>
+
+              <!-- Burung 1 -->
+              <div class="sky-bird sky-bird--1">
+                <svg viewBox="0 0 28 16" fill="none">
+                  <path class="bird-wing-left" d="M14 9 C10 4, 5 3, 1 6 C5 6, 9 8, 14 11 Z" fill="currentColor"/>
+                  <path class="bird-wing-right" d="M14 9 C18 4, 23 3, 27 6 C23 6, 19 8, 14 11 Z" fill="currentColor"/>
+                </svg>
+              </div>
+
+              <!-- Burung 2 -->
+              <div class="sky-bird sky-bird--2">
+                <svg viewBox="0 0 28 16" fill="none">
+                  <path class="bird-wing-left" d="M14 9 C10 4, 5 3, 1 6 C5 6, 9 8, 14 11 Z" fill="currentColor"/>
+                  <path class="bird-wing-right" d="M14 9 C18 4, 23 3, 27 6 C23 6, 19 8, 14 11 Z" fill="currentColor"/>
+                </svg>
+              </div>
+
+              <!-- Burung 3 -->
+              <div class="sky-bird sky-bird--3">
+                <svg viewBox="0 0 28 16" fill="none">
+                  <path class="bird-wing-left" d="M14 9 C10 4, 5 3, 1 6 C5 6, 9 8, 14 11 Z" fill="currentColor"/>
+                  <path class="bird-wing-right" d="M14 9 C18 4, 23 3, 27 6 C23 6, 19 8, 14 11 Z" fill="currentColor"/>
+                </svg>
+              </div>
+
+              <!-- Burung 4 -->
+              <div class="sky-bird sky-bird--4">
+                <svg viewBox="0 0 28 16" fill="none">
+                  <path class="bird-wing-left" d="M14 9 C10 4, 5 3, 1 6 C5 6, 9 8, 14 11 Z" fill="currentColor"/>
+                  <path class="bird-wing-right" d="M14 9 C18 4, 23 3, 27 6 C23 6, 19 8, 14 11 Z" fill="currentColor"/>
+                </svg>
+              </div>
+
+              <div class="cabin-glass-sheen"></div>
+            </div>
+          </div>
+        </div>
+        <span class="cabin-caption">MORNING CABIN VIEW · CALM STRUCTURE</span>
       </div>
     </section>
 
-    <!-- 2. NARASI -->
-    <section class="section-block" id="narasi">
-      <span class="section-label">narasi · kenapa sering ketahan di sini</span>
-      <h2 class="section-title">Paham arti katanya, tapi <em>ragu saat merangkai</em>.</h2>
+    <section class="section-block" id="kenapa-kelas">
+      <span class="section-label">01 — PENDEKATAN BELAJAR</span>
+      <h2 class="section-title">Kenapa grammar sering terasa berat—dan bagaimana kita mengubahnya.</h2>
+      <p class="section-lead">
+        Kebanyakan orang tidak gagal karena kurang pintar, tapi karena dipaksa menghafal puluhan istilah tanpa melihat fungsi nyatanya dalam kalimat sehari-hari.
+      </p>
+      <div class="three-grid">
+        <article class="soft-card">
+          <span class="soft-card__tag">POLA, BUKAN HAFALAN</span>
+          <h3 class="soft-card__title">Pahami Kerangka Kalimat</h3>
+          <p class="soft-card__copy">
+            Kita mulai dari tulang punggung kalimat—subjek, predikat, keterangan waktu, dan urutan kata—sehingga kamu bisa menyusun kalimat tanpa ragu.
+          </p>
+        </article>
+        <article class="soft-card">
+          <span class="soft-card__tag">KELOMPOK KECIL (6–10 ORG)</span>
+          <h3 class="soft-card__title">Ruang Tanya yang Lega</h3>
+          <p class="soft-card__copy">
+            Jumlah peserta dibatasi 6–10 orang supaya setiap orang punya ruang bertanya, mencoba latihan, dan mendapat koreksi yang jelas.
+          </p>
+        </article>
+        <article class="soft-card">
+          <span class="soft-card__tag">SIAP PAKAI</span>
+          <h3 class="soft-card__title">Langsung Diterapkan</h3>
+          <p class="soft-card__copy">
+            Setiap pola dibiasakan lewat latihan menulis &amp; menyusun kalimat kontekstual agar nyambung untuk esai, tugas kuliah, maupun obrolan.
+          </p>
+        </article>
+      </div>
+    </section>
 
-      <div class="prose-card">
-        <div class="prose-body">
-          <p>
-            Jujur aja, banyak orang di level A1 atau A2 itu paham arti kata per kata. Kalau baca pelan-pelan atau nebak konteks, masih masuk. Tapi begitu disuruh nyusun kalimat sendiri yang lebih panjang, tiba-tiba berantakan—entah ketuker waktu kejadiannya, salah nempelin kata kerja bantu, atau ngerasa kalimatnya aneh pas dibaca ulang.
+    <section class="section-block" id="kurikulum">
+      <span class="section-label">02 — ALUR 4 PERTEMUAN / BULAN</span>
+      <h2 class="section-title">Peta materi dalam satu putaran bulan.</h2>
+      <p class="section-lead">
+        Empat sesi berdurasi 90 menit yang disusun bertahap dari fondasi kalimat dasar menuju kalimat majemuk dan ekspresi yang lebih luwes.
+      </p>
+      <div class="syllabus-grid">
+        <article class="session-card">
+          <span class="session-num">SESI 01 · FONDASI</span>
+          <h3 class="session-topic">Sentence Core &amp; Word Order</h3>
+          <p class="session-detail">
+            Membedah subjek, verb, object, dan modifier, serta menghindari kesalahan umum urutan kata saat menerjemahkan gagasan.
           </p>
-          <p>
-            Yang bikin capek, selama ini <em>grammar</em> sering banget dikenalin kayak tumpukan rumus atau istilah teknis yang bikin kening berkerut duluan. Padahal inti kalimat itu cuma soal cara kita ngerangkai makna biar orang lain nangkap maksudnya dengan jelas. Kalau fondasinya masih goyah di level dasar–menengah awal, naik ke level yang lebih luwes macam B1+ rasanya kayak naik tangga yang anak tangganya bolong.
+        </article>
+        <article class="session-card">
+          <span class="session-num">SESI 02 · WAKTU &amp; KEBIASAAN</span>
+          <h3 class="session-topic">Core Tenses in Context</h3>
+          <p class="session-detail">
+            Menggunakan present, past, dan future tenses secara tepat berdasarkan konteks kejadian—bukan sekadar menebak rumus.
           </p>
+        </article>
+        <article class="session-card">
+          <span class="session-num">SESI 03 · NUansa &amp; SIKAP</span>
+          <h3 class="session-topic">Modals, Aspect &amp; Conditionals</h3>
+          <p class="session-detail">
+            Menyampaikan kemungkinan, saran, keharusan, dan pengandaian dengan pilihan kata yang lebih akurat dan dewasa.
+          </p>
+        </article>
+        <article class="session-card">
+          <span class="session-num">SESI 04 · MERANGKAI GAGASAN</span>
+          <h3 class="session-topic">Connectors, Clauses &amp; Editing</h3>
+          <p class="session-detail">
+            Menghubungkan klausa agar paragraf mengalir mulus serta melatih kebiasaan mengecek tata bahasa pada tulisan sendiri.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="daftar-grammar">
+      <span class="section-label">03 — PENDAFTARAN KELAS</span>
+      <div class="enroll-card">
+        <div>
+          <h2 class="enroll-title">Siap merapikan struktur kalimatmu <em>dari dasar</em>?</h2>
+          <p class="enroll-copy">
+            Batch dibuka untuk kelompok kecil agar diskusi tetap fokus dan nyaman. Isi formulir pendaftaran untuk mendapatkan jadwal sesi dan detail teknis kelas.
+          </p>
+          <ul class="enroll-list">
+            <li>4x pertemuan per bulan (90 menit per sesi)</li>
+            <li>Materi ringkas &amp; lembar latihan praktis</li>
+            <li>Kelompok kecil 6–10 peserta per batch</li>
+          </ul>
+        </div>
+
+        <div class="price-box">
+          <span class="price-label">TARIF BULANAN</span>
+          <div class="price-amount">75rb</div>
+          <div class="price-sub">per bulan · 4 sesi (90 mnt)</div>
+          <a
+            href="GANTI_DENGAN_LINK_GFORM_GRAMMAR"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+            id="gformEnrollBtn"
+            style="width: 100%; justify-content: center;"
+          >
+            Isi Form Pendaftaran →
+          </a>
+          <div class="price-status" id="gformStatusNote" aria-live="polite"></div>
         </div>
       </div>
     </section>
 
-    <!-- 3. WHY -->
-    <section class="section-block" id="why">
-      <span class="section-label">why · kenapa belajar sama aku</span>
-      <h2 class="section-title">Nggak perlu ngafalin kamus istilah—yang penting <em>masuk akal & kepakai</em>.</h2>
-
-      <div class="prose-card">
-        <div class="prose-body">
-          <p>
-            Aku nggak bakal maksa kamu ngafalin kamus istilah tata bahasa yang bikin ngantuk. Di kelas ini, kita fokus ke logika yang beneran kepakai—kenapa sebuah pola dipakai, kapan berubah, dan gimana caranya kamu ngecek kalimatmu sendiri tanpa panik.
-          </p>
-          <p>
-            Aku juga nggak mau bikin suasana kelas yang kaku atau bikin kamu malu kalau salah. Salah di tahap belajar itu wajar banget; yang penting kita tau salahnya di mana, diberesin bareng-bareng, lalu pelan-pelan naik level dari A1/A2 ke B1+ dengan pijakan yang lebih kuat.
-          </p>
+    <section class="section-block" id="faq">
+      <span class="section-label">04 — PERTANYAAN UMUM</span>
+      <h2 class="section-title">Hal-hal yang sering ditanyakan.</h2>
+      <div class="faq-list">
+        <div class="faq-item is-open">
+          <button type="button" class="faq-trigger" aria-expanded="true">
+            <span>Apakah kelas ini cocok kalau dasar grammar saya masih kurang kuat?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-panel">
+            Cocok. Kelas ini dirancang untuk level A1/A2 yang ingin naik ke B1+ dengan penjelasan runtut dan bahasa yang mudah dipahami tanpa istilah berbelit.
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 4. WHAT -->
-    <section class="section-block" id="what">
-      <span class="section-label">what · apa yang bikin beda</span>
-      <h2 class="section-title">Ruang belajar yang dirancang biar <em>nggak tenggelam</em>.</h2>
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Apa bedanya dengan kelas Conversational &amp; Spoken Fluency?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-panel">
+            Grammar Intensive fokus pada akurasi struktur, pola tenses, dan kerapian menyusun kalimat, sedangkan Conversational &amp; Spoken Fluency fokus pada kelancaran berbicara, pelafalan, dan spontanitas.
+          </div>
+        </div>
 
-      <div class="what-grid">
-        <article class="what-card">
-          <h3 class="what-card-title">Kelompok Kecil (6–10 Orang)</h3>
-          <p class="what-card-desc">
-            Ruang yang cukup intim biar kamu nggak sungkan nanya dan tetap kebagian perhatian, tapi tetap hidup karena ada teman diskusi.
-          </p>
-        </article>
-
-        <article class="what-card">
-          <h3 class="what-card-title">4x Pertemuan · 90 Menit / Sesi</h3>
-          <p class="what-card-desc">
-            Durasi yang cukup lega buat bahas satu fokus pola, bedah contoh nyata, dan latihan—nggak buru-buru, nggak kepanjangan.
-          </p>
-        </article>
-
-        <article class="what-card">
-          <h3 class="what-card-title">Fokus Geser dari A1/A2 ke B1+</h3>
-          <p class="what-card-desc">
-            Merapikan struktur dasar dan menaikkan ketepatan kalimatmu ke tingkat menengah yang lebih luwes lewat latihan yang beneran kepakai.
-          </p>
-        </article>
-
-        <article class="what-card">
-          <h3 class="what-card-title">75rb per Bulan</h3>
-          <p class="what-card-desc">
-            Akses bulanan yang jelas dan terjangkau buat bangun kebiasaan belajar yang konsisten tanpa bikin dompet tercekik.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 5. HOW -->
-    <section class="section-block" id="how">
-      <span class="section-label">how · gimana alur belajarnya</span>
-      <h2 class="section-title">Empat pekan yang <em>nggak bikin numpuk</em> di kepala.</h2>
-
-      <div class="how-list">
-        <article class="how-item">
-          <span class="how-week">Pekan 1</span>
-          <h3 class="how-heading">Merapikan Fondasi Kalimat</h3>
-          <p class="how-desc">
-            Kita lurusin dulu struktur dasar dan pola waktu yang paling sering kepeleset di level A1/A2.
-          </p>
-        </article>
-
-        <article class="how-item">
-          <span class="how-week">Pekan 2</span>
-          <h3 class="how-heading">Menyambungkan Gagasan</h3>
-          <p class="how-desc">
-            Belajar ngerangkai kalimat lebih utuh dan natural biar nggak terpotong-potong.
-          </p>
-        </article>
-
-        <article class="how-item">
-          <span class="how-week">Pekan 3</span>
-          <h3 class="how-heading">Latihan & Bedah Kesalahan Umum</h3>
-          <p class="how-desc">
-            Ngecek pola jebakan yang sering bikin ragu, langsung lewat contoh kalimat sehari-hari.
-          </p>
-        </article>
-
-        <article class="how-item">
-          <span class="how-week">Pekan 4</span>
-          <h3 class="how-heading">Naik ke Ritme B1+</h3>
-          <p class="how-desc">
-            Latihan menyusun kalimat yang lebih variatif dan terarah supaya makin mantap dipakai.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 6. CARA DAFTAR + TOMBOL GFORM -->
-    <section class="enroll-box" id="daftar-grammar" aria-label="Cara Daftar Grammar Intensive">
-      <span class="section-label">cara daftar · mulai dari sini</span>
-      <h2 class="section-title">Kalau ritmenya pas buatmu, <em>yuk daftar</em>.</h2>
-
-      <ol class="enroll-steps">
-        <li><strong>Klik tombol pendaftaran</strong> di bawah untuk membuka Google Form.</li>
-        <li><strong>Isi data diri singkat</strong>, level atau kondisi belajarmu sekarang, serta kesiapan jadwal.</li>
-        <li><strong>Tunggu info lanjutan</strong> dan konfirmasi slot kelas sebelum sesi dimulai.</li>
-      </ol>
-
-      <p class="quota-note">
-        Karena kuotanya dijaga di 6–10 orang per kelompok, slot bakal disesuaikan dengan urutan dan kecocokan batch ya.
-      </p>
-
-      <div class="cta-row">
-        <a
-          href="GANTI_DENGAN_LINK_GFORM_GRAMMAR"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-gform-primary"
-        >
-          Daftar Grammar Intensive (Google Form) →
-        </a>
-        <a href="index.html" class="btn-secondary-link">← Kembali ke Beranda</a>
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Bagaimana cara memastikan slot saya masuk di batch berikutnya?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-panel">
+            Klik tombol pendaftaran di bagian atas atau bawah halaman ini, lengkapi data di formulir, dan tunggu konfirmasi jadwal batch melalui kontak yang kamu cantumkan.
+          </div>
+        </div>
       </div>
     </section>
 
     <footer>
-      <span>© 2026 Dyandra Wydeta · Grammar Intensive</span>
-      <a href="#top">Kembali ke atas ↑</a>
+      <div>© 2026 Dyandra Wydeta · Grammar Intensive</div>
+      <div>
+        <a href="index.html">Kembali ke Dyandra's Journey</a>
+      </div>
     </footer>
   </div>
+
+  <script>
+    (function initGrammarPage() {
+      // Accordion FAQ
+      document.querySelectorAll('.faq-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          if (!item) return;
+          const isOpen = item.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+
+      // Cek apakah link Google Form masih placeholder
+      const gformBtn = document.getElementById('gformEnrollBtn');
+      const statusNote = document.getElementById('gformStatusNote');
+      if (gformBtn && statusNote) {
+        const href = (gformBtn.getAttribute('href') || '').trim();
+        if (!href || href.includes('GANTI_DENGAN_LINK_GFORM_GRAMMAR')) {
+          statusNote.textContent = 'Catatan: ganti href tombol ini dengan link Google Form aktifmu.';
+        }
+      }
+    })();
+  </script>
 </body>
 </html>
