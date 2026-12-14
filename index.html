@@ -18,6 +18,8 @@
       --glow-blue: #2563EB;
       --accent-gold: #8C6D3F;
       --accent-leaf: #4A6B53;
+      --navy-deep: #132238;
+      --navy-soft: #DCE5F2;
       --border-soft: #E6E3DC;
       --tape-color: rgba(235, 224, 195, 0.92);
       --safe-bg: #F3F1EC;
@@ -219,6 +221,11 @@
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
     }
     .btn-secondary {
       background-color: var(--bg-card);
@@ -229,6 +236,10 @@
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
     }
 
     .follow-strip {
@@ -470,6 +481,99 @@
       margin-bottom: 18px;
     }
 
+    /* Cover Paspor Biru Navy Dandelion (INTJ x Seni, Tidak Ramai) + Rare Entry Diari */
+    .navy-passport-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .navy-passport-cover {
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 3 / 4.25;
+      border-radius: 6px 16px 16px 6px;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(166, 194, 226, 0.14), transparent 58%),
+        linear-gradient(160deg, #172A45 0%, #101E33 65%, #0B1524 100%);
+      border: 1px solid rgba(188, 208, 234, 0.28);
+      box-shadow:
+        inset 12px 0 18px rgba(6, 12, 22, 0.48),
+        0 18px 36px rgba(13, 24, 41, 0.18);
+      padding: 18px;
+      color: #E7EEF8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .navy-passport-inner {
+      height: 100%;
+      border: 1px solid rgba(188, 208, 234, 0.22);
+      border-radius: 4px 11px 11px 4px;
+      padding: 20px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+    .navy-passport-kicker {
+      font-family: monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #A8C0DE;
+    }
+    .navy-passport-heading {
+      font-family: 'Newsreader', serif;
+      font-size: 1.32rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: #F5F8FC;
+      line-height: 1.2;
+      margin-top: 6px;
+    }
+    .navy-dandelion-mark {
+      width: 112px;
+      height: 112px;
+      margin: 4px auto;
+    }
+    .navy-passport-footer {
+      width: 100%;
+      border-top: 1px solid rgba(188, 208, 234, 0.18);
+      padding-top: 10px;
+    }
+    .navy-passport-name {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #EBF1F9;
+    }
+    .navy-passport-sub {
+      font-family: monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #96B1D1;
+      margin-top: 3px;
+    }
+    .navy-passport-trigger {
+      margin-top: 12px;
+      background: none;
+      border: none;
+      font-family: 'Newsreader', serif;
+      font-size: 1.05rem;
+      color: var(--text-ink);
+      cursor: pointer;
+      border-bottom: 1px solid var(--text-ink);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .navy-passport-trigger:hover {
+      color: var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
     /* Buku Diari Cokelat Polos */
     .diary-book-section { margin-bottom: 74px; }
     .diary-perspective {
@@ -583,6 +687,15 @@
         border-bottom: 1px dashed #DFD6C5;
       }
     }
+    .diary-rare-banner {
+      font-family: monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+      display: block;
+    }
     .diary-photo-frame {
       width: 100%;
       max-width: 240px;
@@ -675,12 +788,12 @@
       margin-bottom: 0 !important;
     }
 
-    /* Departure Board */
+    /* Departure Board dengan Header Kuning & Logo */
     .departure-board {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: 20px;
-      padding: 26px 24px;
+      overflow: hidden;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
     }
     .board-head {
@@ -689,33 +802,35 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 1px dashed var(--border-soft);
+      padding: 14px 22px;
+      background: #E8CF78;
+      color: #141414;
+      border-bottom: 1px solid #D9BE62;
       font-family: monospace;
     }
     .board-title {
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.84rem;
+      font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--text-ink);
+      color: #141414;
     }
     .board-terminal {
       font-size: 0.72rem;
-      color: var(--accent-blue);
-      background: var(--bg-page);
-      border: 1px solid var(--border-soft);
+      font-weight: 700;
+      color: #141414;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(20, 20, 20, 0.16);
       padding: 4px 10px;
       border-radius: 999px;
     }
-    .board-table-wrap { width: 100%; overflow-x: auto; }
+    .board-table-wrap { width: 100%; overflow-x: auto; padding: 10px 22px 20px; }
     .departure-table {
       width: 100%;
       border-collapse: collapse;
       font-family: monospace;
       font-size: 0.8rem;
-      min-width: 680px;
+      min-width: 710px;
     }
     .departure-table th {
       text-align: left;
@@ -723,7 +838,7 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text-muted);
-      padding: 8px 10px;
+      padding: 10px 10px;
       border-bottom: 1px solid var(--border-soft);
     }
     .departure-table td {
@@ -732,6 +847,7 @@
       vertical-align: middle;
     }
     .departure-table tr:last-child td { border-bottom: none; }
+    .dep-time { font-weight: 700; color: var(--text-ink); white-space: nowrap; }
     .airline-cell {
       display: inline-flex;
       align-items: center;
@@ -861,6 +977,90 @@
       line-height: 1.65;
     }
 
+    /* The Three Theory (Tanpa 3 Fondasi Lama) + Link Halaman Khusus */
+    .three-theory-card {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(125, 168, 224, 0.14), transparent 46%),
+        linear-gradient(155deg, #162842 0%, var(--navy-deep) 60%, #0D1829 100%);
+      color: var(--navy-soft);
+      border-radius: 24px;
+      padding: 32px 34px;
+      border: 1px solid rgba(186, 208, 238, 0.22);
+      box-shadow: 0 18px 38px rgba(13, 24, 41, 0.18);
+    }
+    .tt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .tt-title-italic {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1;
+      color: #F4F7FC;
+    }
+    .tt-tag {
+      font-family: monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9CB4D4;
+    }
+    .tt-center {
+      text-align: center;
+      padding: 10px 0 22px;
+    }
+    .tt-digit {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(4.6rem, 11vw, 7.6rem);
+      line-height: 0.9;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+    .tt-desc {
+      max-width: 580px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+      line-height: 1.72;
+      color: #CBD7E8;
+    }
+    .tt-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(186, 208, 238, 0.22);
+    }
+    .tt-word-right {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1;
+      color: #F4F7FC;
+    }
+    .tt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--navy-deep);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .tt-btn:hover {
+      transform: translateY(-1px);
+      background: #E8F0FA;
+    }
+
     /* Cards & Grids */
     .three-grid {
       display: grid;
@@ -911,7 +1111,117 @@
       color: var(--text-ink);
     }
 
-    /* Corner Tulisan dengan Sampul Kartu */
+    /* Dua Tiket Kelas Bahasa Inggris */
+    .ticket-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+    .flight-ticket {
+      --notch-bg: var(--bg-page);
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.42fr 18px 0.68fr;
+      border-radius: 22px;
+      overflow: hidden;
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .flight-ticket:hover { transform: translateY(-4px); }
+    .flight-ticket--light {
+      background: linear-gradient(150deg, #FFFFFF 0%, #F5F7FA 100%);
+      color: var(--text-ink);
+      border: 1px solid #E2E6EC;
+      box-shadow: 0 14px 30px rgba(20, 20, 20, 0.06);
+    }
+    .flight-ticket--dark {
+      background:
+        radial-gradient(circle at 18% 18%, rgba(59, 130, 246, 0.18), transparent 48%),
+        linear-gradient(155deg, #181C22 0%, #0E1014 100%);
+      color: #F8FAFC;
+      border: 1px solid #262B34;
+      box-shadow: 0 16px 34px rgba(10, 13, 18, 0.2);
+    }
+    .ticket-main { padding: 22px 20px 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .ticket-eyebrow {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+    .flight-ticket--light .ticket-eyebrow { color: #52799E; }
+    .flight-ticket--dark .ticket-eyebrow { color: #93C5FD; }
+    .ticket-title { font-family: 'Newsreader', serif; font-size: 1.62rem; line-height: 1.12; font-weight: 400; margin-bottom: 6px; }
+    .flight-ticket--dark .ticket-title em { font-style: italic; font-weight: 500; color: #FFFFFF; }
+    .ticket-desc { font-size: 0.83rem; line-height: 1.55; }
+    .flight-ticket--light .ticket-desc { color: var(--text-muted); }
+    .flight-ticket--dark .ticket-desc { color: #CBD5E1; }
+    .ticket-perks { list-style: none; display: grid; gap: 4px; font-size: 0.78rem; color: #E2E8F0; margin-top: 8px; }
+    .ticket-perks li::before { content: "✓ "; color: #60A5FA; font-weight: 700; }
+    .ticket-route {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(120, 130, 145, 0.25);
+    }
+    .route-point { display: flex; flex-direction: column; }
+    .route-point.right { text-align: right; }
+    .route-label { font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; opacity: 0.65; }
+    .route-code { font-family: 'Newsreader', serif; font-size: 1.2rem; font-weight: 600; line-height: 1.1; }
+    .route-line { position: relative; display: flex; align-items: center; justify-content: center; }
+    .route-line::before { content: ""; width: 100%; border-top: 1.5px dashed rgba(120, 130, 145, 0.45); }
+    .route-plane { position: relative; z-index: 2; padding: 0 6px; font-size: 0.86rem; line-height: 1; }
+    .flight-ticket--light .route-plane { background: #F7F9FB; color: var(--accent-blue); }
+    .flight-ticket--dark .route-plane { background: #12151B; color: #93C5FD; }
+    .ticket-cta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .ticket-pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .flight-ticket--light .ticket-pill { background: var(--text-ink); color: #FFFFFF; }
+    .flight-ticket--dark .ticket-pill { background: #2563EB; color: #FFFFFF; }
+    .ticket-quota-note { font-size: 0.72rem; font-family: monospace; opacity: 0.75; }
+    .ticket-divider { position: relative; display: flex; justify-content: center; align-items: stretch; }
+    .ticket-divider::before { content: ""; border-left: 2px dashed rgba(130, 140, 155, 0.35); height: 100%; }
+    .ticket-divider::after {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--notch-bg);
+      box-shadow: 0 220px 0 var(--notch-bg);
+    }
+    .ticket-stub { padding: 22px 14px 18px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; }
+    .flight-ticket--light .ticket-stub { background: rgba(226, 234, 244, 0.34); color: var(--text-ink); }
+    .flight-ticket--dark .ticket-stub { background: rgba(255, 255, 255, 0.03); color: #F8FAFC; }
+    .stub-label { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; opacity: 0.7; }
+    .stub-price { font-family: 'Newsreader', serif; font-size: 1.7rem; font-weight: 600; line-height: 1; }
+    .flight-ticket--light .stub-price { color: var(--accent-blue); }
+    .flight-ticket--dark .stub-price { color: #93C5FD; }
+    .stub-unit { font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; opacity: 0.72; }
+    .stub-barcode { display: flex; align-items: flex-end; justify-content: center; gap: 2.5px; height: 28px; width: 100%; max-width: 72px; opacity: 0.62; }
+    .stub-barcode span { display: block; width: 2px; border-radius: 2px; }
+    .flight-ticket--light .stub-barcode span { background: #6482A1; }
+    .flight-ticket--dark .stub-barcode span { background: #93C5FD; }
+    .stub-barcode span:nth-child(odd) { height: 26px; }
+    .stub-barcode span:nth-child(even) { height: 18px; }
+    .stub-barcode span:nth-child(3n) { width: 3px; height: 23px; }
+    @media (max-width: 780px) {
+      .ticket-pair-grid { grid-template-columns: 1fr; }
+      .flight-ticket { grid-template-columns: 1fr; }
+      .ticket-divider { height: 18px; width: 100%; align-items: center; }
+      .ticket-divider::before { border-left: none; border-top: 2px dashed rgba(130, 140, 155, 0.35); width: 100%; height: 0; }
+      .ticket-divider::after { top: 50%; left: -10px; transform: translateY(-50%); box-shadow: calc(100vw - 28px) 0 0 var(--notch-bg); }
+      .ticket-stub { flex-direction: row; padding: 14px 20px 18px; text-align: left; }
+    }
+
+    /* Corner Tulisan + Sampul Kartu + Tombol Lihat Selengkapnya ke Halaman Khusus Substack/Catatan */
     .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 24px; }
     .filter-pill {
       background: var(--bg-card);
@@ -1003,8 +1313,125 @@
       font-size: 0.74rem;
       color: var(--text-muted);
     }
+    .notes-more-row {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
-    /* Pohon Harapan */
+    /* Pohon Harapan + Kertas Mimpi di Dinding Kamar & Narasi */
+    .dream-paper-intro {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 28px;
+      align-items: center;
+      margin: 20px 0 26px;
+    }
+    @media (max-width: 740px) {
+      .dream-paper-intro { grid-template-columns: 1fr; }
+    }
+    .wall-dreams-sheet {
+      position: relative;
+      background: #FFFDF8;
+      border: 1px solid #E5DEC9;
+      border-radius: 6px 6px 14px 14px;
+      padding: 28px 22px 22px;
+      box-shadow: 0 10px 24px rgba(20, 20, 20, 0.05);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 29px,
+        rgba(59, 91, 120, 0.11) 30px
+      );
+    }
+    .sheet-tape-left, .sheet-tape-right {
+      position: absolute;
+      top: -9px;
+      width: 54px;
+      height: 16px;
+      background: var(--tape-color);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+    .sheet-tape-left { left: 26px; transform: rotate(-4deg); }
+    .sheet-tape-right { right: 26px; transform: rotate(3.5deg); }
+    .wall-dreams-heading {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      color: var(--text-ink);
+      margin-bottom: 10px;
+    }
+    .wall-dreams-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.32rem;
+      color: var(--text-ink);
+    }
+    .wall-dreams-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dream-check-done {
+      color: var(--accent-leaf);
+      font-weight: 700;
+    }
+    .dream-crossed {
+      text-decoration: line-through;
+      text-decoration-color: #C25959;
+      text-decoration-thickness: 1.5px;
+      color: var(--text-muted);
+    }
+    .dream-next-item {
+      color: var(--accent-blue);
+    }
+    .sheet-sign {
+      margin-top: 12px;
+      text-align: right;
+      font-family: 'Caveat', cursive;
+      font-size: 1.18rem;
+      color: var(--text-muted);
+    }
+    .dream-narrative-box .narrative-kicker {
+      font-family: monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .dream-narrative-box h3 {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.75rem, 3.4vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1.14;
+      color: var(--text-ink);
+      margin-bottom: 12px;
+    }
+    .dream-narrative-box h3 em {
+      font-style: italic;
+      color: var(--accent-blue);
+    }
+    .dream-narrative-box p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.72;
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+    .dream-narrative-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
     .wishing-tree-wrapper {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -1323,7 +1750,9 @@
       <nav>
         <a href="#tentang">Tentang</a>
         <a href="#departure-board">Departure</a>
-        <a href="#corner-tulisan">Corner Tulisan</a>
+        <a href="#the-three-theory">Three Theory</a>
+        <a href="#kelas-bahasa">Kelas</a>
+        <a href="#corner-tulisan">Catatan</a>
         <a href="#pohon-harapan">Pohon Harapan</a>
         <a href="#ruang-aman">Ruang Aman</a>
 
@@ -1498,7 +1927,58 @@
       </div>
     </section>
 
-    <section class="diary-book-section" aria-label="Buku diari cokelat">
+    <section class="diary-book-section" id="paspor-dandelion" aria-label="Paspor biru navy dandelion dan buku diari cokelat">
+      <div class="navy-passport-box">
+        <div class="navy-passport-cover">
+          <div class="navy-passport-inner">
+            <div>
+              <div class="navy-passport-kicker">PASPOR / PASSPORT</div>
+              <div class="navy-passport-heading">Notes to My<br>Future Self</div>
+            </div>
+
+            <svg class="navy-dandelion-mark" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <path d="M60 108 C59 84, 61 66, 60 52" stroke="#DCE6F3" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M60 88 C51 82, 45 84, 41 89" stroke="#DCE6F3" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M60 82 C69 76, 75 78, 79 84" stroke="#DCE6F3" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="60" cy="48" r="2.8" fill="#F2F6FC"/>
+              <circle cx="60" cy="48" r="16" stroke="#DCE6F3" stroke-width="0.7" stroke-dasharray="1.8 2.6" opacity="0.6"/>
+              <line x1="60" y1="48" x2="60" y2="21" stroke="#DCE6F3" stroke-width="0.8"/>
+              <circle cx="60" cy="20" r="1.5" fill="#F2F6FC"/>
+              <line x1="60" y1="48" x2="74" y2="25" stroke="#DCE6F3" stroke-width="0.8"/>
+              <circle cx="74.5" cy="24.5" r="1.4" fill="#F2F6FC"/>
+              <line x1="60" y1="48" x2="84" y2="35" stroke="#DCE6F3" stroke-width="0.8"/>
+              <circle cx="84.5" cy="34.5" r="1.4" fill="#F2F6FC"/>
+              <line x1="60" y1="48" x2="87" y2="48" stroke="#DCE6F3" stroke-width="0.8"/>
+              <circle cx="87.5" cy="48" r="1.4" fill="#F2F6FC"/>
+              <line x1="60" y1="48" x2="83" y2="62" stroke="#DCE6F3" stroke-width="0.8"/>
+              <circle cx="83.5" cy="62.5" r="1.4" fill="#F2F6FC"/>
+              <line x1="60" y1="48" x2="72" y2="71" stroke="#DCE6F3" stroke-width="0.8"/>
+              <circle cx="72.5" cy="71.5" r="1.4" fill="#F2F6FC"/>
+              <line x1="60" y1="48" x2="46" y2="25" stroke="#DCE6F3" stroke-width="0.8"/>
+              <circle cx="45.5" cy="24.5" r="1.4" fill="#F2F6FC"/>
+              <line x1="60" y1="48" x2="36" y2="35" stroke="#DCE6F3" stroke-width="0.8"/>
+              <circle cx="35.5" cy="34.5" r="1.4" fill="#F2F6FC"/>
+              <line x1="60" y1="48" x2="33" y2="48" stroke="#DCE6F3" stroke-width="0.8"/>
+              <circle cx="32.5" cy="48" r="1.4" fill="#F2F6FC"/>
+              <line x1="60" y1="48" x2="37" y2="62" stroke="#DCE6F3" stroke-width="0.8"/>
+              <circle cx="36.5" cy="62.5" r="1.4" fill="#F2F6FC"/>
+              <line x1="60" y1="48" x2="48" y2="71" stroke="#DCE6F3" stroke-width="0.8"/>
+              <circle cx="47.5" cy="71.5" r="1.4" fill="#F2F6FC"/>
+              <path d="M89 41 Q99 36 107 31" stroke="#DCE6F3" stroke-width="0.75" stroke-dasharray="1.5 2"/>
+              <circle cx="107.5" cy="30.5" r="1.3" fill="#F2F6FC"/>
+              <path d="M91 48 Q101 46 109 44" stroke="#DCE6F3" stroke-width="0.75" stroke-dasharray="1.5 2"/>
+              <circle cx="109.5" cy="43.8" r="1.2" fill="#F2F6FC"/>
+            </svg>
+
+            <div class="navy-passport-footer">
+              <div class="navy-passport-name">Dyandra Wydeta</div>
+              <div class="navy-passport-sub">QUIET BLUEPRINT · INTJ</div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="navy-passport-trigger" id="openRareEntryBtn">Buka pasporku →</button>
+      </div>
+
       <div class="diary-perspective">
         <div class="diary-closed-wrap" id="diaryClosedWrap">
           <button type="button" class="brown-diary-cover" id="diaryCoverBtn" aria-expanded="false" aria-controls="diaryOpenBook" aria-label="Buka buku diari"></button>
@@ -1508,6 +1988,7 @@
         <div class="diary-open-book" id="diaryOpenBook" role="region" aria-label="Isi buku diari terbuka">
           <div class="diary-pages-grid">
             <div class="diary-page-left">
+              <span class="diary-rare-banner">RARE ENTRY · BEFORE BIO</span>
               <div class="diary-photo-frame">
                 <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta" onerror="this.outerHTML='<div style=\'padding:16px;font-size:0.78rem;color:#5C5B57\'>Unggah fotomu ke folder situs sebagai <strong>Dyandra Image.jpeg</strong></div>'">
               </div>
@@ -1565,14 +2046,14 @@
       <h2 class="section-title">Papan Keberangkatan Langkah & Arah.</h2>
       <div class="departure-board">
         <div class="board-head">
-          <span class="board-title">DEPARTURES</span>
-          <span class="board-terminal">TERMINAL DY · DS → HORIZON</span>
+          <span class="board-title">DEPARTURE · TERMINAL DY</span>
+          <span class="board-terminal">DELI SERDANG → HORIZON</span>
         </div>
         <div class="board-table-wrap">
           <table class="departure-table">
             <thead>
               <tr>
-                <th>STEP</th>
+                <th>TIME</th>
                 <th>AIRLINE</th>
                 <th>FLIGHT</th>
                 <th>TO</th>
@@ -1614,8 +2095,29 @@
       </div>
     </section>
 
+    <section class="section-block" id="the-three-theory">
+      <span class="section-label">04 — THE THREE THEORY</span>
+      <h2 class="section-title">Makna Fase Ketiga & Angka Tiga.</h2>
+      <div class="three-theory-card">
+        <div class="tt-top">
+          <div class="tt-title-italic">The</div>
+          <div class="tt-tag">03 JANUARI · WIN · LOSS · LEARN</div>
+        </div>
+        <div class="tt-center">
+          <div class="tt-digit">3</div>
+          <p class="tt-desc">
+            Hidup tidak pernah sesederhana menang atau kalah saja. Di antara kemenangan dan kegagalan selalu ada ruang ketiga yang membentuk kedewasaan: belajar—sebuah pengingat yang juga berakar pada angka tiga dan tanggal lahir 3 Januari.
+          </p>
+        </div>
+        <div class="tt-foot">
+          <a href="three-theory.html" class="tt-btn">Buka Halaman Three Theory →</a>
+          <div class="tt-word-right">Theory</div>
+        </div>
+      </div>
+    </section>
+
     <section class="section-block" id="letter-self">
-      <span class="section-label">04 — LETTER TO YOUNGER & FUTURE SELF</span>
+      <span class="section-label">05 — LETTER TO YOUNGER & FUTURE SELF</span>
       <h2 class="section-title">Surat Kapsul Waktu untuk Diri Sendiri.</h2>
       <div class="letter-card">
         <p>
@@ -1629,7 +2131,7 @@
     </section>
 
     <section class="section-block" id="current-desk">
-      <span class="section-label">05 — CURRENT DESK</span>
+      <span class="section-label">06 — CURRENT DESK</span>
       <h2 class="section-title">Fokus yang Sedang Berjalan.</h2>
       <div class="three-grid">
         <div class="desk-card">
@@ -1647,11 +2149,91 @@
       </div>
     </section>
 
+    <section class="section-block" id="kelas-bahasa">
+      <span class="section-label">07 — ENGLISH LEARNING STUDIO</span>
+      <h2 class="section-title">Dua Tiket Kelas Bahasa Inggris.</h2>
+      <div class="ticket-pair-grid">
+        <a href="kelas-grammar.html" class="flight-ticket flight-ticket--light">
+          <div class="ticket-main">
+            <div>
+              <div class="ticket-eyebrow">SMALL GROUP · 90 MENIT / SESI</div>
+              <h3 class="ticket-title">Grammar Intensive</h3>
+              <p class="ticket-desc">
+                Bedah struktur kalimat, pola tenses, dan latihan aplikasi praktis dalam kelompok kecil agar menyusun kalimat bahasa Inggris terasa lebih rapi dan yakin.
+              </p>
+            </div>
+            <div>
+              <div class="ticket-route">
+                <div class="route-point">
+                  <span class="route-label">FROM</span>
+                  <span class="route-code">A1/A2</span>
+                </div>
+                <div class="route-line">
+                  <span class="route-plane" aria-hidden="true">✈</span>
+                </div>
+                <div class="route-point right">
+                  <span class="route-label">TO</span>
+                  <span class="route-code">B1+</span>
+                </div>
+              </div>
+            </div>
+            <div class="ticket-cta-row">
+              <span class="ticket-pill">Lihat Info Kelas →</span>
+              <span class="ticket-quota-note">4x / bln · 6–10 org</span>
+            </div>
+          </div>
+          <div class="ticket-divider" aria-hidden="true"></div>
+          <div class="ticket-stub">
+            <span class="stub-label">TARIF</span>
+            <div>
+              <div class="stub-price">75rb</div>
+              <div class="stub-unit">PER BULAN</div>
+            </div>
+            <div class="stub-barcode" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </a>
+
+        <a href="kelas-speaking.html" class="flight-ticket flight-ticket--dark">
+          <div class="ticket-main">
+            <div>
+              <div class="ticket-eyebrow">✦ FLUENCY STUDIO · 6–10 PESERTA</div>
+              <h3 class="ticket-title">Conversational & <em>Spoken Fluency</em></h3>
+              <p class="ticket-desc">
+                Ruang praktik berbicara aktif setiap pekan dengan durasi 90 menit per pertemuan untuk melatih kelancaran, pelafalan, dan spontanitas.
+              </p>
+              <ul class="ticket-perks">
+                <li>4x pertemuan per bulan (90 menit / sesi)</li>
+                <li>Kelompok kecil 6–10 orang agar giliran bicara lega</li>
+                <li>Feedback pengucapan, kosakata & alur kalimat</li>
+              </ul>
+            </div>
+            <div class="ticket-cta-row">
+              <span class="ticket-pill">Lihat Info Kelas →</span>
+              <span class="ticket-quota-note">Kuota Terbatas</span>
+            </div>
+          </div>
+          <div class="ticket-divider" aria-hidden="true"></div>
+          <div class="ticket-stub">
+            <span class="stub-label">HARGA</span>
+            <div>
+              <div class="stub-price">75rb</div>
+              <div class="stub-unit">PER BULAN</div>
+            </div>
+            <div class="stub-barcode" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
     <section class="section-block" id="corner-tulisan">
-      <span class="section-label">06 — CORNER TULISAN</span>
-      <h2 class="section-title">Catatan, Esai & Materi Belajar.</h2>
+      <span class="section-label">08 — CATATAN & SUBSTACK</span>
+      <h2 class="section-title">Catatan.</h2>
       <p style="color: var(--text-muted); max-width: 620px;">
-        Klik kartu tulisan mana pun untuk membacanya secara utuh.
+        Isi hati dan kepala Dyandra. Refleksi, cerita perjalanan, serta catatan dan esai Substack yang kupelajari sepanjang proses.
       </p>
       <div class="filter-bar">
         <button type="button" class="filter-pill active" data-cat="ALL">Semua Tulisan</button>
@@ -1660,14 +2242,46 @@
         <button type="button" class="filter-pill" data-cat="Refleksi & Esai">Refleksi & Esai</button>
       </div>
       <div class="editorial-grid" id="editorialList"></div>
+      <div class="notes-more-row">
+        <span style="font-size: 0.82rem; color: var(--text-muted);">Ingin membaca arsip lengkap Substack & seluruh catatan?</span>
+        <a href="catatan.html" class="btn-primary">Lihat selengkapnya · Semua catatan →</a>
+      </div>
     </section>
 
     <section class="section-block" id="pohon-harapan">
-      <span class="section-label">07 — POHON HARAPAN</span>
-      <h2 class="section-title">Rancang Setahunmu & Gantung di Pohon Harapan.</h2>
-      <p style="color: var(--text-muted); max-width: 640px;">
-        Tuliskan target 1 tahunmu di sebelah kiri lalu tempelkan sebagai daun harapan di Pohon Harapan.
-      </p>
+      <span class="section-label">09 — POHON HARAPAN</span>
+      <h2 class="section-title">Mimpi di Dinding Kamar & Pohon Harapan.</h2>
+
+      <div class="dream-paper-intro">
+        <div class="wall-dreams-sheet">
+          <div class="sheet-tape-left" aria-hidden="true"></div>
+          <div class="sheet-tape-right" aria-hidden="true"></div>
+          <div class="wall-dreams-heading">mimpi-mimpi di dinding kamarku:</div>
+          <ul class="wall-dreams-list">
+            <li><span class="dream-check-done">✓</span> <span class="dream-crossed">menulis & membangun ruang literasi sendiri</span></li>
+            <li><span class="dream-check-done">✓</span> <span class="dream-crossed">melangkah ke studi bahasa Inggris di USU</span></li>
+            <li><span class="dream-check-done">✓</span> <span class="dream-crossed">menjaga konsistensi belajar & berproses</span></li>
+            <li><span class="dream-check-done">✓</span> <span class="dream-crossed">menyiapkan pijakan menuju psikologi & UK</span></li>
+            <li class="dream-next-item"><span>□</span> <span>mimpimu selanjutnya...</span></li>
+          </ul>
+          <div class="sheet-sign">— Dyandra</div>
+        </div>
+
+        <div class="dream-narrative-box">
+          <span class="narrative-kicker">DARI DINDING KAMAR KE POHON HARAPAN</span>
+          <h3>Dulu aku menulis <em>mimpi-mimpi</em> yang terasa mustahil.</h3>
+          <p>
+            Ada masa ketika mimpi terasa terlalu jauh dari titik awal. Banyak yang terlihat mustahil saat pertama kali dituliskan, sampai satu per satu mulai dijawab oleh langkah kecil yang dijalani dengan sadar.
+          </p>
+          <p>
+            Letakkan mimpimu sendiri di Pohon Harapan—baik yang baru tumbuh di kepala maupun yang sedang kamu perjuangkan pelan-pelan.
+          </p>
+          <div class="dream-narrative-actions">
+            <a href="pohon-harapan.html" class="btn-primary">Mulai tulis mimpimu di Pohon Harapan →</a>
+          </div>
+        </div>
+      </div>
+
       <div class="wishing-tree-wrapper">
         <div class="tree-grid">
           <div class="todo-template-card">
@@ -1705,7 +2319,7 @@
     </section>
 
     <section class="section-block" id="ruang-aman">
-      <span class="section-label">08 — RUANG AMAN</span>
+      <span class="section-label">10 — RUANG AMAN</span>
       <h2 class="section-title">Ruang Aman untuk Meletakkan Cerita.</h2>
       <div class="safe-space-box">
         <p style="color: var(--text-muted); max-width: 600px; font-size: 0.96rem; margin-bottom: 16px;">
@@ -1768,23 +2382,25 @@
           <ul class="footer-links">
             <li><a href="#tentang">Tentang aku</a></li>
             <li><a href="#departure-board">Departure Board</a></li>
+            <li><a href="three-theory.html">The Three Theory</a></li>
             <li><a href="#letter-self">Surat Kapsul Waktu</a></li>
           </ul>
         </div>
 
         <div>
-          <div class="footer-col-title">TULISAN</div>
+          <div class="footer-col-title">TULISAN & KELAS</div>
           <ul class="footer-links">
-            <li><a href="#corner-tulisan" data-footer-cat="ALL">Semua Catatan</a></li>
+            <li><a href="catatan.html">Semua Catatan & Substack</a></li>
             <li><a href="#corner-tulisan" data-footer-cat="English Corner">English Corner</a></li>
-            <li><a href="#corner-tulisan" data-footer-cat="Psychology Notes">Psychology Notes</a></li>
+            <li><a href="kelas-grammar.html">Kelas Grammar</a></li>
+            <li><a href="kelas-speaking.html">Kelas Speaking</a></li>
           </ul>
         </div>
 
         <div>
           <div class="footer-col-title">RUANG BERSAMA</div>
           <ul class="footer-links">
-            <li><a href="#pohon-harapan">Pohon Harapan</a></li>
+            <li><a href="pohon-harapan.html">Halaman Pohon Harapan</a></li>
             <li><a href="#ruang-aman">Ruang Aman</a></li>
             <li><a href="leaderboard.html">Top 5 Weekly Target</a></li>
             <li><a href="member-login.html">Masuk Member</a></li>
@@ -1829,7 +2445,7 @@
         '<rect width="800" height="500" fill="#F3F1EC"/>' +
         '<circle cx="640" cy="110" r="140" fill="#E6E3DC" opacity="0.65"/>' +
         '<text x="56" y="235" font-family="Georgia, serif" font-size="38" fill="#141414">dyandra\'s notes</text>' +
-        '<text x="56" y="282" font-family="monospace" font-size="16" fill="#5C5B57">ESSAYS · REFLECTIONS · LEARNING</text>' +
+        '<text x="56" y="282" font-family="monospace" font-size="16" fill="#5C5B57">ESSAYS · REFLECTIONS · SUBSTACK</text>' +
         '</svg>'
       );
 
@@ -2000,10 +2616,11 @@
       }
     }
 
-    /* Animasi Buka & Tutup Buku Diari Cokelat */
+    /* Animasi Buka & Tutup Buku Diari Cokelat + Tombol Buka Pasporku ke Rare Entry */
     (function initBrownDiaryAnimation() {
       const closedWrap = document.getElementById('diaryClosedWrap');
       const coverBtn = document.getElementById('diaryCoverBtn');
+      const rareBtn = document.getElementById('openRareEntryBtn');
       const openBook = document.getElementById('diaryOpenBook');
       const closeBtn = document.getElementById('diaryCloseBtn');
       if (!coverBtn || !openBook || !closedWrap) return;
@@ -2032,6 +2649,12 @@
       }
 
       coverBtn.addEventListener('click', openDiary);
+      if (rareBtn) {
+        rareBtn.addEventListener('click', () => {
+          openDiary();
+          openBook.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
       if (closeBtn) closeBtn.addEventListener('click', closeDiary);
     })();
 
@@ -2265,19 +2888,19 @@
       requestAnimationFrame(render);
     })();
 
-    /* Departure Board */
+    /* Departure Board (11 Rute + Jam + Logo/Badge Termasuk LNR) */
     const defaultFlights = [
-      { step: '01', mark: 'SPK', badge: 'mark-blue', airline: 'Sparkline', flight: 'DW 01', to: 'Benih mimpi di kepala', gate: 'G01', remark: 'DEPARTED' },
-      { step: '02', mark: 'QTC', badge: 'mark-muted', airline: 'Quiet Compass', flight: 'DW 02', to: 'Suara ragu & jarak pandang sempit', gate: 'G02', remark: 'DEPARTED' },
-      { step: '03', mark: 'EMB', badge: 'mark-gold', airline: 'Emberward', flight: 'DW 03', to: 'Retakan yang menguji daya tahan', gate: 'G03', remark: 'DEPARTED' },
-      { step: '04', mark: 'IRC', badge: 'mark-ink', airline: 'Iron Calm', flight: 'DW 04', to: 'Tekanan yang menempa keteguhan', gate: 'G04', remark: 'DEPARTED' },
-      { step: '05', mark: 'RCL', badge: 'mark-leaf', airline: 'Reclaim Air', flight: 'DW 05', to: 'Bangkit & mengambil alih kendali', gate: 'G05', remark: 'ARRIVED' },
-      { step: '06', mark: 'MTW', badge: 'mark-leaf', airline: 'Motion Wings', flight: 'DW 06', to: 'Langkah nyata, tulisan, & jejak karya', gate: 'G06', remark: 'ARRIVED' },
-      { step: '07', mark: 'MND', badge: 'mark-blue', airline: 'Mindward', flight: 'DW 07', to: 'Membaca pola pikir & jiwa manusia', gate: 'G07', remark: 'BOARDING' },
-      { step: '08', mark: 'BPL', badge: 'mark-blue', airline: 'Blueprint Line', flight: 'DW 08', to: 'Merangkai berkas & peta ke luar negeri', gate: 'G08', remark: 'BOARDING' },
-      { step: '09', mark: 'ALB', badge: 'mark-gold', airline: 'Albion Way', flight: 'DW 09', to: 'Cakrawala studi & ruang baru di UK', gate: 'G09', remark: 'SCHEDULED' },
-      { step: '10', mark: 'GLV', badge: 'mark-gold', airline: 'Global Voice', flight: 'DW 10', to: 'Berbicara & berdiplomasi di panggung UN', gate: 'G10', remark: 'SCHEDULED' },
-      { step: '11', mark: 'INH', badge: 'mark-ink', airline: 'Inner Harbor', flight: 'DW 11', to: 'Menjaga anak kecil yang dulu tertinggal', gate: 'G11', remark: 'FINAL DEST' }
+      { time: '06:10', mark: 'LNR', badge: 'mark-blue', airline: 'LNR · Sparkline', flight: 'DW 01', to: 'Benih mimpi di kepala', gate: 'G01', remark: 'DEPARTED' },
+      { time: '06:35', mark: 'QTC', badge: 'mark-muted', airline: 'Quiet Compass', flight: 'DW 02', to: 'Suara ragu & jarak pandang sempit', gate: 'G02', remark: 'DEPARTED' },
+      { time: '07:00', mark: 'EMB', badge: 'mark-gold', airline: 'Emberward', flight: 'DW 03', to: 'Retakan yang menguji daya tahan', gate: 'G03', remark: 'DEPARTED' },
+      { time: '07:25', mark: 'IRC', badge: 'mark-ink', airline: 'Iron Calm', flight: 'DW 04', to: 'Tekanan yang menempa keteguhan', gate: 'G04', remark: 'DEPARTED' },
+      { time: '07:50', mark: 'RCL', badge: 'mark-leaf', airline: 'Reclaim Air', flight: 'DW 05', to: 'Bangkit & mengambil alih kendali', gate: 'G05', remark: 'ARRIVED' },
+      { time: '08:15', mark: 'MTW', badge: 'mark-leaf', airline: 'Motion Wings', flight: 'DW 06', to: 'Langkah nyata, tulisan, & jejak karya', gate: 'G06', remark: 'ARRIVED' },
+      { time: '08:40', mark: 'MND', badge: 'mark-blue', airline: 'Mindward', flight: 'DW 07', to: 'Membaca pola pikir & jiwa manusia', gate: 'G07', remark: 'BOARDING' },
+      { time: '09:05', mark: 'BPL', badge: 'mark-blue', airline: 'Blueprint Line', flight: 'DW 08', to: 'Merangkai berkas & peta ke luar negeri', gate: 'G08', remark: 'BOARDING' },
+      { time: '09:30', mark: 'ALB', badge: 'mark-gold', airline: 'Albion Way', flight: 'DW 09', to: 'Cakrawala studi & ruang baru di UK', gate: 'G09', remark: 'SCHEDULED' },
+      { time: '10:00', mark: 'GLV', badge: 'mark-gold', airline: 'Global Voice', flight: 'DW 10', to: 'Berbicara & berdiplomasi di panggung UN', gate: 'G10', remark: 'SCHEDULED' },
+      { time: '10:30', mark: 'INH', badge: 'mark-ink', airline: 'Inner Harbor', flight: 'DW 11', to: 'Menjaga anak kecil yang dulu tertinggal', gate: 'G11', remark: 'FINAL DEST' }
     ];
 
     function getRemarkClass(remark) {
@@ -2296,6 +2919,7 @@
         const override = Array.isArray(savedFlights) ? savedFlights[idx] : null;
         return {
           ...item,
+          time: override?.time || item.time,
           airline: override?.airline || item.airline,
           to: override?.to || item.to,
           remark: override?.remark || item.remark
@@ -2304,7 +2928,7 @@
 
       tbody.innerHTML = rows.map(r => `
         <tr>
-          <td>${esc(r.step)}</td>
+          <td class="dep-time">${esc(r.time)}</td>
           <td><span class="airline-cell"><span class="airline-mark ${esc(r.badge)}">${esc(r.mark)}</span><span>${esc(r.airline)}</span></span></td>
           <td>${esc(r.flight)}</td>
           <td>${esc(r.to)}</td>
