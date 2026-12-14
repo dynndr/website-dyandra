@@ -15,6 +15,7 @@
       --text-ink: #141414;
       --text-muted: #5C5B57;
       --accent-blue: #3B5B78;
+      --glow-blue: #2563EB;
       --accent-gold: #8C6D3F;
       --accent-leaf: #4A6B53;
       --border-soft: #E6E3DC;
@@ -75,8 +76,9 @@
     .location-dot {
       width: 7px;
       height: 7px;
-      background-color: var(--accent-blue);
+      background-color: var(--glow-blue);
       border-radius: 50%;
+      box-shadow: 0 0 8px rgba(37, 99, 235, 0.8);
     }
     .hero-title {
       font-family: 'Newsreader', serif;
@@ -92,11 +94,12 @@
       color: var(--accent-blue);
     }
     .hero-desc {
-      max-width: 640px;
+      max-width: 650px;
       font-size: 1rem;
       color: var(--text-muted);
       margin-bottom: 22px;
     }
+    .hero-desc strong { color: var(--text-ink); font-weight: 600; }
     .cta-group { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     .btn-primary {
       background-color: var(--text-ink);
@@ -118,17 +121,53 @@
       font-weight: 500;
     }
 
-    /* Peta Titik Dunia Lega + Polaroid Kecil di Atas Peta */
+    /* Ikutin Perjalananku */
+    .follow-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .follow-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .follow-icons { display: inline-flex; align-items: center; gap: 10px; }
+    .social-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: transform 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .social-icon-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    /* Peta Titik Dunia Lega + Polaroid Mini Editorial Tersebar */
     .dotted-map-stage {
       position: relative;
       width: 100%;
-      min-height: 460px;
+      height: 490px;
       margin: 26px 0 68px;
       border-radius: 20px;
       overflow: hidden;
       background: #FAF9F6;
       border: 1px solid var(--border-soft);
-      padding: 28px 24px 24px;
     }
     #dottedWorldCanvas {
       position: absolute;
@@ -138,76 +177,66 @@
       display: block;
       z-index: 1;
     }
-    .map-polaroid-layer {
-      position: relative;
+    .editorial-polaroid {
+      position: absolute;
       z-index: 2;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 16px 18px;
-      align-items: flex-start;
-    }
-    .mini-polaroid {
-      width: 132px;
+      width: 84px;
       background: var(--bg-card);
-      padding: 5px 5px 8px;
+      padding: 4px 4px 6px;
       border: 1px solid var(--border-soft);
-      box-shadow: 0 6px 16px rgba(20, 20, 20, 0.06);
-      position: relative;
-      transition: transform 0.22s ease;
+      box-shadow: 0 5px 14px rgba(20, 20, 20, 0.06);
+      transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+      transition: transform 0.22s ease, z-index 0.2s;
     }
-    .mini-polaroid:hover { transform: translateY(-3px) rotate(0deg) !important; z-index: 5; }
-    .mini-polaroid:nth-child(1) { transform: rotate(-2.5deg); }
-    .mini-polaroid:nth-child(2) { transform: rotate(2deg); margin-top: 10px; }
-    .mini-polaroid:nth-child(3) { transform: rotate(-1.5deg); margin-top: 2px; }
-    .mini-polaroid:nth-child(4) { transform: rotate(2.5deg); margin-top: 12px; }
-    .mini-polaroid:nth-child(5) { transform: rotate(-2deg); margin-top: 6px; }
-    .mini-polaroid:nth-child(6) { transform: rotate(1.8deg); margin-top: 14px; }
-    .mini-polaroid:nth-child(7) { transform: rotate(-2.2deg); margin-top: 4px; }
-    .mini-polaroid:nth-child(8) { transform: rotate(2.2deg); margin-top: 9px; }
-    .mini-polaroid:nth-child(9) { transform: rotate(-1.8deg); margin-top: 11px; }
-    .mini-polaroid:nth-child(10) { transform: rotate(1.5deg); margin-top: 5px; }
+    .editorial-polaroid:hover {
+      transform: translate(-50%, -50%) rotate(0deg) scale(1.08);
+      z-index: 6;
+    }
     .mini-tape {
       position: absolute;
-      top: -6px;
+      top: -5px;
       left: 50%;
       transform: translateX(-50%) rotate(-1.5deg);
-      width: 38px;
-      height: 11px;
+      width: 26px;
+      height: 8px;
       background: var(--tape-color);
     }
-    .mini-polaroid-photo {
+    .editorial-polaroid-photo {
       width: 100%;
       aspect-ratio: 4 / 3;
       background: #ECE9E1;
       overflow: hidden;
-      margin-bottom: 5px;
+      margin-bottom: 3px;
     }
-    .mini-polaroid-photo img {
+    .editorial-polaroid-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .mini-polaroid-label {
+    .editorial-polaroid-cap {
       font-family: 'Caveat', cursive;
-      font-size: 1.02rem;
-      line-height: 1.05;
+      font-size: 0.84rem;
+      line-height: 1;
       color: var(--text-ink);
       text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .map-origin-note {
-      position: relative;
+    .map-origin-tag {
+      position: absolute;
+      right: 18px;
+      bottom: 14px;
       z-index: 2;
-      margin-top: 18px;
-      text-align: right;
       font-family: 'Caveat', cursive;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       color: var(--text-muted);
     }
-    @media (max-width: 560px) {
-      .mini-polaroid { width: 106px; }
-      .mini-polaroid-label { font-size: 0.92rem; }
+    @media (max-width: 640px) {
+      .dotted-map-stage { height: 420px; }
+      .editorial-polaroid { width: 64px; padding: 3px 3px 5px; }
+      .editorial-polaroid-cap { font-size: 0.72rem; }
     }
 
     /* Polaroid Strip Jejak */
@@ -292,7 +321,7 @@
     }
 
     /* Sections */
-    .section-block { margin-bottom: 82px; }
+    .section-block { margin-bottom: 78px; }
     .section-label {
       font-size: 0.72rem;
       font-weight: 700;
@@ -309,6 +338,136 @@
       line-height: 1.15;
       margin-bottom: 18px;
     }
+
+    /* Buku Diari / Paspor Mini Sebelum Tentang Dyandra */
+    .diary-passport-wrap { margin-bottom: 74px; }
+    .passport-cover-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-left: 6px solid var(--accent-blue);
+      border-radius: 6px 14px 14px 6px;
+      padding: 14px 20px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-ink);
+      box-shadow: 0 8px 20px rgba(20, 20, 20, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .passport-cover-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(20, 20, 20, 0.08);
+    }
+    .passport-badge {
+      font-family: monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+    }
+    .passport-cover-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+    .passport-spread {
+      display: none;
+      margin-top: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(20, 20, 20, 0.06);
+      grid-template-columns: 1fr 1.25fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .passport-spread.open { display: grid; }
+    @media (max-width: 680px) {
+      .passport-spread.open { grid-template-columns: 1fr; }
+    }
+    .passport-left-page {
+      background: var(--bg-page);
+      border: 1px dashed var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .passport-photo-frame {
+      width: 100%;
+      max-width: 240px;
+      aspect-ratio: 3 / 4;
+      margin: 0 auto 8px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ECE9E1;
+    }
+    .passport-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+    .passport-photo-cap {
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+    }
+    .passport-right-page {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 4px 6px;
+    }
+    .passport-spread-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 8px;
+    }
+    .passport-spread-label {
+      font-family: monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+    .passport-close-btn {
+      background: transparent;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .passport-field {
+      border-bottom: 1px dashed var(--border-soft);
+      padding-bottom: 8px;
+    }
+    .passport-field:last-child { border-bottom: none; padding-bottom: 0; }
+    .passport-key {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .passport-val {
+      font-family: 'Newsreader', serif;
+      font-size: 1.15rem;
+      color: var(--text-ink);
+    }
+
     .bio-box {
       color: var(--text-muted);
       max-width: 680px;
@@ -316,7 +475,7 @@
       line-height: 1.85;
     }
     .bio-box p { margin-bottom: 18px; }
-    .bio-box strong { color: var(--text-ink); }
+    .bio-box strong { color: var(--text-ink); font-weight: 600; }
     .bio-motto {
       font-family: 'Newsreader', serif;
       font-style: italic;
@@ -839,80 +998,93 @@
         <span>journey</span>
       </h1>
       <p class="hero-desc">
-        Seorang pemimpi yang merancang masa depan lewat strategi, kata-kata, dan pemahaman akan jiwa manusia. Di ruang ini kamu bisa belajar bahasa Inggris, membaca catatan psikologi, menumbuhkan target mingguan, merancang mimpi setahun, dan menitipkan ceritamu tanpa takut dihakimi.
+        Seorang pemimpi yang merancang masa depan lewat <strong>strategi</strong>, <strong>kata-kata</strong>, dan pemahaman akan <strong>jiwa manusia</strong>. Di ruang ini kamu bisa belajar <strong>bahasa Inggris</strong>, membaca <strong>catatan psikologi</strong>, menumbuhkan target mingguan, merancang mimpi setahun, dan menitipkan ceritamu di <strong>ruang aman</strong> tanpa takut dihakimi.
       </p>
       <div class="cta-group">
         <a href="#corner-tulisan" class="btn-primary">Baca catatan &amp; esai →</a>
         <a href="#departure-board" class="btn-secondary">Lihat rute perjalanan</a>
       </div>
-    </section>
 
-    <section class="dotted-map-stage" aria-label="Peta dunia titik-titik dengan polaroid negara tujuan dan pesawat berjejak">
-      <canvas id="dottedWorldCanvas"></canvas>
-
-      <div class="map-polaroid-layer">
-        <div class="mini-polaroid">
-          <div class="mini-tape"></div>
-          <div class="mini-polaroid-photo"><img src="https://media.istockphoto.com/id/2206473200/photo/aerial-view-of-tower-bridge-and-the-city-of-london-at-sunrise-uk.jpg?s=612x612&w=0&k=20&c=a-2u_WE8pGR-d1Ff5PKYujKNvk7-Zvv8LHQq3cBwkRo=" alt="United Kingdom"></div>
-          <div class="mini-polaroid-label">United Kingdom</div>
-        </div>
-
-        <div class="mini-polaroid">
-          <div class="mini-tape"></div>
-          <div class="mini-polaroid-photo"><img src="https://cambridgealumnitours.co.uk/wp-content/uploads/sites/1674/2021/11/Oxford-icnoic-arhitecture-pic-.jpg?w=1000&h=1000&zoom=2" alt="Oxford"></div>
-          <div class="mini-polaroid-label">Oxford</div>
-        </div>
-
-        <div class="mini-polaroid">
-          <div class="mini-tape"></div>
-          <div class="mini-polaroid-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Bridge_of_Sighs%2C_St_John%27s_College%2C_Cambridge%2C_UK_-_Diliff.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Cambridge"></div>
-          <div class="mini-polaroid-label">Cambridge</div>
-        </div>
-
-        <div class="mini-polaroid">
-          <div class="mini-tape"></div>
-          <div class="mini-polaroid-photo"><img src="https://www.grayline.com/wp-content/uploads/2026/09/shutterstock_2717490271-scaled.jpg" alt="Edinburgh"></div>
-          <div class="mini-polaroid-label">Edinburgh</div>
-        </div>
-
-        <div class="mini-polaroid">
-          <div class="mini-tape"></div>
-          <div class="mini-polaroid-photo"><img src="https://media.istockphoto.com/id/1137568153/photo/cherry-blossoms-in-spring-seoul-in-korea.jpg?s=612x612&w=0&k=20&c=SP8py_0WQrn4mMFdrd0bvk7-MfRWxJl6C3AsHxJq8ck=" alt="South Korea"></div>
-          <div class="mini-polaroid-label">South Korea</div>
-        </div>
-
-        <div class="mini-polaroid">
-          <div class="mini-tape"></div>
-          <div class="mini-polaroid-photo"><img src="https://nordivatours.com/wp-content/uploads/2025/05/13-best-fjords-in-Norway-to-see-and-visit-2.jpg" alt="Norwegia"></div>
-          <div class="mini-polaroid-label">Norwegia</div>
-        </div>
-
-        <div class="mini-polaroid">
-          <div class="mini-tape"></div>
-          <div class="mini-polaroid-photo"><img src="https://www.germanymagazine.de/wp-content/uploads/2021/06/Berlin-Landmarks-Foto-5.jpg" alt="Jerman"></div>
-          <div class="mini-polaroid-label">Jerman</div>
-        </div>
-
-        <div class="mini-polaroid">
-          <div class="mini-tape"></div>
-          <div class="mini-polaroid-photo"><img src="https://media.istockphoto.com/id/623930840/photo/switzerland-alps-panorama-at-sunset-from-lake-geneva.jpg?s=612x612&w=0&k=20&c=YnZIdXYauhsGUMrHuSF2A3omu0ahGADDxzWRcunwOBM=" alt="Swiss"></div>
-          <div class="mini-polaroid-label">Swiss</div>
-        </div>
-
-        <div class="mini-polaroid">
-          <div class="mini-tape"></div>
-          <div class="mini-polaroid-photo"><img src="https://www.royalcaribbean.com/media-assets/pmc/content/dam/shore-x/paris-le-havre-leh/lh05-a-taste-of-paris/stock-photo-paris-street-at-night-with-the-arc-de-triomphe-in-paris-france-315886463.jpg?w=1920" alt="Prancis"></div>
-          <div class="mini-polaroid-label">Prancis</div>
-        </div>
-
-        <div class="mini-polaroid">
-          <div class="mini-tape"></div>
-          <div class="mini-polaroid-photo"><img src="https://wp.internationaltraveller.com/wp-content/uploads/2023/07/LittleIslandNYC.jpg?quality=80&w=640" alt="Amerika Serikat"></div>
-          <div class="mini-polaroid-label">Amerika Serikat</div>
+      <div class="follow-strip">
+        <span class="follow-label">IKUTIN PERJALANANKU</span>
+        <div class="follow-icons">
+          <a href="https://www.instagram.com/dynndr_?bqrl=MTJudHhoazA5NHI4MQ==" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/dyandra-wydeta-/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn" title="LinkedIn">
+            in
+          </a>
+          <a href="https://substack.com/@dynndr?utm_source=share&utm_medium=android&r=8s0gqb" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Substack" title="Substack">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 2H2v2.8h20V2zm0 5.6H2v2.8h20V7.6zM2 13.2V22l10-5.4L22 22v-8.8H2z"/></svg>
+          </a>
         </div>
       </div>
+    </section>
 
-      <div class="map-origin-note">bermula dari Deli Serdang ✈</div>
+    <section class="dotted-map-stage" aria-label="Peta dunia titik-titik dengan polaroid mini editorial dan titik biru bercahaya Deli Serdang">
+      <canvas id="dottedWorldCanvas"></canvas>
+
+      <div class="editorial-polaroid" style="left: 44%; top: 18%; --rot: -3deg;">
+        <div class="mini-tape"></div>
+        <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/2206473200/photo/aerial-view-of-tower-bridge-and-the-city-of-london-at-sunrise-uk.jpg?s=612x612&w=0&k=20&c=a-2u_WE8pGR-d1Ff5PKYujKNvk7-Zvv8LHQq3cBwkRo=" alt="United Kingdom"></div>
+        <div class="editorial-polaroid-cap">United Kingdom</div>
+      </div>
+
+      <div class="editorial-polaroid" style="left: 58%; top: 24%; --rot: 2.5deg;">
+        <div class="mini-tape"></div>
+        <div class="editorial-polaroid-photo"><img src="https://cambridgealumnitours.co.uk/wp-content/uploads/sites/1674/2021/11/Oxford-icnoic-arhitecture-pic-.jpg?w=1000&h=1000&zoom=2" alt="Oxford"></div>
+        <div class="editorial-polaroid-cap">Oxford</div>
+      </div>
+
+      <div class="editorial-polaroid" style="left: 69%; top: 17%; --rot: -2deg;">
+        <div class="mini-tape"></div>
+        <div class="editorial-polaroid-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Bridge_of_Sighs%2C_St_John%27s_College%2C_Cambridge%2C_UK_-_Diliff.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Cambridge"></div>
+        <div class="editorial-polaroid-cap">Cambridge</div>
+      </div>
+
+      <div class="editorial-polaroid" style="left: 34%; top: 34%; --rot: 3deg;">
+        <div class="mini-tape"></div>
+        <div class="editorial-polaroid-photo"><img src="https://www.grayline.com/wp-content/uploads/2026/09/shutterstock_2717490271-scaled.jpg" alt="Edinburgh"></div>
+        <div class="editorial-polaroid-cap">Edinburgh</div>
+      </div>
+
+      <div class="editorial-polaroid" style="left: 81%; top: 31%; --rot: -2.5deg;">
+        <div class="mini-tape"></div>
+        <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/1137568153/photo/cherry-blossoms-in-spring-seoul-in-korea.jpg?s=612x612&w=0&k=20&c=SP8py_0WQrn4mMFdrd0bvk7-MfRWxJl6C3AsHxJq8ck=" alt="South Korea"></div>
+        <div class="editorial-polaroid-cap">South Korea</div>
+      </div>
+
+      <div class="editorial-polaroid" style="left: 50%; top: 45%; --rot: 2deg;">
+        <div class="mini-tape"></div>
+        <div class="editorial-polaroid-photo"><img src="https://nordivatours.com/wp-content/uploads/2025/05/13-best-fjords-in-Norway-to-see-and-visit-2.jpg" alt="Norwegia"></div>
+        <div class="editorial-polaroid-cap">Norwegia</div>
+      </div>
+
+      <div class="editorial-polaroid" style="left: 22%; top: 53%; --rot: -2deg;">
+        <div class="mini-tape"></div>
+        <div class="editorial-polaroid-photo"><img src="https://www.germanymagazine.de/wp-content/uploads/2021/06/Berlin-Landmarks-Foto-5.jpg" alt="Jerman"></div>
+        <div class="editorial-polaroid-cap">Jerman</div>
+      </div>
+
+      <div class="editorial-polaroid" style="left: 63%; top: 56%; --rot: 2.5deg;">
+        <div class="mini-tape"></div>
+        <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/623930840/photo/switzerland-alps-panorama-at-sunset-from-lake-geneva.jpg?s=612x612&w=0&k=20&c=YnZIdXYauhsGUMrHuSF2A3omu0ahGADDxzWRcunwOBM=" alt="Swiss"></div>
+        <div class="editorial-polaroid-cap">Swiss</div>
+      </div>
+
+      <div class="editorial-polaroid" style="left: 36%; top: 72%; --rot: -1.8deg;">
+        <div class="mini-tape"></div>
+        <div class="editorial-polaroid-photo"><img src="https://www.royalcaribbean.com/media-assets/pmc/content/dam/shore-x/paris-le-havre-leh/lh05-a-taste-of-paris/stock-photo-paris-street-at-night-with-the-arc-de-triomphe-in-paris-france-315886463.jpg?w=1920" alt="Prancis"></div>
+        <div class="editorial-polaroid-cap">Prancis</div>
+      </div>
+
+      <div class="editorial-polaroid" style="left: 56%; top: 76%; --rot: 2.2deg;">
+        <div class="mini-tape"></div>
+        <div class="editorial-polaroid-photo"><img src="https://wp.internationaltraveller.com/wp-content/uploads/2023/07/LittleIslandNYC.jpg?quality=80&w=640" alt="Amerika Serikat"></div>
+        <div class="editorial-polaroid-cap">Amerika Serikat</div>
+      </div>
+
+      <div class="map-origin-tag">Deli Serdang · titik biru menyala ✈</div>
     </section>
 
     <section class="polaroid-section" id="jejak">
@@ -935,18 +1107,57 @@
       </div>
     </section>
 
+    <section class="diary-passport-wrap" aria-label="Buku diari dan paspor mini">
+      <button type="button" class="passport-cover-btn" id="passportToggleBtn" aria-expanded="false" aria-controls="passportSpread">
+        <span class="passport-badge">PASSPORT / DIARY</span>
+        <span class="passport-cover-title">Tekan untuk membuka buku diari &amp; lembar identitas</span>
+      </button>
+
+      <div class="passport-spread" id="passportSpread">
+        <div class="passport-left-page">
+          <div class="passport-photo-frame">
+            <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta" onerror="this.outerHTML='<div style=\'padding:16px;font-size:0.78rem;color:#5C5B57\'>Unggah fotomu ke folder situs sebagai <strong>Dyandra Image.jpeg</strong></div>'">
+          </div>
+          <div class="passport-photo-cap">dyandra · between the pages</div>
+        </div>
+
+        <div class="passport-right-page">
+          <div class="passport-spread-head">
+            <span class="passport-spread-label">EDITORIAL TRAVEL LOG</span>
+            <button type="button" class="passport-close-btn" id="passportCloseBtn">Tutup buku</button>
+          </div>
+          <div class="passport-field">
+            <span class="passport-key">NAMA / NAME</span>
+            <span class="passport-val">Dyandra Wydeta</span>
+          </div>
+          <div class="passport-field">
+            <span class="passport-key">STUDI / STUDY</span>
+            <span class="passport-val">Bahasa Inggris · Universitas Sumatera Utara &amp; Arah Studi Psikologi</span>
+          </div>
+          <div class="passport-field">
+            <span class="passport-key">ASAL / ORIGIN</span>
+            <span class="passport-val">Deli Serdang, Sumatera Utara</span>
+          </div>
+          <div class="passport-field">
+            <span class="passport-key">TUJUAN / DESTINATION</span>
+            <span class="passport-val">United Kingdom (Oxford, Cambridge, Edinburgh), South Korea &amp; Beyond</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section-block" id="tentang">
       <span class="section-label">01 — TENTANG &amp; BENANG MERAH</span>
       <h2 class="section-title">Tentang Dyandra.</h2>
       <div class="bio-box">
         <p>
-          Aku sering lebih dulu mendengarkan dan membaca pola di balik diam sebelum ikut bersuara. Bukan karena tidak punya arah, melainkan karena aku percaya memahami cara manusia berpikir, merasa, dan bertahan adalah kunci sebelum melangkah terlalu jauh.
+          Aku sering lebih dulu mendengarkan dan <strong>membaca pola di balik diam</strong> sebelum ikut bersuara. Bukan karena tidak punya arah, melainkan karena aku percaya memahami <strong>cara manusia berpikir, merasa, dan bertahan</strong> adalah kunci sebelum melangkah terlalu jauh.
         </p>
         <p>
-          Dari bangku studi Bahasa Inggris di Universitas Sumatera Utara, ruang-ruang mengajar, tulisan-tulisan yang lahir dari perenungan, hingga inisiatif literasi dan organisasi yang kujalani di Sumatra Utara—semuanya tersambung oleh satu benang merah yang sama: keinginan untuk mengubah gagasan menjadi sesuatu yang hidup, terarah, dan bermakna. Bagiku, bahasa bukan sekadar susunan kata, dan mimpi bukan sekadar bayangan yang disimpan sendirian; keduanya adalah jembatan untuk mengerti orang lain sekaligus mengasah ketajaman diri.
+          Dari bangku studi <strong>Bahasa Inggris di Universitas Sumatera Utara</strong>, ruang-ruang mengajar, tulisan-tulisan yang lahir dari perenungan, hingga inisiatif literasi dan organisasi yang kujalani di <strong>Sumatra Utara</strong>—semuanya tersambung oleh satu benang merah yang sama: keinginan untuk mengubah gagasan menjadi sesuatu yang <strong>hidup, terarah, dan bermakna</strong>. Bagiku, bahasa bukan sekadar susunan kata, dan mimpi bukan sekadar bayangan yang disimpan sendirian; keduanya adalah jembatan untuk mengerti orang lain sekaligus mengasah <strong>ketajaman diri</strong>.
         </p>
         <p>
-          Langkahku mungkin masih berawal di sini, dengan segala keterbatasan dan proses yang tidak selalu mulus, tetapi mataku tertuju jauh ke depan—pada studi psikologi, ruang-ruang diskusi yang lebih luas, hingga cakrawala United Kingdom yang sedang kusiapkan dari hari ke hari. Aku ingin bertumbuh bukan sekadar untuk sampai di satu titik, melainkan untuk menjadi pribadi yang cukup matang, jernih, dan berani menghadirkan dampak nyata.
+          Langkahku mungkin masih berawal di sini, dengan segala keterbatasan dan proses yang tidak selalu mulus, tetapi mataku tertuju jauh ke depan—pada <strong>studi psikologi</strong>, ruang-ruang diskusi yang lebih luas, hingga cakrawala <strong>United Kingdom</strong> yang sedang kusiapkan dari hari ke hari. Aku ingin bertumbuh bukan sekadar untuk sampai di satu titik, melainkan untuk menjadi pribadi yang cukup <strong>matang, jernih, dan berani menghadirkan dampak nyata</strong>.
         </p>
         <p class="bio-motto">
           Dari diam yang mengamati, menjadi langkah yang menggerakkan.
@@ -1224,6 +1435,20 @@
           <p class="footer-brand-note">
             Mimpi masih dirancang, langkah masih berjalan, dan setiap tulisan adalah pengingat agar kita tidak kehilangan arah.
           </p>
+          <div class="follow-strip">
+            <span class="follow-label">IKUTIN PERJALANANKU</span>
+            <div class="follow-icons">
+              <a href="https://www.instagram.com/dynndr_?bqrl=MTJudHhoazA5NHI4MQ==" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram" title="Instagram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/dyandra-wydeta-/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn" title="LinkedIn">
+                in
+              </a>
+              <a href="https://substack.com/@dynndr?utm_source=share&utm_medium=android&r=8s0gqb" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Substack" title="Substack">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 2H2v2.8h20V2zm0 5.6H2v2.8h20V7.6zM2 13.2V22l10-5.4L22 22v-8.8H2z"/></svg>
+              </a>
+            </div>
+          </div>
         </div>
 
         <div>
@@ -1249,7 +1474,7 @@
           <ul class="footer-links">
             <li><a href="#pohon-harapan">Pohon Harapan</a></li>
             <li><a href="#ruang-aman">Ruang Aman</a></li>
-            <li><a href="https://instagram.com/dynndr_" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+            <li><a href="https://www.instagram.com/dynndr_?bqrl=MTJudHhoazA5NHI4MQ==" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
           </ul>
         </div>
       </div>
@@ -1279,7 +1504,27 @@
       return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    /* Peta Titik Dunia Lega + Rute Lengkung + Pesawat Berjejak */
+    /* Toggle Buku Diari / Paspor Mini */
+    (function initDiaryPassport() {
+      const toggleBtn = document.getElementById('passportToggleBtn');
+      const closeBtn = document.getElementById('passportCloseBtn');
+      const spread = document.getElementById('passportSpread');
+      if (!toggleBtn || !spread) return;
+
+      toggleBtn.addEventListener('click', () => {
+        const isOpen = spread.classList.toggle('open');
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          spread.classList.remove('open');
+          toggleBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+    })();
+
+    /* Peta Titik Dunia Lega + Titik Biru Menyala Deli Serdang + Rute & Pesawat Berjejak */
     (function initDottedWorldStage() {
       const canvas = document.getElementById('dottedWorldCanvas');
       const stage = document.querySelector('.dotted-map-stage');
@@ -1325,7 +1570,7 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         dots = [];
-        const step = 11;
+        const step = 12;
         for (let y = 14; y < height - 14; y += step) {
           for (let x = 14; x < width - 14; x += step) {
             if (isInLand(x / width, y / height)) {
@@ -1334,24 +1579,24 @@
           }
         }
 
-        const origin = { x: width * 0.76, y: height * 0.64 };
+        const origin = { x: width * 0.75, y: height * 0.60 };
         const targets = [
-          { x: width * 0.49, y: height * 0.25 },
-          { x: width * 0.50, y: height * 0.28 },
-          { x: width * 0.52, y: height * 0.26 },
-          { x: width * 0.48, y: height * 0.21 },
-          { x: width * 0.79, y: height * 0.34 },
-          { x: width * 0.54, y: height * 0.20 },
-          { x: width * 0.57, y: height * 0.29 },
-          { x: width * 0.53, y: height * 0.34 },
-          { x: width * 0.50, y: height * 0.35 },
-          { x: width * 0.22, y: height * 0.36 }
+          { x: width * 0.44, y: height * 0.18 },
+          { x: width * 0.58, y: height * 0.24 },
+          { x: width * 0.69, y: height * 0.17 },
+          { x: width * 0.34, y: height * 0.34 },
+          { x: width * 0.81, y: height * 0.31 },
+          { x: width * 0.50, y: height * 0.45 },
+          { x: width * 0.22, y: height * 0.53 },
+          { x: width * 0.63, y: height * 0.56 },
+          { x: width * 0.36, y: height * 0.72 },
+          { x: width * 0.56, y: height * 0.76 }
         ];
 
         routes = targets.map((t) => {
           const ctrl = {
             x: (origin.x + t.x) * 0.5,
-            y: Math.min(origin.y, t.y) - height * 0.14
+            y: Math.min(origin.y, t.y) - height * 0.13
           };
           return { p0: origin, p1: ctrl, p2: t };
         });
@@ -1397,19 +1642,19 @@
         ctx.restore();
       }
 
-      function render() {
+      function render(now) {
         ctx.clearRect(0, 0, width, height);
 
-        ctx.fillStyle = 'rgba(59, 91, 120, 0.16)';
+        ctx.fillStyle = 'rgba(59, 91, 120, 0.15)';
         for (let i = 0; i < dots.length; i++) {
           ctx.beginPath();
-          ctx.arc(dots[i].x, dots[i].y, 1.3, 0, Math.PI * 2);
+          ctx.arc(dots[i].x, dots[i].y, 1.25, 0, Math.PI * 2);
           ctx.fill();
         }
 
         ctx.save();
-        ctx.strokeStyle = 'rgba(59, 91, 120, 0.28)';
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = 'rgba(59, 91, 120, 0.25)';
+        ctx.lineWidth = 1.15;
         ctx.setLineDash([4, 5]);
         routes.forEach((r) => {
           ctx.beginPath();
@@ -1420,25 +1665,46 @@
           ctx.setLineDash([]);
           ctx.fillStyle = '#3B5B78';
           ctx.beginPath();
-          ctx.arc(r.p2.x, r.p2.y, 2.6, 0, Math.PI * 2);
+          ctx.arc(r.p2.x, r.p2.y, 2.4, 0, Math.PI * 2);
           ctx.fill();
           ctx.setLineDash([4, 5]);
         });
         ctx.restore();
 
         if (routes[0]) {
-          ctx.fillStyle = '#8C6D3F';
+          const ox = routes[0].p0.x;
+          const oy = routes[0].p0.y;
+          const pulse = 0.5 + 0.5 * Math.sin((now || 0) * 0.004);
+          const glowRadius = 11 + pulse * 8;
+
+          ctx.save();
+          const grad = ctx.createRadialGradient(ox, oy, 1.5, ox, oy, glowRadius);
+          grad.addColorStop(0, 'rgba(37, 99, 235, 0.85)');
+          grad.addColorStop(0.45, 'rgba(37, 99, 235, 0.35)');
+          grad.addColorStop(1, 'rgba(37, 99, 235, 0)');
+          ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.arc(routes[0].p0.x, routes[0].p0.y, 3.8, 0, Math.PI * 2);
+          ctx.arc(ox, oy, glowRadius, 0, Math.PI * 2);
           ctx.fill();
+
+          ctx.fillStyle = '#2563EB';
+          ctx.beginPath();
+          ctx.arc(ox, oy, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(ox, oy, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
         }
 
         if (mainTrailPts.length > 1) {
           const idx = Math.floor(progress * (mainTrailPts.length - 1));
           const trailStart = Math.max(0, idx - 60);
           ctx.save();
-          ctx.strokeStyle = 'rgba(140, 109, 63, 0.8)';
-          ctx.lineWidth = 1.8;
+          ctx.strokeStyle = 'rgba(37, 99, 235, 0.75)';
+          ctx.lineWidth = 1.75;
           ctx.beginPath();
           for (let i = trailStart; i <= idx; i++) {
             const pt = mainTrailPts[i];
