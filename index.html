@@ -7,8 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
     :root {
@@ -20,7 +18,7 @@
       --accent-gold: #8C6D3F;
       --accent-leaf: #4A6B53;
       --border-soft: #E6E3DC;
-      --tape-color: rgba(235, 224, 195, 0.88);
+      --tape-color: rgba(235, 224, 195, 0.92);
       --safe-bg: #F3F1EC;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,7 +30,7 @@
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
-    .wrapper { max-width: 920px; margin: 0 auto; padding: 28px 24px 72px; }
+    .wrapper { max-width: 940px; margin: 0 auto; padding: 28px 24px 72px; }
     header {
       display: flex;
       justify-content: space-between;
@@ -61,7 +59,7 @@
     }
     nav a:hover { opacity: 1; color: var(--accent-blue); }
 
-    /* Hero + Peta Lebar */
+    /* Hero */
     .hero-top { margin-bottom: 24px; }
     .location-pill {
       display: inline-flex;
@@ -120,64 +118,104 @@
       font-weight: 500;
     }
 
-    .wide-map-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 18px 18px 14px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
-      margin-bottom: 22px;
-    }
-    .map-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-family: monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-    .map-card-badge { color: var(--accent-blue); font-weight: 700; }
-    #worldJourneyMap {
+    /* Peta Titik Dunia + Polaroid di Atas Peta */
+    .dotted-map-stage {
+      position: relative;
       width: 100%;
-      height: 310px;
-      border-radius: 14px;
-      border: 1px solid var(--border-soft);
+      min-height: 500px;
+      margin: 28px 0 72px;
+      border-radius: 22px;
       overflow: hidden;
+      background: linear-gradient(180deg, #FAF9F6 0%, #F4F2EC 100%);
+      border: 1px solid var(--border-soft);
+      padding: 24px;
+    }
+    #dottedWorldCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
       z-index: 1;
     }
-    @media (max-width: 600px) {
-      #worldJourneyMap { height: 240px; }
+    .map-polaroid-layer {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(155px, 1fr));
+      gap: 20px;
+      align-items: start;
     }
-    .leaflet-container {
-      background: #E8ECEF;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+    @media (max-width: 720px) {
+      .dotted-map-stage { min-height: auto; padding: 18px 14px; }
+      .map-polaroid-layer { grid-template-columns: repeat(2, minmax(130px, 1fr)); gap: 14px; }
     }
-    .plane-marker-wrap {
-      font-size: 18px;
-      line-height: 1;
+    .map-polaroid {
+      background: var(--bg-card);
+      padding: 8px 8px 12px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 24px rgba(20, 20, 20, 0.07);
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+    .map-polaroid:hover { transform: translateY(-4px) rotate(0deg) !important; z-index: 4; }
+    .map-polaroid:nth-child(1) { transform: rotate(-2.5deg); }
+    .map-polaroid:nth-child(2) { transform: rotate(2deg); margin-top: 14px; }
+    .map-polaroid:nth-child(3) { transform: rotate(-1.5deg); margin-top: 4px; }
+    .map-polaroid:nth-child(4) { transform: rotate(1.8deg); margin-top: 10px; }
+    .map-polaroid:nth-child(5) { transform: rotate(-2deg); }
+    .map-polaroid:nth-child(6) { transform: rotate(2.4deg); margin-top: 12px; }
+    .map-tape {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 54px;
+      height: 15px;
+      background: var(--tape-color);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .map-polaroid-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #ECE9E1;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #141414;
-      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      text-align: center;
+      padding: 6px;
+      margin-bottom: 8px;
+      overflow: hidden;
     }
-    .map-card-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-      font-size: 0.78rem;
+    .map-polaroid-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .map-polaroid-country {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      line-height: 1.2;
+    }
+    .map-polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
+      color: var(--text-ink);
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+    .map-origin-note {
+      position: relative;
+      z-index: 2;
+      margin-top: 20px;
+      text-align: right;
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
       color: var(--text-muted);
     }
-    .map-card-foot strong { color: var(--text-ink); }
 
-    /* Polaroid Strip Negara & Jejak */
+    /* Polaroid Strip Jejak */
     .polaroid-section { margin: 24px 0 68px; }
     .strip-header {
       display: flex;
@@ -814,67 +852,54 @@
       </div>
     </section>
 
-    <section class="wide-map-card" aria-label="Peta lebar negara tujuan dengan pesawat bergerak dan jejak">
-      <div class="map-card-top">
-        <span>FLIGHT TRACK · DELI SERDANG → DESTINATIONS</span>
-        <span class="map-card-badge">ACTIVE FLIGHT TRAIL</span>
-      </div>
-      <div id="worldJourneyMap"></div>
-      <div class="map-card-foot">
-        <span>Origin: <strong>Deli Serdang</strong></span>
-        <span>Horizon: <strong>UK · Europe · Beyond</strong></span>
-      </div>
-    </section>
+    <section class="dotted-map-stage" aria-label="Peta dunia titik-titik dengan polaroid negara tujuan dan pesawat berjejak">
+      <canvas id="dottedWorldCanvas"></canvas>
 
-    <section class="polaroid-section" id="negara-polaroid">
-      <div class="strip-header">
-        <span class="strip-caption">polaroid negara tujuan &amp; cakrawala ↗</span>
-        <span class="scroll-hint">Geser ke samping (6 negara) →</span>
-      </div>
-      <div class="polaroid-track">
-        <div class="polaroid-card">
-          <div class="tape"></div>
-          <div class="polaroid-photo"><img src="negara-uk.jpg" alt="United Kingdom" onerror="this.outerHTML='<span>negara-uk.jpg<br>United Kingdom</span>'"></div>
-          <div class="polaroid-tag">UNITED KINGDOM</div>
-          <div class="polaroid-place">Studi, Riset &amp; Ruang Akademik</div>
-          <span class="archive-stamp">DST-01</span>
+      <div class="map-polaroid-layer">
+        <div class="map-polaroid">
+          <div class="map-tape"></div>
+          <div class="map-polaroid-photo"><img src="negara-uk.jpg" alt="United Kingdom" onerror="this.outerHTML='<span>negara-uk.jpg</span>'"></div>
+          <div class="map-polaroid-country">UNITED KINGDOM</div>
+          <div class="map-polaroid-caption">Oxford &amp; London</div>
         </div>
-        <div class="polaroid-card">
-          <div class="tape"></div>
-          <div class="polaroid-photo"><img src="negara-no.jpg" alt="Norwegia" onerror="this.outerHTML='<span>negara-no.jpg<br>Norwegia</span>'"></div>
-          <div class="polaroid-tag">NORWEGIA</div>
-          <div class="polaroid-place">Forum &amp; Dialog Sosial Global</div>
-          <span class="archive-stamp">DST-02</span>
+
+        <div class="map-polaroid">
+          <div class="map-tape"></div>
+          <div class="map-polaroid-photo"><img src="negara-no.jpg" alt="Norwegia" onerror="this.outerHTML='<span>negara-no.jpg</span>'"></div>
+          <div class="map-polaroid-country">NORWEGIA</div>
+          <div class="map-polaroid-caption">Trondheim</div>
         </div>
-        <div class="polaroid-card">
-          <div class="tape"></div>
-          <div class="polaroid-photo"><img src="negara-de.jpg" alt="Jerman" onerror="this.outerHTML='<span>negara-de.jpg<br>Jerman</span>'"></div>
-          <div class="polaroid-tag">JERMAN</div>
-          <div class="polaroid-place">Pertukaran &amp; Lintas Budaya</div>
-          <span class="archive-stamp">DST-03</span>
+
+        <div class="map-polaroid">
+          <div class="map-tape"></div>
+          <div class="map-polaroid-photo"><img src="negara-de.jpg" alt="Jerman" onerror="this.outerHTML='<span>negara-de.jpg</span>'"></div>
+          <div class="map-polaroid-country">JERMAN</div>
+          <div class="map-polaroid-caption">Berlin</div>
         </div>
-        <div class="polaroid-card">
-          <div class="tape"></div>
-          <div class="polaroid-photo"><img src="negara-ch.jpg" alt="Swiss" onerror="this.outerHTML='<span>negara-ch.jpg<br>Swiss</span>'"></div>
-          <div class="polaroid-tag">SWISS</div>
-          <div class="polaroid-place">Pegunungan Alpen &amp; Diplomasi</div>
-          <span class="archive-stamp">DST-04</span>
+
+        <div class="map-polaroid">
+          <div class="map-tape"></div>
+          <div class="map-polaroid-photo"><img src="negara-ch.jpg" alt="Swiss" onerror="this.outerHTML='<span>negara-ch.jpg</span>'"></div>
+          <div class="map-polaroid-country">SWISS</div>
+          <div class="map-polaroid-caption">Geneva</div>
         </div>
-        <div class="polaroid-card">
-          <div class="tape"></div>
-          <div class="polaroid-photo"><img src="negara-fr.jpg" alt="Prancis" onerror="this.outerHTML='<span>negara-fr.jpg<br>Prancis</span>'"></div>
-          <div class="polaroid-tag">PRANCIS</div>
-          <div class="polaroid-place">Sastra, Gagasan &amp; Kebudayaan</div>
-          <span class="archive-stamp">DST-05</span>
+
+        <div class="map-polaroid">
+          <div class="map-tape"></div>
+          <div class="map-polaroid-photo"><img src="negara-fr.jpg" alt="Prancis" onerror="this.outerHTML='<span>negara-fr.jpg</span>'"></div>
+          <div class="map-polaroid-country">PRANCIS</div>
+          <div class="map-polaroid-caption">Paris</div>
         </div>
-        <div class="polaroid-card">
-          <div class="tape"></div>
-          <div class="polaroid-photo"><img src="negara-us.jpg" alt="Amerika Serikat" onerror="this.outerHTML='<span>negara-us.jpg<br>Amerika Serikat</span>'"></div>
-          <div class="polaroid-tag">AMERIKA SERIKAT</div>
-          <div class="polaroid-place">Meja Diskusi &amp; Suara Global</div>
-          <span class="archive-stamp">DST-06</span>
+
+        <div class="map-polaroid">
+          <div class="map-tape"></div>
+          <div class="map-polaroid-photo"><img src="negara-us.jpg" alt="Amerika Serikat" onerror="this.outerHTML='<span>negara-us.jpg</span>'"></div>
+          <div class="map-polaroid-country">AMERIKA SERIKAT</div>
+          <div class="map-polaroid-caption">New York</div>
         </div>
       </div>
+
+      <div class="map-origin-note">bermula dari Deli Serdang ✈</div>
     </section>
 
     <section class="polaroid-section" id="jejak">
@@ -1241,113 +1266,195 @@
       return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    (function initWideWorldMap() {
-      if (typeof L === 'undefined') return;
+    /* Peta Titik Dunia + Rute Lengkung + Pesawat Berjejak */
+    (function initDottedWorldStage() {
+      const canvas = document.getElementById('dottedWorldCanvas');
+      const stage = document.querySelector('.dotted-map-stage');
+      if (!canvas || !stage) return;
+      const ctx = canvas.getContext('2d');
 
-      const map = L.map('worldJourneyMap', {
-        zoomControl: true,
-        attributionControl: false,
-        scrollWheelZoom: false
-      });
-
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 6,
-        minZoom: 2
-      }).addTo(map);
-
-      const origin = [3.5952, 98.6722]; // Deli Serdang / North Sumatra
-      const destinations = [
-        { name: 'United Kingdom', coord: [53.5, -1.8], color: '#8C6D3F' },
-        { name: 'Norwegia', coord: [60.39, 5.32], color: '#3B5B78' },
-        { name: 'Jerman', coord: [51.16, 10.45], color: '#3B5B78' },
-        { name: 'Swiss', coord: [46.81, 8.22], color: '#3B5B78' },
-        { name: 'Prancis', coord: [48.85, 2.35], color: '#3B5B78' },
-        { name: 'Amerika Serikat', coord: [40.71, -74.0], color: '#8C6D3F' }
+      // Blok daratan disederhanakan untuk pola titik-titik peta dunia
+      const landRects = [
+        // Amerika Utara
+        [0.10, 0.22, 0.20, 0.22],
+        // Amerika Selatan
+        [0.21, 0.52, 0.11, 0.30],
+        // Eropa
+        [0.46, 0.20, 0.12, 0.16],
+        // Afrika
+        [0.47, 0.38, 0.14, 0.32],
+        // Asia
+        [0.58, 0.20, 0.28, 0.34],
+        // Indonesia / Nusantara & Australia
+        [0.72, 0.56, 0.12, 0.10],
+        [0.76, 0.70, 0.14, 0.16]
       ];
 
-      function buildArc(start, end, lift = 12, steps = 50) {
-        const pts = [];
-        for (let i = 0; i <= steps; i++) {
-          const t = i / steps;
-          const lat = start[0] + (end[0] - start[0]) * t + Math.sin(Math.PI * t) * lift;
-          const lng = start[1] + (end[1] - start[1]) * t;
-          pts.push([lat, lng]);
-        }
-        return pts;
+      let width = 0;
+      let height = 0;
+      let dots = [];
+      let routes = [];
+      let mainTrailPts = [];
+      let progress = 0;
+
+      function isInLand(nx, ny) {
+        return landRects.some(([x0, y0, w, h]) => nx >= x0 && nx <= x0 + w && ny >= y0 && ny <= y0 + h);
       }
 
-      // Garis jejak rute dari Deli Serdang ke tiap negara tujuan
-      const allTrails = [];
-      destinations.forEach((d) => {
-        const arc = buildArc(origin, d.coord, d.coord[1] < 0 ? 18 : 11, 50);
-        allTrails.push(...arc);
-        L.polyline(arc, {
-          color: '#3B5B78',
-          weight: 1.7,
-          dashArray: '5, 6',
-          opacity: 0.78
-        }).addTo(map);
+      function quadPt(p0, p1, p2, t) {
+        const inv = 1 - t;
+        return {
+          x: inv * inv * p0.x + 2 * inv * t * p1.x + t * t * p2.x,
+          y: inv * inv * p0.y + 2 * inv * t * p1.y + t * t * p2.y
+        };
+      }
 
-        L.circleMarker(d.coord, {
-          radius: 5,
-          color: '#141414',
-          weight: 1.4,
-          fillColor: d.color,
-          fillOpacity: 1
-        }).addTo(map).bindTooltip(d.name, { permanent: false });
-      });
+      function resize() {
+        const rect = stage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(300, rect.width);
+        height = Math.max(260, rect.height);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      L.circleMarker(origin, {
-        radius: 6,
-        color: '#141414',
-        weight: 1.6,
-        fillColor: '#3B5B78',
-        fillOpacity: 1
-      }).addTo(map).bindTooltip('Deli Serdang', { permanent: false });
-
-      // Rute utama pesawat melintas dari Deli Serdang -> UK -> AS
-      const flightPath = [
-        ...buildArc(origin, [53.5, -1.8], 12, 60),
-        ...buildArc([53.5, -1.8], [40.71, -74.0], 8, 45)
-      ];
-
-      // Jejak tergambar mengikuti posisi pesawat
-      const activeTrail = L.polyline([], {
-        color: '#8C6D3F',
-        weight: 2.6,
-        opacity: 0.92
-      }).addTo(map);
-
-      const planeIcon = L.divIcon({
-        className: 'plane-marker-wrap',
-        html: '<span id="movingWorldPlane" style="display:inline-block;transition:transform 0.12s linear;">✈</span>',
-        iconSize: [22, 22],
-        iconAnchor: [11, 11]
-      });
-
-      const planeMarker = L.marker(flightPath[0], { icon: planeIcon }).addTo(map);
-      map.fitBounds(L.latLngBounds([origin, ...destinations.map(x => x.coord)]), { padding: [24, 24] });
-
-      let stepIdx = 0;
-      setInterval(() => {
-        if (stepIdx === 0) {
-          activeTrail.setLatLngs([]);
-        }
-        const curr = flightPath[stepIdx];
-        const next = flightPath[(stepIdx + 1) % flightPath.length];
-        planeMarker.setLatLng(curr);
-        activeTrail.addLatLng(curr);
-
-        const dy = next[0] - curr[0];
-        const dx = next[1] - curr[1];
-        const angle = (Math.atan2(-dy, dx) * 180) / Math.PI;
-        const el = document.getElementById('movingWorldPlane');
-        if (el) {
-          el.style.transform = `rotate(${angle}deg)`;
+        dots = [];
+        const step = 9;
+        for (let y = 12; y < height - 12; y += step) {
+          for (let x = 12; x < width - 12; x += step) {
+            if (isInLand(x / width, y / height)) {
+              dots.push({ x, y });
+            }
+          }
         }
 
-        stepIdx = (stepIdx + 1) % flightPath.length;
-      }, 120);
+        const origin = { x: width * 0.77, y: height * 0.64 };
+        const targets = [
+          { x: width * 0.50, y: height * 0.26 },
+          { x: width * 0.55, y: height * 0.21 },
+          { x: width * 0.57, y: height * 0.30 },
+          { x: width * 0.54, y: height * 0.34 },
+          { x: width * 0.51, y: height * 0.35 },
+          { x: width * 0.22, y: height * 0.36 }
+        ];
+
+        routes = targets.map((t) => {
+          const ctrl = {
+            x: (origin.x + t.x) * 0.5,
+            y: Math.min(origin.y, t.y) - height * 0.14
+          };
+          return { p0: origin, p1: ctrl, p2: t };
+        });
+
+        mainTrailPts = [];
+        for (let i = 0; i <= 120; i++) {
+          mainTrailPts.push(quadPt(routes[0].p0, routes[0].p1, routes[0].p2, i / 120));
+        }
+        for (let i = 1; i <= 90; i++) {
+          const p0 = routes[0].p2;
+          const p2 = routes[5].p2;
+          const p1 = { x: (p0.x + p2.x) * 0.5, y: Math.min(p0.y, p2.y) - height * 0.12 };
+          mainTrailPts.push(quadPt(p0, p1, p2, i / 90));
+        }
+      }
+
+      function drawPlane(x, y, angle) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.fillStyle = '#141414';
+        ctx.beginPath();
+        ctx.moveTo(9, 0);
+        ctx.lineTo(2, 2.5);
+        ctx.lineTo(-6, 2.5);
+        ctx.lineTo(-9, 6.5);
+        ctx.lineTo(-10.5, 6.5);
+        ctx.lineTo(-8.5, 1.8);
+        ctx.lineTo(-11.5, 1.8);
+        ctx.lineTo(-13.5, 4);
+        ctx.lineTo(-14.8, 4);
+        ctx.lineTo(-13.2, 0);
+        ctx.lineTo(-14.8, -4);
+        ctx.lineTo(-13.5, -4);
+        ctx.lineTo(-11.5, -1.8);
+        ctx.lineTo(-8.5, -1.8);
+        ctx.lineTo(-10.5, -6.5);
+        ctx.lineTo(-9, -6.5);
+        ctx.lineTo(-6, -2.5);
+        ctx.lineTo(2, -2.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Titik-titik peta dunia tipis
+        ctx.fillStyle = 'rgba(59, 91, 120, 0.22)';
+        for (let i = 0; i < dots.length; i++) {
+          ctx.beginPath();
+          ctx.arc(dots[i].x, dots[i].y, 1.45, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Garis rute putus-putus ke tiap negara
+        ctx.save();
+        ctx.strokeStyle = 'rgba(59, 91, 120, 0.34)';
+        ctx.lineWidth = 1.3;
+        ctx.setLineDash([4, 5]);
+        routes.forEach((r) => {
+          ctx.beginPath();
+          ctx.moveTo(r.p0.x, r.p0.y);
+          ctx.quadraticCurveTo(r.p1.x, r.p1.y, r.p2.x, r.p2.y);
+          ctx.stroke();
+
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#3B5B78';
+          ctx.beginPath();
+          ctx.arc(r.p2.x, r.p2.y, 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.setLineDash([4, 5]);
+        });
+        ctx.restore();
+
+        // Titik asal Deli Serdang
+        if (routes[0]) {
+          ctx.fillStyle = '#8C6D3F';
+          ctx.beginPath();
+          ctx.arc(routes[0].p0.x, routes[0].p0.y, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Jejak aktif di belakang pesawat
+        if (mainTrailPts.length > 1) {
+          const idx = Math.floor(progress * (mainTrailPts.length - 1));
+          const trailStart = Math.max(0, idx - 65);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(140, 109, 63, 0.85)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let i = trailStart; i <= idx; i++) {
+            const pt = mainTrailPts[i];
+            if (i === trailStart) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          const curr = mainTrailPts[idx];
+          const next = mainTrailPts[Math.min(idx + 1, mainTrailPts.length - 1)];
+          const angle = Math.atan2(next.y - curr.y, next.x - curr.x);
+          drawPlane(curr.x, curr.y, angle);
+        }
+
+        progress = (progress + 0.0022) % 1;
+        requestAnimationFrame(render);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      requestAnimationFrame(render);
     })();
 
     const articles = [
