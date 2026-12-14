@@ -40,9 +40,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 44px;
+      margin-bottom: 48px;
       flex-wrap: wrap;
       gap: 16px;
+      position: relative;
     }
     .signature-logo {
       font-family: 'Caveat', cursive;
@@ -64,12 +65,19 @@
     }
     nav a:hover { opacity: 1; color: var(--accent-blue); }
 
-    /* Menu Vertikal Profil Member + Hamburger Line di Sebelahnya */
+    /* Grup Kanan Header: Profil + Hamburger Line di Sebelah Profil */
+    .header-account-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    /* Menu Vertikal Profil Member */
     .profile-menu-wrap {
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
     }
     .profile-pill {
       display: inline-flex;
@@ -101,41 +109,6 @@
       font-size: 0.65rem;
       color: var(--text-muted);
       line-height: 1;
-    }
-    .hamburger-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      color: var(--text-ink);
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3.5px;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, transform 0.2s;
-    }
-    .hamburger-btn:hover {
-      border-color: var(--accent-blue);
-      background: var(--safe-bg);
-    }
-    .hamburger-line {
-      width: 13px;
-      height: 1.6px;
-      border-radius: 999px;
-      background: currentColor;
-      transition: transform 0.2s, opacity 0.2s;
-    }
-    .profile-menu-wrap.open .hamburger-line:nth-child(1) {
-      transform: translateY(5.1px) rotate(45deg);
-    }
-    .profile-menu-wrap.open .hamburger-line:nth-child(2) {
-      opacity: 0;
-    }
-    .profile-menu-wrap.open .hamburger-line:nth-child(3) {
-      transform: translateY(-5.1px) rotate(-45deg);
     }
     .profile-dropdown-menu {
       display: none;
@@ -207,22 +180,81 @@
       color: var(--accent-gold);
     }
 
-    /* Hero + Pesawat Kertas Biru di Sebelah Opening */
-    
-    /* Hero + Pesawat Kertas Biru 3D Besar di Area Opening */
-    /* Hero + Pesawat Kertas Biru 3D Proporsional Tertiup Angin */
-    .hero-top {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.72fr);
-      gap: 24px;
+    /* Tombol Hamburger Line di Sebelah Profile */
+    .hamburger-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-ink);
+      display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      margin-bottom: 24px;
+      justify-content: center;
+      gap: 3.5px;
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
     }
-    @media (max-width: 820px) {
-      .hero-top {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
+    .hamburger-btn:hover {
+      border-color: var(--accent-blue);
+      background: var(--safe-bg);
+    }
+    .hamburger-line {
+      width: 14px;
+      height: 1.6px;
+      border-radius: 2px;
+      background: currentColor;
+      display: block;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(1) {
+      transform: translateY(5.1px) rotate(45deg);
+    }
+    .hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(3) {
+      transform: translateY(-5.1px) rotate(-45deg);
+    }
+    .hamburger-drawer {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 210px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 14px 30px rgba(20, 20, 20, 0.1);
+      z-index: 125;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .header-account-group.drawer-open .hamburger-drawer {
+      display: flex;
+    }
+    .hamburger-drawer a {
+      text-decoration: none;
+      color: var(--text-ink);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 8px 11px;
+      border-radius: 9px;
+      opacity: 1 !important;
+      transition: background 0.15s, color 0.15s;
+    }
+    .hamburger-drawer a:hover {
+      background: var(--safe-bg);
+      color: var(--accent-blue);
+    }
+
+    /* Hero Editorial Bersih Satu Kolom */
+    .hero-top {
+      margin-bottom: 32px;
+      padding-bottom: 8px;
     }
     .location-pill {
       display: inline-flex;
@@ -233,7 +265,7 @@
       text-transform: uppercase;
       letter-spacing: 0.14em;
       color: var(--text-muted);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .location-dot {
       width: 7px;
@@ -244,11 +276,11 @@
     }
     .hero-title {
       font-family: 'Newsreader', serif;
-      font-size: clamp(2.7rem, 6.2vw, 4.3rem);
+      font-size: clamp(2.9rem, 6.5vw, 4.5rem);
       font-weight: 400;
       line-height: 0.98;
       letter-spacing: -0.03em;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
     .hero-title span {
       display: block;
@@ -256,10 +288,11 @@
       color: var(--accent-blue);
     }
     .hero-desc {
-      max-width: 650px;
-      font-size: 1rem;
+      max-width: 720px;
+      font-size: 1.02rem;
+      line-height: 1.78;
       color: var(--text-muted);
-      margin-bottom: 22px;
+      margin-bottom: 26px;
       text-align: justify;
     }
     .hero-desc strong { color: var(--text-ink); font-weight: 600; }
@@ -299,7 +332,7 @@
       display: inline-flex;
       align-items: center;
       gap: 14px;
-      margin-top: 18px;
+      margin-top: 22px;
       flex-wrap: wrap;
     }
     .follow-label {
@@ -329,80 +362,6 @@
       transform: translateY(-2px);
       border-color: var(--accent-blue);
       color: var(--accent-blue);
-    }
-
-    .hero-plane-stage {
-      position: relative;
-      width: 100%;
-      min-height: 240px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 6px;
-      user-select: none;
-    }
-    .hero-paper-plane-3d {
-      width: 100%;
-      max-width: 285px;
-      height: auto;
-      position: relative;
-      z-index: 2;
-      animation: heroWindHover 6.2s ease-in-out infinite;
-      transform-origin: center center;
-    }
-    .hero-plane-shadow {
-      width: 62%;
-      max-width: 180px;
-      height: 16px;
-      margin-top: 4px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(20, 36, 58, 0.2) 0%, rgba(20, 36, 58, 0.06) 55%, rgba(20, 36, 58, 0) 78%);
-      filter: blur(5px);
-      animation: heroShadowHover 6.2s ease-in-out infinite;
-    }
-    @media (max-width: 820px) {
-      .hero-plane-stage {
-        min-height: 190px;
-      }
-      .hero-paper-plane-3d {
-        max-width: 235px;
-      }
-      .hero-plane-shadow {
-        max-width: 150px;
-      }
-    }
-    @keyframes heroWindHover {
-      0%, 100% {
-        transform: translate3d(0px, 0px, 0px) rotate(-2.5deg);
-      }
-      25% {
-        transform: translate3d(7px, -7px, 0px) rotate(1.5deg);
-      }
-      50% {
-        transform: translate3d(2px, -3px, 0px) rotate(-3.8deg);
-      }
-      75% {
-        transform: translate3d(-6px, -8px, 0px) rotate(-0.8deg);
-      }
-    }
-    @keyframes heroShadowHover {
-      0%, 100% {
-        transform: translate3d(0px, 0px, 0px) scale(1);
-        opacity: 0.8;
-      }
-      25% {
-        transform: translate3d(-5px, 2px, 0px) scale(0.88);
-        opacity: 0.62;
-      }
-      50% {
-        transform: translate3d(-1px, 1px, 0px) scale(0.94);
-        opacity: 0.72;
-      }
-      75% {
-        transform: translate3d(5px, 2px, 0px) scale(0.86);
-        opacity: 0.6;
-      }
     }
 
     /* My Dream Maps */
@@ -1054,7 +1013,7 @@
       line-height: 1.65;
     }
 
-    /* The Three Theory */
+    /* The Three Theory: "The" dekat kiri-atas "3", "3" di tengah sebagai jembatan, "Theory" di kanan-bawah */
     .three-theory-card {
       background:
         radial-gradient(circle at 20% 20%, rgba(125, 168, 224, 0.14), transparent 48%),
@@ -1189,72 +1148,6 @@
       font-family: 'Newsreader', serif;
       font-size: 1.12rem;
       color: var(--text-ink);
-    }
-
-    /* Leaderboard di dalam Member Desk */
-    .desk-leaderboard-box {
-      margin-top: 22px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 20px 22px;
-      box-shadow: 0 8px 20px rgba(20, 20, 20, 0.03);
-    }
-    .desk-lb-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px dashed var(--border-soft);
-    }
-    .desk-lb-title {
-      font-family: 'Newsreader', serif;
-      font-size: 1.35rem;
-      font-weight: 400;
-      color: var(--text-ink);
-    }
-    .desk-lb-sub {
-      font-family: monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent-blue);
-    }
-    .desk-lb-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .desk-lb-row {
-      display: grid;
-      grid-template-columns: 44px 1fr auto;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: var(--safe-bg);
-      border: 1px solid var(--border-soft);
-      font-size: 0.88rem;
-    }
-    .desk-lb-rank {
-      font-family: monospace;
-      font-weight: 800;
-      font-size: 0.78rem;
-      color: var(--accent-gold);
-    }
-    .desk-lb-name {
-      font-weight: 600;
-      color: var(--text-ink);
-    }
-    .desk-lb-meta {
-      font-family: monospace;
-      font-size: 0.76rem;
-      color: var(--accent-blue);
-      font-weight: 700;
-      white-space: nowrap;
     }
 
     /* Dua Tiket Kelas Bahasa Inggris */
@@ -1890,92 +1783,102 @@
         <a href="#pohon-harapan">Mimpi & Harapan</a>
         <a href="#ruang-aman">Ruang Aman</a>
 
-        <div class="profile-menu-wrap" id="profileMenuWrap">
-          <a href="member-login.html" id="headerProfileBtn" class="profile-pill" title="Menu Member" aria-haspopup="menu" aria-expanded="false">
-            <span class="profile-avatar" id="headerProfileAvatar">M</span>
-            <span id="headerProfileName">Masuk</span>
-            <span class="profile-caret" id="headerProfileCaret" aria-hidden="true">▾</span>
-          </a>
-          <button type="button" class="hamburger-btn" id="hamburgerMenuBtn" aria-label="Buka menu navigasi profil" aria-expanded="false" aria-controls="profileDropdownMenu">
+        <div class="header-account-group" id="headerAccountGroup">
+          <div class="profile-menu-wrap" id="profileMenuWrap">
+            <a href="member-login.html" id="headerProfileBtn" class="profile-pill" title="Menu Member" aria-haspopup="menu" aria-expanded="false">
+              <span class="profile-avatar" id="headerProfileAvatar">M</span>
+              <span id="headerProfileName">Masuk</span>
+              <span class="profile-caret" id="headerProfileCaret" aria-hidden="true">▾</span>
+            </a>
+            <div class="profile-dropdown-menu" id="profileDropdownMenu" role="menu">
+              <div class="profile-dropdown-header">
+                <div class="profile-dropdown-name" id="dropdownMemberName">Member</div>
+                <div class="profile-dropdown-sub" id="dropdownMemberSub">MEMBER SPACE</div>
+              </div>
+              <a href="member.html?tab=desk" class="profile-menu-item" role="menuitem">
+                <span>Member Desk</span>
+                <span class="menu-arrow">→</span>
+              </a>
+              <a href="member.html?tab=wishlist" class="profile-menu-item" role="menuitem">
+                <span>Wishlist</span>
+                <span class="menu-arrow">→</span>
+              </a>
+              <a href="member.html?tab=weekly" class="profile-menu-item" role="menuitem">
+                <span>Weekly Target</span>
+                <span class="menu-arrow">→</span>
+              </a>
+              <a href="member.html?tab=progress" class="profile-menu-item" role="menuitem">
+                <span>Progress</span>
+                <span class="menu-arrow">→</span>
+              </a>
+              <a href="leaderboard.html" class="profile-menu-item" role="menuitem">
+                <span>Leaderboard</span>
+                <span class="menu-arrow">→</span>
+              </a>
+              <div class="profile-menu-divider"></div>
+              <button type="button" class="profile-menu-item is-danger" id="switchMemberAccountBtn" role="menuitem">
+                <span>Ganti / Keluar Akun</span>
+                <span class="menu-arrow">↺</span>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="hamburger-btn"
+            id="hamburgerBtn"
+            aria-label="Menu navigasi"
+            aria-expanded="false"
+            aria-controls="hamburgerDrawer"
+          >
             <span class="hamburger-line"></span>
             <span class="hamburger-line"></span>
             <span class="hamburger-line"></span>
           </button>
-          <div class="profile-dropdown-menu" id="profileDropdownMenu" role="menu">
-            <div class="profile-dropdown-header">
-              <div class="profile-dropdown-name" id="dropdownMemberName">Member</div>
-              <div class="profile-dropdown-sub" id="dropdownMemberSub">MEMBER SPACE</div>
-            </div>
-            <a href="member.html?tab=desk" class="profile-menu-item" role="menuitem">
-              <span>Member Desk</span>
-              <span class="menu-arrow">→</span>
-            </a>
-            <a href="member.html?tab=wishlist" class="profile-menu-item" role="menuitem">
-              <span>Wishlist</span>
-              <span class="menu-arrow">→</span>
-            </a>
-            <a href="member.html?tab=weekly" class="profile-menu-item" role="menuitem">
-              <span>Weekly Target</span>
-              <span class="menu-arrow">→</span>
-            </a>
-            <a href="member.html?tab=progress" class="profile-menu-item" role="menuitem">
-              <span>Progress</span>
-              <span class="menu-arrow">→</span>
-            </a>
-            <div class="profile-menu-divider"></div>
-            <button type="button" class="profile-menu-item is-danger" id="switchMemberAccountBtn" role="menuitem">
-              <span>Ganti / Keluar Akun</span>
-              <span class="menu-arrow">↺</span>
-            </button>
+
+          <div class="hamburger-drawer" id="hamburgerDrawer" role="menu">
+            <a href="#tentang" role="menuitem">Tentang</a>
+            <a href="#departure-board" role="menuitem">Departure</a>
+            <a href="#the-three-theory" role="menuitem">Three Theory</a>
+            <a href="#kelas-bahasa" role="menuitem">Kelas</a>
+            <a href="#corner-tulisan" role="menuitem">Catatan</a>
+            <a href="#pohon-harapan" role="menuitem">Mimpi & Harapan</a>
+            <a href="#ruang-aman" role="menuitem">Ruang Aman</a>
           </div>
         </div>
-
-        <a href="leaderboard.html">Top 5</a>
       </nav>
     </header>
 
     <section class="hero-top">
-      <div class="hero-content">
-        <div class="location-pill">
-          <span class="location-dot"></span>
-          DELI SERDANG → BEYOND THE HORIZON
-        </div>
-        <h1 class="hero-title">
-          dyandra's
-          <span>journey</span>
-        </h1>
-        <p class="hero-desc">
-          Seorang pemimpi yang merancang masa depan lewat <strong>strategi</strong>, <strong>kata-kata</strong>, dan pemahaman akan <strong>jiwa manusia</strong>. Di ruang ini kamu bisa belajar <strong>bahasa Inggris</strong>, membaca <strong>catatan psikologi</strong>, menumbuhkan target mingguan, merancang mimpi setahun, dan menitipkan ceritamu di <strong>ruang aman</strong> tanpa takut dihakimi.
-        </p>
-        <div class="cta-group">
-          <a href="#corner-tulisan" class="btn-primary">Baca catatan & esai →</a>
-          <a href="#departure-board" class="btn-secondary">Lihat rute perjalanan</a>
-        </div>
-
-        <div class="follow-strip">
-          <span class="follow-label">IKUTIN PERJALANANKU</span>
-          <div class="follow-icons">
-            <a href="https://www.instagram.com/dynndr_" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram" title="Instagram">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-            </a>
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn" title="LinkedIn">
-              in
-            </a>
-            <a href="https://substack.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Substack" title="Substack">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 2H2v2.8h20V2zm0 5.6H2v2.8h20V7.6zM2 13.2V22l10-5.4L22 22v-8.8H2z"/></svg>
-            </a>
-          </div>
-        </div>
+      <div class="location-pill">
+        <span class="location-dot"></span>
+        DELI SERDANG → BEYOND THE HORIZON
+      </div>
+      <h1 class="hero-title">
+        dyandra's
+        <span>journey</span>
+      </h1>
+      <p class="hero-desc">
+        Seorang pemimpi yang merancang masa depan lewat <strong>strategi</strong>, <strong>kata-kata</strong>, dan pemahaman akan <strong>jiwa manusia</strong>. Di ruang ini kamu bisa belajar <strong>bahasa Inggris</strong>, membaca <strong>catatan psikologi</strong>, menumbuhkan target mingguan, merancang mimpi setahun, dan menitipkan ceritamu di <strong>ruang aman</strong> tanpa takut dihakimi.
+      </p>
+      <div class="cta-group">
+        <a href="#corner-tulisan" class="btn-primary">Baca catatan & esai →</a>
+        <a href="#departure-board" class="btn-secondary">Lihat rute perjalanan</a>
       </div>
 
-      <div class="hero-plane-aside" aria-hidden="true">
-        <svg class="blue-paper-plane-svg" viewBox="0 0 150 150" fill="none">
-          <path d="M 16 116 Q 58 92 84 64" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="4 5" stroke-linecap="round" opacity="0.5"/>
-          <polygon points="122,32 24,68 64,84" fill="#3B82F6"/>
-          <polygon points="122,32 64,84 78,116" fill="#2563EB"/>
-          <polygon points="122,32 78,116 88,82" fill="#1D4ED8"/>
-          <line x1="122" y1="32" x2="64" y2="84" stroke="#BFDBFE" stroke-width="1.2" stroke-linecap="round"/>
-        </svg>
+      <div class="follow-strip">
+        <span class="follow-label">IKUTIN PERJALANANKU</span>
+        <div class="follow-icons">
+          <a href="https://www.instagram.com/dynndr_" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn" title="LinkedIn">
+            in
+          </a>
+          <a href="https://substack.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Substack" title="Substack">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 2H2v2.8h20V2zm0 5.6H2v2.8h20V7.6zM2 13.2V22l10-5.4L22 22v-8.8H2z"/></svg>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -2280,8 +2183,8 @@
     </section>
 
     <section class="section-block" id="current-desk">
-      <span class="section-label">06 — MEMBER DESKS & CURRENT FOCUS</span>
-      <h2 class="section-title">Member Desks & Fokus Berjalan.</h2>
+      <span class="section-label">06 — CURRENT DESK</span>
+      <h2 class="section-title">Fokus yang Sedang Berjalan.</h2>
       <div class="three-grid">
         <div class="desk-card">
           <span class="desk-tag">LANGUAGE & STUDY</span>
@@ -2295,17 +2198,6 @@
           <span class="desk-tag">NEXT HORIZON</span>
           <div class="desk-title">Persiapan Study Abroad · UK & Global Voice</div>
         </div>
-      </div>
-
-      <div class="desk-leaderboard-box" id="memberDeskLeaderboard" aria-label="Leaderboard di Member Desks">
-        <div class="desk-lb-head">
-          <div>
-            <h3 class="desk-lb-title">Weekly Target Leaderboard</h3>
-            <div class="desk-lb-sub">MEMBER DESKS · TOP RANKING</div>
-          </div>
-          <a href="leaderboard.html" class="btn-secondary" style="padding: 7px 14px; font-size: 0.78rem;">Lihat semua →</a>
-        </div>
-        <div class="desk-lb-list" id="deskLeaderboardList"></div>
       </div>
     </section>
 
@@ -2631,37 +2523,6 @@
         .replace(/\[(.*?)\]\(.*?\)/g, '$1')
         .replace(/\s+/g, ' ')
         .trim();
-    }
-
-    /* Render Leaderboard di dalam Member Desks */
-    function renderDeskLeaderboard() {
-      const listEl = document.getElementById('deskLeaderboardList');
-      if (!listEl) return;
-
-      const board = loadStorageJson(LEADERBOARD_KEY, []);
-      const fallbackRows = [
-        { name: 'Dyandra', completed: 3, total: 3, pct: 100 },
-        { name: 'Nadia', completed: 2, total: 3, pct: 67 },
-        { name: 'Raka', completed: 2, total: 4, pct: 50 }
-      ];
-
-      const sourceRows = Array.isArray(board) && board.length ? board : fallbackRows;
-      const sorted = [...sourceRows]
-        .sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0) || (b.completed ?? 0) - (a.completed ?? 0))
-        .slice(0, 5);
-
-      listEl.innerHTML = sorted.map((item, idx) => {
-        const pct = Number.isFinite(Number(item.pct)) ? Number(item.pct) : 0;
-        const done = Number.isFinite(Number(item.completed)) ? Number(item.completed) : 0;
-        const total = Number.isFinite(Number(item.total)) ? Number(item.total) : 0;
-        return `
-          <div class="desk-lb-row">
-            <span class="desk-lb-rank">#${idx + 1}</span>
-            <span class="desk-lb-name">${esc(item.name || 'Member')}</span>
-            <span class="desk-lb-meta">${pct}% (${done}/${total})</span>
-          </div>
-        `;
-      }).join('');
     }
 
     /* Helper Sinkronisasi Member Desk (Lokal + Supabase member_desks) */
@@ -3253,86 +3114,103 @@
       document.getElementById('readerModal').classList.remove('active');
     });
 
-    /* Menu Vertikal Profil + Hamburger Line & Sinkronisasi Skor Leaderboard */
+    /* Menu Vertikal Profil, Hamburger Line di Sebelah Profil & Sinkronisasi Skor Leaderboard */
     (async function initProfileMenuAndSync() {
       const visitor = loadStorageJson(VISITOR_KEY, null);
+      const accountGroup = document.getElementById('headerAccountGroup');
       const wrap = document.getElementById('profileMenuWrap');
       const pill = document.getElementById('headerProfileBtn');
-      const hamburgerBtn = document.getElementById('hamburgerMenuBtn');
       const avatar = document.getElementById('headerProfileAvatar');
       const nameEl = document.getElementById('headerProfileName');
       const caretEl = document.getElementById('headerProfileCaret');
       const menuName = document.getElementById('dropdownMemberName');
       const menuSub = document.getElementById('dropdownMemberSub');
       const switchBtn = document.getElementById('switchMemberAccountBtn');
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const hamburgerDrawer = document.getElementById('hamburgerDrawer');
 
-      function setMenuOpen(isOpen) {
-        if (!wrap) return;
+      function setProfileMenuOpen(isOpen) {
+        if (!wrap || !pill) return;
         wrap.classList.toggle('open', isOpen);
-        if (pill) pill.setAttribute('aria-expanded', String(isOpen));
-        if (hamburgerBtn) hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+        pill.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      function setDrawerOpen(isOpen) {
+        if (!accountGroup || !hamburgerBtn) return;
+        accountGroup.classList.toggle('drawer-open', isOpen);
+        hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
       }
 
       hamburgerBtn?.addEventListener('click', (e) => {
-        e.preventDefault();
         e.stopPropagation();
-        const willOpen = !wrap?.classList.contains('open');
-        setMenuOpen(willOpen);
+        const willOpen = !accountGroup?.classList.contains('drawer-open');
+        setProfileMenuOpen(false);
+        setDrawerOpen(willOpen);
       });
+
+      hamburgerDrawer?.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setDrawerOpen(false));
+      });
+
+      if (visitor && visitor.name) {
+        const firstName = visitor.name.trim().split(/\s+/)[0] || 'Member';
+        if (pill) {
+          pill.href = '#member-menu';
+          pill.setAttribute('aria-expanded', 'false');
+        }
+        if (avatar) avatar.textContent = firstName.charAt(0).toUpperCase() || 'M';
+        if (nameEl) nameEl.textContent = firstName;
+        if (caretEl) caretEl.style.display = 'inline';
+        if (menuName) menuName.textContent = visitor.name.trim();
+        if (menuSub) menuSub.textContent = visitor.email ? visitor.email : 'MEMBER ACCOUNT';
+
+        function syncLeaderboardFromDesk(desk) {
+          const id = getMemberId(visitor);
+          if (!id || !desk) return;
+          const total = Array.isArray(desk.weeklyTargets) ? desk.weeklyTargets.length : 0;
+          const completed = Array.isArray(desk.weeklyTargets)
+            ? desk.weeklyTargets.filter(x => x.done).length
+            : 0;
+          const pct = total ? Math.round((completed / total) * 100) : 0;
+
+          const board = loadStorageJson(LEADERBOARD_KEY, []);
+          const idx = board.findIndex(b => b.id === id);
+          const entry = { id, name: desk.name || visitor.name, completed, total, pct };
+          if (idx >= 0) board[idx] = entry;
+          else board.push(entry);
+          localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(board));
+        }
+
+        const syncedDesk = await syncDeskBidirectional(visitor);
+        syncLeaderboardFromDesk(syncedDesk);
+
+        pill?.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const willOpen = !wrap?.classList.contains('open');
+          setDrawerOpen(false);
+          setProfileMenuOpen(willOpen);
+        });
+      } else {
+        if (nameEl) nameEl.textContent = 'Masuk';
+        if (caretEl) caretEl.style.display = 'none';
+        if (pill) pill.href = 'member-login.html';
+      }
 
       document.addEventListener('click', (e) => {
         if (wrap && !wrap.contains(e.target)) {
-          setMenuOpen(false);
+          setProfileMenuOpen(false);
+        }
+        if (accountGroup && !accountGroup.contains(e.target)) {
+          setDrawerOpen(false);
         }
       });
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          setMenuOpen(false);
+          setProfileMenuOpen(false);
+          setDrawerOpen(false);
         }
-      });
-
-      if (!visitor || !visitor.name) {
-        if (nameEl) nameEl.textContent = 'Masuk';
-        if (caretEl) caretEl.style.display = 'none';
-        if (pill) pill.href = 'member-login.html';
-        renderDeskLeaderboard();
-        return;
-      }
-
-      const firstName = visitor.name.trim().split(/\s+/)[0] || 'Member';
-      if (pill) {
-        pill.href = '#member-menu';
-        pill.setAttribute('aria-expanded', 'false');
-      }
-      if (avatar) avatar.textContent = firstName.charAt(0).toUpperCase() || 'M';
-      if (nameEl) nameEl.textContent = firstName;
-      if (caretEl) caretEl.style.display = 'inline';
-      if (menuName) menuName.textContent = visitor.name.trim();
-      if (menuSub) menuSub.textContent = visitor.email ? visitor.email : 'MEMBER ACCOUNT';
-
-      function syncLeaderboardFromDesk(desk) {
-        const id = getMemberId(visitor);
-        if (!id || !desk) return;
-        const total = Array.isArray(desk.weeklyTargets) ? desk.weeklyTargets.length : 0;
-        const completed = Array.isArray(desk.weeklyTargets)
-          ? desk.weeklyTargets.filter(x => x.done).length
-          : 0;
-        const pct = total ? Math.round((completed / total) * 100) : 0;
-
-        const board = loadStorageJson(LEADERBOARD_KEY, []);
-        const idx = board.findIndex(b => b.id === id);
-        const entry = { id, name: desk.name || visitor.name, completed, total, pct };
-        if (idx >= 0) board[idx] = entry;
-        else board.push(entry);
-        localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(board));
-      }
-
-      pill?.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const willOpen = !wrap?.classList.contains('open');
-        setMenuOpen(willOpen);
       });
 
       switchBtn?.addEventListener('click', () => {
@@ -3341,10 +3219,6 @@
         } catch (err) {}
         window.location.href = 'member-login.html';
       });
-
-      const syncedDesk = await syncDeskBidirectional(visitor);
-      syncLeaderboardFromDesk(syncedDesk);
-      renderDeskLeaderboard();
     })();
 
     renderDepartureBoard();
