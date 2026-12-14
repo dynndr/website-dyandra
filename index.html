@@ -1305,96 +1305,7 @@
                 <th>REMARK</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>01</td>
-                <td><span class="airline-cell"><span class="airline-mark mark-blue">SPK</span><span>Sparkline</span></span></td>
-                <td>DW 01</td>
-                <td>Benih mimpi di kepala</td>
-                <td>G01</td>
-                <td class="rem-departed">DEPARTED</td>
-              </tr>
-              <tr>
-                <td>02</td>
-                <td><span class="airline-cell"><span class="airline-mark mark-muted">QTC</span><span>Quiet Compass</span></span></td>
-                <td>DW 02</td>
-                <td>Suara ragu &amp; jarak pandang sempit</td>
-                <td>G02</td>
-                <td class="rem-departed">DEPARTED</td>
-              </tr>
-              <tr>
-                <td>03</td>
-                <td><span class="airline-cell"><span class="airline-mark mark-gold">EMB</span><span>Emberward</span></span></td>
-                <td>DW 03</td>
-                <td>Retakan yang menguji daya tahan</td>
-                <td>G03</td>
-                <td class="rem-departed">DEPARTED</td>
-              </tr>
-              <tr>
-                <td>04</td>
-                <td><span class="airline-cell"><span class="airline-mark mark-ink">IRC</span><span>Iron Calm</span></span></td>
-                <td>DW 04</td>
-                <td>Tekanan yang menempa keteguhan</td>
-                <td>G04</td>
-                <td class="rem-departed">DEPARTED</td>
-              </tr>
-              <tr>
-                <td>05</td>
-                <td><span class="airline-cell"><span class="airline-mark mark-leaf">RCL</span><span>Reclaim Air</span></span></td>
-                <td>DW 05</td>
-                <td>Bangkit &amp; mengambil alih kendali</td>
-                <td>G05</td>
-                <td class="rem-arrived">ARRIVED</td>
-              </tr>
-              <tr>
-                <td>06</td>
-                <td><span class="airline-cell"><span class="airline-mark mark-leaf">MTW</span><span>Motion Wings</span></span></td>
-                <td>DW 06</td>
-                <td>Langkah nyata, tulisan, &amp; jejak karya</td>
-                <td>G06</td>
-                <td class="rem-arrived">ARRIVED</td>
-              </tr>
-              <tr>
-                <td>07</td>
-                <td><span class="airline-cell"><span class="airline-mark mark-blue">MND</span><span>Mindward</span></span></td>
-                <td>DW 07</td>
-                <td>Membaca pola pikir &amp; jiwa manusia</td>
-                <td>G07</td>
-                <td class="rem-boarding">BOARDING</td>
-              </tr>
-              <tr>
-                <td>08</td>
-                <td><span class="airline-cell"><span class="airline-mark mark-blue">BPL</span><span>Blueprint Line</span></span></td>
-                <td>DW 08</td>
-                <td>Merangkai berkas &amp; peta ke luar negeri</td>
-                <td>G08</td>
-                <td class="rem-boarding">BOARDING</td>
-              </tr>
-              <tr>
-                <td>09</td>
-                <td><span class="airline-cell"><span class="airline-mark mark-gold">ALB</span><span>Albion Way</span></span></td>
-                <td>DW 09</td>
-                <td>Cakrawala studi &amp; ruang baru di UK</td>
-                <td>G09</td>
-                <td class="rem-scheduled">SCHEDULED</td>
-              </tr>
-              <tr>
-                <td>10</td>
-                <td><span class="airline-cell"><span class="airline-mark mark-gold">GLV</span><span>Global Voice</span></span></td>
-                <td>DW 10</td>
-                <td>Berbicara &amp; berdiplomasi di panggung UN</td>
-                <td>G10</td>
-                <td class="rem-scheduled">SCHEDULED</td>
-              </tr>
-              <tr>
-                <td>11</td>
-                <td><span class="airline-cell"><span class="airline-mark mark-ink">INH</span><span>Inner Harbor</span></span></td>
-                <td>DW 11</td>
-                <td>Menjaga anak kecil yang dulu tertinggal</td>
-                <td>G11</td>
-                <td class="rem-final">FINAL DEST</td>
-              </tr>
-            </tbody>
+            <tbody id="departureBoardBody"></tbody>
           </table>
         </div>
       </div>
@@ -1602,7 +1513,7 @@
       <div class="footer-bottom-bar">
         <div>© 2026 Dyandra Wydeta</div>
         <div class="footer-bottom-actions">
-          <a href="/admin/">Architect's Desk</a>
+          <a href="login.html">Architect's Desk</a>
           <a href="#top">Kembali ke atas ↑</a>
         </div>
       </div>
@@ -1620,8 +1531,21 @@
 
   <script>
     const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mdezgkld';
+    const ARTICLES_KEY = 'dyandra_admin_articles_v1';
+    const WISHES_KEY = 'dyandra_admin_wishes_v1';
+    const FLIGHTS_KEY = 'dyandra_admin_flights_v1';
+
     function esc(s) {
       return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function loadStorageJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
     }
 
     /* Animasi Buka & Tutup Buku Diari Cokelat */
@@ -1864,7 +1788,57 @@
       requestAnimationFrame(render);
     })();
 
-    const articles = [
+    /* Departure Board */
+    const defaultFlights = [
+      { step: '01', mark: 'SPK', badge: 'mark-blue', airline: 'Sparkline', flight: 'DW 01', to: 'Benih mimpi di kepala', gate: 'G01', remark: 'DEPARTED' },
+      { step: '02', mark: 'QTC', badge: 'mark-muted', airline: 'Quiet Compass', flight: 'DW 02', to: 'Suara ragu & jarak pandang sempit', gate: 'G02', remark: 'DEPARTED' },
+      { step: '03', mark: 'EMB', badge: 'mark-gold', airline: 'Emberward', flight: 'DW 03', to: 'Retakan yang menguji daya tahan', gate: 'G03', remark: 'DEPARTED' },
+      { step: '04', mark: 'IRC', badge: 'mark-ink', airline: 'Iron Calm', flight: 'DW 04', to: 'Tekanan yang menempa keteguhan', gate: 'G04', remark: 'DEPARTED' },
+      { step: '05', mark: 'RCL', badge: 'mark-leaf', airline: 'Reclaim Air', flight: 'DW 05', to: 'Bangkit & mengambil alih kendali', gate: 'G05', remark: 'ARRIVED' },
+      { step: '06', mark: 'MTW', badge: 'mark-leaf', airline: 'Motion Wings', flight: 'DW 06', to: 'Langkah nyata, tulisan, & jejak karya', gate: 'G06', remark: 'ARRIVED' },
+      { step: '07', mark: 'MND', badge: 'mark-blue', airline: 'Mindward', flight: 'DW 07', to: 'Membaca pola pikir & jiwa manusia', gate: 'G07', remark: 'BOARDING' },
+      { step: '08', mark: 'BPL', badge: 'mark-blue', airline: 'Blueprint Line', flight: 'DW 08', to: 'Merangkai berkas & peta ke luar negeri', gate: 'G08', remark: 'BOARDING' },
+      { step: '09', mark: 'ALB', badge: 'mark-gold', airline: 'Albion Way', flight: 'DW 09', to: 'Cakrawala studi & ruang baru di UK', gate: 'G09', remark: 'SCHEDULED' },
+      { step: '10', mark: 'GLV', badge: 'mark-gold', airline: 'Global Voice', flight: 'DW 10', to: 'Berbicara & berdiplomasi di panggung UN', gate: 'G10', remark: 'SCHEDULED' },
+      { step: '11', mark: 'INH', badge: 'mark-ink', airline: 'Inner Harbor', flight: 'DW 11', to: 'Menjaga anak kecil yang dulu tertinggal', gate: 'G11', remark: 'FINAL DEST' }
+    ];
+
+    function getRemarkClass(remark) {
+      if (remark === 'ARRIVED') return 'rem-arrived';
+      if (remark === 'BOARDING') return 'rem-boarding';
+      if (remark === 'SCHEDULED') return 'rem-scheduled';
+      if (remark === 'FINAL DEST') return 'rem-final';
+      return 'rem-departed';
+    }
+
+    function renderDepartureBoard() {
+      const tbody = document.getElementById('departureBoardBody');
+      if (!tbody) return;
+      const savedFlights = loadStorageJson(FLIGHTS_KEY, null);
+      const rows = defaultFlights.map((item, idx) => {
+        const override = Array.isArray(savedFlights) ? savedFlights[idx] : null;
+        return {
+          ...item,
+          airline: override?.airline || item.airline,
+          to: override?.to || item.to,
+          remark: override?.remark || item.remark
+        };
+      });
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>${esc(r.step)}</td>
+          <td><span class="airline-cell"><span class="airline-mark ${esc(r.badge)}">${esc(r.mark)}</span><span>${esc(r.airline)}</span></span></td>
+          <td>${esc(r.flight)}</td>
+          <td>${esc(r.to)}</td>
+          <td>${esc(r.gate)}</td>
+          <td class="${getRemarkClass(r.remark)}">${esc(r.remark)}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* Corner Tulisan */
+    const defaultArticles = [
       {
         title: 'Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris',
         category: 'English Corner',
@@ -1884,6 +1858,8 @@
         body: 'Keputusan paling jernih lahir ketika kita memberi jeda antara stimulus dan respons.'
       }
     ];
+
+    const articles = loadStorageJson(ARTICLES_KEY, defaultArticles);
 
     function renderArticles(cat = 'ALL') {
       const box = document.getElementById('editorialList');
@@ -1920,7 +1896,8 @@
       document.getElementById('readerModal').classList.remove('active');
     });
 
-    const wishes = [
+    /* Pohon Harapan */
+    const defaultWishes = [
       {
         title: 'Dyandra',
         period: '2026–2027',
@@ -1929,6 +1906,8 @@
         release: 'Menunda langkah karena ragu berlebihan.'
       }
     ];
+
+    const wishes = loadStorageJson(WISHES_KEY, defaultWishes);
 
     function renderWishes() {
       const wall = document.getElementById('wishingTreeWall');
@@ -1951,6 +1930,7 @@
         const habit = document.getElementById('wishHabit').value.trim();
         const release = document.getElementById('wishRelease').value.trim();
         wishes.unshift({ title: name, period: 'Baru digantung', goal, habit, release });
+        localStorage.setItem(WISHES_KEY, JSON.stringify(wishes));
         renderWishes();
         yForm.reset();
         try {
@@ -1963,6 +1943,7 @@
       });
     }
 
+    /* Ruang Aman */
     const moodNotes = {
       'Overthinking': '“Pikiran yang ramai sering kali hanya berusaha melindungimu dari ketidakpastian. Tarik napas pelan.”',
       'Lelah': '“Beristirahat bukan berarti menyerah pada strategi.”',
@@ -2004,6 +1985,7 @@
       });
     }
 
+    renderDepartureBoard();
     renderArticles('ALL');
     renderWishes();
   </script>
