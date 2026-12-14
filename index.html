@@ -62,6 +62,12 @@
     }
     nav a:hover { opacity: 1; color: var(--accent-blue); }
 
+    /* Menu Vertikal Profil Member */
+    .profile-menu-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
     .profile-pill {
       display: inline-flex;
       align-items: center;
@@ -73,6 +79,7 @@
       font-size: 0.8rem;
       font-weight: 600;
       opacity: 1 !important;
+      cursor: pointer;
     }
     .profile-pill:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
     .profile-avatar {
@@ -86,6 +93,80 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+    }
+    .profile-caret {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+    .profile-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 205px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 14px 30px rgba(20, 20, 20, 0.1);
+      z-index: 120;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .profile-menu-wrap.open .profile-dropdown-menu {
+      display: flex;
+    }
+    .profile-dropdown-header {
+      padding: 7px 10px 8px;
+      border-bottom: 1px dashed var(--border-soft);
+      margin-bottom: 4px;
+    }
+    .profile-dropdown-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      line-height: 1.25;
+    }
+    .profile-dropdown-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-family: monospace;
+    }
+    .profile-menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-ink);
+      cursor: pointer;
+      text-align: left;
+      opacity: 1 !important;
+      transition: background 0.15s, color 0.15s;
+    }
+    .profile-menu-item:hover {
+      background: var(--safe-bg);
+      color: var(--accent-blue);
+    }
+    .profile-menu-item span.menu-arrow {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .profile-menu-divider {
+      height: 1px;
+      background: var(--border-soft);
+      margin: 4px 6px;
+    }
+    .profile-menu-item.is-danger {
+      color: var(--accent-gold);
     }
 
     /* Hero */
@@ -1097,95 +1178,6 @@
       line-height: 1.6;
     }
 
-    /* Member Desk Drawer + Dandelion Tertiup Angin */
-    .desk-drawer-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 20, 20, 0.45);
-      z-index: 998;
-      justify-content: flex-end;
-    }
-    .desk-drawer-backdrop.open { display: flex; }
-    .desk-drawer-panel {
-      width: 100%;
-      max-width: 440px;
-      height: 100%;
-      background: var(--bg-page);
-      border-left: 1px solid var(--border-soft);
-      padding: 24px 20px 36px;
-      overflow-y: auto;
-    }
-    .bloom-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 16px;
-      text-align: center;
-    }
-    .bloom-stage-label {
-      font-family: monospace;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--accent-leaf);
-      text-transform: uppercase;
-    }
-    @keyframes dandelionBreeze {
-      0%, 100% { transform: rotate(-2.5deg) translateX(0px); }
-      50% { transform: rotate(4.2deg) translateX(3px); }
-    }
-    .dandelion-sway {
-      transform-origin: 60px 82px;
-      animation: dandelionBreeze 3.8s ease-in-out infinite;
-    }
-    .desk-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .desk-box h3 {
-      font-family: 'Newsreader', serif;
-      font-size: 1.25rem;
-      font-weight: 400;
-      margin-bottom: 10px;
-    }
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 7px 0;
-      border-bottom: 1px dashed var(--border-soft);
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    .check-row:last-child { border-bottom: none; }
-    .check-row.done span { text-decoration: line-through; color: var(--text-muted); }
-    .mini-add-row { display: flex; gap: 8px; margin-top: 10px; }
-    .mini-input {
-      flex: 1;
-      background: var(--bg-page);
-      border: 1px solid var(--border-soft);
-      border-radius: 9px;
-      padding: 8px 11px;
-      font-size: 0.84rem;
-      font-family: inherit;
-    }
-    .mini-btn {
-      background: var(--text-ink);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 9px;
-      padding: 8px 13px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
     /* Footer Multi-Kolom Editorial */
     .editorial-footer {
       border-top: 1px solid var(--border-soft);
@@ -1334,10 +1326,42 @@
         <a href="#corner-tulisan">Corner Tulisan</a>
         <a href="#pohon-harapan">Pohon Harapan</a>
         <a href="#ruang-aman">Ruang Aman</a>
-        <a href="member-login.html" id="headerProfileBtn" class="profile-pill" title="Member Desk">
-          <span class="profile-avatar" id="headerProfileAvatar">M</span>
-          <span id="headerProfileName">Member</span>
-        </a>
+
+        <div class="profile-menu-wrap" id="profileMenuWrap">
+          <a href="member-login.html" id="headerProfileBtn" class="profile-pill" title="Menu Member" aria-haspopup="menu" aria-expanded="false">
+            <span class="profile-avatar" id="headerProfileAvatar">M</span>
+            <span id="headerProfileName">Masuk</span>
+            <span class="profile-caret" id="headerProfileCaret" aria-hidden="true">▾</span>
+          </a>
+          <div class="profile-dropdown-menu" id="profileDropdownMenu" role="menu">
+            <div class="profile-dropdown-header">
+              <div class="profile-dropdown-name" id="dropdownMemberName">Member</div>
+              <div class="profile-dropdown-sub" id="dropdownMemberSub">MEMBER SPACE</div>
+            </div>
+            <a href="member.html?tab=desk" class="profile-menu-item" role="menuitem">
+              <span>Member Desk</span>
+              <span class="menu-arrow">→</span>
+            </a>
+            <a href="member.html?tab=wishlist" class="profile-menu-item" role="menuitem">
+              <span>Wishlist</span>
+              <span class="menu-arrow">→</span>
+            </a>
+            <a href="member.html?tab=weekly" class="profile-menu-item" role="menuitem">
+              <span>Weekly Target</span>
+              <span class="menu-arrow">→</span>
+            </a>
+            <a href="member.html?tab=progress" class="profile-menu-item" role="menuitem">
+              <span>Progress</span>
+              <span class="menu-arrow">→</span>
+            </a>
+            <div class="profile-menu-divider"></div>
+            <button type="button" class="profile-menu-item is-danger" id="switchMemberAccountBtn" role="menuitem">
+              <span>Ganti / Keluar Akun</span>
+              <span class="menu-arrow">↺</span>
+            </button>
+          </div>
+        </div>
+
         <a href="leaderboard.html">Top 5</a>
       </nav>
     </header>
@@ -1778,75 +1802,6 @@
     </footer>
   </div>
 
-  <!-- Member Desk Drawer -->
-  <div class="desk-drawer-backdrop" id="memberDeskDrawer">
-    <div class="desk-drawer-panel" role="dialog" aria-label="Member Desk">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <div>
-          <span style="font-family:monospace;font-size:0.68rem;letter-spacing:0.12em;color:var(--accent-blue);font-weight:700;">MEMBER DESK</span>
-          <h2 style="font-family:'Newsreader',serif;font-size:1.55rem;font-weight:400;" id="drawerMemberTitle">Akun Member</h2>
-        </div>
-        <button type="button" class="diary-close-btn" id="closeMemberDeskBtn">Tutup</button>
-      </div>
-
-      <div class="bloom-card">
-        <div class="bloom-stage-label" id="bloomStageLabel">STAGE 1 · BENIH DITANAM</div>
-        <svg id="dandelionBloomSvg" width="124" height="114" viewBox="0 0 120 112" style="margin:6px auto;display:block;">
-          <polygon points="40,86 80,86 74,105 46,105" fill="#8C6D3F" />
-          <rect x="37" y="82" width="46" height="6" rx="2" fill="#6E4B35" />
-          <g class="dandelion-sway">
-            <path id="dandelionStem" d="M60,82 Q58,64 60,46" stroke="#4A6B53" stroke-width="3" fill="none" stroke-linecap="round" />
-            <path d="M59,68 Q46,61 42,67 Q50,72 59,68 Z" fill="#4A6B53" />
-            <path id="dandelionLeafRight" d="M60,61 Q74,54 78,60 Q70,65 60,61 Z" fill="#5D8267" opacity="0.4" />
-            <g id="dandelionHead" opacity="0.18">
-              <circle cx="60" cy="43" r="4.5" fill="#D9C69E" />
-              <line x1="60" y1="43" x2="60" y2="27" stroke="#A89A7E" stroke-width="1" />
-              <circle cx="60" cy="26" r="2.2" fill="#F3EFE6" stroke="#C8B99D" stroke-width="0.7" />
-              <line x1="60" y1="43" x2="72" y2="31" stroke="#A89A7E" stroke-width="1" />
-              <circle cx="73" cy="30" r="2.2" fill="#F3EFE6" stroke="#C8B99D" stroke-width="0.7" />
-              <line x1="60" y1="43" x2="76" y2="43" stroke="#A89A7E" stroke-width="1" />
-              <circle cx="77" cy="43" r="2.2" fill="#F3EFE6" stroke="#C8B99D" stroke-width="0.7" />
-              <line x1="60" y1="43" x2="72" y2="55" stroke="#A89A7E" stroke-width="1" />
-              <circle cx="73" cy="56" r="2.2" fill="#F3EFE6" stroke="#C8B99D" stroke-width="0.7" />
-              <line x1="60" y1="43" x2="48" y2="55" stroke="#A89A7E" stroke-width="1" />
-              <circle cx="47" cy="56" r="2.2" fill="#F3EFE6" stroke="#C8B99D" stroke-width="0.7" />
-              <line x1="60" y1="43" x2="44" y2="43" stroke="#A89A7E" stroke-width="1" />
-              <circle cx="43" cy="43" r="2.2" fill="#F3EFE6" stroke="#C8B99D" stroke-width="0.7" />
-              <line x1="60" y1="43" x2="48" y2="31" stroke="#A89A7E" stroke-width="1" />
-              <circle cx="47" cy="30" r="2.2" fill="#F3EFE6" stroke="#C8B99D" stroke-width="0.7" />
-              <circle cx="89" cy="24" r="1.8" fill="#E5D9BE" />
-              <circle cx="98" cy="18" r="1.4" fill="#D5C6A8" />
-            </g>
-          </g>
-        </svg>
-        <div style="font-size:0.84rem;color:var(--text-muted);" id="bloomProgressText">0 / 0 weekly target terpenuhi</div>
-      </div>
-
-      <div class="desk-box">
-        <h3>Wish List Tahunan &amp; Terwujud</h3>
-        <div id="yearlyWishChecklist"></div>
-        <div class="mini-add-row">
-          <input type="text" id="newAnnualWishInput" class="mini-input" placeholder="Tambah wish list tahunan..." />
-          <button type="button" class="mini-btn" id="addAnnualWishBtn">+</button>
-        </div>
-      </div>
-
-      <div class="desk-box">
-        <h3>Weekly Target (Dandelion Mekar)</h3>
-        <div id="weeklyTargetChecklist"></div>
-        <div class="mini-add-row">
-          <input type="text" id="newWeeklyTargetInput" class="mini-input" placeholder="Tanam target minggu ini..." />
-          <button type="button" class="mini-btn" id="addWeeklyTargetBtn">Tanam</button>
-        </div>
-      </div>
-
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-        <a href="leaderboard.html" class="btn-secondary" style="padding:8px 16px;font-size:0.82rem;">Lihat Top 5 Leaderboard →</a>
-        <a href="member-login.html" style="font-size:0.8rem;color:var(--text-muted);">Ganti akun</a>
-      </div>
-    </div>
-  </div>
-
   <div class="reader-modal" id="readerModal">
     <div class="reader-paper">
       <button type="button" class="reader-close" id="readerCloseBtn">← Kembali ke Beranda</button>
@@ -1897,6 +1852,137 @@
         .replace(/\[(.*?)\]\(.*?\)/g, '$1')
         .replace(/\s+/g, ' ')
         .trim();
+    }
+
+    /* Helper Sinkronisasi Member Desk (Lokal + Supabase member_desks) */
+    function getMemberId(visitor) {
+      if (!visitor) return '';
+      return String(visitor.email || visitor.name || '').trim().toLowerCase();
+    }
+
+    function getDefaultDesk(visitor) {
+      return {
+        name: visitor?.name || 'Member',
+        email: visitor?.email || '',
+        provider: visitor?.provider || 'Member',
+        updated_at: new Date(0).toISOString(),
+        annualWishes: [
+          { text: 'Menyelesaikan target bacaan & tulisan rutin', done: false },
+          { text: 'Membangun portofolio & jejaring akademik', done: false }
+        ],
+        weeklyTargets: [
+          { text: 'Latihan speaking & kosakata 4x seminggu', done: true },
+          { text: 'Menulis 1 refleksi mingguan', done: false },
+          { text: 'Menyelesaikan tugas prioritas tepat waktu', done: false }
+        ]
+      };
+    }
+
+    function readLocalDesk(visitor) {
+      const id = getMemberId(visitor);
+      if (!id) return null;
+      const store = loadStorageJson(DESK_STORE_KEY, {});
+      return store[id] || getDefaultDesk(visitor);
+    }
+
+    function writeLocalDesk(visitor, deskData) {
+      const id = getMemberId(visitor);
+      if (!id) return;
+      try {
+        const store = loadStorageJson(DESK_STORE_KEY, {});
+        store[id] = {
+          ...deskData,
+          updated_at: deskData.updated_at || new Date().toISOString()
+        };
+        localStorage.setItem(DESK_STORE_KEY, JSON.stringify(store));
+      } catch (err) {
+        console.warn('Gagal menyimpan desk lokal:', err);
+      }
+    }
+
+    async function pullDeskFromSupabase(visitor) {
+      const id = getMemberId(visitor);
+      if (!id) return null;
+
+      const url = `${SUPABASE_URL}/rest/v1/member_desks?member_id=eq.${encodeURIComponent(id)}&select=*`;
+      const res = await fetch(url, {
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+        }
+      });
+
+      if (!res.ok) throw new Error(`Gagal memuat data member (${res.status})`);
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length) return null;
+
+      const row = rows[0];
+      return {
+        name: row.name || visitor.name || 'Member',
+        email: row.email || visitor.email || '',
+        provider: row.provider || visitor.provider || 'Member',
+        annualWishes: Array.isArray(row.annual_wishes) ? row.annual_wishes : [],
+        weeklyTargets: Array.isArray(row.weekly_targets) ? row.weekly_targets : [],
+        updated_at: row.updated_at || new Date().toISOString()
+      };
+    }
+
+    async function pushDeskToSupabase(visitor, deskData) {
+      const id = getMemberId(visitor);
+      if (!id) return null;
+
+      const nowIso = new Date().toISOString();
+      const payload = {
+        member_id: id,
+        name: deskData.name || visitor.name || 'Member',
+        email: deskData.email || visitor.email || null,
+        provider: deskData.provider || visitor.provider || 'Member',
+        annual_wishes: deskData.annualWishes || [],
+        weekly_targets: deskData.weeklyTargets || [],
+        updated_at: nowIso
+      };
+
+      const url = `${SUPABASE_URL}/rest/v1/member_desks?on_conflict=member_id`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+          'Content-Type': 'application/json',
+          Prefer: 'resolution=merge-duplicates,return=representation'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) throw new Error(`Gagal menyinkronkan data member (${res.status})`);
+      const updated = { ...deskData, updated_at: nowIso };
+      writeLocalDesk(visitor, updated);
+      return updated;
+    }
+
+    async function syncDeskBidirectional(visitor) {
+      const local = readLocalDesk(visitor);
+      if (!local) return null;
+
+      try {
+        const remote = await pullDeskFromSupabase(visitor);
+        if (!remote) {
+          return await pushDeskToSupabase(visitor, local);
+        }
+
+        const localTime = Date.parse(local.updated_at || 0) || 0;
+        const remoteTime = Date.parse(remote.updated_at || 0) || 0;
+
+        if (remoteTime >= localTime) {
+          writeLocalDesk(visitor, remote);
+          return remote;
+        }
+
+        return await pushDeskToSupabase(visitor, local);
+      } catch (err) {
+        console.warn('Sinkronisasi Supabase tertunda, pakai data lokal:', err);
+        return local;
+      }
     }
 
     /* Animasi Buka & Tutup Buku Diari Cokelat */
@@ -2443,149 +2529,87 @@
       });
     }
 
-    /* Member Desk & Dandelion Tertiup Angin */
-    (function initMemberDesk() {
+    /* Menu Vertikal Profil & Sinkronisasi Skor Leaderboard */
+    (async function initProfileMenuAndSync() {
       const visitor = loadStorageJson(VISITOR_KEY, null);
+      const wrap = document.getElementById('profileMenuWrap');
       const pill = document.getElementById('headerProfileBtn');
       const avatar = document.getElementById('headerProfileAvatar');
       const nameEl = document.getElementById('headerProfileName');
-      const drawer = document.getElementById('memberDeskDrawer');
+      const caretEl = document.getElementById('headerProfileCaret');
+      const menuName = document.getElementById('dropdownMemberName');
+      const menuSub = document.getElementById('dropdownMemberSub');
+      const switchBtn = document.getElementById('switchMemberAccountBtn');
 
       if (!visitor || !visitor.name) {
         if (nameEl) nameEl.textContent = 'Masuk';
+        if (caretEl) caretEl.style.display = 'none';
+        if (pill) pill.href = 'member-login.html';
         return;
       }
 
-      if (pill) pill.href = '#member-desk';
-      if (avatar) avatar.textContent = visitor.name.trim().charAt(0).toUpperCase() || 'M';
-      if (nameEl) nameEl.textContent = visitor.name.trim().split(' ')[0];
-
-      const memberId = (visitor.email || visitor.name).toLowerCase().trim();
-      const allDesks = loadStorageJson(DESK_STORE_KEY, {});
-      if (!allDesks[memberId]) {
-        allDesks[memberId] = {
-          name: visitor.name,
-          annualWishes: [
-            { text: 'Menyelesaikan target bacaan & tulisan rutin', done: false },
-            { text: 'Membangun portofolio & jejaring akademik', done: false }
-          ],
-          weeklyTargets: [
-            { text: 'Latihan speaking & kosakata 4x seminggu', done: true },
-            { text: 'Menulis 1 refleksi mingguan', done: false },
-            { text: 'Menyelesaikan tugas prioritas tepat waktu', done: false }
-          ]
-        };
-        localStorage.setItem(DESK_STORE_KEY, JSON.stringify(allDesks));
+      const firstName = visitor.name.trim().split(/\s+/)[0] || 'Member';
+      if (pill) {
+        pill.href = '#member-menu';
+        pill.setAttribute('aria-expanded', 'false');
       }
+      if (avatar) avatar.textContent = firstName.charAt(0).toUpperCase() || 'M';
+      if (nameEl) nameEl.textContent = firstName;
+      if (caretEl) caretEl.style.display = 'inline';
+      if (menuName) menuName.textContent = visitor.name.trim();
+      if (menuSub) menuSub.textContent = visitor.email ? visitor.email : 'MEMBER ACCOUNT';
 
-      function syncLeaderboardScore() {
-        const desk = allDesks[memberId];
-        const total = desk.weeklyTargets.length;
-        const completed = desk.weeklyTargets.filter(x => x.done).length;
+      function syncLeaderboardFromDesk(desk) {
+        const id = getMemberId(visitor);
+        if (!id || !desk) return;
+        const total = Array.isArray(desk.weeklyTargets) ? desk.weeklyTargets.length : 0;
+        const completed = Array.isArray(desk.weeklyTargets)
+          ? desk.weeklyTargets.filter(x => x.done).length
+          : 0;
         const pct = total ? Math.round((completed / total) * 100) : 0;
 
         const board = loadStorageJson(LEADERBOARD_KEY, []);
-        const idx = board.findIndex(b => b.id === memberId);
-        const entry = { id: memberId, name: desk.name, completed, total, pct };
-        if (idx >= 0) board[idx] = entry; else board.push(entry);
+        const idx = board.findIndex(b => b.id === id);
+        const entry = { id, name: desk.name || visitor.name, completed, total, pct };
+        if (idx >= 0) board[idx] = entry;
+        else board.push(entry);
         localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(board));
       }
 
-      function updateDandelionVisual() {
-        const desk = allDesks[memberId];
-        const total = desk.weeklyTargets.length;
-        const completed = desk.weeklyTargets.filter(x => x.done).length;
-        const ratio = total ? completed / total : 0;
+      const syncedDesk = await syncDeskBidirectional(visitor);
+      syncLeaderboardFromDesk(syncedDesk);
 
-        const head = document.getElementById('dandelionHead');
-        const leafRight = document.getElementById('dandelionLeafRight');
-        const stageLabel = document.getElementById('bloomStageLabel');
-        const progText = document.getElementById('bloomProgressText');
-
-        if (progText) progText.textContent = `${completed} / ${total} weekly target terpenuhi (${Math.round(ratio * 100)}% mekar)`;
-        if (leafRight) leafRight.setAttribute('opacity', ratio >= 0.25 ? '1' : '0.4');
-        if (head) head.setAttribute('opacity', String(Math.min(1, 0.18 + ratio * 0.82)));
-
-        if (stageLabel) {
-          if (ratio === 0) stageLabel.textContent = 'STAGE 1 · BENIH DITANAM';
-          else if (ratio < 0.5) stageLabel.textContent = 'STAGE 2 · TUNAS TUMBUH';
-          else if (ratio < 1) stageLabel.textContent = 'STAGE 3 · DANDELION MULAI MEKAR';
-          else stageLabel.textContent = 'STAGE 4 · DANDELION MEKAR TERTIUP ANGIN';
-        }
-      }
-
-      function renderDeskLists() {
-        const desk = allDesks[memberId];
-        document.getElementById('drawerMemberTitle').textContent = `${desk.name}'s Desk`;
-
-        const annualBox = document.getElementById('yearlyWishChecklist');
-        annualBox.innerHTML = desk.annualWishes.map((item, i) => `
-          <label class="check-row ${item.done ? 'done' : ''}">
-            <input type="checkbox" data-annual-idx="${i}" ${item.done ? 'checked' : ''} />
-            <span>${esc(item.text)}</span>
-          </label>
-        `).join('');
-
-        const weeklyBox = document.getElementById('weeklyTargetChecklist');
-        weeklyBox.innerHTML = desk.weeklyTargets.map((item, i) => `
-          <label class="check-row ${item.done ? 'done' : ''}">
-            <input type="checkbox" data-weekly-idx="${i}" ${item.done ? 'checked' : ''} />
-            <span>${esc(item.text)}</span>
-          </label>
-        `).join('');
-
-        annualBox.querySelectorAll('[data-annual-idx]').forEach(cb => {
-          cb.addEventListener('change', () => {
-            desk.annualWishes[Number(cb.dataset.annualIdx)].done = cb.checked;
-            localStorage.setItem(DESK_STORE_KEY, JSON.stringify(allDesks));
-            renderDeskLists();
-          });
-        });
-
-        weeklyBox.querySelectorAll('[data-weekly-idx]').forEach(cb => {
-          cb.addEventListener('change', () => {
-            desk.weeklyTargets[Number(cb.dataset.weeklyIdx)].done = cb.checked;
-            localStorage.setItem(DESK_STORE_KEY, JSON.stringify(allDesks));
-            syncLeaderboardScore();
-            renderDeskLists();
-          });
-        });
-
-        updateDandelionVisual();
-        syncLeaderboardScore();
+      function setMenuOpen(isOpen) {
+        if (!wrap || !pill) return;
+        wrap.classList.toggle('open', isOpen);
+        pill.setAttribute('aria-expanded', String(isOpen));
       }
 
       pill?.addEventListener('click', (e) => {
         e.preventDefault();
-        renderDeskLists();
-        drawer?.classList.add('open');
+        e.stopPropagation();
+        const willOpen = !wrap?.classList.contains('open');
+        setMenuOpen(willOpen);
       });
 
-      document.getElementById('closeMemberDeskBtn')?.addEventListener('click', () => {
-        drawer?.classList.remove('open');
+      document.addEventListener('click', (e) => {
+        if (wrap && !wrap.contains(e.target)) {
+          setMenuOpen(false);
+        }
       });
 
-      document.getElementById('addAnnualWishBtn')?.addEventListener('click', () => {
-        const inp = document.getElementById('newAnnualWishInput');
-        const val = (inp?.value || '').trim();
-        if (!val) return;
-        allDesks[memberId].annualWishes.push({ text: val, done: false });
-        localStorage.setItem(DESK_STORE_KEY, JSON.stringify(allDesks));
-        inp.value = '';
-        renderDeskLists();
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setMenuOpen(false);
+        }
       });
 
-      document.getElementById('addWeeklyTargetBtn')?.addEventListener('click', () => {
-        const inp = document.getElementById('newWeeklyTargetInput');
-        const val = (inp?.value || '').trim();
-        if (!val) return;
-        allDesks[memberId].weeklyTargets.push({ text: val, done: false });
-        localStorage.setItem(DESK_STORE_KEY, JSON.stringify(allDesks));
-        inp.value = '';
-        renderDeskLists();
+      switchBtn?.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(VISITOR_KEY);
+        } catch (err) {}
+        window.location.href = 'member-login.html';
       });
-
-      syncLeaderboardScore();
     })();
 
     renderDepartureBoard();
