@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Essay &amp; Notes Editor — Dyandra's Journey</title>
+  <title>Essay &amp; Notes Editor (Admin) — Dyandra's Journey</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -58,7 +58,7 @@
     }
     nav a:hover { color: var(--accent-blue); }
 
-    .page-head { margin-bottom: 24px; }
+    .page-head { margin-bottom: 20px; }
     .eyebrow {
       font-family: monospace;
       font-size: 0.72rem;
@@ -76,7 +76,49 @@
       line-height: 1.12;
       margin-bottom: 8px;
     }
-    .page-sub { color: var(--text-muted); font-size: 0.94rem; max-width: 680px; }
+    .page-sub { color: var(--text-muted); font-size: 0.94rem; max-width: 700px; }
+
+    /* Admin Auth Bar */
+    .admin-auth-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .admin-auth-form {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .admin-auth-input {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      color: var(--text-ink);
+    }
+    .admin-badge {
+      font-family: monospace;
+      font-size: 0.75rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--safe-bg);
+      color: var(--text-muted);
+    }
+    .admin-badge.active {
+      background: #E8F2EC;
+      color: var(--accent-leaf);
+      font-weight: 700;
+    }
 
     .editor-layout {
       display: grid;
@@ -411,11 +453,23 @@
     </header>
 
     <section class="page-head">
-      <span class="eyebrow">LONG-FORM STUDIO · COVER, ESSAYS &amp; SOUNDTRACK</span>
+      <span class="eyebrow">ADMIN STUDIO · COVER, ESSAYS &amp; SOUNDTRACK</span>
       <h1 class="page-title">Tulis Esai Panjang, Sampul &amp; Lagu.</h1>
       <p class="page-sub">
-        Rangkai esai reflektif, catatan psikologi, atau materi bahasa Inggris lengkap dengan gambar sampul artikel, pilihan kategori, *live preview*, dan lagu pengiring.
+        Masuk sebagai admin terlebih dahulu agar tulisan yang kamu publikasikan tersimpan ke Supabase dan tampil di beranda untuk semua pengunjung.
       </p>
+    </section>
+
+    <section class="admin-auth-card" aria-label="Autentikasi Admin">
+      <div>
+        <span id="adminSessionBadge" class="admin-badge">Mode Admin: Belum Masuk</span>
+      </div>
+      <form class="admin-auth-form" id="adminLoginForm">
+        <input type="email" id="adminEmail" class="admin-auth-input" placeholder="Email admin Supabase" required />
+        <input type="password" id="adminPassword" class="admin-auth-input" placeholder="Password admin" required />
+        <button type="submit" class="btn-secondary" style="padding:9px 16px;">Masuk Admin</button>
+        <button type="button" class="btn-mini" id="adminLogoutBtn">Keluar</button>
+      </form>
     </section>
 
     <div class="editor-layout">
@@ -544,6 +598,7 @@
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
     const ARTICLES_KEY = 'dyandra_admin_articles_v1';
     const DRAFT_KEY = 'dyandra_substack_draft_v1';
+    const ADMIN_SESSION_KEY = 'dyandra_supabase_admin_session_v1';
 
     const titleEl = document.getElementById('essayTitle');
     const catInputEl = document.getElementById('essayCategory');
@@ -554,6 +609,7 @@
     const songUrlEl = document.getElementById('songUrl');
     const bodyEl = document.getElementById('essayBody');
     const statusEl = document.getElementById('editorStatus');
+    const sessionBadgeEl = document.getElementById('adminSessionBadge');
 
     function esc(s) {
       return String(s || '')
@@ -571,6 +627,74 @@
         return fallback;
       }
     }
+
+    function getAdminSession() {
+      try {
+        return JSON.parse(sessionStorage.getItem(ADMIN_SESSION_KEY) || 'null');
+      } catch {
+        return null;
+      }
+    }
+
+    function setAdminSession(sess) {
+      if (sess) {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(sess));
+      } else {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      }
+      renderAdminBadge();
+    }
+
+    function renderAdminBadge() {
+      const sess = getAdminSession();
+      if (sess && sess.access_token) {
+        sessionBadgeEl.textContent = `Mode Admin Aktif: ${sess.email}`;
+        sessionBadgeEl.classList.add('active');
+      } else {
+        sessionBadgeEl.textContent = 'Mode Admin: Belum Masuk';
+        sessionBadgeEl.classList.remove('active');
+      }
+    }
+
+    async function signInAdmin(email, password) {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.access_token) {
+        throw new Error(data.msg || data.error_description || `Login gagal (${res.status})`);
+      }
+      const sess = {
+        access_token: data.access_token,
+        email: data.user?.email || email
+      };
+      setAdminSession(sess);
+      return sess;
+    }
+
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value;
+      statusEl.textContent = 'Memeriksa kredensial admin...';
+      try {
+        const sess = await signInAdmin(email, password);
+        document.getElementById('adminPassword').value = '';
+        statusEl.textContent = `Berhasil masuk sebagai admin (${sess.email}).`;
+      } catch (err) {
+        statusEl.textContent = `Login admin gagal: ${err.message}`;
+      }
+    });
+
+    document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+      setAdminSession(null);
+      statusEl.textContent = 'Sesi admin keluar.';
+    });
 
     function computeStats(text) {
       const words = (text || '').trim().split(/\s+/).filter(Boolean).length;
@@ -710,17 +834,23 @@
       };
     }
 
-    async function insertArticleToSupabase(payload) {
+    async function insertArticleAsAdmin(payload) {
+      const sess = getAdminSession();
+      if (!sess || !sess.access_token) {
+        throw new Error('Silakan masuk sebagai admin terlebih dahulu di bagian atas.');
+      }
+
       const res = await fetch(`${SUPABASE_URL}/rest/v1/articles`, {
         method: 'POST',
         headers: {
           apikey: SUPABASE_PUBLISHABLE_KEY,
-          Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+          Authorization: `Bearer ${sess.access_token}`,
           'Content-Type': 'application/json',
           Prefer: 'return=representation'
         },
         body: JSON.stringify(payload)
       });
+
       if (!res.ok) {
         const msg = await res.text();
         throw new Error(`Supabase (${res.status}): ${msg}`);
@@ -805,9 +935,9 @@
       const payload = collectPayload();
       if (!payload.title || !payload.raw_body) return;
 
-      statusEl.textContent = 'Menyimpan esai ke Supabase...';
+      statusEl.textContent = 'Memublikasikan esai sebagai admin ke Supabase...';
       try {
-        const saved = await insertArticleToSupabase(payload);
+        const saved = await insertArticleAsAdmin(payload);
         const current = loadJson(ARTICLES_KEY, []);
         current.unshift(saved || payload);
         localStorage.setItem(ARTICLES_KEY, JSON.stringify(current));
@@ -815,7 +945,7 @@
         await renderSavedList();
         statusEl.textContent = `Esai "${payload.title}" berhasil dipublikasikan ke Supabase.`;
       } catch (err) {
-        statusEl.textContent = `Gagal menyimpan ke database: ${err.message}`;
+        statusEl.textContent = `Gagal memublikasikan: ${err.message}`;
       }
     });
 
@@ -859,6 +989,7 @@
       bodyEl.value = draft.body || '';
     })();
 
+    renderAdminBadge();
     updatePreview();
     renderSavedList();
   </script>
