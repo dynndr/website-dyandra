@@ -18,6 +18,7 @@
       --accent-leaf: #4A6B53;
       --border-soft: #E6E3DC;
       --safe-bg: #F3F1EC;
+      --tape-color: rgba(235, 224, 195, 0.92);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -27,7 +28,7 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    .wrapper { max-width: 960px; margin: 0 auto; padding: 28px 24px 72px; }
+    .wrapper { max-width: 980px; margin: 0 auto; padding: 28px 24px 76px; }
     header {
       display: flex;
       justify-content: space-between;
@@ -302,6 +303,125 @@
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Vision Board Besar di Atas Tab Wishlist */
+    .vision-board-hero {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(140, 109, 63, 0.06), transparent 42%),
+        radial-gradient(circle at 82% 80%, rgba(59, 91, 120, 0.06), transparent 45%),
+        var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 26px 24px 30px;
+      margin-bottom: 22px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 10px 24px rgba(20, 20, 20, 0.03);
+    }
+    .vision-board-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(92, 91, 87, 0.28);
+    }
+    .vision-board-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.72rem;
+      font-weight: 400;
+      color: var(--text-ink);
+      line-height: 1.15;
+    }
+    .vision-board-count {
+      font-family: monospace;
+      font-size: 0.74rem;
+      color: var(--accent-gold);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .vision-polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 24px 20px;
+      padding-top: 8px;
+    }
+    .wish-polaroid-card {
+      position: relative;
+      background: var(--bg-card);
+      padding: 10px 10px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      box-shadow: 0 10px 22px rgba(20, 20, 20, 0.07);
+      transform: rotate(var(--wish-rot, 0deg));
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .wish-polaroid-card:hover {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: 0 14px 28px rgba(20, 20, 20, 0.11);
+      z-index: 2;
+    }
+    .wish-polaroid-card.is-done {
+      opacity: 0.86;
+    }
+    .wish-polaroid-tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 58px;
+      height: 16px;
+      background: var(--tape-color);
+      box-shadow: 0 1px 3px rgba(20, 20, 20, 0.08);
+      pointer-events: none;
+    }
+    .wish-polaroid-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #ECE9E1;
+      overflow: hidden;
+      margin-bottom: 10px;
+      border-radius: 2px;
+    }
+    .wish-polaroid-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .wish-polaroid-theme {
+      font-family: monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 4px;
+    }
+    .wish-polaroid-caption {
+      font-family: 'Newsreader', serif;
+      font-size: 1.04rem;
+      line-height: 1.35;
+      color: var(--text-ink);
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+    .wish-polaroid-card.is-done .wish-polaroid-caption {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .wish-polaroid-status {
+      margin-top: auto;
+      font-family: monospace;
+      font-size: 0.68rem;
+      color: var(--accent-leaf);
+      font-weight: 700;
     }
 
     /* Weekly Target + Dandelion Layout */
@@ -361,8 +481,14 @@
     }
 
     /* Item List */
-    .inline-form { display: flex; gap: 8px; margin-bottom: 14px; }
-    .inline-form .text-input { flex: 1; }
+    .inline-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .inline-form .text-input { flex: 2 1 220px; }
+    .inline-form .select-input { flex: 1 1 160px; width: auto; }
     .item-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .check-item {
       display: flex;
@@ -377,7 +503,18 @@
     }
     .check-left { display: flex; align-items: center; gap: 9px; flex: 1; }
     .check-item input[type="checkbox"] { accent-color: var(--accent-leaf); cursor: pointer; }
-    .check-item.done span { text-decoration: line-through; color: var(--text-muted); }
+    .check-item.done span.wish-item-text,
+    .check-item.done span.weekly-item-text { text-decoration: line-through; color: var(--text-muted); }
+    .wish-tag-mini {
+      font-family: monospace;
+      font-size: 0.68rem;
+      color: var(--accent-blue);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
     .del-btn {
       background: none;
       border: none;
@@ -485,7 +622,7 @@
             </li>
             <li class="feature-map-item">
               <div class="feature-map-title">Wishlist</div>
-              <div class="feature-map-desc">Daftar target &amp; impian tahunan yang ingin kamu wujudkan pelan namun pasti.</div>
+              <div class="feature-map-desc">Vision board polaroid besar di atas serta daftar wishlist tahunan yang bisa dikelola.</div>
             </li>
             <li class="feature-map-item">
               <div class="feature-map-title">Weekly Target</div>
@@ -554,14 +691,31 @@
       </div>
     </section>
 
-    <!-- TAB 2: WISHLIST -->
+    <!-- TAB 2: WISHLIST (VISION BOARD POLAROID BESAR DI ATAS) -->
     <section class="tab-panel" id="panel-wishlist" role="tabpanel">
+      <div class="vision-board-hero">
+        <div class="vision-board-head">
+          <h2 class="vision-board-title">Wishlist Vision Board</h2>
+          <span class="vision-board-count" id="visionBoardCount">0 Polaroid</span>
+        </div>
+        <div class="vision-polaroid-grid" id="wishlistVisionBoard"></div>
+      </div>
+
       <div class="card">
-        <h2>Wishlist Tahunan</h2>
-        <p class="card-note">Catat pencapaian, buku, tempat, atau target besar yang ingin kamu wujudkan tahun ini.</p>
+        <h2>Tambah &amp; Kelola Wishlist Tahunan</h2>
+        <p class="card-note">Setiap wishlist yang kamu tambahkan otomatis menempel di Vision Board di atas dengan gambar yang menyesuaikan temanya.</p>
         <form class="inline-form" id="wishlistForm">
-          <input type="text" id="wishlistInput" class="text-input" placeholder="Tambah wishlist baru..." required />
-          <button type="submit" class="btn-dark">Tambah</button>
+          <input type="text" id="wishlistInput" class="text-input" placeholder="Tulis wishlist baru, misal: Persiapan studi psikologi & IELTS..." required />
+          <select id="wishlistThemeSelect" class="select-input" aria-label="Tema gambar polaroid">
+            <option value="auto">Tema: Otomatis dari teks</option>
+            <option value="study">Studi &amp; Riset</option>
+            <option value="writing">Menulis &amp; Karya</option>
+            <option value="travel">Perjalanan &amp; Kota</option>
+            <option value="career">Karier &amp; Proyek</option>
+            <option value="wellness">Kesehatan &amp; Ritme</option>
+            <option value="general">Reflektif Umum</option>
+          </select>
+          <button type="submit" class="btn-dark">Tempelkan</button>
         </form>
         <ul class="item-list" id="wishlistFullList"></ul>
       </div>
@@ -667,8 +821,8 @@
         sub: 'Ruang utama untuk membaca arah, menata ritme, dan menjaga konsistensi langkahmu.'
       },
       wishlist: {
-        title: 'Wishlist Tahunan',
-        sub: 'Susun daftar impian dan target tahunan yang tersimpan di akunmu.'
+        title: 'Wishlist & Vision Board',
+        sub: 'Susun impian tahunanmu dan lihat polaroid-nya tertempel langsung di Vision Board.'
       },
       weekly: {
         title: 'Weekly Target',
@@ -677,6 +831,76 @@
       progress: {
         title: 'Progress & Diagram Batang',
         sub: 'Lihat persentase ketercapaian target mingguan dan wishlist menuju 100%.'
+      }
+    };
+
+    /* Kurasi Gambar Polaroid per Tema Wishlist */
+    const WISH_THEME_CONFIG = {
+      study: {
+        label: 'Studi & Riset',
+        keywords: ['kuliah', 'kampus', 'studi', 'psikologi', 'ielts', 'beasiswa', 'uk', 'oxford', 'cambridge', 'london', 'buku', 'belajar', 'riset', 'skripsi', 'tes', 'ujian'],
+        accent: '#3B5B78',
+        tag: 'STUDY & HORIZON',
+        images: [
+          'https://upload.wikimedia.org/wikipedia/commons/6/60/Bridge_of_Sighs%2C_St_John%27s_College%2C_Cambridge%2C_UK_-_Diliff.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original',
+          'https://cambridgealumnitours.co.uk/wp-content/uploads/sites/1674/2021/11/Oxford-icnoic-arhitecture-pic-.jpg?w=1000&h=1000&zoom=2',
+          'https://media.istockphoto.com/id/2206473200/photo/aerial-view-of-tower-bridge-and-the-city-of-london-at-sunrise-uk.jpg?s=612x612&w=0&k=20&c=a-2u_WE8pGR-d1Ff5PKYujKNvk7-Zvv8LHQq3cBwkRo='
+        ]
+      },
+      writing: {
+        label: 'Menulis & Karya',
+        keywords: ['tulis', 'menulis', 'nulis', 'esai', 'puisi', 'novel', 'cerita', 'jurnal', 'artikel', 'naskah', 'konten', 'literasi', 'karya'],
+        accent: '#8C6D3F',
+        tag: 'WORDS & NOTES',
+        images: [
+          'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?auto=format&fit=crop&w=800&q=80'
+        ]
+      },
+      travel: {
+        label: 'Perjalanan & Kota',
+        keywords: ['jalan', 'trip', 'wisata', 'kota', 'negara', 'luar negeri', 'terbang', 'pesawat', 'peta', 'seoul', 'oslo', 'berlin', 'paris', 'new york', 'zurich', 'edinburgh'],
+        accent: '#3B5B78',
+        tag: 'BEYOND HORIZON',
+        images: [
+          'https://media.istockphoto.com/id/1137568153/photo/cherry-blossoms-in-spring-seoul-in-korea.jpg?s=612x612&w=0&k=20&c=SP8py_0WQrn4mMFdrd0bvk7-MfRWxJl6C3AsHxJq8ck=',
+          'https://nordivatours.com/wp-content/uploads/2025/05/13-best-fjords-in-Norway-to-see-and-visit-2.jpg',
+          'https://www.royalcaribbean.com/media-assets/pmc/content/dam/shore-x/paris-le-havre-leh/lh05-a-taste-of-paris/stock-photo-paris-street-at-night-with-the-arc-de-triomphe-in-paris-france-315886463.jpg?w=1920'
+        ]
+      },
+      career: {
+        label: 'Karier & Proyek',
+        keywords: ['kerja', 'karier', 'karir', 'proyek', 'portofolio', 'magang', 'aiesec', 'komunitas', 'presentasi', 'bisnis', 'lomba', 'organisasi', 'kepemimpinan'],
+        accent: '#4A6B53',
+        tag: 'CRAFT & IMPACT',
+        images: [
+          'https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80'
+        ]
+      },
+      wellness: {
+        label: 'Kesehatan & Ritme',
+        keywords: ['olahraga', 'lari', 'jogging', 'tidur', 'istirahat', 'kesehatan', 'mental', 'tenang', 'fokus', 'kebiasaan', 'rutin', 'pagi', 'sehat'],
+        accent: '#4A6B53',
+        tag: 'STEADY RHYTHM',
+        images: [
+          'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=800&q=80'
+        ]
+      },
+      general: {
+        label: 'Reflektif Umum',
+        keywords: [],
+        accent: '#8C6D3F',
+        tag: 'YEARLY VISION',
+        images: [
+          'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'
+        ]
       }
     };
 
@@ -691,6 +915,72 @@
       } catch {
         return fallback;
       }
+    }
+
+    function hashString(str) {
+      let h = 2166136261;
+      const s = String(str || '');
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h);
+    }
+
+    function detectWishTheme(text) {
+      const lower = String(text || '').toLowerCase();
+      let bestKey = 'general';
+      let bestScore = 0;
+
+      Object.entries(WISH_THEME_CONFIG).forEach(([key, cfg]) => {
+        if (!cfg.keywords.length) return;
+        let score = 0;
+        cfg.keywords.forEach((kw) => {
+          if (lower.includes(kw)) score += 1;
+        });
+        if (score > bestScore) {
+          bestScore = score;
+          bestKey = key;
+        }
+      });
+
+      return bestKey;
+    }
+
+    function makeFallbackPolaroidSvg(themeKey, labelText) {
+      const cfg = WISH_THEME_CONFIG[themeKey] || WISH_THEME_CONFIG.general;
+      const safeLabel = String(labelText || cfg.label).slice(0, 28).replace(/[<>&"]/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+        <rect width="600" height="450" fill="#F3F1EC"/>
+        <circle cx="485" cy="95" r="95" fill="${cfg.accent}" opacity="0.14"/>
+        <text x="42" y="72" font-family="monospace" font-size="18" font-weight="700" fill="${cfg.accent}">${cfg.tag}</text>
+        <text x="42" y="235" font-family="Georgia, serif" font-size="30" fill="#141414">${safeLabel}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function getWishPolaroidImage(item) {
+      const themeKey = WISH_THEME_CONFIG[item?.theme] ? item.theme : detectWishTheme(item?.text || '');
+      const cfg = WISH_THEME_CONFIG[themeKey] || WISH_THEME_CONFIG.general;
+      const pool = cfg.images && cfg.images.length ? cfg.images : WISH_THEME_CONFIG.general.images;
+      const idx = hashString(`${item?.id || ''}|${item?.text || ''}|${themeKey}`) % pool.length;
+      return pool[idx];
+    }
+
+    function normalizeWishItem(raw, idx = 0) {
+      const text = typeof raw === 'string' ? raw : String(raw?.text || '').trim();
+      const theme = WISH_THEME_CONFIG[raw?.theme] ? raw.theme : detectWishTheme(text);
+      const rotNum = typeof raw?.rot === 'number'
+        ? raw.rot
+        : ((hashString(`${text}|${idx}`) % 50) / 10) - 2.5;
+      return {
+        id: raw?.id || `wish_${idx}_${hashString(text).toString(36)}`,
+        text,
+        done: Boolean(raw?.done),
+        theme,
+        rot: Number(rotNum.toFixed(1)),
+        created_at: raw?.created_at || new Date().toISOString()
+      };
     }
 
     const visitor = loadJson(VISITOR_KEY, null);
@@ -714,8 +1004,8 @@
           style: 'calm-direct'
         },
         annualWishes: [
-          { text: 'Menyelesaikan target bacaan & tulisan rutin', done: false },
-          { text: 'Membangun portofolio & jejaring akademik', done: false }
+          normalizeWishItem({ text: 'Menyelesaikan target bacaan & tulisan rutin', done: false, theme: 'writing' }, 0),
+          normalizeWishItem({ text: 'Membangun portofolio & jejaring akademik', done: false, theme: 'career' }, 1)
         ],
         weeklyTargets: [
           { text: 'Latihan speaking & kosakata 4x seminggu', done: true },
@@ -729,6 +1019,12 @@
       const base = getDefaultDesk(v);
       const meta = raw?.profile_meta && typeof raw.profile_meta === 'object' ? raw.profile_meta : {};
       const compRaw = raw?.companion || meta.companion || base.companion;
+      const rawWishes = Array.isArray(raw?.annualWishes)
+        ? raw.annualWishes
+        : Array.isArray(raw?.annual_wishes)
+          ? raw.annual_wishes
+          : base.annualWishes;
+
       return {
         name: raw?.name || v?.name || 'Member',
         email: raw?.email || v?.email || '',
@@ -738,11 +1034,7 @@
           name: String(compRaw?.name || 'Geez').trim() || 'Geez',
           style: String(compRaw?.style || 'calm-direct')
         },
-        annualWishes: Array.isArray(raw?.annualWishes)
-          ? raw.annualWishes
-          : Array.isArray(raw?.annual_wishes)
-            ? raw.annual_wishes
-            : base.annualWishes,
+        annualWishes: rawWishes.map((w, i) => normalizeWishItem(w, i)).filter(w => w.text),
         weeklyTargets: Array.isArray(raw?.weeklyTargets)
           ? raw.weeklyTargets
           : Array.isArray(raw?.weekly_targets)
@@ -817,7 +1109,6 @@
         body: JSON.stringify(payload)
       });
 
-      /* Fallback bila kolom profile_meta belum ditambahkan di tabel */
       if (!res.ok) {
         const fallbackPayload = { ...payload };
         delete fallbackPayload.profile_meta;
@@ -867,6 +1158,68 @@
       document.getElementById('mbtiSelect').value = desk.mbti || '';
       document.getElementById('companionNameInput').value = compName;
       document.getElementById('companionStyleSelect').value = desk.companion?.style || 'calm-direct';
+    }
+
+    function renderVisionBoardAndWishlist() {
+      const board = document.getElementById('wishlistVisionBoard');
+      const countBadge = document.getElementById('visionBoardCount');
+      const fullWish = document.getElementById('wishlistFullList');
+
+      const list = desk.annualWishes || [];
+      if (countBadge) {
+        countBadge.textContent = `${list.length} Polaroid`;
+      }
+
+      if (board) {
+        if (!list.length) {
+          board.innerHTML = '<p class="empty-note">Belum ada polaroid di Vision Board. Masukkan wishlist pertama di bawah ini.</p>';
+        } else {
+          board.innerHTML = list.map((item) => {
+            const themeKey = WISH_THEME_CONFIG[item.theme] ? item.theme : detectWishTheme(item.text);
+            const cfg = WISH_THEME_CONFIG[themeKey] || WISH_THEME_CONFIG.general;
+            const imgSrc = getWishPolaroidImage(item);
+            const fallbackSrc = makeFallbackPolaroidSvg(themeKey, item.text);
+
+            return `
+              <article class="wish-polaroid-card ${item.done ? 'is-done' : ''}" style="--wish-rot:${Number(item.rot || 0)}deg;">
+                <span class="wish-polaroid-tape" aria-hidden="true"></span>
+                <div class="wish-polaroid-photo">
+                  <img
+                    src="${esc(imgSrc)}"
+                    alt="${esc(item.text)}"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='${fallbackSrc}';"
+                  />
+                </div>
+                <div class="wish-polaroid-theme">${esc(cfg.label)}</div>
+                <p class="wish-polaroid-caption">${esc(item.text)}</p>
+                <div class="wish-polaroid-status">${item.done ? '✓ TERCAPAI' : '• DALAM PROSES'}</div>
+              </article>
+            `;
+          }).join('');
+        }
+      }
+
+      if (fullWish) {
+        if (!list.length) {
+          fullWish.innerHTML = '<li class="empty-note">Belum ada wishlist tahunan.</li>';
+        } else {
+          fullWish.innerHTML = list.map((item, idx) => {
+            const themeKey = WISH_THEME_CONFIG[item.theme] ? item.theme : detectWishTheme(item.text);
+            const themeLabel = (WISH_THEME_CONFIG[themeKey] || WISH_THEME_CONFIG.general).label;
+            return `
+              <li class="check-item ${item.done ? 'done' : ''}">
+                <label class="check-left">
+                  <input type="checkbox" data-wish-toggle="${idx}" ${item.done ? 'checked' : ''} />
+                  <span class="wish-item-text">${esc(item.text)}</span>
+                </label>
+                <span class="wish-tag-mini">${esc(themeLabel)}</span>
+                <button type="button" class="del-btn" data-wish-del="${idx}" aria-label="Hapus wishlist">✕</button>
+              </li>
+            `;
+          }).join('');
+        }
+      }
     }
 
     function buildDandelionSeeds(count) {
@@ -976,22 +1329,8 @@
       const overallPct = Math.round((wPct + lPct) / 2);
 
       renderCompanionCard(wPct);
+      renderVisionBoardAndWishlist();
       renderDandelion(wPct);
-
-      const fullWish = document.getElementById('wishlistFullList');
-      if (fullWish) {
-        fullWish.innerHTML = desk.annualWishes.length
-          ? desk.annualWishes.map((item, idx) => `
-              <li class="check-item ${item.done ? 'done' : ''}">
-                <label class="check-left">
-                  <input type="checkbox" data-wish-toggle="${idx}" ${item.done ? 'checked' : ''} />
-                  <span>${esc(item.text)}</span>
-                </label>
-                <button type="button" class="del-btn" data-wish-del="${idx}" aria-label="Hapus wishlist">✕</button>
-              </li>
-            `).join('')
-          : '<li class="empty-note">Belum ada wishlist tahunan.</li>';
-      }
 
       const fullWeekly = document.getElementById('weeklyFullList');
       if (fullWeekly) {
@@ -1000,7 +1339,7 @@
               <li class="check-item ${item.done ? 'done' : ''}">
                 <label class="check-left">
                   <input type="checkbox" data-weekly-toggle="${idx}" ${item.done ? 'checked' : ''} />
-                  <span>${esc(item.text)}</span>
+                  <span class="weekly-item-text">${esc(item.text)}</span>
                 </label>
                 <button type="button" class="del-btn" data-weekly-del="${idx}" aria-label="Hapus target">✕</button>
               </li>
@@ -1067,10 +1406,25 @@
     document.getElementById('wishlistForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const input = document.getElementById('wishlistInput');
+      const themeSel = document.getElementById('wishlistThemeSelect');
       const val = input.value.trim();
       if (!val) return;
-      desk.annualWishes.unshift({ text: val, done: false });
+
+      const selectedTheme = themeSel.value === 'auto' ? detectWishTheme(val) : themeSel.value;
+      const newWish = normalizeWishItem(
+        {
+          id: `wish_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          text: val,
+          done: false,
+          theme: selectedTheme,
+          created_at: new Date().toISOString()
+        },
+        desk.annualWishes.length
+      );
+
+      desk.annualWishes.unshift(newWish);
       input.value = '';
+      themeSel.value = 'auto';
       await saveAndSync();
     });
 
