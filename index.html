@@ -277,7 +277,7 @@
       color: var(--text-muted);
     }
 
-    /* Hero + Pesawat Kertas 3D Besar di Sebelah Judul */
+    /* Hero + Pesawat Kertas 3D Klasik di Sebelah Judul */
     .hero-top { margin-bottom: 24px; }
     .hero-headline-row {
       display: grid;
@@ -297,42 +297,42 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 170px;
+      min-height: 175px;
       perspective: 900px;
     }
     .hero-plane-stage::after {
       content: "";
       position: absolute;
-      bottom: 10px;
-      width: 120px;
-      height: 14px;
+      bottom: 8px;
+      width: 118px;
+      height: 13px;
       border-radius: 50%;
       background: radial-gradient(ellipse, rgba(20, 20, 20, 0.14) 0%, rgba(20, 20, 20, 0) 72%);
-      animation: planeShadowDrift 5.2s ease-in-out infinite;
+      animation: planeShadowDrift 5.4s ease-in-out infinite;
     }
     .paper-plane-3d-svg {
-      width: min(230px, 58vw);
+      width: min(235px, 60vw);
       height: auto;
       overflow: visible;
-      filter: drop-shadow(0 18px 22px rgba(20, 20, 20, 0.14));
-      animation: paperPlaneBreeze 5.2s ease-in-out infinite;
+      filter: drop-shadow(0 16px 20px rgba(20, 20, 20, 0.13));
+      animation: paperPlaneBreeze 5.4s ease-in-out infinite;
       transform-origin: center;
     }
     @keyframes paperPlaneBreeze {
       0%, 100% {
-        transform: translate3d(0px, 0px, 0px) rotate3d(1, 0.35, -0.2, 6deg) rotate(-6deg);
+        transform: translate3d(0px, 0px, 0px) rotate3d(1, 0.3, -0.15, 5deg) rotate(-5deg);
       }
       35% {
-        transform: translate3d(7px, -11px, 14px) rotate3d(1, -0.4, 0.25, -9deg) rotate(-2deg);
+        transform: translate3d(7px, -10px, 12px) rotate3d(1, -0.35, 0.2, -7deg) rotate(-2deg);
       }
       70% {
-        transform: translate3d(-5px, -5px, -8px) rotate3d(-0.7, 0.5, 0.15, 7deg) rotate(-9deg);
+        transform: translate3d(-5px, -5px, -8px) rotate3d(-0.6, 0.45, 0.15, 6deg) rotate(-8deg);
       }
     }
     @keyframes planeShadowDrift {
-      0%, 100% { transform: scale(1); opacity: 0.75; }
-      35% { transform: scale(0.82) translateX(7px); opacity: 0.45; }
-      70% { transform: scale(0.92) translateX(-5px); opacity: 0.6; }
+      0%, 100% { transform: scale(1); opacity: 0.72; }
+      35% { transform: scale(0.84) translateX(7px); opacity: 0.45; }
+      70% { transform: scale(0.92) translateX(-5px); opacity: 0.58; }
     }
 
     .location-pill {
@@ -1943,44 +1943,33 @@
         <div class="hero-plane-stage" aria-label="Pesawat kertas 3D terbang tertiup angin">
           <svg class="paper-plane-3d-svg" viewBox="0 0 240 160" fill="none" role="img" aria-label="Pesawat kertas 3D">
             <defs>
-              <linearGradient id="planeWingTop" x1="20" y1="24" x2="210" y2="95" gradientUnits="userSpaceOnUse">
+              <linearGradient id="planeTopWing" x1="26" y1="36" x2="206" y2="74" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FFFFFF"/>
-                <stop offset="65%" stop-color="#F6F3EC"/>
-                <stop offset="100%" stop-color="#E7E1D5"/>
+                <stop offset="70%" stop-color="#F7F5EF"/>
+                <stop offset="100%" stop-color="#E7E1D4"/>
               </linearGradient>
-              <linearGradient id="planeWingInner" x1="40" y1="72" x2="212" y2="96" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#DDD6C7"/>
-                <stop offset="100%" stop-color="#C2B8A5"/>
+              <linearGradient id="planeSpineFold" x1="68" y1="68" x2="206" y2="74" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E8E1D2"/>
+                <stop offset="100%" stop-color="#C8BEAA"/>
               </linearGradient>
-              <linearGradient id="planeLowerCrease" x1="56" y1="88" x2="178" y2="128" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#CFC6B4"/>
-                <stop offset="100%" stop-color="#A89D89"/>
+              <linearGradient id="planeLeftUnderWing" x1="26" y1="64" x2="86" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D7CFC0"/>
+                <stop offset="100%" stop-color="#B9AE99"/>
               </linearGradient>
-              <linearGradient id="planeRightFlap" x1="68" y1="76" x2="212" y2="88" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ECE6D9"/>
-                <stop offset="100%" stop-color="#CFC5B2"/>
+              <linearGradient id="planeBottomKeel" x1="72" y1="84" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C5B9A4"/>
+                <stop offset="100%" stop-color="#9E927C"/>
               </linearGradient>
             </defs>
 
-            <!-- Garis angin halus di sekitar pesawat kertas -->
-            <path d="M 16 112 Q 46 104 72 114" stroke="#3B5B78" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 4" opacity="0.38"/>
-            <path d="M 178 34 Q 204 28 224 38" stroke="#3B5B78" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 4" opacity="0.35"/>
+            <path d="M 18 106 Q 44 100 66 108" stroke="#3B5B78" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="3 4" opacity="0.35"/>
+            <path d="M 176 34 Q 202 28 222 36" stroke="#3B5B78" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="3 4" opacity="0.32"/>
 
-            <!-- Sayap utama atas (permukaan terang) -->
-            <polygon points="24,62 214,82 72,96" fill="url(#planeWingTop)" stroke="#C9BFA9" stroke-width="0.9" stroke-linejoin="round"/>
-
-            <!-- Lipatan punggung / sayap kanan (kedalaman 3D) -->
-            <polygon points="72,96 214,82 96,108" fill="url(#planeRightFlap)" stroke="#B8AC96" stroke-width="0.8" stroke-linejoin="round"/>
-
-            <!-- Permukaan dalam sayap kiri -->
-            <polygon points="24,62 72,96 62,106" fill="url(#planeWingInner)" stroke="#B0A38B" stroke-width="0.8" stroke-linejoin="round"/>
-
-            <!-- Sirip bawah / keel 3D -->
-            <polygon points="62,106 96,108 78,132" fill="url(#planeLowerCrease)" stroke="#9A8E77" stroke-width="0.8" stroke-linejoin="round"/>
-
-            <!-- Garis lipatan tengah & lipatan sayap yang mempertegas 3D -->
-            <line x1="24" y1="62" x2="96" y2="108" stroke="#9D9078" stroke-width="1.05"/>
-            <line x1="24" y1="62" x2="72" y2="96" stroke="#FFFFFF" stroke-width="0.9" opacity="0.85"/>
+            <polygon points="26,48 206,74 84,84" fill="url(#planeTopWing)" stroke="#C8BEAA" stroke-width="0.9" stroke-linejoin="round"/>
+            <polygon points="84,84 206,74 102,94" fill="url(#planeSpineFold)" stroke="#B7AC96" stroke-width="0.8" stroke-linejoin="round"/>
+            <polygon points="26,48 84,84 74,94" fill="url(#planeLeftUnderWing)" stroke="#AFA38B" stroke-width="0.8" stroke-linejoin="round"/>
+            <polygon points="74,94 102,94 86,112" fill="url(#planeBottomKeel)" stroke="#9A8E77" stroke-width="0.8" stroke-linejoin="round"/>
+            <line x1="26" y1="48" x2="102" y2="94" stroke="#9B8E76" stroke-width="1.05"/>
           </svg>
         </div>
       </div>
@@ -2016,75 +2005,75 @@
 
         <div class="editorial-polaroid" style="left: 44%; top: 18%; --rot: -3deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-london.jpg" alt="London, UK" onerror="this.outerHTML='<span>London</span>'"></div>
+          <div class="editorial-polaroid-photo"><img src="dream-london.jpg" alt="London, UK"></div>
           <div class="editorial-polaroid-city">London</div>
           <div class="editorial-polaroid-country">UK</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 58%; top: 24%; --rot: 2.5deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-oxford.jpg" alt="Oxford, UK" onerror="this.outerHTML='<span>Oxford</span>'"></div>
+          <div class="editorial-polaroid-photo"><img src="dream-oxford.jpg" alt="Oxford, UK"></div>
           <div class="editorial-polaroid-city">Oxford</div>
           <div class="editorial-polaroid-country">UK</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 69%; top: 17%; --rot: -2deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-cambridge.jpg" alt="Cambridge, UK" onerror="this.outerHTML='<span>Cambridge</span>'"></div>
+          <div class="editorial-polaroid-photo"><img src="dream-cambridge.jpg" alt="Cambridge, UK"></div>
           <div class="editorial-polaroid-city">Cambridge</div>
           <div class="editorial-polaroid-country">UK</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 34%; top: 34%; --rot: 3deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-edinburgh.jpg" alt="Edinburgh, UK" onerror="this.outerHTML='<span>Edinburgh</span>'"></div>
+          <div class="editorial-polaroid-photo"><img src="dream-edinburgh.jpg" alt="Edinburgh, UK"></div>
           <div class="editorial-polaroid-city">Edinburgh</div>
           <div class="editorial-polaroid-country">UK</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 81%; top: 31%; --rot: -2.5deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-seoul.jpg" alt="Seoul, South Korea" onerror="this.outerHTML='<span>Seoul</span>'"></div>
+          <div class="editorial-polaroid-photo"><img src="dream-seoul.jpg" alt="Seoul, South Korea"></div>
           <div class="editorial-polaroid-city">Seoul</div>
           <div class="editorial-polaroid-country">South Korea</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 50%; top: 45%; --rot: 2deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-oslo.jpg" alt="Oslo, Norwegia" onerror="this.outerHTML='<span>Oslo</span>'"></div>
+          <div class="editorial-polaroid-photo"><img src="dream-oslo.jpg" alt="Oslo, Norwegia"></div>
           <div class="editorial-polaroid-city">Oslo</div>
           <div class="editorial-polaroid-country">Norwegia</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 22%; top: 53%; --rot: -2deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-berlin.jpg" alt="Berlin, Jerman" onerror="this.outerHTML='<span>Berlin</span>'"></div>
+          <div class="editorial-polaroid-photo"><img src="dream-berlin.jpg" alt="Berlin, Jerman"></div>
           <div class="editorial-polaroid-city">Berlin</div>
           <div class="editorial-polaroid-country">Jerman</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 63%; top: 56%; --rot: 2.5deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-zurich.jpg" alt="Zurich, Swiss" onerror="this.outerHTML='<span>Zurich</span>'"></div>
+          <div class="editorial-polaroid-photo"><img src="dream-zurich.jpg" alt="Zurich, Swiss"></div>
           <div class="editorial-polaroid-city">Zurich</div>
           <div class="editorial-polaroid-country">Swiss</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 36%; top: 72%; --rot: -1.8deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-paris.jpg" alt="Paris, Prancis" onerror="this.outerHTML='<span>Paris</span>'"></div>
+          <div class="editorial-polaroid-photo"><img src="dream-paris.jpg" alt="Paris, Prancis"></div>
           <div class="editorial-polaroid-city">Paris</div>
           <div class="editorial-polaroid-country">Prancis</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 56%; top: 76%; --rot: 2.2deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="dream-ny.jpg" alt="New York, USA" onerror="this.outerHTML='<span>New York</span>'"></div>
+          <div class="editorial-polaroid-photo"><img src="dream-ny.jpg" alt="New York, USA"></div>
           <div class="editorial-polaroid-city">New York</div>
           <div class="editorial-polaroid-country">USA</div>
         </div>
 
-        <div class="map-origin-tag">Deli Serdang · Kalimantan · UK ✈</div>
+        <div class="map-origin-tag">Deli Serdang ✈</div>
       </div>
     </section>
 
@@ -2094,17 +2083,17 @@
         <span class="scroll-hint">Geser ke samping (11 arsip) →</span>
       </div>
       <div class="polaroid-track">
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto1.jpg" alt="Duta Siswa" onerror="this.outerHTML='<span>foto1.jpg</span>'"></div><div class="polaroid-tag">DUTA PENDIDIKAN</div><div class="polaroid-place">Duta Siswa Pendidikan Deli Serdang</div><span class="archive-stamp">ARC-01</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto2.jpg" alt="SejutaCita International" onerror="this.outerHTML='<span>foto2.jpg</span>'"></div><div class="polaroid-tag">INT'L WRITING</div><div class="polaroid-place">SejutaCita International Future Leaders</div><span class="archive-stamp">ARC-02</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto3.jpg" alt="Inspirasi Muda Nusantara" onerror="this.outerHTML='<span>foto3.jpg</span>'"></div><div class="polaroid-tag">DELEGATE</div><div class="polaroid-place">Inspirasi Muda Nusantara</div><span class="archive-stamp">ARC-03</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto4.jpg" alt="Olimpiade Sosiologi" onerror="this.outerHTML='<span>foto4.jpg</span>'"></div><div class="polaroid-tag">RUNNER-UP</div><div class="polaroid-place">Olimpiade Nasional Sosiologi (INASO)</div><span class="archive-stamp">ARC-04</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto5.jpg" alt="OSIS MAN 1 Deli Serdang" onerror="this.outerHTML='<span>foto5.jpg</span>'"></div><div class="polaroid-tag">OSIS · 2024/2025</div><div class="polaroid-place">Koord. Pendidikan, Riset & Teknologi</div><span class="archive-stamp">ARC-05</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto6.jpg" alt="English Club" onerror="this.outerHTML='<span>foto6.jpg</span>'"></div><div class="polaroid-tag">LEADERSHIP</div><div class="polaroid-place">Leader of English Club MAN 1 DS</div><span class="archive-stamp">ARC-06</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto7.jpg" alt="Ketua Panitia" onerror="this.outerHTML='<span>foto7.jpg</span>'"></div><div class="polaroid-tag">2023–2024</div><div class="polaroid-place">Ketua Panitia Acara Sekolah</div><span class="archive-stamp">ARC-07</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto8.jpg" alt="Founder Komunitas" onerror="this.outerHTML='<span>foto8.jpg</span>'"></div><div class="polaroid-tag">FOUNDER</div><div class="polaroid-place">Phoenix Aurora & EduCreators</div><span class="archive-stamp">ARC-08</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto9.jpg" alt="Social Connect" onerror="this.outerHTML='<span>foto9.jpg</span>'"></div><div class="polaroid-tag">MENTAL HEALTH</div><div class="polaroid-place">Social Connect & Youth Int'l Connect</div><span class="archive-stamp">ARC-09</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto10.jpg" alt="AIESEC in USU" onerror="this.outerHTML='<span>foto10.jpg</span>'"></div><div class="polaroid-tag">BMKT DEPT</div><div class="polaroid-place">AIESEC in Universitas Sumatera Utara</div><span class="archive-stamp">ARC-10</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto11.jpg" alt="USU" onerror="this.outerHTML='<span>foto11.jpg</span>'"></div><div class="polaroid-tag">D3 ENGLISH</div><div class="polaroid-place">Universitas Sumatera Utara (USU)</div><span class="archive-stamp">ARC-11</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto1.jpg" alt="Duta Siswa"></div><div class="polaroid-tag">DUTA PENDIDIKAN</div><div class="polaroid-place">Duta Siswa Pendidikan Deli Serdang</div><span class="archive-stamp">ARC-01</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto2.jpg" alt="SejutaCita International"></div><div class="polaroid-tag">INT'L WRITING</div><div class="polaroid-place">SejutaCita International Future Leaders</div><span class="archive-stamp">ARC-02</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto3.jpg" alt="Inspirasi Muda Nusantara"></div><div class="polaroid-tag">DELEGATE</div><div class="polaroid-place">Inspirasi Muda Nusantara</div><span class="archive-stamp">ARC-03</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto4.jpg" alt="Olimpiade Sosiologi"></div><div class="polaroid-tag">RUNNER-UP</div><div class="polaroid-place">Olimpiade Nasional Sosiologi (INASO)</div><span class="archive-stamp">ARC-04</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto5.jpg" alt="OSIS MAN 1 Deli Serdang"></div><div class="polaroid-tag">OSIS · 2024/2025</div><div class="polaroid-place">Koord. Pendidikan, Riset & Teknologi</div><span class="archive-stamp">ARC-05</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto6.jpg" alt="English Club"></div><div class="polaroid-tag">LEADERSHIP</div><div class="polaroid-place">Leader of English Club MAN 1 DS</div><span class="archive-stamp">ARC-06</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto7.jpg" alt="Ketua Panitia"></div><div class="polaroid-tag">2023–2024</div><div class="polaroid-place">Ketua Panitia Acara Sekolah</div><span class="archive-stamp">ARC-07</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto8.jpg" alt="Founder Komunitas"></div><div class="polaroid-tag">FOUNDER</div><div class="polaroid-place">Phoenix Aurora & EduCreators</div><span class="archive-stamp">ARC-08</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto9.jpg" alt="Social Connect"></div><div class="polaroid-tag">MENTAL HEALTH</div><div class="polaroid-place">Social Connect & Youth Int'l Connect</div><span class="archive-stamp">ARC-09</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto10.jpg" alt="AIESEC in USU"></div><div class="polaroid-tag">BMKT DEPT</div><div class="polaroid-place">AIESEC in Universitas Sumatera Utara</div><span class="archive-stamp">ARC-10</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto11.jpg" alt="USU"></div><div class="polaroid-tag">D3 ENGLISH</div><div class="polaroid-place">Universitas Sumatera Utara (USU)</div><span class="archive-stamp">ARC-11</span></div>
       </div>
     </section>
 
@@ -2166,7 +2155,7 @@
             <div class="diary-page-left">
               <span class="diary-rare-banner">RARE ENTRY · HALAMAN AWAL</span>
               <div class="diary-photo-frame">
-                <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta" onerror="this.outerHTML='<div style=\'padding:16px;font-size:0.78rem;color:#5C5B57\'>Unggah fotomu ke folder situs sebagai <strong>Dyandra Image.jpeg</strong></div>'">
+                <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta">
               </div>
               <div class="diary-photo-cap">dyandra · di sela bab yang ditulis</div>
             </div>
@@ -2849,7 +2838,7 @@
       if (closeBtn) closeBtn.addEventListener('click', closeDiary);
     })();
 
-    /* Peta Titik Dunia dengan Siluet Pulau Kalimantan (Indonesia) & Siluet UK + 5 Pesawat */
+    /* Peta Titik Dunia dengan Pola Bold di Pulau Kalimantan & UK + 5 Pesawat */
     (function initDottedWorldStage() {
       const canvas = document.getElementById('dottedWorldCanvas');
       const stage = document.querySelector('.dotted-map-stage');
@@ -2868,29 +2857,27 @@
         return inside;
       }
 
-      /* Poligon ternormalisasi (0..1): termasuk Pulau Kalimantan (Indonesia) dan Kepulauan UK */
-      const landPolygons = [
-        // Amerika Utara
+      const kalimantanPoly = [
+        [0.752, 0.536], [0.788, 0.532], [0.808, 0.558],
+        [0.798, 0.598], [0.765, 0.604], [0.744, 0.574]
+      ];
+      const ukMainPoly = [
+        [0.424, 0.172], [0.452, 0.172], [0.459, 0.236],
+        [0.445, 0.278], [0.421, 0.270], [0.419, 0.214]
+      ];
+      const irelandPoly = [
+        [0.401, 0.224], [0.417, 0.224], [0.416, 0.266], [0.399, 0.262]
+      ];
+
+      const baseLandPolygons = [
         [[0.07, 0.20], [0.29, 0.19], [0.31, 0.31], [0.24, 0.44], [0.16, 0.42], [0.09, 0.30]],
-        // Amerika Selatan
         [[0.21, 0.50], [0.31, 0.54], [0.33, 0.65], [0.26, 0.83], [0.22, 0.77], [0.20, 0.58]],
-        // Daratan Eropa (kontinental)
         [[0.46, 0.23], [0.58, 0.22], [0.59, 0.35], [0.47, 0.36]],
-        // Siluet UK (Britania Raya: pulau utama Britania + Irlandia)
-        [[0.425, 0.175], [0.452, 0.175], [0.458, 0.235], [0.445, 0.275], [0.422, 0.268], [0.420, 0.215]],
-        [[0.402, 0.225], [0.418, 0.225], [0.417, 0.265], [0.400, 0.262]],
-        // Afrika
         [[0.47, 0.39], [0.59, 0.41], [0.61, 0.58], [0.55, 0.72], [0.50, 0.68], [0.46, 0.50]],
-        // Asia daratan
         [[0.60, 0.19], [0.87, 0.20], [0.86, 0.45], [0.74, 0.52], [0.62, 0.45]],
-        // Indonesia: Sumatera & Jawa
         [[0.685, 0.555], [0.735, 0.585], [0.775, 0.615], [0.768, 0.624], [0.728, 0.596], [0.680, 0.565]],
-        // Indonesia: Pulau Kalimantan (ciri khas bentuk poligonal/kompak di tengah Nusantara)
-        [[0.752, 0.538], [0.788, 0.534], [0.806, 0.558], [0.798, 0.596], [0.766, 0.602], [0.746, 0.574]],
-        // Indonesia: Sulawesi & Papua
         [[0.812, 0.556], [0.828, 0.562], [0.822, 0.598], [0.808, 0.594]],
         [[0.842, 0.582], [0.882, 0.586], [0.880, 0.614], [0.840, 0.610]],
-        // Australia
         [[0.76, 0.70], [0.89, 0.70], [0.88, 0.85], [0.77, 0.85]]
       ];
 
@@ -2901,12 +2888,11 @@
       let planes = [];
       let lastTime = 0;
 
-      function getDotRegion(nx, ny) {
-        // Prioritas Kalimantan & UK agar titiknya lebih tegas
-        if (pointInPolygon(nx, ny, landPolygons[8])) return 'kalimantan';
-        if (pointInPolygon(nx, ny, landPolygons[3]) || pointInPolygon(nx, ny, landPolygons[4])) return 'uk';
-        for (let i = 0; i < landPolygons.length; i++) {
-          if (pointInPolygon(nx, ny, landPolygons[i])) return 'land';
+      function getDotType(nx, ny) {
+        if (pointInPolygon(nx, ny, kalimantanPoly)) return 'bold';
+        if (pointInPolygon(nx, ny, ukMainPoly) || pointInPolygon(nx, ny, irelandPoly)) return 'bold';
+        for (let i = 0; i < baseLandPolygons.length; i++) {
+          if (pointInPolygon(nx, ny, baseLandPolygons[i])) return 'normal';
         }
         return null;
       }
@@ -2940,10 +2926,8 @@
         const step = 11.5;
         for (let y = 12; y < height - 12; y += step) {
           for (let x = 12; x < width - 12; x += step) {
-            const region = getDotRegion(x / width, y / height);
-            if (region) {
-              dots.push({ x, y, region });
-            }
+            const type = getDotType(x / width, y / height);
+            if (type) dots.push({ x, y, type });
           }
         }
 
@@ -2980,11 +2964,7 @@
         planes = fivePlans.map(([segA, segB], idx) => {
           const a = sampleCurve(segA.p0, segA.p1, segA.p2, 80);
           const b = sampleCurve(segB.p0, segB.p1, segB.p2, 80).slice(1);
-          return {
-            pts: a.concat(b),
-            t: idx * 0.18,
-            speed: 0.085 + idx * 0.008
-          };
+          return { pts: a.concat(b), t: idx * 0.18, speed: 0.085 + idx * 0.008 };
         });
       }
 
@@ -3025,20 +3005,15 @@
 
         for (let i = 0; i < dots.length; i++) {
           const d = dots[i];
-          if (d.region === 'kalimantan') {
-            ctx.fillStyle = 'rgba(59, 91, 120, 0.42)';
+          if (d.type === 'bold') {
+            ctx.fillStyle = 'rgba(59, 91, 120, 0.56)';
             ctx.beginPath();
-            ctx.arc(d.x, d.y, 1.75, 0, Math.PI * 2);
-            ctx.fill();
-          } else if (d.region === 'uk') {
-            ctx.fillStyle = 'rgba(105, 38, 52, 0.36)';
-            ctx.beginPath();
-            ctx.arc(d.x, d.y, 1.6, 0, Math.PI * 2);
+            ctx.arc(d.x, d.y, 2.35, 0, Math.PI * 2);
             ctx.fill();
           } else {
-            ctx.fillStyle = 'rgba(59, 91, 120, 0.15)';
+            ctx.fillStyle = 'rgba(59, 91, 120, 0.16)';
             ctx.beginPath();
-            ctx.arc(d.x, d.y, 1.2, 0, Math.PI * 2);
+            ctx.arc(d.x, d.y, 1.25, 0, Math.PI * 2);
             ctx.fill();
           }
         }
