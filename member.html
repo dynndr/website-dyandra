@@ -28,7 +28,7 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    .wrapper { max-width: 980px; margin: 0 auto; padding: 28px 24px 76px; }
+    .wrapper { max-width: 980px; margin: 0 auto; padding: 28px 24px 80px; }
 
     /* Header & Navigasi */
     header {
@@ -120,7 +120,7 @@
       line-height: 1.08;
       margin-bottom: 6px;
     }
-    .page-sub { font-size: 0.94rem; color: var(--text-muted); max-width: 640px; }
+    .page-sub { font-size: 0.94rem; color: var(--text-muted); max-width: 660px; }
 
     /* Menu Tab */
     .member-tabs {
@@ -156,10 +156,10 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* MAIN DESK: Tata Letak Humanize (Narasi Terbuka + Meja Karakter & MBTI) */
+    /* MAIN DESK */
     .main-desk-layout {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: 1.22fr 0.78fr;
       gap: 36px;
       align-items: start;
     }
@@ -168,7 +168,7 @@
     }
     .desk-narrative-col h2 {
       font-family: 'Newsreader', serif;
-      font-size: 1.55rem;
+      font-size: 1.58rem;
       font-weight: 400;
       margin-bottom: 12px;
       color: var(--text-ink);
@@ -184,7 +184,7 @@
 
     .alchemist-quote {
       margin: 22px 0 26px;
-      padding: 4px 0 4px 18px;
+      padding: 6px 0 6px 18px;
       border-left: 2.5px solid var(--accent-gold);
     }
     .alchemist-quote p {
@@ -210,7 +210,7 @@
     }
     .desk-feature-index h3 {
       font-family: 'Newsreader', serif;
-      font-size: 1.22rem;
+      font-size: 1.24rem;
       font-weight: 400;
       margin-bottom: 12px;
     }
@@ -229,19 +229,15 @@
       font-size: 0.86rem;
     }
     .feature-index-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .feature-index-name {
-      font-weight: 700;
-      color: var(--text-ink);
-    }
+    .feature-index-name { font-weight: 700; color: var(--text-ink); }
     .feature-index-desc { color: var(--text-muted); }
 
-    /* Kolom Karakter MBTI Interaktif */
+    /* Kolom Karakter MBTI Ilustrasi Interaktif */
     .companion-desk-sheet {
       background: #FFFDF9;
       border: 1px solid var(--border-soft);
       border-radius: 18px;
       padding: 22px 20px;
-      position: relative;
     }
     .companion-sheet-top {
       display: flex;
@@ -252,7 +248,7 @@
     }
     .companion-hand-tag {
       font-family: 'Caveat', cursive;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       color: var(--accent-gold);
       line-height: 1;
     }
@@ -273,8 +269,8 @@
       align-items: center;
       background: var(--bg-page);
       border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 14px 12px 12px;
+      border-radius: 16px;
+      padding: 16px 14px 14px;
       margin-bottom: 14px;
     }
     .mbti-face-btn {
@@ -282,40 +278,46 @@
       border: none;
       cursor: pointer;
       padding: 4px;
-      border-radius: 50%;
+      border-radius: 20px;
       transition: transform 0.2s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
     .mbti-face-btn:hover { transform: scale(1.03); }
-    .mbti-face-btn.is-reacting { animation: headNod 0.42s ease; }
-    @keyframes headNod {
+    .mbti-face-btn.is-nodding { animation: characterNod 0.48s ease; }
+    @keyframes characterNod {
       0% { transform: translateY(0) rotate(0deg); }
-      45% { transform: translateY(3px) rotate(1.5deg); }
+      35% { transform: translateY(4px) rotate(2.2deg); }
+      70% { transform: translateY(-2px) rotate(-1.4deg); }
       100% { transform: translateY(0) rotate(0deg); }
     }
     #mbtiFaceSvg {
-      width: 148px;
-      height: 148px;
+      width: 174px;
+      height: 174px;
       overflow: visible;
     }
-    .mbti-eye-lid {
+    .mbti-lid-group {
       transform-box: fill-box;
       transform-origin: center;
       transition: transform 0.14s ease;
     }
-    .mbti-eye-lid.is-blinking {
-      transform: scaleY(0.08);
+    .mbti-lid-group.is-blinking {
+      transform: scaleY(0.06);
     }
-    .mbti-tap-hint {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 4px;
+    .mbti-mode-pill {
+      margin-top: 6px;
+      font-family: monospace;
+      font-size: 0.7rem;
+      color: var(--accent-blue);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
     }
     .companion-reply-box {
       width: 100%;
-      margin-top: 10px;
+      margin-top: 12px;
       padding-top: 10px;
       border-top: 1px dashed var(--border-soft);
       text-align: left;
@@ -323,15 +325,15 @@
     .companion-speaker {
       font-family: 'Newsreader', serif;
       font-weight: 500;
-      font-size: 1.04rem;
+      font-size: 1.06rem;
       color: var(--text-ink);
       margin-bottom: 3px;
     }
     .companion-speech {
       font-family: 'Newsreader', serif;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      line-height: 1.58;
+      font-size: 0.98rem;
+      color: var(--text-ink);
+      line-height: 1.62;
     }
 
     .form-stack { display: flex; flex-direction: column; gap: 11px; }
@@ -366,8 +368,20 @@
       cursor: pointer;
       white-space: nowrap;
     }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-ink);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
 
-    /* WISHLIST: Vision Board Besar dengan Dotted Map & Pesawat Bergerak + Wishlist Notes */
+    /* WISHLIST: Vision Board Dot Map Pulau + Pesawat Gerak + Wishlist Notes */
     .vision-board-canvas {
       position: relative;
       min-height: 360px;
@@ -506,72 +520,65 @@
       margin-bottom: 14px;
     }
 
-    /* WEEKLY TARGET + DANDELION */
-    .weekly-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
-      align-items: start;
-    }
-    @media (max-width: 780px) {
-      .weekly-grid { grid-template-columns: 1fr; }
-    }
-    .surface-card {
-      background: var(--bg-card);
+    /* WEEKLY TARGET: Pot & Bunga Dandelion Besar di Atas, Daftar Target di Bawah */
+    .weekly-top-stage {
+      background: linear-gradient(180deg, #FCFBF7 0%, #F1EEE5 100%);
       border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 22px;
-    }
-    .surface-card h2 {
-      font-family: 'Newsreader', serif;
-      font-size: 1.42rem;
-      font-weight: 400;
-      margin-bottom: 6px;
-    }
-    .dandelion-stage {
-      background: linear-gradient(180deg, #FBF9F4 0%, #F2EFE7 100%);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 18px 16px 16px;
+      border-radius: 22px;
+      padding: 26px 22px 24px;
+      margin-bottom: 24px;
       text-align: center;
+      box-shadow: 0 10px 24px rgba(20, 20, 20, 0.03);
     }
-    .dandelion-svg-wrap {
-      width: 240px;
-      height: 250px;
-      margin: 0 auto 8px;
+    .dandelion-hero-wrap {
+      width: 310px;
+      max-width: 100%;
+      height: 310px;
+      margin: 0 auto 10px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     #dandelionSvg {
-      width: 240px;
-      height: 250px;
+      width: 310px;
+      height: 310px;
+      max-width: 100%;
       overflow: visible;
     }
     .dandelion-plant-group {
-      transform-origin: 120px 192px;
+      transform-origin: 155px 236px;
     }
     .dandelion-plant-group.is-breezing {
       animation: gentleBreeze 3.6s ease-in-out infinite;
     }
     @keyframes gentleBreeze {
       0%, 100% { transform: rotate(0deg); }
-      35% { transform: rotate(2.4deg); }
-      70% { transform: rotate(-1.8deg); }
+      35% { transform: rotate(2.6deg); }
+      70% { transform: rotate(-1.9deg); }
     }
     .dandelion-guide {
       font-family: 'Newsreader', serif;
       font-style: italic;
-      font-size: 0.98rem;
+      font-size: 1.06rem;
       color: var(--text-ink);
-      line-height: 1.45;
+      line-height: 1.5;
       margin-bottom: 6px;
     }
     .dandelion-pct {
       font-family: monospace;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--accent-leaf);
       font-weight: 700;
+    }
+    .weekly-bottom-list-area {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 22px;
+    }
+    .weekly-bottom-list-area h2 {
+      font-family: 'Newsreader', serif;
+      font-size: 1.44rem;
+      font-weight: 400;
+      margin-bottom: 6px;
     }
 
     /* Item List */
@@ -589,10 +596,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--bg-page);
+      background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: 10px;
-      padding: 9px 12px;
+      padding: 10px 13px;
       font-size: 0.88rem;
     }
     .check-left { display: flex; align-items: center; gap: 9px; flex: 1; }
@@ -603,7 +610,7 @@
       font-family: monospace;
       font-size: 0.68rem;
       color: var(--accent-blue);
-      background: var(--bg-card);
+      background: var(--bg-page);
       border: 1px solid var(--border-soft);
       padding: 2px 7px;
       border-radius: 999px;
@@ -619,12 +626,46 @@
     }
     .del-btn:hover { color: #991B1B; }
 
-    /* PROGRESS: Diagram Batang */
+    /* PROGRESS: Diagram Batang + Ringkasan & Fokus Ritme */
+    .progress-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 680px) {
+      .progress-summary-strip { grid-template-columns: 1fr; }
+    }
+    .progress-metric-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .progress-metric-label {
+      font-family: monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .progress-metric-val {
+      font-family: 'Newsreader', serif;
+      font-size: 1.55rem;
+      color: var(--text-ink);
+      line-height: 1.15;
+    }
+    .progress-metric-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
     .bar-chart-list {
       display: flex;
       flex-direction: column;
       gap: 18px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
     .bar-row-head {
       display: flex;
@@ -655,6 +696,21 @@
     }
     .bar-fill.gold {
       background: linear-gradient(90deg, var(--accent-gold), var(--accent-leaf));
+    }
+    .progress-footer-note {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .progress-advice-text {
+      font-family: 'Newsreader', serif;
+      font-size: 1rem;
+      color: var(--text-ink);
     }
     .empty-note {
       font-size: 0.86rem;
@@ -704,7 +760,7 @@
           </p>
 
           <blockquote class="alchemist-quote">
-            <p>“And, when you want something, all the universe conspires in helping you to achieve it.”</p>
+            <p>“Dan ketika kamu sungguh-sungguh menginginkan sesuatu, seluruh semesta akan bekerja sama membantumu mewujudkannya.”</p>
             <cite>— Paulo Coelho, The Alchemist</cite>
           </blockquote>
 
@@ -713,19 +769,19 @@
             <ul class="feature-index-list">
               <li class="feature-index-row">
                 <span class="feature-index-name">Main Desk</span>
-                <span class="feature-index-desc">Narasi pembuka, kutipan pegangan, wajah MBTI interaktif, dan karakter pendamping.</span>
+                <span class="feature-index-desc">Narasi pembuka, kutipan pegangan, wajah MBTI ilustrasi interaktif, dan karakter pendamping.</span>
               </li>
               <li class="feature-index-row">
                 <span class="feature-index-name">Wishlist</span>
-                <span class="feature-index-desc">Vision board berlatar peta titik &amp; pesawat bergerak dengan kartu catatan wishlist.</span>
+                <span class="feature-index-desc">Vision board berlatar dot map gugusan pulau &amp; pesawat bergerak dengan kartu catatan wishlist.</span>
               </li>
               <li class="feature-index-row">
                 <span class="feature-index-name">Weekly Target</span>
-                <span class="feature-index-desc">Ceklis target mingguan bersama bunga dandelion yang tumbuh dari pot kosong.</span>
+                <span class="feature-index-desc">Pot &amp; bunga dandelion besar di atas, daftar target mingguan di bawahnya.</span>
               </li>
               <li class="feature-index-row">
                 <span class="feature-index-name">Progress</span>
-                <span class="feature-index-desc">Diagram batang persentase 0%–100% untuk membaca progres secara jelas.</span>
+                <span class="feature-index-desc">Diagram batang persentase 0%–100%, ringkasan angka, dan saran fokus ritme.</span>
               </li>
             </ul>
           </div>
@@ -738,28 +794,55 @@
           </div>
 
           <div class="mbti-stage" id="mbtiStageBox">
-            <button type="button" class="mbti-face-btn" id="mbtiFaceBtn" aria-label="Klik wajah karakter MBTI untuk berganti respons">
-              <svg id="mbtiFaceSvg" viewBox="0 0 160 160" aria-hidden="true">
-                <circle id="mbtiAuraCircle" cx="80" cy="80" r="64" fill="#F3F1EC" stroke="#E6E3DC" stroke-width="1.5" />
-                <g id="mbtiBackAccents"></g>
-                <g id="mbtiHeadGroup">
-                  <path id="mbtiFaceShape" d="M44 66 C44 40, 116 40, 116 66 C116 98, 103 118, 80 118 C57 118, 44 98, 44 66 Z" fill="#FFFDF9" stroke="#141414" stroke-width="2.4" />
-                  <g id="mbtiHairBack"></g>
-                  <g id="mbtiEyeTracking">
-                    <circle id="mbtiLeftEyeDot" cx="64" cy="76" r="4.2" fill="#141414" />
-                    <circle id="mbtiRightEyeDot" cx="96" cy="76" r="4.2" fill="#141414" />
-                    <path id="mbtiLeftLid" class="mbti-eye-lid" d="M56 76 Q64 70 72 76" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" />
-                    <path id="mbtiRightLid" class="mbti-eye-lid" d="M88 76 Q96 70 104 76" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" />
+            <button type="button" class="mbti-face-btn" id="mbtiFaceBtn" aria-label="Klik ilustrasi wajah MBTI untuk mengubah ekspresi dan respon">
+              <svg id="mbtiFaceSvg" viewBox="0 0 180 180" aria-hidden="true">
+                <circle id="mbtiAuraCircle" cx="90" cy="92" r="74" fill="#F3F1EC" stroke="#3B5B78" stroke-width="1.6" />
+                <g id="mbtiHairBack"></g>
+                <g id="mbtiHeadPivot">
+                  <!-- Leher & bahu halus -->
+                  <path d="M74 134 L74 152 M106 134 L106 152" stroke="#141414" stroke-width="2.4" stroke-linecap="round" />
+                  <path id="mbtiCollarPath" d="M56 156 Q90 140 124 156" fill="none" stroke="#3B5B78" stroke-width="3" stroke-linecap="round" />
+                  <!-- Bentuk wajah ilustrasi -->
+                  <path id="mbtiFaceContour" d="M50 76 C50 44, 130 44, 130 76 C130 112, 114 136, 90 136 C66 136, 50 112, 50 76 Z" fill="#FFFDF9" stroke="#141414" stroke-width="2.5" />
+                  <!-- Telinga -->
+                  <path d="M50 82 C44 82, 44 98, 51 98" fill="#FFFDF9" stroke="#141414" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M130 82 C136 82, 136 98, 129 98" fill="#FFFDF9" stroke="#141414" stroke-width="2.2" stroke-linecap="round" />
+                  <!-- Poni / rambut depan -->
+                  <g id="mbtiHairFront"></g>
+                  <!-- Alis -->
+                  <path id="mbtiLeftBrow" d="M61 72 Q71 67 80 72" fill="none" stroke="#141414" stroke-width="2.5" stroke-linecap="round" />
+                  <path id="mbtiRightBrow" d="M100 72 Q109 67 119 72" fill="none" stroke="#141414" stroke-width="2.5" stroke-linecap="round" />
+                  <!-- Mata + pupil + kelopak kedip -->
+                  <g id="mbtiEyesGroup">
+                    <ellipse cx="71" cy="86" rx="8.5" ry="6.2" fill="#FFFFFF" stroke="#141414" stroke-width="2" />
+                    <ellipse cx="109" cy="86" rx="8.5" ry="6.2" fill="#FFFFFF" stroke="#141414" stroke-width="2" />
+                    <g id="mbtiLeftPupilGroup">
+                      <circle cx="71" cy="86" r="3.8" fill="#141414" />
+                      <circle cx="72.4" cy="84.5" r="1.3" fill="#FFFFFF" />
+                    </g>
+                    <g id="mbtiRightPupilGroup">
+                      <circle cx="109" cy="86" r="3.8" fill="#141414" />
+                      <circle cx="110.4" cy="84.5" r="1.3" fill="#FFFFFF" />
+                    </g>
+                    <g id="mbtiLeftLid" class="mbti-lid-group">
+                      <ellipse cx="71" cy="86" rx="9" ry="6.6" fill="#FFFDF9" />
+                      <path d="M62.5 86 Q71 80 79.5 86" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" />
+                    </g>
+                    <g id="mbtiRightLid" class="mbti-lid-group">
+                      <ellipse cx="109" cy="86" rx="9" ry="6.6" fill="#FFFDF9" />
+                      <path d="M100.5 86 Q109 80 117.5 86" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" />
+                    </g>
                   </g>
-                  <path id="mbtiLeftBrow" d="M55 64 Q64 60 72 64" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" />
-                  <path id="mbtiRightBrow" d="M88 64 Q96 60 105 64" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" />
-                  <path d="M80 77 L78 88 L82 89" fill="none" stroke="#5C5B57" stroke-width="1.8" stroke-linecap="round" />
-                  <path id="mbtiMouthPath" d="M69 99 Q80 104 91 99" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" />
-                  <g id="mbtiFrontAccents"></g>
+                  <!-- Hidung -->
+                  <path d="M90 86 L88 100 L93 102" fill="none" stroke="#5C5B57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- Bibir / ekspresi -->
+                  <path id="mbtiMouthPath" d="M77 114 Q90 119 103 114" fill="none" stroke="#141414" stroke-width="2.4" stroke-linecap="round" />
+                  <!-- Aksen tambahan (kacamata / kilau) -->
+                  <g id="mbtiAccessories"></g>
                 </g>
               </svg>
             </button>
-            <span class="mbti-tap-hint" id="mbtiModeLabel">Klik wajah untuk respon · Mode: Fokus</span>
+            <span class="mbti-mode-pill" id="mbtiModeBadge">Ekspresi: Fokus · Klik wajah</span>
 
             <div class="companion-reply-box">
               <div class="companion-speaker" id="companionDisplayName">Geez</div>
@@ -811,7 +894,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: WISHLIST (VISION BOARD DOTTED MAP + PESAWAT GERAK + WISHLIST NOTES) -->
+    <!-- TAB 2: WISHLIST (VISION BOARD DOT MAP PULAU + PESAWAT GERAK + WISHLIST NOTES) -->
     <section class="tab-panel" id="panel-wishlist" role="tabpanel">
       <div class="vision-board-canvas" id="visionBoardCanvas">
         <canvas id="visionMapCanvas"></canvas>
@@ -844,55 +927,70 @@
       </div>
     </section>
 
-    <!-- TAB 3: WEEKLY TARGET + DANDELION -->
+    <!-- TAB 3: WEEKLY TARGET (POT & DANDELION BESAR DI ATAS, DAFTAR DI BAWAH) -->
     <section class="tab-panel" id="panel-weekly" role="tabpanel">
-      <div class="weekly-grid">
-        <div class="surface-card">
-          <h2>Weekly Target</h2>
-          <p class="section-note">Centang target mingguanmu untuk menumbuhkan dandelion dan memperbarui progres ke 100%.</p>
-          <form class="inline-form" id="weeklyForm">
-            <input type="text" id="weeklyInput" class="text-input" placeholder="Tambah target mingguan baru..." required />
-            <button type="submit" class="btn-dark">Tambah</button>
-          </form>
-          <ul class="item-list" id="weeklyFullList"></ul>
+      <div class="weekly-top-stage">
+        <div class="dandelion-hero-wrap">
+          <svg id="dandelionSvg" viewBox="0 0 310 310" aria-label="Visual pertumbuhan bunga dandelion di atas pot">
+            <defs>
+              <linearGradient id="potGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C0845C" />
+                <stop offset="100%" stop-color="#8B5838" />
+              </linearGradient>
+            </defs>
+
+            <!-- Pot besar di bagian bawah ilustrasi -->
+            <rect x="96" y="226" width="118" height="16" rx="5" fill="#9E6846" stroke="#7A4C30" stroke-width="1.2" />
+            <path d="M104 242 L206 242 L195 288 C194 293 190 296 185 296 L125 296 C120 296 116 293 115 288 Z" fill="url(#potGrad)" />
+            <ellipse cx="155" cy="242" rx="49" ry="5.5" fill="#523522" opacity="0.5" />
+
+            <!-- Batang, daun & kepala dandelion yang tumbuh bertahap -->
+            <g class="dandelion-plant-group" id="dandelionPlantGroup">
+              <path id="dandelionStem" d="M155 240 Q155 240 155 240" fill="none" stroke="#4A6B53" stroke-width="4.5" stroke-linecap="round" />
+              <path id="dandelionLeafLeft" d="M155 212 Q120 200 108 216 Q130 222 155 214" fill="#5D8066" opacity="0" />
+              <path id="dandelionLeafRight" d="M155 196 Q190 184 202 200 Q180 206 155 198" fill="#5D8066" opacity="0" />
+              <g id="dandelionHead" transform="translate(155, 86)" opacity="0"></g>
+            </g>
+          </svg>
         </div>
+        <p class="dandelion-guide">Ceklis satu weekly targetmu hari ini—bunga akan tumbuh dengan sendirinya.</p>
+        <div class="dandelion-pct" id="dandelionStageLabel">0% · Pot kosong</div>
+      </div>
 
-        <div class="surface-card">
-          <h2>Bunga Dandelion</h2>
-          <div class="dandelion-stage">
-            <div class="dandelion-svg-wrap">
-              <svg id="dandelionSvg" viewBox="0 0 240 250" aria-label="Visual pertumbuhan bunga dandelion">
-                <defs>
-                  <linearGradient id="potGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#B87D56" />
-                    <stop offset="100%" stop-color="#8B5838" />
-                  </linearGradient>
-                </defs>
-
-                <rect x="78" y="186" width="84" height="12" rx="4" fill="#9E6846" />
-                <path d="M84 198 L156 198 L148 234 C147 238 144 240 140 240 L100 240 C96 240 93 238 92 234 Z" fill="url(#potGrad)" />
-                <ellipse cx="120" cy="198" rx="34" ry="4" fill="#5A3C28" opacity="0.45" />
-
-                <g class="dandelion-plant-group" id="dandelionPlantGroup">
-                  <path id="dandelionStem" d="M120 196 Q120 196 120 196" fill="none" stroke="#4A6B53" stroke-width="3.6" stroke-linecap="round" />
-                  <path id="dandelionLeafLeft" d="M120 176 Q96 168 88 180 Q104 185 120 178" fill="#5D8066" opacity="0" />
-                  <path id="dandelionLeafRight" d="M120 164 Q144 156 152 168 Q136 173 120 166" fill="#5D8066" opacity="0" />
-                  <g id="dandelionHead" transform="translate(120, 74)" opacity="0"></g>
-                </g>
-              </svg>
-            </div>
-            <p class="dandelion-guide">Ceklis satu weekly targetmu hari ini—bunga akan tumbuh dengan sendirinya.</p>
-            <div class="dandelion-pct" id="dandelionStageLabel">0% · Pot kosong</div>
-          </div>
-        </div>
+      <div class="weekly-bottom-list-area">
+        <h2>Daftar Weekly Target</h2>
+        <p class="section-note">Centang target mingguanmu di bawah untuk menumbuhkan bunga dandelion di atas.</p>
+        <form class="inline-form" id="weeklyForm">
+          <input type="text" id="weeklyInput" class="text-input" placeholder="Tambah target mingguan baru..." required />
+          <button type="submit" class="btn-dark">Tambah Target</button>
+        </form>
+        <ul class="item-list" id="weeklyFullList"></ul>
       </div>
     </section>
 
-    <!-- TAB 4: PROGRESS (DIAGRAM BATANG 0% - 100%) -->
+    <!-- TAB 4: PROGRESS (DIAGRAM BATANG + RINGKASAN + FOKUS RITME) -->
     <section class="tab-panel" id="panel-progress" role="tabpanel">
       <div class="surface-card">
-        <h2>Diagram Batang Progres</h2>
-        <p class="section-note">Persentase penyelesaian target mingguan dan wishlist dihitung otomatis dari 0% hingga 100%.</p>
+        <h2>Progres &amp; Diagram Batang</h2>
+        <p class="section-note">Rekap capaian target mingguan dan wishlist dari 0% hingga 100%.</p>
+
+        <div class="progress-summary-strip">
+          <div class="progress-metric-box">
+            <div class="progress-metric-label">Weekly Selesai</div>
+            <div class="progress-metric-val" id="metricWeeklyCount">0 / 0</div>
+            <div class="progress-metric-sub" id="metricWeeklyLeft">0 target tersisa</div>
+          </div>
+          <div class="progress-metric-box">
+            <div class="progress-metric-label">Wishlist Tercapai</div>
+            <div class="progress-metric-val" id="metricWishCount">0 / 0</div>
+            <div class="progress-metric-sub" id="metricWishLeft">0 note dalam proses</div>
+          </div>
+          <div class="progress-metric-box">
+            <div class="progress-metric-label">Rata-Rata Keseluruhan</div>
+            <div class="progress-metric-val" id="metricOverallVal">0%</div>
+            <div class="progress-metric-sub" id="metricOverallNote">Mulai dari langkah kecil</div>
+          </div>
+        </div>
 
         <div class="bar-chart-list">
           <div>
@@ -925,6 +1023,11 @@
             </div>
           </div>
         </div>
+
+        <div class="progress-footer-note">
+          <p class="progress-advice-text" id="progressAdviceText"></p>
+          <button type="button" class="btn-outline" id="resetWeeklyDoneBtn">Reset Ceklis Mingguan</button>
+        </div>
       </div>
     </section>
   </div>
@@ -943,15 +1046,15 @@
       },
       wishlist: {
         title: 'Wishlist & Vision Board',
-        sub: 'Susun impian tahunanmu dan lihat catatan wishlist menempel di Vision Board.'
+        sub: 'Susun impian tahunanmu dan lihat catatan wishlist menempel di atas peta titik pulau.'
       },
       weekly: {
         title: 'Weekly Target',
-        sub: 'Kelola ceklis target mingguanmu dan saksikan bunganya tumbuh bertahap.'
+        sub: 'Pantau pertumbuhan bunga dandelion di atas dan kelola daftar target mingguanmu di bawah.'
       },
       progress: {
         title: 'Progress & Diagram Batang',
-        sub: 'Lihat persentase ketercapaian target mingguan dan wishlist menuju 100%.'
+        sub: 'Baca persentase ketercapaian target mingguan dan wishlist menuju 100%.'
       }
     };
 
@@ -982,26 +1085,106 @@
       }
     };
 
-    const MBTI_VISUAL_PROFILES = {
-      INTJ: { aura: '#EEF2F6', accent: '#3B5B78', hair: '#23272D', lb: '54 63 L72 65', rb: '88 65 L106 63', mouth: 'M71 101 Q80 100 89 101', glasses: true, spark: false },
-      INTP: { aura: '#EEF2F6', accent: '#3B5B78', hair: '#353B45', lb: '54 64 L72 64', rb: '88 61 L106 64', mouth: 'M72 101 Q80 99 87 102', glasses: true, spark: true },
-      ENTJ: { aura: '#EAEFF4', accent: '#2E4A66', hair: '#181A1F', lb: '54 61 L72 65', rb: '88 65 L106 61', mouth: 'M70 100 Q80 105 90 100', glasses: false, spark: false },
-      ENTP: { aura: '#EFF3F7', accent: '#3B5B78', hair: '#2A3038', lb: '54 63 Q63 59 72 64', rb: '88 60 Q97 57 106 63', mouth: 'M70 100 Q81 107 91 98', glasses: false, spark: true },
-      INFJ: { aura: '#EFF4F0', accent: '#4A6B53', hair: '#2C332E', lb: '55 64 Q64 61 72 65', rb: '88 65 Q96 61 105 64', mouth: 'M72 100 Q80 104 88 100', glasses: false, spark: false },
-      INFP: { aura: '#F6F2EA', accent: '#8C6D3F', hair: '#4A3B2C', lb: '55 65 Q64 62 72 65', rb: '88 65 Q96 62 105 65', mouth: 'M73 100 Q80 104 87 100', glasses: false, spark: true },
-      ENFJ: { aura: '#F5EFE6', accent: '#8C6D3F', hair: '#362A20', lb: '54 62 Q64 59 72 64', rb: '88 64 Q96 59 106 62', mouth: 'M69 99 Q80 108 91 99', glasses: false, spark: false },
-      ENFP: { aura: '#F7F1E3', accent: '#8C6D3F', hair: '#4E3A28', lb: '54 60 Q64 56 72 63', rb: '88 63 Q96 56 106 60', mouth: 'M68 99 Q80 109 92 99', glasses: false, spark: true },
-      ISTJ: { aura: '#F2F0EB', accent: '#5C5B57', hair: '#1E1E1C', lb: '54 64 L72 64', rb: '88 64 L106 64', mouth: 'M72 101 L88 101', glasses: true, spark: false },
-      ISFJ: { aura: '#F1F4F1', accent: '#4A6B53', hair: '#3A352F', lb: '55 64 Q64 61 72 65', rb: '88 65 Q96 61 105 64', mouth: 'M71 100 Q80 105 89 100', glasses: false, spark: false },
-      ESTJ: { aura: '#EFECE6', accent: '#3B5B78', hair: '#191918', lb: '54 62 L72 65', rb: '88 65 L106 62', mouth: 'M70 101 L90 101', glasses: false, spark: false },
-      ESFJ: { aura: '#F6F0E6', accent: '#8C6D3F', hair: '#3B2F26', lb: '54 62 Q64 59 72 64', rb: '88 64 Q96 59 106 62', mouth: 'M69 99 Q80 108 91 99', glasses: false, spark: false },
-      ISTP: { aura: '#EFF2F0', accent: '#4A6B53', hair: '#222624', lb: '54 64 L72 65', rb: '88 65 L106 64', mouth: 'M72 101 Q80 100 88 101', glasses: false, spark: false },
-      ISFP: { aura: '#F5F1EC', accent: '#4A6B53', hair: '#3C322A', lb: '55 64 Q64 61 72 65', rb: '88 65 Q96 61 105 64', mouth: 'M72 100 Q80 104 88 100', glasses: false, spark: true },
-      ESTP: { aura: '#F3EFE6', accent: '#8C6D3F', hair: '#25221E', lb: '54 62 Q64 58 72 64', rb: '88 64 Q96 58 106 62', mouth: 'M69 100 Q80 107 91 99', glasses: false, spark: true },
-      ESFP: { aura: '#F7EFE4', accent: '#8C6D3F', hair: '#453425', lb: '54 60 Q64 56 72 63', rb: '88 63 Q96 56 106 60', mouth: 'M68 99 Q80 109 92 99', glasses: false, spark: true }
+    const MBTI_CHARACTERS = {
+      INTJ: {
+        aura: '#EBF0F5', accent: '#3B5B78', hair: '#1B1F24', bangs: 'swept',
+        browFocus: ['M60 71 L80 74', 'M100 74 L120 71'],
+        mouthFocus: 'M80 115 L100 115',
+        glasses: true, spark: false
+      },
+      INTP: {
+        aura: '#EEF2F6', accent: '#3B5B78', hair: '#323842', bangs: 'messy',
+        browFocus: ['M61 73 L80 73', 'M100 66 L120 72'],
+        mouthFocus: 'M80 115 Q90 112 99 116',
+        glasses: true, spark: true
+      },
+      ENTJ: {
+        aura: '#E6ECF2', accent: '#27425C', hair: '#15171A', bangs: 'back',
+        browFocus: ['M60 69 L80 74', 'M100 74 L120 69'],
+        mouthFocus: 'M79 114 Q90 118 101 114',
+        glasses: false, spark: false
+      },
+      ENTP: {
+        aura: '#EDF2F7', accent: '#3B5B78', hair: '#272D36', bangs: 'swept',
+        browFocus: ['M61 72 Q70 68 80 73', 'M100 65 Q110 62 120 70'],
+        mouthFocus: 'M79 114 Q91 122 102 112',
+        glasses: false, spark: true
+      },
+      INFJ: {
+        aura: '#ECF3EE', accent: '#4A6B53', hair: '#28302B', bangs: 'soft',
+        browFocus: ['M61 73 Q71 69 80 74', 'M100 74 Q109 69 119 73'],
+        mouthFocus: 'M81 114 Q90 118 99 114',
+        glasses: false, spark: false
+      },
+      INFP: {
+        aura: '#F6F1E7', accent: '#8C6D3F', hair: '#4A3929', bangs: 'soft',
+        browFocus: ['M61 74 Q71 70 80 74', 'M100 74 Q109 70 119 74'],
+        mouthFocus: 'M82 114 Q90 118 98 114',
+        glasses: false, spark: true
+      },
+      ENFJ: {
+        aura: '#F5EEE3', accent: '#8C6D3F', hair: '#35281E', bangs: 'swept',
+        browFocus: ['M61 70 Q71 66 80 72', 'M100 72 Q109 66 119 70'],
+        mouthFocus: 'M78 113 Q90 123 102 113',
+        glasses: false, spark: false
+      },
+      ENFP: {
+        aura: '#F8F0DF', accent: '#8C6D3F', hair: '#4E3825', bangs: 'messy',
+        browFocus: ['M61 68 Q71 63 80 71', 'M100 71 Q109 63 119 68'],
+        mouthFocus: 'M77 113 Q90 125 103 113',
+        glasses: false, spark: true
+      },
+      ISTJ: {
+        aura: '#F1EFEA', accent: '#5C5B57', hair: '#1B1B19', bangs: 'back',
+        browFocus: ['M61 73 L80 73', 'M100 73 L119 73'],
+        mouthFocus: 'M81 115 L99 115',
+        glasses: true, spark: false
+      },
+      ISFJ: {
+        aura: '#EFF4F0', accent: '#4A6B53', hair: '#39342E', bangs: 'soft',
+        browFocus: ['M61 73 Q71 69 80 74', 'M100 74 Q109 69 119 73'],
+        mouthFocus: 'M79 114 Q90 120 101 114',
+        glasses: false, spark: false
+      },
+      ESTJ: {
+        aura: '#EEEAE3', accent: '#3B5B78', hair: '#171716', bangs: 'back',
+        browFocus: ['M60 70 L80 74', 'M100 74 L120 70'],
+        mouthFocus: 'M80 115 L100 115',
+        glasses: false, spark: false
+      },
+      ESFJ: {
+        aura: '#F6EFE4', accent: '#8C6D3F', hair: '#3A2E25', bangs: 'swept',
+        browFocus: ['M61 70 Q71 66 80 72', 'M100 72 Q109 66 119 70'],
+        mouthFocus: 'M78 113 Q90 123 102 113',
+        glasses: false, spark: false
+      },
+      ISTP: {
+        aura: '#EDF2EF', accent: '#4A6B53', hair: '#212523', bangs: 'messy',
+        browFocus: ['M61 73 L80 74', 'M100 74 L119 73'],
+        mouthFocus: 'M81 115 Q90 114 99 115',
+        glasses: false, spark: false
+      },
+      ISFP: {
+        aura: '#F4F0EA', accent: '#4A6B53', hair: '#3B3129', bangs: 'soft',
+        browFocus: ['M61 73 Q71 69 80 74', 'M100 74 Q109 69 119 73'],
+        mouthFocus: 'M80 114 Q90 119 100 114',
+        glasses: false, spark: true
+      },
+      ESTP: {
+        aura: '#F3EEE4', accent: '#8C6D3F', hair: '#24211D', bangs: 'swept',
+        browFocus: ['M61 70 Q71 66 80 72', 'M100 72 Q109 66 119 70'],
+        mouthFocus: 'M78 114 Q90 122 102 113',
+        glasses: false, spark: true
+      },
+      ESFP: {
+        aura: '#F8EFE2', accent: '#8C6D3F', hair: '#443324', bangs: 'messy',
+        browFocus: ['M61 68 Q71 63 80 71', 'M100 71 Q109 63 119 68'],
+        mouthFocus: 'M77 113 Q90 125 103 113',
+        glasses: false, spark: true
+      }
     };
 
-    const FACE_MODES = ['focus', 'ack', 'reflect'];
+    const FACE_MODES = ['focus', 'nod', 'reflect'];
     let currentFaceModeIdx = 0;
 
     function esc(s) {
@@ -1217,106 +1400,136 @@
       if (el) el.textContent = text;
     }
 
-    /* Render Wajah Ilustrasi MBTI Interaktif */
+    /* Render Wajah Ilustrasi MBTI Interaktif dengan Ekspresi yang Jelas Berubah */
     function renderMbtiFace(mbtiCode, mode) {
-      const prof = MBTI_VISUAL_PROFILES[mbtiCode] || {
-        aura: '#F3F1EC',
-        accent: '#3B5B78',
-        hair: '#2B2B29',
-        lb: '55 64 Q64 61 72 64',
-        rb: '88 64 Q96 61 105 64',
-        mouth: 'M71 100 Q80 104 89 100',
-        glasses: false,
-        spark: false
+      const cfg = MBTI_CHARACTERS[mbtiCode] || {
+        aura: '#F3F1EC', accent: '#3B5B78', hair: '#2B2B29', bangs: 'soft',
+        browFocus: ['M61 72 Q71 68 80 73', 'M100 73 Q109 68 119 72'],
+        mouthFocus: 'M80 114 Q90 119 100 114',
+        glasses: false, spark: false
       };
 
       const aura = document.getElementById('mbtiAuraCircle');
+      const collar = document.getElementById('mbtiCollarPath');
       const hairBack = document.getElementById('mbtiHairBack');
+      const hairFront = document.getElementById('mbtiHairFront');
       const lBrow = document.getElementById('mbtiLeftBrow');
       const rBrow = document.getElementById('mbtiRightBrow');
       const mouth = document.getElementById('mbtiMouthPath');
-      const frontAcc = document.getElementById('mbtiFrontAccents');
-      const modeLbl = document.getElementById('mbtiModeLabel');
+      const acc = document.getElementById('mbtiAccessories');
+      const modeBadge = document.getElementById('mbtiModeBadge');
 
       if (aura) {
-        aura.setAttribute('fill', prof.aura);
-        aura.setAttribute('stroke', prof.accent);
+        aura.setAttribute('fill', cfg.aura);
+        aura.setAttribute('stroke', cfg.accent);
       }
+      if (collar) collar.setAttribute('stroke', cfg.accent);
 
       if (hairBack) {
         hairBack.innerHTML = `
-          <path d="M43 68 C42 36, 118 36, 117 68 C115 50, 102 44, 80 44 C58 44, 45 50, 43 68 Z" fill="${prof.hair}" />
-          <path d="M52 46 Q68 58 76 45 M84 45 Q94 58 108 46" fill="none" stroke="${prof.hair}" stroke-width="3" stroke-linecap="round" />
+          <path d="M48 80 C44 40, 136 40, 132 80 C131 60, 118 48, 90 48 C62 48, 49 60, 48 80 Z" fill="${cfg.hair}" />
         `;
       }
 
-      if (lBrow) lBrow.setAttribute('d', prof.lb);
-      if (rBrow) rBrow.setAttribute('d', prof.rb);
-
-      if (mouth) {
-        if (mode === 'ack') {
-          mouth.setAttribute('d', 'M70 99 Q80 108 90 99');
-        } else if (mode === 'reflect') {
-          mouth.setAttribute('d', 'M73 101 Q80 102 87 101');
+      if (hairFront) {
+        if (cfg.bangs === 'swept') {
+          hairFront.innerHTML = `
+            <path d="M51 74 C56 50, 88 47, 129 66 C112 58, 92 60, 74 72 C64 64, 56 66, 51 74 Z" fill="${cfg.hair}" />
+          `;
+        } else if (cfg.bangs === 'messy') {
+          hairFront.innerHTML = `
+            <path d="M51 73 L61 56 L72 68 L84 52 L98 67 L112 53 L129 71 C116 58, 102 60, 90 66 C76 58, 62 60, 51 73 Z" fill="${cfg.hair}" />
+          `;
+        } else if (cfg.bangs === 'back') {
+          hairFront.innerHTML = `
+            <path d="M51 72 C56 52, 124 52, 129 72 C122 57, 106 54, 90 54 C74 54, 58 57, 51 72 Z" fill="${cfg.hair}" />
+          `;
         } else {
-          mouth.setAttribute('d', prof.mouth);
-        }
-        mouth.setAttribute('stroke', prof.accent);
-      }
-
-      if (frontAcc) {
-        let accHtml = '';
-        if (prof.glasses) {
-          accHtml += `
-            <rect x="53" y="69" width="22" height="14" rx="4" fill="none" stroke="${prof.accent}" stroke-width="1.6" />
-            <rect x="85" y="69" width="22" height="14" rx="4" fill="none" stroke="${prof.accent}" stroke-width="1.6" />
-            <line x1="75" y1="75" x2="85" y2="75" stroke="${prof.accent}" stroke-width="1.6" />
+          hairFront.innerHTML = `
+            <path d="M51 74 C58 55, 82 54, 90 65 C98 54, 122 55, 129 74 C116 61, 101 62, 90 70 C79 62, 64 61, 51 74 Z" fill="${cfg.hair}" />
           `;
         }
-        if (prof.spark) {
-          accHtml += `<circle cx="116" cy="52" r="3" fill="${prof.accent}" opacity="0.75" />`;
-        }
-        frontAcc.innerHTML = accHtml;
       }
 
-      if (modeLbl) {
-        const modeText = mode === 'ack' ? 'Respons' : mode === 'reflect' ? 'Jeda' : 'Fokus';
-        modeLbl.textContent = `Klik wajah untuk respon · Mode: ${modeText}`;
+      if (lBrow && rBrow) {
+        if (mode === 'nod') {
+          lBrow.setAttribute('d', 'M61 67 Q71 62 80 69');
+          rBrow.setAttribute('d', 'M100 69 Q109 62 119 67');
+        } else if (mode === 'reflect') {
+          lBrow.setAttribute('d', 'M61 74 Q71 70 80 74');
+          rBrow.setAttribute('d', 'M100 72 Q109 67 119 71');
+        } else {
+          lBrow.setAttribute('d', cfg.browFocus[0]);
+          rBrow.setAttribute('d', cfg.browFocus[1]);
+        }
+      }
+
+      if (mouth) {
+        if (mode === 'nod') {
+          mouth.setAttribute('d', 'M77 113 Q90 125 103 113');
+        } else if (mode === 'reflect') {
+          mouth.setAttribute('d', 'M82 115 Q90 113 98 116');
+        } else {
+          mouth.setAttribute('d', cfg.mouthFocus);
+        }
+        mouth.setAttribute('stroke', cfg.accent);
+      }
+
+      if (acc) {
+        let html = '';
+        if (cfg.glasses) {
+          html += `
+            <rect x="60" y="79" width="22" height="14" rx="4.5" fill="none" stroke="${cfg.accent}" stroke-width="1.8" />
+            <rect x="98" y="79" width="22" height="14" rx="4.5" fill="none" stroke="${cfg.accent}" stroke-width="1.8" />
+            <line x1="82" y1="86" x2="98" y2="86" stroke="${cfg.accent}" stroke-width="1.8" />
+          `;
+        }
+        if (cfg.spark || mode === 'nod') {
+          html += `
+            <path d="M138 56 L140 62 L146 64 L140 66 L138 72 L136 66 L130 64 L136 62 Z" fill="${cfg.accent}" opacity="0.82" />
+          `;
+        }
+        acc.innerHTML = html;
+      }
+
+      if (modeBadge) {
+        const label = mode === 'nod' ? 'Mengangguk' : mode === 'reflect' ? 'Reflektif' : 'Fokus';
+        modeBadge.textContent = `Ekspresi: ${label} · Klik wajah`;
       }
     }
 
-    function buildCompanionNote(d, wPct, mode) {
-      const mbtiTag = d.mbti ? ` [${d.mbti}]` : '';
+    function buildNaturalCompanionReply(d, mode) {
       const style = d.companion?.style || 'calm-direct';
+      const mbtiPart = d.mbti ? ` (${d.mbti})` : '';
 
-      if (mode === 'ack') {
-        if (style === 'sharp-strategist') return `Tercatat${mbtiTag}. Progres mingguanmu di ${wPct}%—kunci satu langkah berikutnya dan eksekusi.`;
-        if (style === 'grounded-calm') return `Baik${mbtiTag}, langkahmu di ${wPct}% sudah berjalan. Lanjutkan pelan-pelan tanpa terburu-buru.`;
-        return `Sudah dicatat${mbtiTag}. Posisimu di ${wPct}%—satu ceklis selesai lebih baik daripada menunda.`;
+      if (mode === 'nod') {
+        if (style === 'sharp-strategist') return `Sip${mbtiPart}, masuk akal. Pilih satu hal paling krusial hari ini lalu selesaikan sampai tuntas.`;
+        if (style === 'grounded-calm') return `Oke${mbtiPart}, jalan pelan saja yang penting konsisten. Satu langkah kecil hari ini sudah cukup berarti.`;
+        return `Siap${mbtiPart}, arahnya jelas. Kerjakan yang di depan mata dulu tanpa perlu melebar ke mana-mana.`;
       }
 
       if (mode === 'reflect') {
-        if (style === 'sharp-strategist') return `Jeda sejenak${mbtiTag}: pastikan energi yang kamu pakai hari ini benar-benar menuju target utama.`;
-        if (style === 'grounded-calm') return `Tarik napas pelan${mbtiTag}. Menjaga ritme juga bagian dari proses, bukan sekadar kejar tayang.`;
-        return `Evaluasi singkat${mbtiTag}: jika ada target yang terasa berat, pecah menjadi langkah yang lebih masuk akal.`;
+        if (style === 'sharp-strategist') return `Cek ulang sebentar${mbtiPart}: apakah yang sedang kamu kerjakan sekarang benar-benar menggerakkan tujuan utama?`;
+        if (style === 'grounded-calm') return `Ambil jeda sebentar${mbtiPart}. Kalau kepala mulai penuh, rapikan napas dan pilih satu prioritas saja.`;
+        return `Tarik napas dulu${mbtiPart}. Rencana yang baik tetap butuh ruang evaluasi agar tidak terasa memaksa.`;
       }
 
       if (style === 'sharp-strategist') {
-        return `Progres mingguanmu di ${wPct}%${mbtiTag}. Pilih satu target bernilai dampak tertinggi dan selesaikan tuntas.`;
+        return `Fokuskan energi ke prioritas utama${mbtiPart}. Selesaikan satu bagian penting dulu sebelum membuka urusan lain.`;
       }
       if (style === 'grounded-calm') {
-        return `Posisi mingguanmu di ${wPct}%${mbtiTag}. Jaga ketenangan, ceklis satu langkah kecil hari ini, dan biarkan ritmemu tumbuh.`;
+        return `Jaga ritme yang wajar hari ini${mbtiPart}. Tidak perlu terburu-buru, yang penting tetap bergerak.`;
       }
-      return `Target mingguanmu berada di ${wPct}%${mbtiTag}. Tetap berpijak pada rencana dan selesaikan satu langkah nyata hari ini.`;
+      return `Tetap tenang dan terarah${mbtiPart}. Buka tab target atau wishlist kalau butuh menyusun langkah berikutnya.`;
     }
 
-    function renderCompanionCard(wPct) {
+    function renderCompanionCard() {
       const compName = desk.companion?.name || 'Geez';
       const activeMode = FACE_MODES[currentFaceModeIdx] || 'focus';
 
       document.getElementById('companionDisplayName').textContent = compName;
       document.getElementById('mbtiDisplayBadge').textContent = desk.mbti ? `MBTI: ${desk.mbti}` : 'MBTI: Belum diatur';
-      document.getElementById('companionSpeechText').textContent = buildCompanionNote(desk, wPct, activeMode);
+      document.getElementById('companionSpeechText').textContent = buildNaturalCompanionReply(desk, activeMode);
 
       document.getElementById('mbtiSelect').value = desk.mbti || '';
       document.getElementById('companionNameInput').value = compName;
@@ -1325,40 +1538,36 @@
       renderMbtiFace(desk.mbti || '', activeMode);
     }
 
-    /* Kedipan Mata & Gerak Pandang Halus pada Wajah MBTI */
+    /* Interaksi Klik, Kedipan Mata & Arah Pandang pada Wajah MBTI */
     (function initMbtiFaceInteractions() {
       const faceBtn = document.getElementById('mbtiFaceBtn');
       const stageBox = document.getElementById('mbtiStageBox');
-      const leftEye = document.getElementById('mbtiLeftEyeDot');
-      const rightEye = document.getElementById('mbtiRightEyeDot');
+      const leftPupil = document.getElementById('mbtiLeftPupilGroup');
+      const rightPupil = document.getElementById('mbtiRightPupilGroup');
       const leftLid = document.getElementById('mbtiLeftLid');
       const rightLid = document.getElementById('mbtiRightLid');
 
       faceBtn?.addEventListener('click', () => {
         currentFaceModeIdx = (currentFaceModeIdx + 1) % FACE_MODES.length;
-        faceBtn.classList.remove('is-reacting');
+        faceBtn.classList.remove('is-nodding');
         void faceBtn.offsetWidth;
-        faceBtn.classList.add('is-reacting');
-
-        const wTotal = desk.weeklyTargets.length;
-        const wDone = desk.weeklyTargets.filter(x => x.done).length;
-        const wPct = wTotal ? Math.round((wDone / wTotal) * 100) : 0;
-        renderCompanionCard(wPct);
+        faceBtn.classList.add('is-nodding');
+        renderCompanionCard();
       });
 
       stageBox?.addEventListener('mousemove', (e) => {
         const rect = stageBox.getBoundingClientRect();
         const nx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
         const ny = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
-        const dx = Math.max(-2.4, Math.min(2.4, nx * 2.4));
+        const dx = Math.max(-2.6, Math.min(2.6, nx * 2.6));
         const dy = Math.max(-1.8, Math.min(1.8, ny * 1.8));
-        if (leftEye) leftEye.setAttribute('transform', `translate(${dx.toFixed(1)}, ${dy.toFixed(1)})`);
-        if (rightEye) rightEye.setAttribute('transform', `translate(${dx.toFixed(1)}, ${dy.toFixed(1)})`);
+        if (leftPupil) leftPupil.setAttribute('transform', `translate(${dx.toFixed(1)}, ${dy.toFixed(1)})`);
+        if (rightPupil) rightPupil.setAttribute('transform', `translate(${dx.toFixed(1)}, ${dy.toFixed(1)})`);
       });
 
       stageBox?.addEventListener('mouseleave', () => {
-        if (leftEye) leftEye.removeAttribute('transform');
-        if (rightEye) rightEye.removeAttribute('transform');
+        if (leftPupil) leftPupil.removeAttribute('transform');
+        if (rightPupil) rightPupil.removeAttribute('transform');
       });
 
       setInterval(() => {
@@ -1369,11 +1578,11 @@
           leftLid.classList.remove('is-blinking');
           rightLid.classList.remove('is-blinking');
         }, 160);
-      }, 3800);
+      }, 3600);
     })();
 
-    /* Background Dotted Map + Pesawat Bergerak di Vision Board Wishlist */
-    (function initVisionBoardMapAndPlane() {
+    /* Background Dot Map Membentuk Gugusan Pulau + Pesawat Bergerak di Vision Board */
+    (function initIslandDotMapAndPlane() {
       const canvas = document.getElementById('visionMapCanvas');
       const container = document.getElementById('visionBoardCanvas');
       if (!canvas || !container) return;
@@ -1381,21 +1590,33 @@
 
       let w = 0;
       let h = 0;
-      let dots = [];
-      let planeT = 0.15;
+      let islandDots = [];
+      let planeT = 0.12;
       let lastTime = 0;
 
-      const landRects = [
-        [0.08, 0.22, 0.22, 0.26],
-        [0.20, 0.52, 0.12, 0.30],
-        [0.43, 0.18, 0.16, 0.20],
-        [0.46, 0.40, 0.15, 0.32],
-        [0.58, 0.20, 0.28, 0.36],
-        [0.74, 0.64, 0.14, 0.18]
+      /* Gugusan pulau & kepulauan (ellipse: [cx, cy, rx, ry]) */
+      const islandClusters = [
+        [0.14, 0.28, 0.08, 0.09],
+        [0.21, 0.34, 0.055, 0.05],
+        [0.17, 0.58, 0.05, 0.08],
+        [0.22, 0.72, 0.065, 0.11],
+        [0.44, 0.25, 0.06, 0.065],
+        [0.50, 0.29, 0.045, 0.04],
+        [0.48, 0.52, 0.065, 0.13],
+        [0.65, 0.28, 0.11, 0.09],
+        [0.75, 0.35, 0.06, 0.055],
+        [0.67, 0.58, 0.042, 0.03],
+        [0.73, 0.60, 0.048, 0.032],
+        [0.79, 0.62, 0.038, 0.028],
+        [0.82, 0.76, 0.065, 0.055]
       ];
 
-      function isLand(nx, ny) {
-        return landRects.some(([x0, y0, rw, rh]) => nx >= x0 && nx <= x0 + rw && ny >= y0 && ny <= y0 + rh);
+      function isInsideIsland(nx, ny) {
+        return islandClusters.some(([cx, cy, rx, ry]) => {
+          const dx = (nx - cx) / rx;
+          const dy = (ny - cy) / ry;
+          return (dx * dx + dy * dy) <= 1.0;
+        });
       }
 
       function resize() {
@@ -1407,21 +1628,21 @@
         canvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        dots = [];
-        const step = 14;
-        for (let y = 14; y < h - 14; y += step) {
-          for (let x = 14; x < w - 14; x += step) {
-            if (isLand(x / w, y / h)) {
-              dots.push({ x, y });
+        islandDots = [];
+        const step = 11;
+        for (let y = 12; y < h - 12; y += step) {
+          for (let x = 12; x < w - 12; x += step) {
+            if (isInsideIsland(x / w, y / h)) {
+              islandDots.push({ x, y });
             }
           }
         }
       }
 
       function curvePoint(t) {
-        const p0 = { x: w * 0.12, y: h * 0.72 };
-        const p1 = { x: w * 0.50, y: h * 0.16 };
-        const p2 = { x: w * 0.88, y: h * 0.54 };
+        const p0 = { x: w * 0.12, y: h * 0.74 };
+        const p1 = { x: w * 0.48, y: h * 0.18 };
+        const p2 = { x: w * 0.88, y: h * 0.56 };
         const inv = 1 - t;
         return {
           x: inv * inv * p0.x + 2 * inv * t * p1.x + t * t * p2.x,
@@ -1433,7 +1654,7 @@
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(angle);
-        ctx.fillStyle = 'rgba(20, 20, 20, 0.75)';
+        ctx.fillStyle = 'rgba(20, 20, 20, 0.78)';
         ctx.beginPath();
         ctx.moveTo(9.5, 0);
         ctx.lineTo(2, 2);
@@ -1464,16 +1685,16 @@
 
         ctx.clearRect(0, 0, w, h);
 
-        ctx.fillStyle = 'rgba(59, 91, 120, 0.14)';
-        for (let i = 0; i < dots.length; i++) {
+        ctx.fillStyle = 'rgba(59, 91, 120, 0.22)';
+        for (let i = 0; i < islandDots.length; i++) {
           ctx.beginPath();
-          ctx.arc(dots[i].x, dots[i].y, 1.2, 0, Math.PI * 2);
+          ctx.arc(islandDots[i].x, islandDots[i].y, 1.45, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        const p0 = { x: w * 0.12, y: h * 0.72 };
-        const p1 = { x: w * 0.50, y: h * 0.16 };
-        const p2 = { x: w * 0.88, y: h * 0.54 };
+        const p0 = { x: w * 0.12, y: h * 0.74 };
+        const p1 = { x: w * 0.48, y: h * 0.18 };
+        const p2 = { x: w * 0.88, y: h * 0.56 };
 
         ctx.save();
         ctx.strokeStyle = 'rgba(59, 91, 120, 0.22)';
@@ -1491,8 +1712,8 @@
         const prev = curvePoint(Math.max(0, planeT - 0.01));
 
         ctx.save();
-        ctx.strokeStyle = 'rgba(59, 91, 120, 0.55)';
-        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = 'rgba(59, 91, 120, 0.58)';
+        ctx.lineWidth = 1.65;
         ctx.beginPath();
         const steps = 22;
         for (let s = 0; s <= steps; s++) {
@@ -1572,7 +1793,7 @@
       }
     }
 
-    /* Bunga Dandelion Bertahap di Weekly Target */
+    /* Bunga Dandelion Besar Bertahap di Weekly Target */
     function buildDandelionSeeds(count) {
       const group = document.getElementById('dandelionHead');
       if (!group) return;
@@ -1584,21 +1805,21 @@
       }
 
       group.setAttribute('opacity', '1');
-      let svgParts = ['<circle cx="0" cy="0" r="5.5" fill="#E6C767" />'];
+      let svgParts = ['<circle cx="0" cy="0" r="7" fill="#E6C767" />'];
 
       for (let i = 0; i < count; i++) {
         const angle = (i / count) * Math.PI * 2;
-        const len = 24 + (i % 3) * 5;
+        const len = 32 + (i % 3) * 6;
         const x2 = Math.cos(angle) * len;
         const y2 = Math.sin(angle) * len;
-        const perpX = -Math.sin(angle) * 5.5;
-        const perpY = Math.cos(angle) * 5.5;
+        const perpX = -Math.sin(angle) * 7;
+        const perpY = Math.cos(angle) * 7;
 
         svgParts.push(
-          `<line x1="0" y1="0" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#5C5B57" stroke-width="1.05" opacity="0.72" />`,
-          `<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="2.2" fill="#FFFDF7" stroke="#9C988E" stroke-width="0.7" />`,
-          `<line x1="${x2.toFixed(1)}" y1="${y2.toFixed(1)}" x2="${(x2 + perpX * 0.65).toFixed(1)}" y2="${(y2 + perpY * 0.65).toFixed(1)}" stroke="#8C887E" stroke-width="0.75" opacity="0.65" />`,
-          `<line x1="${x2.toFixed(1)}" y1="${y2.toFixed(1)}" x2="${(x2 - perpX * 0.65).toFixed(1)}" y2="${(y2 - perpY * 0.65).toFixed(1)}" stroke="#8C887E" stroke-width="0.75" opacity="0.65" />`
+          `<line x1="0" y1="0" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#5C5B57" stroke-width="1.2" opacity="0.75" />`,
+          `<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="2.7" fill="#FFFDF7" stroke="#9C988E" stroke-width="0.8" />`,
+          `<line x1="${x2.toFixed(1)}" y1="${y2.toFixed(1)}" x2="${(x2 + perpX * 0.68).toFixed(1)}" y2="${(y2 + perpY * 0.68).toFixed(1)}" stroke="#8C887E" stroke-width="0.85" opacity="0.68" />`,
+          `<line x1="${x2.toFixed(1)}" y1="${y2.toFixed(1)}" x2="${(x2 - perpX * 0.68).toFixed(1)}" y2="${(y2 - perpY * 0.68).toFixed(1)}" stroke="#8C887E" stroke-width="0.85" opacity="0.68" />`
         );
       }
 
@@ -1614,13 +1835,13 @@
       const label = document.getElementById('dandelionStageLabel');
 
       const clamped = Math.max(0, Math.min(100, pct));
-      const baseY = 196;
-      const topY = baseY - (clamped / 100) * 120;
-      const ctrlX = 120 + (clamped > 0 ? 5 : 0);
+      const baseY = 240;
+      const topY = baseY - (clamped / 100) * 146;
+      const ctrlX = 155 + (clamped > 0 ? 6 : 0);
       const ctrlY = baseY - ((baseY - topY) * 0.52);
 
       if (stem) {
-        stem.setAttribute('d', `M120 ${baseY} Q${ctrlX} ${ctrlY.toFixed(1)} 120 ${topY.toFixed(1)}`);
+        stem.setAttribute('d', `M155 ${baseY} Q${ctrlX} ${ctrlY.toFixed(1)} 155 ${topY.toFixed(1)}`);
         stem.setAttribute('opacity', clamped > 0 ? '1' : '0');
       }
 
@@ -1628,7 +1849,7 @@
       if (leafR) leafR.setAttribute('opacity', clamped >= 50 ? '1' : '0');
 
       if (head) {
-        head.setAttribute('transform', `translate(120, ${topY.toFixed(1)})`);
+        head.setAttribute('transform', `translate(155, ${topY.toFixed(1)})`);
       }
 
       if (clamped <= 0) {
@@ -1636,19 +1857,19 @@
         plantGroup?.classList.remove('is-breezing');
         if (label) label.textContent = '0% · Pot kosong';
       } else if (clamped < 40) {
-        buildDandelionSeeds(6);
+        buildDandelionSeeds(7);
         plantGroup?.classList.remove('is-breezing');
         if (label) label.textContent = `${clamped}% · Batang mulai tumbuh`;
       } else if (clamped < 75) {
-        buildDandelionSeeds(14);
+        buildDandelionSeeds(16);
         plantGroup?.classList.remove('is-breezing');
         if (label) label.textContent = `${clamped}% · Bunga perlahan mekar`;
       } else if (clamped < 100) {
-        buildDandelionSeeds(22);
+        buildDandelionSeeds(25);
         plantGroup?.classList.remove('is-breezing');
         if (label) label.textContent = `${clamped}% · Hampir mekar penuh`;
       } else {
-        buildDandelionSeeds(32);
+        buildDandelionSeeds(36);
         plantGroup?.classList.add('is-breezing');
         if (label) label.textContent = '100% · Mekar penuh';
       }
@@ -1671,15 +1892,17 @@
     function renderAll() {
       const wTotal = desk.weeklyTargets.length;
       const wDone = desk.weeklyTargets.filter(x => x.done).length;
+      const wLeft = Math.max(0, wTotal - wDone);
       const wPct = wTotal ? Math.round((wDone / wTotal) * 100) : 0;
 
       const lTotal = desk.annualWishes.length;
       const lDone = desk.annualWishes.filter(x => x.done).length;
+      const lLeft = Math.max(0, lTotal - lDone);
       const lPct = lTotal ? Math.round((lDone / lTotal) * 100) : 0;
 
       const overallPct = Math.round((wPct + lPct) / 2);
 
-      renderCompanionCard(wPct);
+      renderCompanionCard();
       renderVisionBoardAndWishlist();
       renderDandelion(wPct);
 
@@ -1698,6 +1921,14 @@
           : '<li class="empty-note">Belum ada weekly target.</li>';
       }
 
+      document.getElementById('metricWeeklyCount').textContent = `${wDone} / ${wTotal}`;
+      document.getElementById('metricWeeklyLeft').textContent = `${wLeft} target tersisa`;
+      document.getElementById('metricWishCount').textContent = `${lDone} / ${lTotal}`;
+      document.getElementById('metricWishLeft').textContent = `${lLeft} note dalam proses`;
+      document.getElementById('metricOverallVal').textContent = `${overallPct}%`;
+      document.getElementById('metricOverallNote').textContent =
+        overallPct === 100 ? 'Semua target tercapai' : `${100 - overallPct}% menuju puncak`;
+
       document.getElementById('barWeeklyLabel').textContent = `${wPct}% (${wDone}/${wTotal})`;
       document.getElementById('barWeeklyFill').style.width = `${wPct}%`;
 
@@ -1706,6 +1937,19 @@
 
       document.getElementById('barOverallLabel').textContent = `${overallPct}%`;
       document.getElementById('barOverallFill').style.width = `${overallPct}%`;
+
+      const adviceEl = document.getElementById('progressAdviceText');
+      if (adviceEl) {
+        if (wPct < lPct) {
+          adviceEl.textContent = 'Fokus ritme: tuntaskan satu ceklis di Weekly Target agar bunga dandelion cepat mekar.';
+        } else if (lPct < wPct && lTotal > 0) {
+          adviceEl.textContent = 'Fokus ritme: cek kembali satu catatan di Wishlist yang paling dekat untuk diwujudkan.';
+        } else if (overallPct === 100 && (wTotal > 0 || lTotal > 0)) {
+          adviceEl.textContent = 'Seluruh target dan wishlist sudah tercapai—saatnya merumuskan babak baru.';
+        } else {
+          adviceEl.textContent = 'Fokus ritme: mulai dari satu target mingguan yang paling mudah diselesaikan hari ini.';
+        }
+      }
 
       syncLeaderboard();
     }
@@ -1816,6 +2060,14 @@
       const idx = e.target?.dataset?.weeklyDel;
       if (idx === undefined) return;
       desk.weeklyTargets.splice(Number(idx), 1);
+      await saveAndSync();
+    });
+
+    document.getElementById('resetWeeklyDoneBtn').addEventListener('click', async () => {
+      if (!desk.weeklyTargets.some(item => item.done)) return;
+      const ok = window.confirm('Reset semua centang Weekly Target menjadi belum selesai untuk memulai pekan baru?');
+      if (!ok) return;
+      desk.weeklyTargets = desk.weeklyTargets.map(item => ({ ...item, done: false }));
       await saveAndSync();
     });
 
