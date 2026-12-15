@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8 pure" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
-  <title>Masuk Member — Dyandra's Journey</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dyandra's Journey &mdash; Writing, English &amp; Psychology</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
       --bg-page: #FAF9F6;
@@ -18,146 +17,1870 @@
       --accent-leaf: #4A6B53;
       --border-soft: #E6E3DC;
       --safe-bg: #F3F1EC;
+      --passport-maroon: #5B2133;
+      --passport-maroon-deep: #3A121E;
+      --passport-gold: #E7C9C3;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
-      background: var(--bg-page);
+      background-color: var(--bg-page);
       color: var(--text-ink);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.7;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.75;
+      overflow-x: hidden;
     }
-    .wrapper { max-width: 940px; width: 100%; margin: 0 auto; padding: 28px 24px 36px; }
-    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+    .wrapper { max-width: 960px; margin: 0 auto; padding: 28px 24px 80px; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft);
+      position: relative;
+      z-index: 40;
+    }
+
     .signature-logo {
       font-family: 'Caveat', cursive;
-      font-size: 2.15rem;
+      font-size: 2.2rem;
       font-weight: 700;
       color: var(--text-ink);
       text-decoration: none;
       transform: rotate(-3deg);
       display: inline-block;
+      line-height: 1;
     }
-    .back-link { text-decoration: none; color: var(--text-muted); font-size: 0.86rem; font-weight: 500; }
-    .back-link:hover { color: var(--accent-blue); }
-    .main-center { display: flex; justify-content: center; align-items: center; padding: 24px 16px 36px; }
-    .auth-card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 32px 28px;
-      box-shadow: 0 12px 30px rgba(20, 20, 20, 0.04);
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
     }
-    .eyebrow {
-      font-family: monospace;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent-blue);
-      display: block;
-      margin-bottom: 8px;
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
     }
-    .auth-title {
-      font-family: 'Newsreader', serif;
-      font-size: 2rem;
-      font-weight: 400;
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
-    .auth-desc {
-      font-size: 0.9rem;
+
+    .nav-links a {
+      text-decoration: none;
       color: var(--text-muted);
-      margin-bottom: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
     }
-    .btn-google {
-      width: 100%;
+
+    .nav-links a:hover { color: var(--accent-blue); }
+
+    .header-account-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .profile-menu-wrap { position: relative; }
+
+    .header-profile-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: var(--bg-card);
-      color: var(--text-ink);
       border: 1px solid var(--border-soft);
       border-radius: 999px;
-      padding: 11px 18px;
+      padding: 5px 12px 5px 6px;
+      text-decoration: none;
+      color: var(--text-ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .header-profile-chip:hover {
+      border-color: var(--accent-blue);
+      box-shadow: 0 4px 12px rgba(20, 20, 20, 0.05);
+    }
+
+    .header-profile-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .profile-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 224px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: 0 16px 36px rgba(20, 20, 20, 0.09);
+      display: none;
+      z-index: 60;
+    }
+
+    .profile-menu-wrap.open .profile-dropdown { display: block; }
+
+    .profile-dropdown-head {
+      padding: 8px 10px 10px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 6px;
+    }
+
+    .profile-dropdown-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      display: block;
+    }
+
+    .profile-dropdown-sub {
+      font-family: monospace;
+      font-size: 0.66rem;
+      color: var(--accent-blue);
+      letter-spacing: 0.06em;
+    }
+
+    .profile-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      text-decoration: none;
+      color: var(--text-ink);
       font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .profile-menu-item:hover { background: var(--bg-page); }
+    .profile-menu-item.is-danger { color: #9F2D3A; }
+
+    .hamburger-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .hamburger-line {
+      width: 15px;
+      height: 1.6px;
+      background: var(--text-ink);
+      border-radius: 2px;
+    }
+
+    .hamburger-drawer {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 215px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: 0 16px 36px rgba(20, 20, 20, 0.09);
+      display: none;
+      flex-direction: column;
+      z-index: 55;
+    }
+
+    .header-account-group.drawer-open .hamburger-drawer { display: flex; }
+
+    .hamburger-drawer a {
+      text-decoration: none;
+      color: var(--text-ink);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .hamburger-drawer a:hover { background: var(--bg-page); color: var(--accent-blue); }
+
+    /* Hero */
+    .hero-top {
+      padding: 52px 0 36px;
+      max-width: 720px;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-blue);
+      background: rgba(59, 91, 120, 0.08);
+      border: 1px solid rgba(59, 91, 120, 0.16);
+      border-radius: 999px;
+      padding: 6px 14px;
+      margin-bottom: 18px;
+    }
+
+    .location-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2563EB;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+    }
+
+    .hero-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2.8rem, 6vw, 4.3rem);
+      font-weight: 400;
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .hero-title span {
+      font-style: italic;
+      color: var(--accent-blue);
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 26px;
+    }
+
+    .hero-desc strong { color: var(--text-ink); font-weight: 600; }
+
+    .cta-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      background: var(--text-ink);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+      gap: 8px;
+      transition: transform 0.2s, background 0.2s;
     }
-    .btn-google:hover { border-color: var(--accent-blue); background: var(--bg-page); }
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 18px 0;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-    .divider::before, .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border-soft);
-    }
-    .field { margin-bottom: 13px; }
-    .field label {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-    .input-control {
-      width: 100%;
-      background: var(--bg-page);
+
+    .btn-primary:hover { background: var(--accent-blue); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-ink);
       border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 10px 13px;
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-    .btn-primary {
-      width: 100%;
-      background: var(--text-ink);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 999px;
+      text-decoration: none;
       padding: 12px 20px;
-      font-family: inherit;
+      border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 600;
-      cursor: pointer;
-      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s, transform 0.2s;
     }
-    .active-box {
+
+    .btn-secondary:hover { border-color: var(--accent-blue); transform: translateY(-1px); }
+
+    .follow-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .follow-label {
+      font-family: monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .follow-icons { display: flex; gap: 8px; }
+
+    .social-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .social-icon-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+    /* Dream Maps */
+    .dream-maps-wrap {
+      margin: 24px 0 46px;
+    }
+
+    .dream-maps-heading {
+      font-family: 'Caveat', cursive;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      margin-bottom: 12px;
+      transform: rotate(-1deg);
+      display: inline-block;
+    }
+
+    .dotted-map-stage {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      background: #F4F2EC;
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    #dottedWorldCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .editorial-polaroid {
+      position: absolute;
+      transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+      width: 82px;
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 20, 0.1);
+      border-radius: 6px;
+      padding: 5px 5px 7px;
+      box-shadow: 0 8px 20px rgba(20, 20, 20, 0.1);
+      z-index: 3;
+      transition: transform 0.22s ease, z-index 0.1s;
+    }
+
+    .editorial-polaroid:hover {
+      transform: translate(-50%, -54%) scale(1.12) rotate(0deg);
+      z-index: 12;
+    }
+
+    .mini-tape {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 10px;
+      background: rgba(231, 201, 195, 0.72);
+      border-radius: 2px;
+    }
+
+    .editorial-polaroid-photo {
+      width: 100%;
+      height: 50px;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #E6E3DC;
+      margin-bottom: 4px;
+    }
+
+    .editorial-polaroid-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .editorial-polaroid-city {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      line-height: 1.15;
+    }
+
+    .editorial-polaroid-country {
+      font-family: monospace;
+      font-size: 0.56rem;
+      color: var(--text-muted);
+      line-height: 1.1;
+    }
+
+    .map-origin-tag {
+      position: absolute;
+      left: 75%;
+      top: 64%;
+      transform: translateX(-50%);
+      background: #141414;
+      color: #FFFFFF;
+      font-family: monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      z-index: 5;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(20, 20, 20, 0.18);
+    }
+
+    /* Polaroid Strip */
+    .polaroid-section { margin: 38px 0 46px; }
+
+    .strip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .strip-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .scroll-hint {
+      font-family: monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .polaroid-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 14px 6px 18px;
+      scrollbar-width: thin;
+    }
+
+    .polaroid-card {
+      flex: 0 0 186px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 10px 10px 14px;
+      box-shadow: 0 8px 20px rgba(20, 20, 20, 0.05);
+      position: relative;
+    }
+
+    .tape {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 14px;
+      background: rgba(217, 207, 193, 0.65);
+    }
+
+    .polaroid-photo {
+      width: 100%;
+      height: 136px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #ECE9E1;
+      margin-bottom: 10px;
+    }
+
+    .polaroid-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .polaroid-tag {
+      font-family: monospace;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+    }
+
+    .polaroid-place {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-ink);
+      margin-top: 2px;
+    }
+
+    .archive-stamp {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      font-family: monospace;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    /* Passport Book Cover - Editorial & Aesthetic */
+    .novel-book-section {
+      margin: 44px 0 56px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .novel-perspective {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .novel-closed-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .novel-passport-cover {
+      width: 288px;
+      height: 406px;
+      border-radius: 8px 22px 22px 8px;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(231, 201, 195, 0.14), transparent 55%),
+        linear-gradient(155deg, #68253A 0%, #4C1828 52%, #340F1B 100%);
+      color: #F8F1EC;
+      padding: 18px;
+      box-shadow:
+        -8px 0 0 #2A0B15,
+        0 24px 48px rgba(42, 11, 21, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .novel-passport-cover:hover {
+      transform: translateY(-5px) rotate(-0.8deg);
+      box-shadow:
+        -10px 0 0 #2A0B15,
+        0 30px 56px rgba(42, 11, 21, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    .novel-cover-frame {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(231, 201, 195, 0.42);
+      border-radius: 4px 15px 15px 4px;
+      padding: 20px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .novel-cover-frame::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 0.5px solid rgba(231, 201, 195, 0.22);
+      border-radius: 2px 11px 11px 2px;
+      pointer-events: none;
+    }
+
+    .novel-passport-tag {
+      font-family: monospace;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #E7C9C3;
+      margin-bottom: 10px;
+    }
+
+    .novel-passport-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.85rem;
+      font-weight: 400;
+      line-height: 1.12;
+      color: #FFF9F5;
+      letter-spacing: -0.01em;
+    }
+
+    .novel-passport-title em {
+      font-style: italic;
+      color: #E7C9C3;
+    }
+
+    .novel-dandelion-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 4px 0;
+    }
+
+    .novel-cover-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid rgba(231, 201, 195, 0.24);
+      padding-top: 10px;
+    }
+
+    .novel-cover-author {
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      color: #F8F1EC;
+      line-height: 1;
+    }
+
+    .novel-cover-open-cta {
+      font-family: monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      color: #E7C9C3;
+    }
+
+    .novel-open-clue {
+      margin-top: 12px;
+      font-family: monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .diary-open-book {
       display: none;
+      width: 100%;
+      max-width: 740px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 22px 48px rgba(20, 20, 20, 0.08);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .diary-open-book.is-open { display: block; }
+    .diary-open-book.is-visible { opacity: 1; transform: translateY(0); }
+
+    .diary-pages-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .diary-page-left {
       background: var(--safe-bg);
       border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 15px;
-      margin-top: 16px;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
     }
-    .active-box.show { display: block; }
-    .status-note {
-      margin-top: 12px;
+
+    .diary-rare-banner {
+      display: block;
+      font-family: monospace;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--passport-maroon);
+      margin-bottom: 10px;
+    }
+
+    .diary-photo-frame {
+      width: 100%;
+      height: 210px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #E6E3DC;
+      margin-bottom: 8px;
+    }
+
+    .diary-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .diary-photo-cap {
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+    }
+
+    .diary-page-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .diary-page-tag {
+      font-family: monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-blue);
+    }
+
+    .diary-close-btn {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .diary-entry-item {
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .diary-entry-item:last-child { border-bottom: none; }
+
+    .diary-entry-label {
+      display: block;
+      font-family: monospace;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .diary-entry-val {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-ink);
+    }
+
+    /* Standard Sections */
+    .section-block { padding: 42px 0; border-top: 1px solid var(--border-soft); }
+
+    .section-label {
+      display: block;
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .bio-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 26px 28px;
+      display: grid;
+      gap: 14px;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    .bio-box strong { color: var(--text-ink); }
+
+    .bio-punchline {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-ink);
+      padding-top: 6px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    /* Journey & Departure Board */
+    .journey-header-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    .journey-kicker {
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+    }
+
+    .journey-main-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.12;
+    }
+
+    .journey-side-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .jjjlp-intro {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 26px;
+    }
+
+    .jjjlp-narrative p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .jjjlp-punchline {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--text-ink) !important;
+      margin-bottom: 0 !important;
+    }
+
+    .board-sublabel {
+      display: block;
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .passport-board {
+      background: #14171C;
+      color: #F8FAFC;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(20, 20, 20, 0.12);
+    }
+
+    .passport-board-head {
+      background: #1C2027;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .passport-board-title {
+      font-family: monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #FACC15;
+      display: block;
+    }
+
+    .passport-board-sub {
+      font-family: monospace;
+      font-size: 0.66rem;
+      color: #94A3B8;
+      letter-spacing: 0.1em;
+    }
+
+    .passport-board-clock {
+      font-family: monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #FACC15;
+      background: rgba(250, 204, 21, 0.1);
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+
+    .passport-board-table-wrap { overflow-x: auto; }
+
+    .passport-departure-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: monospace;
       font-size: 0.8rem;
-      color: var(--accent-leaf);
-      min-height: 18px;
     }
-    .footer-note {
+
+    .passport-departure-table th {
+      text-align: left;
+      padding: 12px 16px;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: #94A3B8;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .passport-departure-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: middle;
+    }
+
+    .p-time { color: #FACC15; font-weight: 700; }
+    .p-airline-slot {
+      width: 86px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .p-flight { color: #E2E8F0; font-weight: 700; }
+    .p-to { color: #FFFFFF; font-weight: 600; letter-spacing: 0.04em; }
+    .p-gate { color: #93C5FD; font-weight: 700; }
+
+    .p-remark {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .p-remark--arrived { background: rgba(74, 222, 128, 0.15); color: #4ADE80; }
+    .p-remark--boarding { background: rgba(250, 204, 21, 0.16); color: #FACC15; }
+    .p-remark--scheduled { background: rgba(148, 163, 184, 0.16); color: #CBD5E1; }
+    .p-remark--final { background: rgba(248, 113, 113, 0.18); color: #FCA5A5; }
+
+    /* Field Notes */
+    .cafe-twine-stage { position: relative; padding-top: 16px; }
+
+    .twine-line {
+      height: 2px;
+      background: repeating-linear-gradient(90deg, #B8A996 0 10px, #9E8E7B 10px 18px);
+      border-radius: 2px;
+      margin-bottom: -10px;
+    }
+
+    .twine-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .cafe-slip-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 24px 20px 20px;
+      position: relative;
+      box-shadow: 0 8px 20px rgba(20, 20, 20, 0.04);
+    }
+
+    .wooden-clip {
+      width: 14px;
+      height: 24px;
+      background: #C49A6C;
+      border-radius: 3px;
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .slip-ticket-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: monospace;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .note-heading {
+      font-family: 'Newsreader', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .note-copy { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* The 3 Theory */
+    .three-theory-card {
+      background: #141414;
+      color: #FAF9F6;
+      border-radius: 24px;
+      padding: 38px 28px;
+      text-align: center;
+    }
+
+    .tt-bridge-stage {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tt-title-italic {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 2.2rem;
+      color: #D6D3CD;
+    }
+
+    .tt-digit {
+      font-family: 'Newsreader', serif;
+      font-size: 4.4rem;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+
+    .tt-word-right {
+      font-family: 'Newsreader', serif;
+      font-size: 2.2rem;
+      color: #D6D3CD;
+    }
+
+    .tt-center { max-width: 600px; margin: 0 auto 22px; }
+    .tt-desc { font-size: 0.95rem; color: #D6D3CD; }
+    .tt-desc strong { color: #FFFFFF; }
+
+    .tt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: #141414;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Letter */
+    .letter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 28px;
+      display: grid;
+      gap: 14px;
+      color: var(--text-muted);
+    }
+
+    .letter-card strong { color: var(--text-ink); }
+
+    .letter-sign {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      color: var(--text-ink);
+    }
+
+    /* Current Desk */
+    .three-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .desk-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 22px 20px;
+    }
+
+    .desk-tag {
+      display: block;
+      font-family: monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent-blue);
+      margin-bottom: 10px;
+    }
+
+    .desk-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1.35;
+    }
+
+    /* Ticket Pair (SS 3 Reference Layout) */
+    .ticket-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .flight-ticket {
+      display: flex;
+      align-items: stretch;
+      text-decoration: none;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .flight-ticket:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(20, 20, 20, 0.12);
+    }
+
+    .flight-ticket--light {
+      background: #FFFFFF;
+      color: #141414;
+      border: 1px solid var(--border-soft);
+    }
+
+    .flight-ticket--dark {
+      background: #141414;
+      color: #FAF9F6;
+      border: 1px solid #141414;
+    }
+
+    .ticket-main {
+      flex: 1;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .ticket-eyebrow {
+      font-family: monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .flight-ticket--light .ticket-eyebrow { color: var(--accent-blue); }
+    .flight-ticket--dark .ticket-eyebrow { color: #93C5FD; }
+
+    .ticket-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.7rem;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .ticket-title em { font-style: italic; }
+
+    .ticket-desc {
+      font-size: 0.84rem;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .flight-ticket--light .ticket-desc { color: var(--text-muted); }
+    .flight-ticket--dark .ticket-desc { color: #D1D5DB; }
+
+    .ticket-perks {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+
+    .ticket-perks li::before {
+      content: "\2713  ";
+      color: #2563EB;
+      font-weight: 700;
+    }
+
+    .ticket-route {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(128, 128, 128, 0.28);
+    }
+
+    .route-label {
+      display: block;
+      font-family: monospace;
+      font-size: 0.6rem;
+      opacity: 0.68;
+    }
+
+    .route-code {
+      font-family: monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .route-point.right { text-align: right; }
+
+    .route-line {
+      flex: 1;
+      border-bottom: 1px dashed rgba(128, 128, 128, 0.45);
+      text-align: center;
+      line-height: 0;
+    }
+
+    .route-plane {
+      background: inherit;
+      padding: 0 6px;
+      font-size: 0.85rem;
+    }
+
+    .flight-ticket--light .route-plane { background: #FFFFFF; color: var(--accent-blue); }
+    .flight-ticket--dark .route-plane { background: #141414; color: #93C5FD; }
+
+    .ticket-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ticket-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .flight-ticket--light .ticket-pill { background: #141414; color: #FFFFFF; }
+    .flight-ticket--dark .ticket-pill { background: #FFFFFF; color: #141414; }
+
+    .ticket-quota-note {
+      font-family: monospace;
+      font-size: 0.66rem;
+      opacity: 0.75;
+    }
+
+    .ticket-divider {
+      width: 1px;
+      border-left: 2px dashed rgba(128, 128, 128, 0.35);
+      position: relative;
+    }
+
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-page);
+    }
+
+    .ticket-divider::before { top: -9px; }
+    .ticket-divider::after { bottom: -9px; }
+
+    .ticket-stub {
+      width: 108px;
+      padding: 22px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .stub-label {
+      font-family: monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      opacity: 0.72;
+    }
+
+    .stub-price {
+      font-family: 'Newsreader', serif;
+      font-size: 1.85rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .stub-unit {
+      font-family: monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+      opacity: 0.78;
+    }
+
+    .stub-barcode {
+      display: flex;
+      gap: 2px;
+      height: 28px;
+      align-items: stretch;
+    }
+
+    .stub-barcode span {
+      width: 2px;
+      background: currentColor;
+      opacity: 0.45;
+    }
+
+    .stub-barcode span:nth-child(even) { width: 4px; opacity: 0.7; }
+
+    /* Notes */
+    .notes-hero-heading {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2.1rem, 4vw, 2.9rem);
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .notes-hero-heading span { color: var(--accent-blue); }
+
+    .notes-subcopy {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin-bottom: 18px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .filter-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--text-ink);
+      color: #FFFFFF;
+      border-color: var(--text-ink);
+    }
+
+    .substack-feed-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .substack-post-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .substack-post-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .substack-author-row { display: flex; align-items: center; gap: 6px; }
+    .substack-avatar-sm { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+
+    .substack-hero-card {
+      position: relative;
+      display: block;
+      height: 230px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #1E242B;
+      color: #FFFFFF;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+
+    .substack-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+    }
+
+    .substack-card-scrim {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(20, 20, 20, 0.35) 0%, rgba(20, 20, 20, 0.88) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .substack-inner-byline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      opacity: 0.9;
+    }
+
+    .substack-inner-avatar { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
+
+    .substack-card-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .substack-card-subtitle { font-size: 0.76rem; color: #E2E8F0; margin-bottom: 8px; }
+
+    .substack-card-bottom-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .substack-card-excerpt {
+      font-size: 0.72rem;
+      color: #CBD5E1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .substack-bookmark-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #FFFFFF;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .substack-bookmark-btn.is-saved { background: #2563EB; }
+
+    .substack-action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+    }
+
+    .substack-action-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .substack-action-btn.is-active { color: #2563EB; font-weight: 700; }
+
+    .notes-more-row { margin-bottom: 24px; }
+
+    .materials-feature-box {
+      background: var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 24px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .materials-kicker {
+      font-family: monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-blue);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .materials-feature-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+
+    .materials-feature-desc { font-size: 0.88rem; color: var(--text-muted); max-width: 540px; }
+
+    /* Rak Cerita */
+    .novel-rack-section { padding: 42px 0; border-top: 1px solid var(--border-soft); }
+
+    .novel-rack-heading {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .novel-rack-sub {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+
+    .novel-rack-sheet {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .novel-swipe-column { text-align: center; }
+
+    .novel-cover-paper {
+      width: 196px;
+      height: 274px;
+      margin: 0 auto;
+      background: #1B232E;
+      color: #FAF9F6;
+      border-radius: 6px 14px 14px 6px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      box-shadow: -6px 0 0 #0F141B, 0 16px 32px rgba(20, 20, 20, 0.14);
+    }
+
+    .novel-cover-paper__top {
+      font-family: monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      color: #93C5FD;
+    }
+
+    .novel-cover-paper__title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.55rem;
+      line-height: 1.18;
+    }
+
+    .novel-cover-paper__foot {
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+      color: #CBD5E1;
+    }
+
+    .novel-swipe-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .novel-arrow-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-page);
+      cursor: pointer;
+    }
+
+    .novel-dots { display: flex; gap: 6px; }
+
+    .novel-dot-btn {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: #D6D3CD;
+      cursor: pointer;
+    }
+
+    .novel-dot-btn.is-active { background: var(--text-ink); width: 18px; border-radius: 999px; }
+
+    .novel-swipe-hint {
+      font-family: monospace;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .novel-book-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.85rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .novel-genre-line {
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+      margin-bottom: 12px;
+    }
+
+    .novel-synopsis-text {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .novel-read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--text-ink);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Pohon Harapan */
+    .dream-paper-intro {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .wall-dreams-sheet {
+      background: #FFFDF8;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 26px 24px 20px;
+      position: relative;
+      box-shadow: 0 12px 28px rgba(20, 20, 20, 0.05);
+    }
+
+    .sheet-tape-left, .sheet-tape-right {
+      position: absolute;
+      top: -8px;
+      width: 44px;
+      height: 14px;
+      background: rgba(217, 207, 193, 0.7);
+    }
+
+    .sheet-tape-left { left: 22px; transform: rotate(-3deg); }
+    .sheet-tape-right { right: 22px; transform: rotate(3deg); }
+
+    .wall-dreams-heading {
+      font-family: 'Caveat', cursive;
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .wall-dreams-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .dream-check-done { color: var(--accent-leaf); font-weight: 700; margin-right: 6px; }
+    .dream-box-pending { color: var(--accent-blue); font-weight: 700; margin-right: 6px; }
+    .dream-next-item { font-weight: 600; color: var(--text-ink); }
+
+    .sheet-sign {
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .narrative-kicker {
+      font-family: monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-blue);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .dream-narrative-box h3 {
+      font-family: 'Newsreader', serif;
+      font-size: 1.95rem;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .dream-narrative-box p { color: var(--text-muted); margin-bottom: 18px; }
+
+    .dream-narrative-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Ruang Aman */
+    .safe-cover-card {
+      background: var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 34px 28px;
+    }
+
+    .safe-cover-kicker {
+      font-family: monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent-blue);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .safe-cover-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .safe-cover-desc { color: var(--text-muted); max-width: 640px; margin-bottom: 14px; }
+
+    .flight-path-stage { width: 100%; height: 74px; margin-bottom: 12px; }
+    .flight-path-svg { width: 100%; height: 100%; }
+
+    .safe-phases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .safe-phase-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .safe-phase-step {
+      font-family: monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .safe-phase-name {
+      font-family: 'Newsreader', serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .safe-phase-copy { font-size: 0.84rem; color: var(--text-muted); }
+
+    /* Footer */
+    .editorial-footer {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 38px;
+      margin-top: 24px;
+    }
+
+    .footer-top-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .footer-brand-name { font-weight: 700; font-size: 1rem; }
+
+    .footer-brand-italic {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+    }
+
+    .footer-brand-note { font-size: 0.84rem; color: var(--text-muted); }
+
+    .footer-col-title {
+      font-family: monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--text-ink);
+      margin-bottom: 10px;
+    }
+
+    .footer-links { list-style: none; display: grid; gap: 8px; }
+    .footer-links a { text-decoration: none; color: var(--text-muted); font-size: 0.84rem; }
+    .footer-links a:hover { color: var(--accent-blue); }
+
+    .footer-bottom-bar {
       border-top: 1px solid var(--border-soft);
       padding-top: 18px;
       display: flex;
@@ -167,142 +1890,1559 @@
       font-size: 0.8rem;
       color: var(--text-muted);
     }
+
+    .footer-bottom-actions a { text-decoration: none; color: var(--text-ink); font-weight: 600; }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .journey-header-grid,
+      .ticket-pair-grid,
+      .dream-paper-intro,
+      .novel-rack-sheet,
+      .diary-pages-grid {
+        grid-template-columns: 1fr;
+      }
+      .twine-cards-grid,
+      .three-grid,
+      .substack-feed-grid,
+      .safe-phases-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-top-grid { grid-template-columns: 1fr 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrapper">
+  <div class="wrapper" id="top">
     <header>
-      <a href="index.html" class="signature-logo">dyandra</a>
-      <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+      <a href="#top" class="signature-logo">dyandra</a>
+
+      <nav class="nav-right" aria-label="Navigasi utama">
+        <div class="nav-links">
+          <a href="#tentang">Tentang</a>
+          <a href="#departure-board">Perjalanan</a>
+          <a href="#kelas-bahasa">Kelas</a>
+          <a href="#corner-tulisan">Catatan</a>
+          <a href="#rak-cerita-dyandra">Rak Cerita</a>
+          <a href="#ruang-aman">Ruang Aman</a>
+        </div>
+
+        <div class="header-account-group" id="headerAccountGroup">
+          <div class="profile-menu-wrap" id="profileMenuWrap">
+            <a href="member-login.html" class="header-profile-chip" id="headerProfileBtn" aria-expanded="false">
+              <span class="header-profile-avatar" id="headerProfileAvatar">M</span>
+              <span id="headerProfileName">Member</span>
+            </a>
+
+            <div class="profile-dropdown" role="menu">
+              <div class="profile-dropdown-head">
+                <span class="profile-dropdown-name" id="dropdownMemberName">Member</span>
+                <span class="profile-dropdown-sub" id="dropdownMemberSub">MEMBER DESK</span>
+              </div>
+              <a href="member.html" class="profile-menu-item" role="menuitem">
+                <span>Buka Member Desk</span>
+                <span>&rarr;</span>
+              </a>
+              <button type="button" class="profile-menu-item is-danger" id="switchMemberAccountBtn" role="menuitem">
+                <span>Ganti / Keluar Akun</span>
+                <span>&#8634;</span>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="hamburger-btn"
+            id="hamburgerBtn"
+            aria-label="Menu bagian halaman"
+            aria-expanded="false"
+            aria-controls="hamburgerDrawer"
+          >
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+
+          <div class="hamburger-drawer" id="hamburgerDrawer" role="menu">
+            <a href="#tentang" role="menuitem">Tentang</a>
+            <a href="#departure-board" role="menuitem">Perjalanan</a>
+            <a href="#the-three-theory" role="menuitem">Three Theory</a>
+            <a href="#kelas-bahasa" role="menuitem">Kelas</a>
+            <a href="#corner-tulisan" role="menuitem">Catatan</a>
+            <a href="#rak-cerita-dyandra" role="menuitem">Rak Cerita</a>
+            <a href="#pohon-harapan" role="menuitem">Mimpi &amp; Harapan</a>
+            <a href="#ruang-aman" role="menuitem">Ruang Aman</a>
+          </div>
+        </div>
+      </nav>
     </header>
-  </div>
 
-  <main class="main-center">
-    <div class="auth-card">
-      <span class="eyebrow">MEMBER ACCESS · PERSONAL DESK</span>
-      <h1 class="auth-title">Masuk ke Akun Member.</h1>
-      <p class="auth-desc">
-        Setelah masuk, ikon profilmu di pojok kanan atas halaman utama akan membuka Member Desk pribadi (Wish List Tahunan &amp; Weekly Target Dandelion).
+    <section class="hero-top">
+      <div class="location-pill">
+        <span class="location-dot"></span>
+        DELI SERDANG &rarr; BEYOND THE HORIZON
+      </div>
+      <h1 class="hero-title">
+        dyandra's
+        <span>journey</span>
+      </h1>
+      <p class="hero-desc">
+        Seorang pemimpi yang merancang masa depan lewat <strong>strategi</strong>, <strong>kata-kata</strong>, dan pemahaman akan <strong>jiwa manusia</strong>. Di ruang ini kamu bisa belajar <strong>bahasa Inggris</strong>, membaca <strong>catatan psikologi</strong>, menumbuhkan target mingguan, merancang mimpi setahun, dan menitipkan ceritamu di <strong>ruang aman</strong> tanpa takut dihakimi.
       </p>
+      <div class="cta-group">
+        <a href="#corner-tulisan" class="btn-primary">Baca catatan &amp; esai &rarr;</a>
+        <a href="#departure-board" class="btn-secondary">Lihat rute perjalanan</a>
+      </div>
 
-      <button type="button" class="btn-google" id="googleBtn">
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/>
-          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.11C3.23 21.3 7.31 24 12 24z"/>
-          <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.61H1.26C.46 8.2 0 10.04 0 12s.46 3.8 1.26 5.39l4.02-3.11z"/>
-          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.23 2.7 1.26 6.61l4.02 3.11c.95-2.85 3.6-4.97 6.72-4.97z"/>
-        </svg>
-        <span>Lanjutkan dengan Google</span>
-      </button>
-
-      <div class="divider">atau masuk dengan nama</div>
-
-      <form id="memberForm">
-        <div class="field">
-          <label for="memberName">Nama Member</label>
-          <input type="text" id="memberName" class="input-control" placeholder="Contoh: Dyandra" required />
-        </div>
-        <div class="field">
-          <label for="memberEmail">Email (Opsional)</label>
-          <input type="email" id="memberEmail" class="input-control" placeholder="nama@email.com" />
-        </div>
-        <button type="submit" class="btn-primary">Masuk &amp; Aktifkan Member Desk →</button>
-      </form>
-
-      <div class="status-note" id="statusNote"></div>
-
-      <div class="active-box" id="activeBox">
-        <div id="activeText" style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a href="index.html" style="background:var(--text-ink);color:#fff;text-decoration:none;padding:7px 14px;border-radius:999px;font-size:0.78rem;font-weight:600;">Buka Beranda</a>
-          <button type="button" id="logoutBtn" style="background:#fff;border:1px solid var(--border-soft);padding:7px 14px;border-radius:999px;font-size:0.78rem;cursor:pointer;">Keluar</button>
+      <div class="follow-strip">
+        <span class="follow-label">IKUTIN PERJALANANKU</span>
+        <div class="follow-icons">
+          <a href="https://www.instagram.com/dynndr_" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn" title="LinkedIn">
+            in
+          </a>
+          <a href="https://substack.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Substack" title="Substack">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 2H2v2.8h20V2zm0 5.6H2v2.8h20V7.6zM2 13.2V22l10-5.4L22 22v-8.8H2z"/></svg>
+          </a>
         </div>
       </div>
-    </div>
-  </main>
+    </section>
 
-  <div class="wrapper">
-    <div class="footer-note">
-      <span>Dyandra's Journey — Member Login</span>
-      <span>Tersimpan di browser</span>
-    </div>
+    <section class="dream-maps-wrap" aria-label="My dream maps">
+      <h2 class="dream-maps-heading">my dream maps</h2>
+      <div class="dotted-map-stage">
+        <canvas id="dottedWorldCanvas"></canvas>
+
+        <div class="editorial-polaroid" style="left: 44%; top: 18%; --rot: -3deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=400&q=75" alt="London, UK"></div>
+          <div class="editorial-polaroid-city">London</div>
+          <div class="editorial-polaroid-country">UK</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 58%; top: 24%; --rot: 2.5deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1580655653885-65763b2597d0?auto=format&fit=crop&w=400&q=75" alt="Oxford, UK"></div>
+          <div class="editorial-polaroid-city">Oxford</div>
+          <div class="editorial-polaroid-country">UK</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 69%; top: 17%; --rot: -2deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1545243424-0ce743321e11?auto=format&fit=crop&w=400&q=75" alt="Cambridge, UK"></div>
+          <div class="editorial-polaroid-city">Cambridge</div>
+          <div class="editorial-polaroid-country">UK</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 34%; top: 34%; --rot: 3deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=400&q=75" alt="Edinburgh, UK"></div>
+          <div class="editorial-polaroid-city">Edinburgh</div>
+          <div class="editorial-polaroid-country">UK</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 81%; top: 31%; --rot: -2.5deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=400&q=75" alt="Seoul, South Korea"></div>
+          <div class="editorial-polaroid-city">Seoul</div>
+          <div class="editorial-polaroid-country">South Korea</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 50%; top: 45%; --rot: 2deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=75" alt="Oslo, Norwegia"></div>
+          <div class="editorial-polaroid-city">Oslo</div>
+          <div class="editorial-polaroid-country">Norwegia</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 22%; top: 53%; --rot: -2deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=400&q=75" alt="Berlin, Jerman"></div>
+          <div class="editorial-polaroid-city">Berlin</div>
+          <div class="editorial-polaroid-country">Jerman</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 63%; top: 56%; --rot: 2.5deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1515488764276-beab7607c1e6?auto=format&fit=crop&w=400&q=75" alt="Zurich, Swiss"></div>
+          <div class="editorial-polaroid-city">Zurich</div>
+          <div class="editorial-polaroid-country">Swiss</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 36%; top: 72%; --rot: -1.8deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=400&q=75" alt="Paris, Prancis"></div>
+          <div class="editorial-polaroid-city">Paris</div>
+          <div class="editorial-polaroid-country">Prancis</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 56%; top: 76%; --rot: 2.2deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=400&q=75" alt="New York, USA"></div>
+          <div class="editorial-polaroid-city">New York</div>
+          <div class="editorial-polaroid-country">USA</div>
+        </div>
+
+        <div class="map-origin-tag">Deli Serdang &#9992;</div>
+      </div>
+    </section>
+
+    <section class="polaroid-section" aria-label="Galeri kenangan dan arsip">
+      <div class="strip-header">
+        <div class="strip-caption">kenangan &amp; catatan perjalanan</div>
+        <div class="scroll-hint">geser ke samping &rarr;</div>
+      </div>
+      <div class="polaroid-track">
+        <div class="polaroid-card" style="transform: rotate(-1.5deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto1.jpg" alt="Perjalanan awal"></div>
+          <div class="polaroid-tag">PHASE I &middot; ROOTS</div>
+          <div class="polaroid-place">Langkah Pertama &amp; Akar</div>
+          <span class="archive-stamp">#01</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(1.2deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto2.jpg" alt="Duta Siswa Deli Serdang"></div>
+          <div class="polaroid-tag">LEADERSHIP</div>
+          <div class="polaroid-place">Duta Siswa Deli Serdang</div>
+          <span class="archive-stamp">#02</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(-1deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto3.jpg" alt="Sosiologi INASO"></div>
+          <div class="polaroid-tag">SOCIOLOGY</div>
+          <div class="polaroid-place">Runner Up Sosiologi</div>
+          <span class="archive-stamp">#03</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(1.5deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto4.jpg" alt="Bahasa Inggris USU"></div>
+          <div class="polaroid-tag">ACADEMIC</div>
+          <div class="polaroid-place">Bahasa Inggris &middot; USU</div>
+          <span class="archive-stamp">#04</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(-1.2deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto5.jpg" alt="AIESEC in USU"></div>
+          <div class="polaroid-tag">GLOBAL COMMUNITY</div>
+          <div class="polaroid-place">AIESEC in USU &middot; BMKT</div>
+          <span class="archive-stamp">#05</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(1deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto6.jpg" alt="Catatan sunyi"></div>
+          <div class="polaroid-tag">WRITING</div>
+          <div class="polaroid-place">Buku &amp; Kopi Sore</div>
+          <span class="archive-stamp">#06</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(-1.4deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto7.jpg" alt="Ruang ajar"></div>
+          <div class="polaroid-tag">TEACHING</div>
+          <div class="polaroid-place">Berbagi Kelas Bahasa</div>
+          <span class="archive-stamp">#07</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(1.3deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto8.jpg" alt="Senja kampus"></div>
+          <div class="polaroid-tag">REFLECTION</div>
+          <div class="polaroid-place">Jeda di Sudut Kampus</div>
+          <span class="archive-stamp">#08</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(-0.9deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto9.jpg" alt="Komunitas literasi"></div>
+          <div class="polaroid-tag">COMMUNITY</div>
+          <div class="polaroid-place">Ruang Literasi &amp; Cerita</div>
+          <span class="archive-stamp">#09</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(1.1deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto10.jpg" alt="Persiapan IELTS"></div>
+          <div class="polaroid-tag">PREPARATION</div>
+          <div class="polaroid-place">Catatan Menuju IELTS</div>
+          <span class="archive-stamp">#10</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(-1.3deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto11.jpg" alt="Cakrawala berikutnya"></div>
+          <div class="polaroid-tag">HORIZON</div>
+          <div class="polaroid-place">Menatap Babak Berikutnya</div>
+          <span class="archive-stamp">#11</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buku Paspor Biru Maroon dengan Bunga Dandelion Editorial -->
+    <section class="novel-book-section" aria-label="Buku paspor biru maroon">
+      <div class="novel-perspective">
+        <div class="novel-closed-wrap" id="diaryClosedWrap">
+          <div class="novel-passport-cover" id="diaryCoverBtn" role="button" tabindex="0" aria-expanded="false" aria-controls="diaryOpenBook">
+            <div class="novel-cover-frame">
+              <div>
+                <div class="novel-passport-tag">PASPOR / PASSPORT</div>
+                <h2 class="novel-passport-title">Notes to My<br><em>Future Self</em></h2>
+              </div>
+
+              <div class="novel-dandelion-wrap" aria-hidden="true">
+                <svg viewBox="0 0 164 148" width="150" height="136" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="dandelionGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#E7C9C3" stop-opacity="0.28" />
+                      <stop offset="100%" stop-color="#E7C9C3" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <circle cx="70" cy="56" r="40" fill="url(#dandelionGlow)" />
+                  <circle cx="70" cy="56" r="30" stroke="#E7C9C3" stroke-width="0.6" stroke-dasharray="2 4" opacity="0.45" />
+
+                  <path d="M61 136C62 108 65 86 70 58" stroke="#F6EFE9" stroke-width="1.4" stroke-linecap="round" />
+                  <path d="M63.5 115C55 110 50 103 48 96C54 98 60 104 63.5 115Z" stroke="#E7C9C3" stroke-width="0.85" fill="rgba(231, 201, 195, 0.1)" />
+                  <path d="M65 103C73 98 78 92 81 86C75 88 69 93 65 103Z" stroke="#E7C9C3" stroke-width="0.85" fill="rgba(231, 201, 195, 0.1)" />
+
+                  <circle cx="70" cy="56" r="3.8" fill="#E7C9C3" />
+                  <circle cx="70" cy="56" r="1.4" fill="#FFFDFB" />
+
+                  <g stroke="#F6EFE9" stroke-width="0.82" stroke-linecap="round" opacity="0.92">
+                    <line x1="70" y1="56" x2="70" y2="24" />
+                    <line x1="70" y1="56" x2="84" y2="27" />
+                    <line x1="70" y1="56" x2="96" y2="36" />
+                    <line x1="70" y1="56" x2="101" y2="50" />
+                    <line x1="70" y1="56" x2="99" y2="65" />
+                    <line x1="70" y1="56" x2="90" y2="77" />
+                    <line x1="70" y1="56" x2="76" y2="85" />
+                    <line x1="70" y1="56" x2="62" y2="84" />
+                    <line x1="70" y1="56" x2="50" y2="76" />
+                    <line x1="70" y1="56" x2="41" y2="64" />
+                    <line x1="70" y1="56" x2="40" y2="49" />
+                    <line x1="70" y1="56" x2="46" y2="36" />
+                    <line x1="70" y1="56" x2="57" y2="27" />
+                  </g>
+
+                  <g stroke="#E7C9C3" stroke-width="0.9" stroke-linecap="round">
+                    <path d="M66 24L70 20L74 24" />
+                    <path d="M80 27L85 25L87 30" />
+                    <path d="M92 34L98 35L97 40" />
+                    <path d="M99 47L103 50L99 54" />
+                    <path d="M97 62L100 66L95 68" />
+                    <path d="M87 74L91 78L86 80" />
+                    <path d="M73 82L76 86L80 82" />
+                    <path d="M59 81L62 85L66 82" />
+                    <path d="M48 72L49 77L54 76" />
+                    <path d="M40 60L40 65L45 65" />
+                    <path d="M39 46L39 51L43 52" />
+                    <path d="M44 33L45 38L50 37" />
+                    <path d="M54 25L58 26L59 30" />
+                  </g>
+
+                  <g stroke="#E7C9C3" stroke-width="0.85" stroke-linecap="round">
+                    <line x1="108" y1="36" x2="123" y2="27" />
+                    <circle cx="108" cy="36" r="1.3" fill="#E7C9C3" stroke="none" />
+                    <path d="M119 26L124 26L123 31" />
+
+                    <line x1="115" y1="50" x2="133" y2="46" />
+                    <circle cx="115" cy="50" r="1.3" fill="#E7C9C3" stroke="none" />
+                    <path d="M129 44L134 46L130 50" />
+
+                    <line x1="111" y1="64" x2="127" y2="66" />
+                    <circle cx="111" cy="64" r="1.2" fill="#E7C9C3" stroke="none" />
+                    <path d="M124 63L128 66L124 69" />
+
+                    <circle cx="139" cy="34" r="1.1" fill="#F6EFE9" stroke="none" opacity="0.8" />
+                    <circle cx="143" cy="55" r="1.3" fill="#E7C9C3" stroke="none" opacity="0.85" />
+                    <circle cx="135" cy="74" r="1" fill="#F6EFE9" stroke="none" opacity="0.7" />
+                  </g>
+                </svg>
+              </div>
+
+              <div class="novel-cover-bottom">
+                <div class="novel-cover-author">Dyandra Wydeta</div>
+                <span class="novel-cover-open-cta">Buka halaman &rarr;</span>
+              </div>
+            </div>
+          </div>
+          <div class="novel-open-clue">ketuk sampul buku untuk membuka halaman</div>
+        </div>
+
+        <div class="diary-open-book" id="diaryOpenBook" role="region" aria-label="Halaman buku terbuka">
+          <div class="diary-pages-grid">
+            <div class="diary-page-left">
+              <span class="diary-rare-banner">EDISI BIODATA &middot; RARE EDITION</span>
+              <div class="diary-photo-frame">
+                <img src="Dyandra Image.jpeg" alt="Dyandra Wydeta" />
+              </div>
+              <div class="diary-photo-cap">dyandra &middot; halaman awal</div>
+            </div>
+            <div class="diary-page-right">
+              <div class="diary-page-top">
+                <span class="diary-page-tag">PASSPORT BIO &middot; PAGE 01</span>
+                <button type="button" class="diary-close-btn" id="diaryCloseBtn">Tutup buku</button>
+              </div>
+              <div class="diary-entry-item">
+                <span class="diary-entry-label">NAMA LENGKAP</span>
+                <span class="diary-entry-val">Dyandra Wydeta</span>
+              </div>
+              <div class="diary-entry-item">
+                <span class="diary-entry-label">LATAR STUDI</span>
+                <span class="diary-entry-val">Bahasa Inggris &middot; Universitas Sumatera Utara</span>
+              </div>
+              <div class="diary-entry-item">
+                <span class="diary-entry-label">DOMISILI</span>
+                <span class="diary-entry-val">Deli Serdang, Sumatera Utara</span>
+              </div>
+              <div class="diary-entry-item">
+                <span class="diary-entry-label">FOKUS &amp; MIMPI</span>
+                <span class="diary-entry-val">Psikologi, Bahasa, &amp; Cakrawala Global</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="tentang">
+      <span class="section-label">TENTANG</span>
+      <h2 class="section-title">Tentang Dyandra.</h2>
+      <div class="bio-box">
+        <p>
+          Aku sering lebih dulu mendengarkan dan <strong>membaca pola di balik diam</strong> sebelum ikut bersuara. Bagiku, memahami cara manusia berpikir, merasa, dan bertahan jauh lebih penting daripada sekadar tampil paling cepat atau paling ramai.
+        </p>
+        <p>
+          Berangkat dari studi <strong>Bahasa Inggris di Universitas Sumatera Utara</strong>, pengalaman organisasi seperti Duta Siswa Pendidikan Deli Serdang dan AIESEC in USU, serta kecintaan pada dunia menulis dan psikologi, aku membangun ruang ini sebagai arsip hidup yang bertumbuh pelan namun pasti.
+        </p>
+        <p class="bio-punchline">Pelan, terukur, dan tahu ke mana arah pulang serta melangkah.</p>
+      </div>
+    </section>
+
+    <!-- Perjalanan & Departure Board -->
+    <section class="section-block" id="departure-board">
+      <div class="journey-header-grid">
+        <div>
+          <div class="journey-kicker">PERJALANAN</div>
+          <h2 class="journey-main-title">Jalannya Jauh,<br>Jangan Lupa Pulang.</h2>
+        </div>
+        <p class="journey-side-desc">
+          Seiring tumbuh, kita akan mempelajari banyak hal untuk pertama kali dan melihat dunia dari sudut pandang yang tak pernah terbayangkan sebelumnya&mdash;tentang ruang-ruang baru yang perlahan memperluas cara kita memahami hidup, manusia, dan arti bertahan.
+        </p>
+      </div>
+
+      <div class="jjjlp-intro">
+        <div class="jjjlp-narrative">
+          <p>
+            Dari masa ketika mimpi hanya berupa catatan di buku harian, berhadapan dengan keraguan dan penolakan, hingga kembali menyusun strategi menuju studi psikologi dan cakrawala internasional, setiap langkah jauh selalu punya tempat untuk kembali menenangkan diri.
+          </p>
+          <p class="jjjlp-punchline">Setiap penerbangan di papan ini adalah bab yang sedang dan akan kutempuh.</p>
+        </div>
+      </div>
+
+      <span class="board-sublabel">DEPARTURE BOARD</span>
+      <div class="passport-board">
+        <div class="passport-board-head">
+          <div class="passport-board-left">
+            <span class="passport-board-title">DEPARTURE</span>
+            <span class="passport-board-sub">TERMINAL DY &middot; PASSPORT LOG</span>
+          </div>
+          <span class="passport-board-clock" id="passportBoardClock">08:26</span>
+        </div>
+
+        <div class="passport-board-table-wrap">
+          <table class="passport-departure-table">
+            <thead>
+              <tr>
+                <th>TIME</th>
+                <th>AIRLINE</th>
+                <th>FLIGHT</th>
+                <th>TO</th>
+                <th>GATE</th>
+                <th>REMARK</th>
+              </tr>
+            </thead>
+            <tbody id="passportDepartureBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="field-notes">
+      <span class="section-label">FIELD NOTES</span>
+      <h2 class="section-title">Catatan dari Kursi Sudut.</h2>
+      <div class="cafe-twine-stage">
+        <div class="twine-line"></div>
+        <div class="twine-cards-grid">
+          <article class="cafe-slip-card">
+            <div class="wooden-clip" aria-hidden="true"></div>
+            <div class="slip-ticket-row">
+              <span>NOTE #01</span>
+              <span>OBSERVATION</span>
+            </div>
+            <h3 class="note-heading">Sunyi yang Membaca</h3>
+            <p class="note-copy">
+              Tidak semua jeda berarti tertinggal. Kadang diam adalah cara paling jujur untuk merapikan arah sebelum langkah berikutnya diambil.
+            </p>
+          </article>
+
+          <article class="cafe-slip-card">
+            <div class="wooden-clip" aria-hidden="true"></div>
+            <div class="slip-ticket-row">
+              <span>NOTE #02</span>
+              <span>LANGUAGE</span>
+            </div>
+            <h3 class="note-heading">Kata sebagai Jembatan</h3>
+            <p class="note-copy">
+              Belajar bahasa baru bukan sekadar menghafal tata bahasa, melainkan membuka pintu cara berpikir manusia dari belahan dunia lain.
+            </p>
+          </article>
+
+          <article class="cafe-slip-card">
+            <div class="wooden-clip" aria-hidden="true"></div>
+            <div class="slip-ticket-row">
+              <span>NOTE #03</span>
+              <span>PSYCHOLOGY</span>
+            </div>
+            <h3 class="note-heading">Luka yang Dipahami</h3>
+            <p class="note-copy">
+              Ketika seseorang mulai memahami pola emosinya sendiri, ia berhenti menyalahkan dunia dan mulai memegang kemudi hidupnya.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="the-three-theory">
+      <div class="three-theory-card">
+        <div class="tt-bridge-stage">
+          <div class="tt-the-slot"><span class="tt-title-italic">The</span></div>
+          <div class="tt-digit">3</div>
+          <div class="tt-theory-slot"><span class="tt-word-right">Theory</span></div>
+        </div>
+        <div class="tt-center">
+          <p class="tt-desc">
+            Kerangka berpikir personal tentang tiga hal yang menjaga arah hidup tetap utuh: <strong>kejernihan strategi</strong>, <strong>ketajaman empati</strong>, dan <strong>keberanian mengeksekusi</strong> bahkan saat keadaan belum sempurna.
+          </p>
+        </div>
+        <div class="tt-foot">
+          <a href="#corner-tulisan" class="tt-btn">Jelajahi tulisan terkait &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="surat-kapsul">
+      <span class="section-label">SURAT KAPSUL WAKTU</span>
+      <h2 class="section-title">Untuk Aku yang Sedang Bertumbuh.</h2>
+      <div class="letter-card">
+        <p>
+          Jika hari ini terasa berat dan langkahmu terlihat lebih pelan daripada orang lain di sekitarmu, ingatlah bahwa <strong>fondasi yang kuat tidak pernah dibangun secara tergesa-gesa</strong>. Semua malam yang kau habiskan untuk membaca, menulis, memperbaiki rencana, dan menata ulang mimpi sedang bekerja di balik layar.
+        </p>
+        <p>
+          Jangan pernah mengecilkan kapasitasmu hanya karena satu pintu tertutup. Teruslah merawat rasa ingin tahu, menjaga integritas, dan melangkah dengan kepala tegak.
+        </p>
+        <p class="letter-sign">&mdash; Dyandra, untuk versi dirimu di masa depan.</p>
+      </div>
+    </section>
+
+    <section class="section-block" id="current-desk">
+      <span class="section-label">CURRENT DESK</span>
+      <h2 class="section-title">Yang Sedang Dikerjakan.</h2>
+      <div class="three-grid">
+        <div class="desk-card">
+          <span class="desk-tag">01 &middot; LANGUAGE &amp; IELTS</span>
+          <h3 class="desk-title">Memperdalam Bahasa Inggris &amp; Persiapan IELTS menuju C1</h3>
+        </div>
+        <div class="desk-card">
+          <span class="desk-tag">02 &middot; PSYCHOLOGY PATHWAY</span>
+          <h3 class="desk-title">Merancang Jalur Studi Psikologi &amp; Beasiswa Internasional</h3>
+        </div>
+        <div class="desk-card">
+          <span class="desk-tag">03 &middot; WRITING &amp; COMMUNITY</span>
+          <h3 class="desk-title">Menulis Esai Reflektif, Fiksi, &amp; Membangun Ruang Aman</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dua Tiket Perjalanan Belajar: Grammar Intensive (Putih) & Speaking Intensive (Hitam) -->
+    <section class="section-block" id="kelas-bahasa">
+      <span class="section-label">KELAS BAHASA INGGRIS</span>
+      <h2 class="section-title">Dua Tiket Perjalanan Belajarmu.</h2>
+      <div class="ticket-pair-grid">
+        <a href="member-login.html?class=grammar-intensive" class="flight-ticket flight-ticket--light">
+          <div class="ticket-main">
+            <div>
+              <span class="ticket-eyebrow">BOARDING PASS &middot; GRAMMAR TRACK</span>
+              <h3 class="ticket-title">Grammar <em>Intensive</em></h3>
+              <p class="ticket-desc">Bangun fondasi struktur kalimat, tenses, dan akurasi penulisan akademik maupun sehari-hari secara sistematis.</p>
+              <ul class="ticket-perks">
+                <li>Struktur kalimat &amp; pola gramatika inti</li>
+                <li>Latihan terarah &amp; evaluasi berkala</li>
+              </ul>
+            </div>
+            <div class="ticket-route">
+              <div class="route-point">
+                <span class="route-label">FROM</span>
+                <span class="route-code">BASIC</span>
+              </div>
+              <div class="route-line"><span class="route-plane">&#9992;</span></div>
+              <div class="route-point right">
+                <span class="route-label">TO</span>
+                <span class="route-code">STRUCTURED</span>
+              </div>
+            </div>
+            <div class="ticket-cta-row">
+              <span class="ticket-pill">Ambil tiket &rarr;</span>
+              <span class="ticket-quota-note">MONTHLY PASS</span>
+            </div>
+          </div>
+          <div class="ticket-divider"></div>
+          <div class="ticket-stub">
+            <span class="stub-label">TARIF</span>
+            <div>
+              <div class="stub-price">75rb</div>
+              <div class="stub-unit">PER BULAN</div>
+            </div>
+            <div class="stub-barcode" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </a>
+
+        <a href="member-login.html?class=speaking-intensive" class="flight-ticket flight-ticket--dark">
+          <div class="ticket-main">
+            <div>
+              <span class="ticket-eyebrow">FIRST CLASS &middot; SPEAKING TRACK</span>
+              <h3 class="ticket-title">Speaking <em>Intensive</em></h3>
+              <p class="ticket-desc">Latihan berbicara aktif, ekspresi ide spontan, dan pelafalan terarah agar lebih luwes serta percaya diri.</p>
+              <ul class="ticket-perks">
+                <li>Sesi praktik speaking &amp; respon spontan</li>
+                <li>Umpan balik kosakata &amp; alur bicara</li>
+              </ul>
+            </div>
+            <div class="ticket-route">
+              <div class="route-point">
+                <span class="route-label">FROM</span>
+                <span class="route-code">HESITANT</span>
+              </div>
+              <div class="route-line"><span class="route-plane">&#9992;</span></div>
+              <div class="route-point right">
+                <span class="route-label">TO</span>
+                <span class="route-code">FLUENT</span>
+              </div>
+            </div>
+            <div class="ticket-cta-row">
+              <span class="ticket-pill">Ambil tiket &rarr;</span>
+              <span class="ticket-quota-note">MONTHLY PASS</span>
+            </div>
+          </div>
+          <div class="ticket-divider"></div>
+          <div class="ticket-stub">
+            <span class="stub-label">TARIF</span>
+            <div>
+              <div class="stub-price">75rb</div>
+              <div class="stub-unit">PER BULAN</div>
+            </div>
+            <div class="stub-barcode" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Catatan -->
+    <section class="section-block" id="corner-tulisan">
+      <h2 class="notes-hero-heading">Catatan<span>.</span></h2>
+      <p class="notes-subcopy">
+        Kumpulan esai reflektif, catatan psikologi, dan sudut pandang tentang bahasa Inggris yang kutulis pelan-pelan di sela perjalanan.
+      </p>
+
+      <div class="filter-bar" id="notesFilterBar">
+        <button type="button" class="filter-pill active" data-filter="all">Semua Tulisan</button>
+        <button type="button" class="filter-pill" data-filter="refleksi">Refleksi &amp; Esai</button>
+        <button type="button" class="filter-pill" data-filter="psikologi">Psychology Notes</button>
+        <button type="button" class="filter-pill" data-filter="english">English Corner</button>
+      </div>
+
+      <div class="substack-feed-grid" id="substackNotesGrid"></div>
+
+      <div class="notes-more-row">
+        <a href="semua-catatan.html" class="btn-secondary">Lihat semua arsip catatan &rarr;</a>
+      </div>
+
+      <div class="materials-feature-box">
+        <div class="materials-feature-text">
+          <span class="materials-kicker">STUDY ARCHIVE &middot; ENGLISH CORNER</span>
+          <h3 class="materials-feature-title">Materi &amp; Ringkasan <em>Bahasa Inggris</em></h3>
+          <p class="materials-feature-desc">
+            Kumpulan catatan tata bahasa, kosakata esensial, dan panduan praktis yang disusun rapi agar mudah dipelajari kapan saja.
+          </p>
+        </div>
+        <a href="materi-bahasa-inggris.html" class="btn-primary">Buka materi belajar &rarr;</a>
+      </div>
+    </section>
+
+    <section class="novel-rack-section" id="rak-cerita-dyandra">
+      <span class="section-label">FICTION &amp; NARRATIVE</span>
+      <h2 class="novel-rack-heading">Rak Cerita <em>Dyandra.</em></h2>
+      <p class="novel-rack-sub">
+        Kumpulan naskah fiksi dan cerita panjang tentang perasaan yang tak selalu sempat diucapkan, ruang tunggu emosional, dan manusia yang belajar berdamai dengan dirinya.
+      </p>
+
+      <div class="novel-rack-sheet">
+        <div class="novel-swipe-column">
+          <div class="novel-cover-stage" id="novelCoverStage">
+            <div class="novel-cover-paper">
+              <div class="novel-cover-paper__top">manuscript &middot; 01</div>
+              <div class="novel-cover-paper__title">Am I Your<br>Backburner?</div>
+              <div class="novel-cover-paper__foot">&mdash; dyandra</div>
+            </div>
+          </div>
+
+          <div class="novel-swipe-controls">
+            <button type="button" class="novel-arrow-btn" id="novelPrevBtn" aria-label="Cerita sebelumnya">&larr;</button>
+            <div class="novel-dots" id="novelDots"></div>
+            <button type="button" class="novel-arrow-btn" id="novelNextBtn" aria-label="Cerita berikutnya">&rarr;</button>
+          </div>
+          <div class="novel-swipe-hint">geser atau pilih naskah</div>
+        </div>
+
+        <div class="novel-info-column">
+          <h3 class="novel-book-title" id="novelBookTitle">Am I Your Backburner?</h3>
+          <div class="novel-genre-line" id="novelGenreLine">Literary Fiction &middot; Psychological Romance</div>
+          <p class="novel-synopsis-text" id="novelSynopsisText">
+            Tentang seseorang yang selalu hadir di setiap jeda, namun tak pernah benar-benar dipilih sebagai tujuan akhir&mdash;hingga ia belajar mengenali nilai dirinya sendiri.
+          </p>
+          <div class="novel-action-row">
+            <a href="baca-novel.html" id="novelReadLink" class="novel-read-link">Baca naskah lengkap &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="pohon-harapan">
+      <span class="section-label">MIMPI &amp; POHON HARAPAN</span>
+      <div class="dream-paper-intro">
+        <div class="wall-dreams-sheet">
+          <div class="sheet-tape-left"></div>
+          <div class="sheet-tape-right"></div>
+          <div class="wall-dreams-heading">mimpi di dinding kamar:</div>
+          <ul class="wall-dreams-list">
+            <li><span class="dream-check-done">&#10003;</span> Duta Siswa Pendidikan Deli Serdang</li>
+            <li><span class="dream-check-done">&#10003;</span> Mahasiswa Universitas Sumatera Utara</li>
+            <li><span class="dream-check-done">&#10003;</span> Membangun ruang belajar &amp; menulis</li>
+            <li><span class="dream-box-pending">&#9744;</span> <span class="dream-next-item">IELTS Band 7.5+ &amp; Studi Psikologi</span></li>
+            <li><span class="dream-box-pending">&#9744;</span> Menjejakkan kaki di UK &amp; Eropa</li>
+          </ul>
+          <div class="sheet-sign">&mdash; catatan dinding, 2026</div>
+        </div>
+
+        <div class="dream-narrative-box">
+          <span class="narrative-kicker">WISH BOARD &amp; TARGET</span>
+          <h3>Titipkan Harapanmu di <em>Pohon Harapan.</em></h3>
+          <p>
+            Setiap mimpi besar selalu dimulai dari keberanian menuliskannya secara jujur. Kamu bisa menggantungkan satu harapan atau target besarmu di Pohon Harapan agar ikut bertumbuh bersama perjalanan ini.
+          </p>
+          <div class="dream-narrative-actions">
+            <a href="pohon-harapan.html" class="btn-primary">Gantungkan harapan &rarr;</a>
+            <a href="member-login.html" class="btn-secondary">Atur target mingguan</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="ruang-aman">
+      <div class="safe-cover-card">
+        <span class="safe-cover-kicker">SAFE SPACE &middot; ANONYMOUS CONFESSION</span>
+        <h2 class="safe-cover-title">Titipkan Ceritamu di <em>Ruang Aman.</em></h2>
+        <p class="safe-cover-desc">
+          Tidak semua hal harus dipikul sendirian. Jika ada beban pikiran, keresahan, atau cerita yang sulit kamu sampaikan kepada orang terdekat, kirimkan secara anonim di sini.
+        </p>
+
+        <div class="flight-path-stage" aria-hidden="true">
+          <svg class="flight-path-svg" viewBox="0 0 940 92" preserveAspectRatio="none">
+            <path
+              d="M 36 58 C 175 10, 275 86, 470 36 C 635 -4, 735 76, 904 28"
+              fill="none"
+              stroke="rgba(59, 91, 120, 0.35)"
+              stroke-width="1.8"
+              stroke-dasharray="5 6"
+            />
+          </svg>
+        </div>
+
+        <div class="safe-phases-grid">
+          <div class="safe-phase-item">
+            <span class="safe-phase-step">01 &middot; TULIS</span>
+            <h3 class="safe-phase-name">Lepaskan Tanpa Nama</h3>
+            <p class="safe-phase-copy">Identitasmu sepenuhnya terlindungi. Ceritakan apa adanya tanpa rasa takut dihakimi.</p>
+          </div>
+          <div class="safe-phase-item">
+            <span class="safe-phase-step">02 &middot; DENGAR</span>
+            <h3 class="safe-phase-name">Dibaca dengan Empati</h3>
+            <p class="safe-phase-copy">Setiap pesan diterima dengan tenang, penuh penghargaan, dan perspektif yang membumi.</p>
+          </div>
+          <div class="safe-phase-item">
+            <span class="safe-phase-step">03 &middot; RINGAN</span>
+            <h3 class="safe-phase-name">Melangkah Lebih Lega</h3>
+            <p class="safe-phase-copy">Kadang kejernihan muncul tepat setelah perasaan diberi ruang untuk diakui.</p>
+          </div>
+        </div>
+
+        <a href="ruang-aman.html" class="btn-primary">Buka Ruang Aman &rarr;</a>
+      </div>
+    </section>
+
+    <footer class="editorial-footer">
+      <div class="footer-top-grid">
+        <div>
+          <div class="footer-brand-name">Dyandra Wydeta</div>
+          <div class="footer-brand-italic">dyandra's journey</div>
+          <p class="footer-brand-note">
+            Ruang catatan perjalanan, bahasa Inggris, psikologi, dan tempat pulang bagi cerita-cerita yang butuh didengar.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">NAVIGASI</div>
+          <ul class="footer-links">
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#departure-board">Perjalanan</a></li>
+            <li><a href="#the-three-theory">The 3 Theory</a></li>
+            <li><a href="#corner-tulisan">Catatan</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">RUANG INTERAKTIF</div>
+          <ul class="footer-links">
+            <li><a href="ruang-aman.html">Ruang Aman</a></li>
+            <li><a href="pohon-harapan.html">Pohon Harapan</a></li>
+            <li><a href="materi-bahasa-inggris.html">Materi Bahasa Inggris</a></li>
+            <li><a href="member-login.html">Member Space</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">TERHUBUNG</div>
+          <ul class="footer-links">
+            <li><a href="https://www.instagram.com/dynndr_" target="_blank" rel="noopener noreferrer">Instagram (@dynndr_)</a></li>
+            <li><a href="https://substack.com" target="_blank" rel="noopener noreferrer">Substack Notes</a></li>
+            <li><a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>&copy; 2026 Dyandra Wydeta &middot; Deli Serdang, Indonesia</div>
+        <div class="footer-bottom-actions">
+          <a href="#top">Kembali ke atas &uarr;</a>
+        </div>
+      </div>
+    </footer>
   </div>
 
   <script>
-    const GOOGLE_CLIENT_ID = '353586376346-o6jiihddqclnnorapitqu558kib6p2qg.apps.googleusercontent.com';
-    const VISITOR_KEY = 'dyandra_visitor_profile_v1';
-    const statusNote = document.getElementById('statusNote');
-    const activeBox = document.getElementById('activeBox');
-    const activeText = document.getElementById('activeText');
-
-    function loadProfile() {
-      try { return JSON.parse(localStorage.getItem(VISITOR_KEY) || 'null'); } catch { return null; }
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    function refreshView() {
-      const p = loadProfile();
-      if (!p || !p.name) {
-        activeBox.classList.remove('show');
-        return;
+    function readStoredMember() {
+      const keys = ['dyandra_member_profile', 'dyandra_visitor_profile_v1'];
+      for (const k of keys) {
+        try {
+          const raw = localStorage.getItem(k);
+          if (!raw) continue;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.name) return parsed;
+        } catch (_) {}
       }
-      activeBox.classList.add('show');
-      activeText.textContent = `Akun aktif: ${p.name}${p.email ? ' (' + p.email + ')' : ''}`;
+      return null;
     }
 
-    function saveProfile(name, email = '', provider = 'Member') {
-      localStorage.setItem(VISITOR_KEY, JSON.stringify({ name, email, provider }));
-      refreshView();
-      statusNote.textContent = `Berhasil masuk sebagai ${name}.`;
-    }
+    (function initHeaderNavigation() {
+      const accountGroup = document.getElementById('headerAccountGroup');
+      const profileWrap = document.getElementById('profileMenuWrap');
+      const profileBtn = document.getElementById('headerProfileBtn');
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const drawer = document.getElementById('hamburgerDrawer');
+      const switchBtn = document.getElementById('switchMemberAccountBtn');
 
-    document.getElementById('memberForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('memberName').value.trim();
-      const email = document.getElementById('memberEmail').value.trim();
-      if (!name) return;
-      saveProfile(name, email, 'Akun Member');
-    });
-
-    document.getElementById('googleBtn').addEventListener('click', () => {
-      if (!window.google || !google.accounts || !google.accounts.oauth2) {
-        statusNote.textContent = 'Layanan Google belum termuat. Coba muat ulang halaman.';
-        return;
+      const member = readStoredMember();
+      if (member && member.name) {
+        const nameEl = document.getElementById('headerProfileName');
+        const avatarEl = document.getElementById('headerProfileAvatar');
+        const dropName = document.getElementById('dropdownMemberName');
+        const dropSub = document.getElementById('dropdownMemberSub');
+        if (nameEl) nameEl.textContent = member.name;
+        if (avatarEl) avatarEl.textContent = member.name.charAt(0).toUpperCase();
+        if (dropName) dropName.textContent = member.name;
+        if (dropSub && member.selectedClass) {
+          dropSub.textContent = member.selectedClass.toUpperCase();
+        }
       }
 
-      const tokenClient = google.accounts.oauth2.initTokenClient({
-        client_id: GOOGLE_CLIENT_ID,
-        scope: 'profile email',
-        callback: async (resp) => {
-          if (!resp || !resp.access_token) {
-            statusNote.textContent = 'Login Google dibatalkan atau gagal.';
-            return;
+      if (profileBtn && profileWrap) {
+        profileBtn.addEventListener('click', (e) => {
+          const hasMember = Boolean(readStoredMember());
+          if (!hasMember) return;
+          e.preventDefault();
+          const isOpen = profileWrap.classList.toggle('open');
+          profileBtn.setAttribute('aria-expanded', String(isOpen));
+          if (accountGroup && hamburgerBtn) {
+            accountGroup.classList.remove('drawer-open');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
           }
-          try {
-            const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-              headers: { Authorization: `Bearer ${resp.access_token}` }
-            });
-            const info = await res.json();
-            saveProfile(
-              info.name || info.given_name || 'Pengguna Google',
-              info.email || '',
-              'Google'
-            );
-          } catch {
-            statusNote.textContent = 'Gagal mengambil data profil dari Google.';
+        });
+      }
+
+      if (hamburgerBtn && accountGroup) {
+        hamburgerBtn.addEventListener('click', () => {
+          const isOpen = accountGroup.classList.toggle('drawer-open');
+          hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+          if (profileWrap && profileBtn) {
+            profileWrap.classList.remove('open');
+            profileBtn.setAttribute('aria-expanded', 'false');
           }
+        });
+      }
+
+      if (drawer && accountGroup && hamburgerBtn) {
+        drawer.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            accountGroup.classList.remove('drawer-open');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      if (switchBtn) {
+        switchBtn.addEventListener('click', () => {
+          localStorage.removeItem('dyandra_member_profile');
+          localStorage.removeItem('dyandra_visitor_profile_v1');
+          window.location.href = 'member-login.html';
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (accountGroup && !accountGroup.contains(e.target)) {
+          accountGroup.classList.remove('drawer-open');
+          if (hamburgerBtn) hamburgerBtn.setAttribute('aria-expanded', 'false');
+          if (profileWrap) profileWrap.classList.remove('open');
+          if (profileBtn) profileBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+
+    (function initDottedWorldStage() {
+      const canvas = document.getElementById('dottedWorldCanvas');
+      const stage = document.querySelector('.dotted-map-stage');
+      if (!canvas || !stage) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const continentPolygons = [
+        [
+          [0.07, 0.22], [0.16, 0.17], [0.27, 0.18], [0.33, 0.24],
+          [0.30, 0.34], [0.25, 0.41], [0.21, 0.46], [0.16, 0.42],
+          [0.10, 0.33]
+        ],
+        [
+          [0.34, 0.11], [0.42, 0.11], [0.40, 0.19], [0.35, 0.19]
+        ],
+        [
+          [0.24, 0.51], [0.31, 0.52], [0.36, 0.60], [0.33, 0.73],
+          [0.28, 0.85], [0.25, 0.83], [0.24, 0.67]
+        ],
+        [
+          [0.46, 0.21], [0.56, 0.19], [0.60, 0.25], [0.58, 0.35],
+          [0.48, 0.36], [0.45, 0.30]
+        ],
+        [
+          [0.45, 0.41], [0.55, 0.40], [0.61, 0.49], [0.59, 0.65],
+          [0.54, 0.76], [0.50, 0.74], [0.46, 0.58], [0.43, 0.49]
+        ],
+        [
+          [0.59, 0.19], [0.76, 0.18], [0.89, 0.24], [0.87, 0.38],
+          [0.80, 0.47], [0.72, 0.54], [0.65, 0.50], [0.60, 0.38]
+        ],
+        [
+          [0.75, 0.63], [0.86, 0.62], [0.89, 0.72], [0.83, 0.78],
+          [0.75, 0.75]
+        ]
+      ];
+
+      let width = 0;
+      let height = 0;
+      let dots = [];
+      let routes = [];
+      let planes = [];
+      let lastTime = 0;
+
+      function pointInPolygon(px, py, poly) {
+        let inside = false;
+        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          const xi = poly[i][0], yi = poly[i][1];
+          const xj = poly[j][0], yj = poly[j][1];
+          const intersect = ((yi > py) !== (yj > py)) &&
+            (px < (xj - xi) * (py - yi) / ((yj - yi) || 1e-9) + xi);
+          if (intersect) inside = !inside;
+        }
+        return inside;
+      }
+
+      function isInLand(nx, ny) {
+        return continentPolygons.some((poly) => pointInPolygon(nx, ny, poly));
+      }
+
+      function quadPt(p0, p1, p2, t) {
+        const inv = 1 - t;
+        return {
+          x: inv * inv * p0.x + 2 * inv * t * p1.x + t * t * p2.x,
+          y: inv * inv * p0.y + 2 * inv * t * p1.y + t * t * p2.y
+        };
+      }
+
+      function sampleCurve(p0, p1, p2, steps = 100) {
+        const pts = [];
+        for (let i = 0; i <= steps; i++) {
+          pts.push(quadPt(p0, p1, p2, i / steps));
+        }
+        return pts;
+      }
+
+      function resize() {
+        const rect = stage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(300, rect.width);
+        height = Math.max(260, rect.height);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        dots = [];
+        const step = 11;
+        for (let y = 12; y < height - 12; y += step) {
+          for (let x = 12; x < width - 12; x += step) {
+            if (isInLand(x / width, y / height)) {
+              dots.push({ x, y });
+            }
+          }
+        }
+
+        const origin = { x: width * 0.75, y: height * 0.60 };
+        const targets = [
+          { x: width * 0.44, y: height * 0.18 },
+          { x: width * 0.58, y: height * 0.24 },
+          { x: width * 0.69, y: height * 0.17 },
+          { x: width * 0.34, y: height * 0.34 },
+          { x: width * 0.81, y: height * 0.31 },
+          { x: width * 0.50, y: height * 0.45 },
+          { x: width * 0.22, y: height * 0.53 },
+          { x: width * 0.63, y: height * 0.56 },
+          { x: width * 0.36, y: height * 0.72 },
+          { x: width * 0.56, y: height * 0.76 }
+        ];
+
+        routes = targets.map((t) => {
+          const ctrl = {
+            x: (origin.x + t.x) * 0.5,
+            y: Math.min(origin.y, t.y) - height * 0.13
+          };
+          return { p0: origin, p1: ctrl, p2: t };
+        });
+
+        const fivePlans = [
+          [routes[0], { p0: routes[0].p2, p1: { x: width * 0.62, y: height * 0.14 }, p2: routes[4].p2 }],
+          [routes[6], { p0: routes[6].p2, p1: { x: width * 0.28, y: height * 0.65 }, p2: routes[8].p2 }],
+          [routes[4], { p0: routes[4].p2, p1: { x: width * 0.66, y: height * 0.15 }, p2: routes[2].p2 }],
+          [routes[9], { p0: routes[9].p2, p1: { x: width * 0.56, y: height * 0.64 }, p2: routes[7].p2 }],
+          [routes[5], { p0: routes[5].p2, p1: { x: width * 0.42, y: height * 0.38 }, p2: routes[3].p2 }]
+        ];
+
+        planes = fivePlans.map(([segA, segB], idx) => {
+          const a = sampleCurve(segA.p0, segA.p1, segA.p2, 80);
+          const b = sampleCurve(segB.p0, segB.p1, segB.p2, 80).slice(1);
+          return {
+            pts: a.concat(b),
+            t: idx * 0.18,
+            speed: 0.085 + idx * 0.008
+          };
+        });
+      }
+
+      function drawPlane(x, y, angle) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.fillStyle = '#141414';
+        ctx.beginPath();
+        ctx.moveTo(10.5, 0);
+        ctx.lineTo(2.5, 2.1);
+        ctx.lineTo(-4.5, 9.5);
+        ctx.lineTo(-7.2, 9.5);
+        ctx.lineTo(-4.2, 2.0);
+        ctx.lineTo(-8.8, 1.8);
+        ctx.lineTo(-11.5, 5.2);
+        ctx.lineTo(-13.2, 5.2);
+        ctx.lineTo(-11.4, 0.9);
+        ctx.lineTo(-13.5, 0);
+        ctx.lineTo(-11.4, -0.9);
+        ctx.lineTo(-13.2, -5.2);
+        ctx.lineTo(-11.5, -5.2);
+        ctx.lineTo(-8.8, -1.8);
+        ctx.lineTo(-4.2, -2.0);
+        ctx.lineTo(-7.2, -9.5);
+        ctx.lineTo(-4.5, -9.5);
+        ctx.lineTo(2.5, -2.1);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function render(now) {
+        const safeNow = typeof now === 'number' ? now : performance.now();
+        const dt = lastTime ? Math.min(0.05, (safeNow - lastTime) / 1000) : 0.016;
+        lastTime = safeNow;
+
+        ctx.clearRect(0, 0, width, height);
+
+        ctx.fillStyle = 'rgba(22, 40, 68, 0.44)';
+        for (let i = 0; i < dots.length; i++) {
+          ctx.beginPath();
+          ctx.arc(dots[i].x, dots[i].y, 2.15, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(59, 91, 120, 0.34)';
+        ctx.lineWidth = 1.3;
+        ctx.setLineDash([4, 5]);
+        routes.forEach((r) => {
+          ctx.beginPath();
+          ctx.moveTo(r.p0.x, r.p0.y);
+          ctx.quadraticCurveTo(r.p1.x, r.p1.y, r.p2.x, r.p2.y);
+          ctx.stroke();
+
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#3B5B78';
+          ctx.beginPath();
+          ctx.arc(r.p2.x, r.p2.y, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.setLineDash([4, 5]);
+        });
+        ctx.restore();
+
+        if (routes[0]) {
+          const ox = routes[0].p0.x;
+          const oy = routes[0].p0.y;
+          const pulse = 0.5 + 0.5 * Math.sin(safeNow * 0.004);
+          const glowRadius = 12 + pulse * 9;
+
+          ctx.save();
+          const grad = ctx.createRadialGradient(ox, oy, 1.5, ox, oy, glowRadius);
+          grad.addColorStop(0, 'rgba(37, 99, 235, 0.90)');
+          grad.addColorStop(0.45, 'rgba(37, 99, 235, 0.38)');
+          grad.addColorStop(1, 'rgba(37, 99, 235, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(ox, oy, glowRadius, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#2563EB';
+          ctx.beginPath();
+          ctx.arc(ox, oy, 4.4, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(ox, oy, 1.6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        planes.forEach((pl) => {
+          pl.t = (pl.t + pl.speed * dt) % 1;
+          const pts = pl.pts;
+          if (pts.length < 2) return;
+
+          const idx = Math.min(pts.length - 1, Math.floor(pl.t * (pts.length - 1)));
+          const trailStart = Math.max(0, idx - 28);
+
+          if (idx > trailStart) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(37, 99, 235, 0.78)';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            for (let k = trailStart; k <= idx; k++) {
+              const pt = pts[k];
+              if (k === trailStart) ctx.moveTo(pt.x, pt.y);
+              else ctx.lineTo(pt.x, pt.y);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          const curr = pts[idx];
+          const next = pts[Math.min(pts.length - 1, idx + 1)];
+          const prev = pts[Math.max(0, idx - 1)];
+          const angle = Math.atan2(next.y - prev.y, next.x - prev.x);
+          drawPlane(curr.x, curr.y, angle);
+        });
+
+        requestAnimationFrame(render);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      requestAnimationFrame(render);
+    })();
+
+    (function initPassportBook() {
+      const closedWrap = document.getElementById('diaryClosedWrap');
+      const coverBtn = document.getElementById('diaryCoverBtn');
+      const openBook = document.getElementById('diaryOpenBook');
+      const closeBtn = document.getElementById('diaryCloseBtn');
+      if (!closedWrap || !coverBtn || !openBook || !closeBtn) return;
+
+      coverBtn.addEventListener('click', () => {
+        closedWrap.style.display = 'none';
+        openBook.classList.add('is-open');
+        requestAnimationFrame(() => {
+          openBook.classList.add('is-visible');
+        });
+        coverBtn.setAttribute('aria-expanded', 'true');
+      });
+
+      coverBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          coverBtn.click();
         }
       });
 
-      tokenClient.requestAccessToken({ prompt: 'select_account' });
-    });
+      closeBtn.addEventListener('click', () => {
+        openBook.classList.remove('is-visible');
+        setTimeout(() => {
+          openBook.classList.remove('is-open');
+          closedWrap.style.display = '';
+          coverBtn.setAttribute('aria-expanded', 'false');
+        }, 250);
+      });
+    })();
 
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      localStorage.removeItem(VISITOR_KEY);
-      refreshView();
-      statusNote.textContent = 'Sesi member keluar.';
-    });
+    (function initPassportDepartureBoard() {
+      const tbody = document.getElementById('passportDepartureBody');
+      const clockEl = document.getElementById('passportBoardClock');
+      if (!tbody) return;
 
-    refreshView();
+      const airlineBadges = {
+        'garuda-indonesia': '<svg width="86" height="22" viewBox="0 0 86 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Garuda Indonesia"><rect width="86" height="22" rx="4" fill="#0D2268" /><path d="M11 14C15 9 20 7 25 8C20 10 17 12 15 15L11 14Z" fill="#00A19B" /><text x="28" y="14.5" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" font-weight="800" letter-spacing="0.06em">GARUDA</text></svg>',
+        'lion-air': '<svg width="86" height="22" viewBox="0 0 86 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lion Air"><rect width="86" height="22" rx="4" fill="#C8102E" /><circle cx="15" cy="11" r="5.5" fill="#FFFFFF" /><path d="M12.5 13L17.5 8.5" stroke="#C8102E" stroke-width="1.6" stroke-linecap="round" /><text x="24" y="14.5" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="8.4" font-weight="800" letter-spacing="0.05em">LION AIR</text></svg>',
+        'batik-air': '<svg width="86" height="22" viewBox="0 0 86 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Batik Air"><rect width="86" height="22" rx="4" fill="#1C1917" /><path d="M10 14L15 7L20 14H10Z" fill="#D97706" /><text x="24" y="14.5" fill="#FDE68A" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" font-weight="800" letter-spacing="0.05em">BATIK AIR</text></svg>',
+        'airasia': '<svg width="86" height="22" viewBox="0 0 86 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AirAsia"><rect width="86" height="22" rx="4" fill="#FF0000" /><text x="43" y="14.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="800" font-style="italic" letter-spacing="0.04em">AirAsia</text></svg>',
+        'citilink': '<svg width="86" height="22" viewBox="0 0 86 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Citilink"><rect width="86" height="22" rx="4" fill="#00833E" /><circle cx="14" cy="11" r="4.5" fill="#8CC63F" /><text x="22" y="14.3" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" font-weight="800" letter-spacing="0.05em">CITILINK</text></svg>',
+        'british-airways': '<svg width="86" height="22" viewBox="0 0 86 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="British Airways"><rect width="86" height="22" rx="4" fill="#075AAA" /><path d="M9 15C13 10 17 8 21 8" stroke="#EB2226" stroke-width="1.6" stroke-linecap="round" /><text x="25" y="14.2" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="7.4" font-weight="800" letter-spacing="0.04em">BRITAN AIR</text></svg>'
+      };
+
+      const flights = [
+        { time: '06:10', code: 'garuda-indonesia', flight: 'GA 0215', to: 'BENIH MIMPI DI KEPALA', gate: 'A1', remark: 'ARRIVED', type: 'arrived' },
+        { time: '06:35', code: 'lion-air', flight: 'JT 0412', to: 'SUARA RAGU & JARAK PANDANG', gate: 'A2', remark: 'ARRIVED', type: 'arrived' },
+        { time: '07:00', code: 'batik-air', flight: 'ID 6366', to: 'TEKANAN YANG MENEMPA DIRI', gate: 'A3', remark: 'BOARDING', type: 'boarding' },
+        { time: '07:25', code: 'airasia', flight: 'QZ 7650', to: 'BANGKIT & MENGAMBIL KENDALI', gate: 'A4', remark: 'SCHEDULED', type: 'scheduled' },
+        { time: '07:50', code: 'citilink', flight: 'QG 0512', to: 'STUDI PSIKOLOGI & CAKRAWALA UK', gate: 'A5', remark: 'SCHEDULED', type: 'scheduled' },
+        { time: '08:15', code: 'british-airways', flight: 'BA 0016', to: 'LONDON / CAMBRIDGE HORIZON', gate: 'B1', remark: 'FINAL CALL', type: 'final' }
+      ];
+
+      tbody.innerHTML = flights.map((r) => `
+        <tr>
+          <td class="p-time">${esc(r.time)}</td>
+          <td><span class="p-airline-slot">${airlineBadges[r.code] || ''}</span></td>
+          <td class="p-flight">${esc(r.flight)}</td>
+          <td class="p-to">${esc(r.to)}</td>
+          <td class="p-gate">${esc(r.gate)}</td>
+          <td><span class="p-remark p-remark--${esc(r.type)}">${esc(r.remark)}</span></td>
+        </tr>
+      `).join('');
+
+      function syncClock() {
+        if (!clockEl) return;
+        const d = new Date();
+        clockEl.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      }
+      syncClock();
+      setInterval(syncClock, 30000);
+    })();
+
+    (function initSubstackNotes() {
+      const grid = document.getElementById('substackNotesGrid');
+      const filterBar = document.getElementById('notesFilterBar');
+      if (!grid) return;
+
+      const notesData = [
+        {
+          id: 'tinggalkan-aku-jika-lupa-berterima-kasih',
+          category: 'refleksi',
+          author: 'dyandra',
+          timeAgo: '3h',
+          avatar: 'Dyandra Image.jpeg',
+          cover: 'foto6.jpg',
+          title: 'Tinggalkan Aku Jika Kamu Lupa Berterima Kasih',
+          subtitle: 'Namun, jika tidak, bacalah.',
+          excerpt: 'Rasanya baru beberapa hari yang lalu, hari-hari berat yang kujalani itu berlalu. Bagaimana suara tawa mereka saat melihatku menangis bergema di...',
+          href: 'baca-catatan.html?id=tinggalkan-aku-jika-lupa-berterima-kasih',
+          likes: 14,
+          comments: 3,
+          reposts: 2
+        },
+        {
+          id: 'membaca-pola-di-balik-diam',
+          category: 'psikologi',
+          author: 'dyandra',
+          timeAgo: '1d',
+          avatar: 'Dyandra Image.jpeg',
+          cover: 'foto8.jpg',
+          title: 'Membaca Pola di Balik Diam, Cara Jiwa Melindungi Diri',
+          subtitle: 'Catatan kecil tentang regulasi emosi dan jarak pandang.',
+          excerpt: 'Tidak semua ketenangan berarti tidak peduli. Sering kali seseorang hanya sedang menjaga kejernihan agar tidak bereaksi dari luka...',
+          href: 'baca-catatan.html?id=membaca-pola-di-balik-diam',
+          likes: 21,
+          comments: 5,
+          reposts: 4
+        },
+        {
+          id: 'berpikir-dalam-bahasa-kedua',
+          category: 'english',
+          author: 'dyandra',
+          timeAgo: '3d',
+          avatar: 'Dyandra Image.jpeg',
+          cover: 'foto10.jpg',
+          title: 'Berpikir dalam Bahasa Kedua Tanpa Kehilangan Suara Diri',
+          subtitle: 'Dari kosakata sederhana menuju keberanian berargumen.',
+          excerpt: 'Kefasihan bukan tentang aksen yang sempurna, melainkan keberanian menyampaikan pikiran yang utuh dengan struktur yang jernih...',
+          href: 'baca-catatan.html?id=berpikir-dalam-bahasa-kedua',
+          likes: 18,
+          comments: 2,
+          reposts: 3
+        }
+      ];
+
+      function renderNotes(filterCategory) {
+        const list = filterCategory === 'all'
+          ? notesData
+          : notesData.filter((item) => item.category === filterCategory);
+
+        grid.innerHTML = list.map((n) => `
+          <article class="substack-post-wrap">
+            <div class="substack-post-head">
+              <div class="substack-author-row">
+                <img src="${esc(n.avatar)}" alt="${esc(n.author)}" class="substack-avatar-sm" />
+                <span class="substack-author-name">&mdash; ${esc(n.author)}</span>
+                <span class="substack-time-label">${esc(n.timeAgo)}</span>
+              </div>
+              <span class="substack-more-dots" aria-hidden="true">&bull;&bull;&bull;</span>
+            </div>
+
+            <a href="${esc(n.href)}" class="substack-hero-card">
+              <img src="${esc(n.cover)}" alt="${esc(n.title)}" class="substack-card-bg" />
+              <div class="substack-card-scrim">
+                <div class="substack-inner-byline">
+                  <img src="${esc(n.avatar)}" alt="${esc(n.author)}" class="substack-inner-avatar" />
+                  <span>&mdash; ${esc(n.author.toUpperCase())}</span>
+                </div>
+                <h3 class="substack-card-title">${esc(n.title)}</h3>
+                <p class="substack-card-subtitle">${esc(n.subtitle)}</p>
+                <div class="substack-card-bottom-row">
+                  <p class="substack-card-excerpt">${esc(n.excerpt)}</p>
+                  <button
+                    type="button"
+                    class="substack-bookmark-btn"
+                    aria-label="Simpan catatan"
+                    data-action="bookmark"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </a>
+
+            <div class="substack-action-bar">
+              <button type="button" class="substack-action-btn" data-action="like" aria-label="Sukai catatan">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path>
+                </svg>
+                <span class="count-val">${esc(n.likes)}</span>
+              </button>
+
+              <a href="${esc(n.href)}" class="substack-action-btn" aria-label="Komentar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>${esc(n.comments)}</span>
+              </a>
+
+              <button type="button" class="substack-action-btn" data-action="repost" aria-label="Bagikan ulang">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polyline points="17 1 21 5 17 9"></polyline>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+                <span class="count-val">${esc(n.reposts)}</span>
+              </button>
+
+              <button type="button" class="substack-action-btn" data-action="share" aria-label="Salin tautan catatan">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                  <polyline points="16 6 12 2 8 6"></polyline>
+                  <line x1="12" y1="2" x2="12" y2="15"></line>
+                </svg>
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('.substack-bookmark-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            btn.classList.toggle('is-saved');
+          });
+        });
+
+        grid.querySelectorAll('.substack-action-btn[data-action="like"], .substack-action-btn[data-action="repost"]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const active = btn.classList.toggle('is-active');
+            const countSpan = btn.querySelector('.count-val');
+            if (countSpan) {
+              const base = Number(countSpan.textContent) || 0;
+              countSpan.textContent = String(active ? base + 1 : Math.max(0, base - 1));
+            }
+          });
+        });
+
+        grid.querySelectorAll('.substack-action-btn[data-action="share"]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (navigator.clipboard && window.location.href) {
+              navigator.clipboard.writeText(window.location.href).catch(() => {});
+            }
+          });
+        });
+
+        grid.querySelectorAll('img').forEach((img) => {
+          img.addEventListener('error', () => {
+            img.style.display = 'none';
+          }, { once: true });
+        });
+      }
+
+      if (filterBar) {
+        filterBar.querySelectorAll('.filter-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            filterBar.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
+            pill.classList.add('active');
+            renderNotes(pill.dataset.filter || 'all');
+          });
+        });
+      }
+
+      renderNotes('all');
+    })();
+
+    (function initNovelRack() {
+      const stage = document.getElementById('novelCoverStage');
+      const titleEl = document.getElementById('novelBookTitle');
+      const genreEl = document.getElementById('novelGenreLine');
+      const synopsisEl = document.getElementById('novelSynopsisText');
+      const readLink = document.getElementById('novelReadLink');
+      const dotsWrap = document.getElementById('novelDots');
+      const prevBtn = document.getElementById('novelPrevBtn');
+      const nextBtn = document.getElementById('novelNextBtn');
+      if (!stage || !titleEl || !genreEl || !synopsisEl || !dotsWrap) return;
+
+      const books = [
+        {
+          tag: 'manuscript &middot; 01',
+          coverTitle: 'Am I Your<br>Backburner?',
+          title: 'Am I Your Backburner?',
+          genre: 'Literary Fiction &middot; Psychological Romance',
+          synopsis: 'Tentang seseorang yang selalu hadir di setiap jeda, namun tak pernah benar-benar dipilih sebagai tujuan akhirâ€”hingga ia belajar mengenali nilai dirinya sendiri.',
+          href: 'baca-novel.html?book=backburner'
+        },
+        {
+          tag: 'manuscript &middot; 02',
+          coverTitle: 'The Fate We<br>Painted in Grey',
+          title: 'The Fate We Painted in Grey',
+          genre: 'Drama &middot; Coming of Age',
+          synopsis: 'Dua garis hidup yang bertemu di tengah musim penuh ketidakpastian, mencoba memaknai jarak, waktu, dan keberanian untuk tumbuh.',
+          href: 'baca-novel.html?book=painted-in-grey'
+        },
+        {
+          tag: 'manuscript &middot; 03',
+          coverTitle: 'Letters Never<br>Sent at Midnight',
+          title: 'Letters Never Sent at Midnight',
+          genre: 'Reflective Anthology &middot; Short Stories',
+          synopsis: 'Kumpulan surat dan potongan cerita tentang hal-hal yang tertahan di tenggorokan, doa-doa sunyi, dan perjalanan pulang ke diri sendiri.',
+          href: 'baca-novel.html?book=midnight-letters'
+        }
+      ];
+
+      let currentIndex = 0;
+
+      function renderBook(idx) {
+        currentIndex = (idx + books.length) % books.length;
+        const b = books[currentIndex];
+        stage.innerHTML = `
+          <div class="novel-cover-paper">
+            <div class="novel-cover-paper__top">${b.tag}</div>
+            <div class="novel-cover-paper__title">${b.coverTitle}</div>
+            <div class="novel-cover-paper__foot">&mdash; dyandra</div>
+          </div>
+        `;
+        titleEl.textContent = b.title;
+        genreEl.innerHTML = b.genre;
+        synopsisEl.textContent = b.synopsis;
+        if (readLink) readLink.href = b.href;
+
+        dotsWrap.innerHTML = books.map((_, i) => `
+          <button type="button" class="novel-dot-btn ${i === currentIndex ? 'is-active' : ''}" aria-label="Pilih naskah ${i + 1}" data-idx="${i}"></button>
+        `).join('');
+
+        dotsWrap.querySelectorAll('.novel-dot-btn').forEach((dot) => {
+          dot.addEventListener('click', () => {
+            renderBook(Number(dot.dataset.idx) || 0);
+          });
+        });
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', () => renderBook(currentIndex - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => renderBook(currentIndex + 1));
+
+      let startX = 0;
+      stage.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+      stage.addEventListener('pointerup', (e) => {
+        const diff = e.clientX - startX;
+        if (Math.abs(diff) > 32) {
+          renderBook(diff < 0 ? currentIndex + 1 : currentIndex - 1);
+        }
+      });
+
+      renderBook(0);
+    })();
   </script>
 </body>
 </html>
