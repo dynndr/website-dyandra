@@ -362,15 +362,15 @@
 
     <main class="auth-grid">
       <section class="auth-intro">
-        <span class="auth-kicker">MEMBER ACCESS · DYANDRA'S JOURNEY</span>
-        <h1 class="auth-title">Masuk ke ruang <em>target</em> &amp; catatanmu.</h1>
+        <span class="auth-kicker">RUANG MEMBER · DYANDRA'S JOURNEY</span>
+        <h1 class="auth-title">Simpan langkahmu di ruang <em>target</em> &amp; catatanmu.</h1>
         <p class="auth-desc">
-          Sesi member disimpan pada key <code>dyandra_visitor_profile_v1</code> agar nama, target mingguan, wishlist, dan progresmu langsung tersambung ke halaman utama serta sinkron ke desk kamu.
+          Di sini kamu bisa menyusun target mingguan, merapikan wishlist, dan menjaga ritme langkahmu pelan-pelan. Setiap progres yang kamu catat akan tetap tersimpan dan menemani perjalananmu di halaman ini.
         </p>
         <ul class="perks-list">
-          <li>Nama profil langsung muncul di header <code>index.html</code> beserta menu dropdown akun.</li>
-          <li>Progres <strong>Weekly Target</strong> otomatis ikut terhitung ke papan skor member.</li>
-          <li>Data desk diselaraskan antara penyimpanan lokal dan tabel <code>member_desks</code> di Supabase.</li>
+          <li>Namamu langsung tampil di bagian atas halaman beserta akses cepat ke menu akunmu.</li>
+          <li>Setiap target mingguan yang selesai otomatis ikut memperbarui progres dan papan targetmu.</li>
+          <li>Catatan target dan wishlist kamu tetap tersimpan rapi sehingga bisa kamu lanjutkan kapan saja.</li>
         </ul>
       </section>
 
@@ -394,16 +394,16 @@
           <span>Lanjutkan dengan Google</span>
         </button>
 
-        <div class="divider-or">atau dengan detail member</div>
+        <div class="divider-or">atau pakai email &amp; kata sandi</div>
 
         <form id="memberAuthForm" novalidate>
           <div class="form-field" id="nameFieldWrap">
-            <label for="memberNameInput" class="form-label">Nama Lengkap / Panggilan</label>
+            <label for="memberNameInput" class="form-label">Nama Panggilan / Lengkap</label>
             <input
               type="text"
               id="memberNameInput"
               class="form-input"
-              placeholder="Contoh: Dyandra Wydeta"
+              placeholder="Contoh: Dyandra"
               autocomplete="name"
             />
           </div>
@@ -421,7 +421,7 @@
           </div>
 
           <div class="form-field">
-            <label for="memberPinInput" class="form-label">Kode Akses / Kata Sandi Singkat</label>
+            <label for="memberPinInput" class="form-label">Kata Sandi / Kode Akses</label>
             <input
               type="password"
               id="memberPinInput"
@@ -438,11 +438,11 @@
         <div class="status-banner" id="authStatusBanner" role="status" aria-live="polite"></div>
 
         <div class="active-session-box" id="activeSessionBox">
-          <div>Sesi aktif saat ini: <strong id="activeSessionText">-</strong></div>
+          <div>Kamu sedang masuk sebagai: <strong id="activeSessionText">-</strong></div>
           <div class="session-actions">
             <a href="index.html" class="mini-btn mini-btn--dark">Ke Beranda →</a>
-            <a href="member.html?tab=desk" class="mini-btn">Buka Member Desk</a>
-            <button type="button" class="mini-btn" id="clearSessionBtn">Keluar Sesi</button>
+            <a href="member.html?tab=desk" class="mini-btn">Buka Desk Kamu</a>
+            <button type="button" class="mini-btn" id="clearSessionBtn">Keluar</button>
           </div>
         </div>
       </section>
@@ -453,13 +453,10 @@
     const SUPABASE_URL = 'https://qeqtadzwlscbfpworefp.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
 
-    // Key selaras persis dengan index.html
     const VISITOR_KEY = 'dyandra_visitor_profile_v1';
     const DESK_STORE_KEY = 'dyandra_member_desks_v1';
     const LEADERBOARD_KEY = 'dyandra_leaderboard_scores_v1';
-
-    // Opsional: isi jika memakai Google Identity Services popup/token langsung
-    const GOOGLE_CLIENT_ID = '';
+    const GOOGLE_CLIENT_ID = '353586376346-o6jiihddqclnnorapitqu558kib6p2qg.apps.googleusercontent.com';
 
     function loadJson(key, fallback) {
       try {
@@ -481,7 +478,6 @@
     function getSafeNextUrl() {
       const params = new URLSearchParams(window.location.search);
       const next = params.get('next') || 'index.html';
-      // Cegah open redirect ke domain luar
       if (/^https?:\/\//i.test(next) || next.startsWith('//')) {
         return 'index.html';
       }
@@ -596,7 +592,6 @@
       window.location.href = getSafeNextUrl();
     }
 
-    // Mode Masuk vs Daftar
     let currentMode = 'login';
     const tabLogin = document.getElementById('tabLogin');
     const tabRegister = document.getElementById('tabRegister');
@@ -616,7 +611,7 @@
       }
       if (nameInput) {
         nameInput.placeholder = isRegister
-          ? 'Nama lengkapmu (contoh: Dyandra Wydeta)'
+          ? 'Nama yang ingin kamu pakai di ruang ini'
           : 'Opsional saat masuk, wajib saat daftar';
       }
     }
@@ -624,7 +619,6 @@
     tabLogin?.addEventListener('click', () => setMode('login'));
     tabRegister?.addEventListener('click', () => setMode('register'));
 
-    // Submit Form Masuk / Daftar
     document.getElementById('memberAuthForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const emailEl = document.getElementById('memberEmailInput');
@@ -641,19 +635,19 @@
       }
 
       if (rawPin.length < 4) {
-        showBanner('Kode akses / kata sandi minimal 4 karakter.', 'error');
+        showBanner('Kata sandi atau kode akses minimal 4 karakter.', 'error');
         pinEl?.focus();
         return;
       }
 
       if (currentMode === 'register' && !rawName) {
-        showBanner('Silakan isi nama lengkap atau panggilan untuk mendaftar.', 'error');
+        showBanner('Silakan tulis nama panggilan atau lengkapmu dulu ya.', 'error');
         nameInput?.focus();
         return;
       }
 
       if (submitBtn) submitBtn.disabled = true;
-      showBanner('Menyimpan sesi member dan menyelaraskan desk...', 'info');
+      showBanner('Menyiapkan ruang member dan menyimpan progresmu...', 'info');
 
       await commitVisitorSession({
         name: rawName || inferNameFromEmail(rawEmail),
@@ -662,30 +656,26 @@
       });
     });
 
-    // Tombol Google Sign-In (Supabase OAuth jika aktif, atau fallback profil Google terstruktur)
     document.getElementById('googleSignInBtn')?.addEventListener('click', async () => {
       const redirectTo = `${window.location.origin}/member-login.html?google_callback=1&next=${encodeURIComponent(getSafeNextUrl())}`;
 
-      // Jika kamu sudah mengaktifkan Google Provider di Supabase Auth, arahkan ke OAuth Supabase
       if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY && GOOGLE_CLIENT_ID) {
         const oauthUrl = `${SUPABASE_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
         window.location.href = oauthUrl;
         return;
       }
 
-      // Fallback langsung memakai input nama/email jika ada, atau sesi Google standar
       const typedName = String(nameInput?.value || '').trim();
       const typedEmail = String(document.getElementById('memberEmailInput')?.value || '').trim();
 
-      showBanner('Menghubungkan akun Google ke profil member...', 'info');
+      showBanner('Menghubungkan akunmu dan menyiapkan ruang target...', 'info');
       await commitVisitorSession({
-        name: typedName || (typedEmail ? inferNameFromEmail(typedEmail) : 'Dyandra Member'),
+        name: typedName || (typedEmail ? inferNameFromEmail(typedEmail) : 'Teman Belajar'),
         email: typedEmail || 'member@dyandrasjourney.local',
         provider: 'google'
       });
     });
 
-    // Tangkap hash/query token bila kembali dari Supabase OAuth
     (async function handleOAuthReturn() {
       const hash = window.location.hash || '';
       if (!hash.includes('access_token=')) return;
@@ -718,7 +708,6 @@
       }
     })();
 
-    // Tampilkan informasi bila sudah ada sesi aktif di VISITOR_KEY
     (function renderExistingSession() {
       const existing = loadJson(VISITOR_KEY, null);
       const box = document.getElementById('activeSessionBox');
@@ -739,7 +728,7 @@
           // Abaikan error
         }
         box?.classList.remove('is-visible');
-        showBanner('Sesi visitor/member telah dibersihkan.', 'info');
+        showBanner('Kamu sudah keluar dari sesi ini.', 'info');
       });
     })();
   </script>
