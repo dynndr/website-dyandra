@@ -3712,7 +3712,7 @@
           <div class="sheet-tape-left" aria-hidden="true"></div>
           <div class="sheet-tape-right" aria-hidden="true"></div>
           <div class="wall-dreams-heading">mimpi-mimpi di dinding kamarku:</div>
-          <ul class="wall-dreams-list">
+          <ul class="wall-dreams-list" id="wallDreamsList">
             <li><span class="dream-check-done">✓</span> <span class="dream-crossed">menemukan diriku</span></li>
             <li><span class="dream-check-done">✓</span> <span class="dream-crossed">berprestasi & berkarya lewat tulisan</span></li>
             <li><span class="dream-box-pending">□</span> <span>fasih berbahasa Inggris & menembus standar global</span></li>
@@ -3733,7 +3733,7 @@
             Sekarang giliranmu meletakkan mimpimu di Pohon Harapan—baik yang baru tumbuh di kepala maupun yang sedang kamu perjuangkan hari ini.
           </p>
           <div class="dream-narrative-actions">
-            <a href="pohon-harapan.html" class="btn-primary">Mulai tulis mimpimu di Pohon Harapan →</a>
+            <a href="pohon-harapan.html" class="btn-primary" id="pohonHarapanLink">Mulai tulis mimpimu di Pohon Harapan →</a>
           </div>
         </div>
       </div>
@@ -4383,7 +4383,7 @@
           title: 'Am I Your Backburner',
           cover: '',
           genre: 'Fiksi Relasi · Drama Keseharian',
-          readUrl: 'novel.html#am-i-your-backburner',
+          readUrl: 'novel.html',
           synopsis:
             'Cerita tentang orang yang selalu ada di jam-jam sisa—saat obrolan lain sudah selesai atau hari mulai larut—tapi tidak pernah benar-benar diajak duduk di kursi utama.'
         },
@@ -4392,7 +4392,7 @@
           title: 'Halaman di Balik Jendela',
           cover: '',
           genre: 'Prosa Reflektif · Catatan Pindah Ruang',
-          readUrl: 'novel.html#halaman-di-balik-jendela',
+          readUrl: 'novel.html',
           synopsis:
             'Potongan kisah tentang kardus yang belum sempat dibongkar semua, suara jalanan yang pelan-pelan jadi biasa, dan hari-hari saat harus menyesuaikan diri dengan tempat baru.'
         }
@@ -4882,6 +4882,39 @@
         }
         window.location.href = 'member-login.html';
       });
+    })();
+  </script>
+  <script src="pohon-harapan-data.js" defer></script>
+  <script>
+    /* 7. Pemancing / Kaitan Eksternal Pohon Harapan (tanpa perlu edit index.html lagi) */
+    (function initPohonHarapanHook() {
+      function applyPohonHarapanHook() {
+        const cfg = window.POHON_HARAPAN_CONFIG;
+        if (!cfg || typeof cfg !== 'object') return;
+
+        const linkEl = document.getElementById('pohonHarapanLink');
+        if (linkEl && cfg.pageUrl) {
+          linkEl.setAttribute('href', cfg.pageUrl);
+        }
+
+        const listEl = document.getElementById('wallDreamsList');
+        if (listEl && Array.isArray(cfg.wallDreams) && cfg.wallDreams.length) {
+          listEl.innerHTML = cfg.wallDreams.map((item) => {
+            const text = String(item?.text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            if (item?.done) {
+              return `<li><span class="dream-check-done">✓</span> <span class="dream-crossed">${text}</span></li>`;
+            }
+            const liCls = item?.highlight ? ' class="dream-next-item"' : '';
+            return `<li${liCls}><span class="dream-box-pending">□</span> <span>${text}</span></li>`;
+          }).join('');
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', applyPohonHarapanHook);
+      } else {
+        applyPohonHarapanHook();
+      }
     })();
   </script>
 </body>
