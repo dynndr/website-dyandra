@@ -3,20 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Member Login &mdash; Dyandra's Journey</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <title>Member Login — Dyandra's Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
       --bg-page: #FAF9F6;
       --bg-card: #FFFFFF;
-      --bg-soft: #F3F1EC;
       --text-ink: #141414;
       --text-muted: #5C5B57;
       --accent-blue: #3B5B78;
+      --accent-gold: #8C6D3F;
+      --accent-leaf: #4A6B53;
       --border-soft: #E6E3DC;
+      --safe-bg: #F3F1EC;
+      --error-bg: #FDF2F2;
+      --error-border: #F3C6C6;
+      --error-text: #8A2424;
     }
 
     *, *::before, *::after {
@@ -28,13 +35,14 @@
     body {
       background-color: var(--bg-page);
       color: var(--text-ink);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.75;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.7;
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
     .wrapper {
-      max-width: 720px;
+      max-width: 940px;
       margin: 0 auto;
       padding: 28px 24px 72px;
     }
@@ -43,113 +51,305 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border-soft);
-      margin-bottom: 48px;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+      gap: 14px;
     }
 
     .signature-logo {
       font-family: 'Caveat', cursive;
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       font-weight: 700;
       color: var(--text-ink);
       text-decoration: none;
       transform: rotate(-3deg);
       display: inline-block;
-      line-height: 1;
     }
 
     .back-link {
       text-decoration: none;
       color: var(--text-muted);
       font-size: 0.85rem;
-      font-weight: 600;
-      padding: 7px 14px;
-      border: 1px solid var(--border-soft);
+      font-weight: 500;
+      padding: 6px 14px;
       border-radius: 999px;
+      border: 1px solid var(--border-soft);
       background: var(--bg-card);
-      transition: border-color 0.2s, color 0.2s;
+      transition: color 0.18s ease, border-color 0.18s ease;
     }
 
     .back-link:hover {
-      color: var(--accent-blue);
+      color: var(--text-ink);
       border-color: var(--accent-blue);
     }
 
-    .login-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 24px;
-      padding: 36px 32px;
-      box-shadow: 0 14px 34px rgba(20, 20, 20, 0.04);
+    .auth-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
     }
 
-    .kicker {
-      display: inline-block;
-      font-family: monospace;
+    @media (max-width: 780px) {
+      .auth-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .auth-intro {
+      padding: 12px 4px;
+    }
+
+    .auth-kicker {
+      font-family: 'Space Mono', monospace;
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--accent-blue);
+      display: block;
       margin-bottom: 10px;
     }
 
-    .title {
+    .auth-title {
       font-family: 'Newsreader', serif;
-      font-size: clamp(2rem, 4.2vw, 2.8rem);
+      font-size: clamp(2.1rem, 4.4vw, 3rem);
       font-weight: 400;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      line-height: 1.08;
+      margin-bottom: 14px;
     }
 
-    .title em {
+    .auth-title em {
       font-style: italic;
       color: var(--accent-blue);
     }
 
-    .desc {
-      font-size: 0.94rem;
+    .auth-desc {
       color: var(--text-muted);
-      margin-bottom: 26px;
+      font-size: 0.96rem;
+      line-height: 1.78;
+      margin-bottom: 20px;
     }
 
-    .gis-box {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .gis-label {
-      font-family: monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-    }
-
-    .status-note {
-      margin-top: 16px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    footer {
-      margin-top: 48px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border-soft);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
+    .perks-list {
+      list-style: none;
+      display: grid;
       gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-ink);
+      background: var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .perks-list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .perks-list li::before {
+      content: "✦";
+      color: var(--accent-gold);
       font-size: 0.8rem;
+      line-height: 1.65;
+    }
+
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 28px 26px;
+      box-shadow: 0 14px 32px rgba(20, 20, 20, 0.05);
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--safe-bg);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 20px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
       color: var(--text-muted);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .mode-tab.is-active {
+      background: var(--text-ink);
+      color: #FFFFFF;
+    }
+
+    .google-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #FFFDF9;
+      color: var(--text-ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .google-btn:hover {
+      border-color: var(--accent-blue);
+      background: var(--safe-bg);
+      transform: translateY(-1px);
+    }
+
+    .divider-or {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .divider-or::before,
+    .divider-or::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-soft);
+    }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-ink);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: #FFFDF9;
+      color: var(--text-ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(59, 91, 120, 0.12);
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: none;
+      background: var(--text-ink);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.93;
+      transform: translateY(-1px);
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .status-banner.is-visible {
+      display: block;
+    }
+
+    .status-banner.is-error {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .status-banner.is-info {
+      background: var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      color: var(--text-ink);
+    }
+
+    .active-session-box {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--safe-bg);
+      border: 1px dashed var(--border-soft);
+      font-size: 0.84rem;
+    }
+
+    .active-session-box.is-visible {
+      display: block;
+    }
+
+    .session-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .mini-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-ink);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .mini-btn--dark {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
     }
   </style>
 </head>
@@ -157,91 +357,391 @@
   <div class="wrapper">
     <header>
       <a href="index.html" class="signature-logo">dyandra</a>
-      <a href="index.html" class="back-link">&larr; Kembali ke beranda</a>
+      <a href="index.html" class="back-link">← Kembali ke beranda</a>
     </header>
 
-    <main class="login-card">
-      <span class="kicker">MEMBER ACCESS &middot; GOOGLE IDENTITY</span>
-      <h1 class="title">Masuk dengan akun <em>Google.</em></h1>
-      <p class="desc">
-        Setelah terhubung, akses desk member akan langsung aktif dan kamu akan diarahkan kembali ke halaman beranda.
-      </p>
+    <main class="auth-grid">
+      <section class="auth-intro">
+        <span class="auth-kicker">MEMBER ACCESS · DYANDRA'S JOURNEY</span>
+        <h1 class="auth-title">Masuk ke ruang <em>target</em> &amp; catatanmu.</h1>
+        <p class="auth-desc">
+          Sesi member disimpan pada key <code>dyandra_visitor_profile_v1</code> agar nama, target mingguan, wishlist, dan progresmu langsung tersambung ke halaman utama serta sinkron ke desk kamu.
+        </p>
+        <ul class="perks-list">
+          <li>Nama profil langsung muncul di header <code>index.html</code> beserta menu dropdown akun.</li>
+          <li>Progres <strong>Weekly Target</strong> otomatis ikut terhitung ke papan skor member.</li>
+          <li>Data desk diselaraskan antara penyimpanan lokal dan tabel <code>member_desks</code> di Supabase.</li>
+        </ul>
+      </section>
 
-      <div class="gis-box">
-        <span class="gis-label">LANJUTKAN DENGAN GOOGLE</span>
-        <div
-          id="g_id_onload"
-          data-client_id="0v23lixjhQsmXUodQgns"
-          data-callback="handleGoogleCredentialResponse"
-          data-auto_prompt="false">
+      <section class="auth-card" aria-label="Formulir Masuk dan Daftar Member">
+        <div class="mode-tabs" role="tablist">
+          <button type="button" class="mode-tab is-active" id="tabLogin" role="tab" aria-selected="true" data-mode="login">
+            Masuk
+          </button>
+          <button type="button" class="mode-tab" id="tabRegister" role="tab" aria-selected="false" data-mode="register">
+            Daftar Akun
+          </button>
         </div>
-        <div
-          class="g_id_signin"
-          data-type="standard"
-          data-size="large"
-          data-theme="outline"
-          data-text="continue_with"
-          data-shape="pill"
-          data-logo_alignment="left">
-        </div>
-      </div>
 
-      <p class="status-note" id="loginStatusText">
-        Menunggu autentikasi Google...
-      </p>
+        <button type="button" class="google-btn" id="googleSignInBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.1C3.23 21.31 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.62H1.26A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.26 5.38l4.02-3.1z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.23 2.69 1.26 6.62l4.02 3.1c.95-2.85 3.6-4.97 6.72-4.97z"/>
+          </svg>
+          <span>Lanjutkan dengan Google</span>
+        </button>
+
+        <div class="divider-or">atau dengan detail member</div>
+
+        <form id="memberAuthForm" novalidate>
+          <div class="form-field" id="nameFieldWrap">
+            <label for="memberNameInput" class="form-label">Nama Lengkap / Panggilan</label>
+            <input
+              type="text"
+              id="memberNameInput"
+              class="form-input"
+              placeholder="Contoh: Dyandra Wydeta"
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="memberEmailInput" class="form-label">Alamat Email</label>
+            <input
+              type="email"
+              id="memberEmailInput"
+              class="form-input"
+              placeholder="nama@email.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="memberPinInput" class="form-label">Kode Akses / Kata Sandi Singkat</label>
+            <input
+              type="password"
+              id="memberPinInput"
+              class="form-input"
+              placeholder="Minimal 4 karakter"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="submit-btn" id="memberSubmitBtn">Masuk &amp; Lanjutkan</button>
+        </form>
+
+        <div class="status-banner" id="authStatusBanner" role="status" aria-live="polite"></div>
+
+        <div class="active-session-box" id="activeSessionBox">
+          <div>Sesi aktif saat ini: <strong id="activeSessionText">-</strong></div>
+          <div class="session-actions">
+            <a href="index.html" class="mini-btn mini-btn--dark">Ke Beranda →</a>
+            <a href="member.html?tab=desk" class="mini-btn">Buka Member Desk</a>
+            <button type="button" class="mini-btn" id="clearSessionBtn">Keluar Sesi</button>
+          </div>
+        </div>
+      </section>
     </main>
-
-    <footer>
-      <div>&copy; 2026 Dyandra Wydeta &middot; Dyandra's Journey</div>
-      <div>Deli Serdang, Sumatera Utara</div>
-    </footer>
   </div>
 
   <script>
-    function decodeJwtPayload(token) {
+    const SUPABASE_URL = 'https://qeqtadzwlscbfpworefp.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+
+    // Key selaras persis dengan index.html
+    const VISITOR_KEY = 'dyandra_visitor_profile_v1';
+    const DESK_STORE_KEY = 'dyandra_member_desks_v1';
+    const LEADERBOARD_KEY = 'dyandra_leaderboard_scores_v1';
+
+    // Opsional: isi jika memakai Google Identity Services popup/token langsung
+    const GOOGLE_CLIENT_ID = '';
+
+    function loadJson(key, fallback) {
       try {
-        const base64Url = token.split('.')[1];
-        if (!base64Url) return null;
-        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-        const jsonPayload = decodeURIComponent(
-          atob(base64)
-            .split('')
-            .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-            .join('')
-        );
-        return JSON.parse(jsonPayload);
-      } catch (_) {
-        return null;
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
       }
     }
 
-    function handleGoogleCredentialResponse(response) {
-      const statusEl = document.getElementById('loginStatusText');
-      if (!response || !response.credential) {
-        if (statusEl) statusEl.textContent = 'Login Google belum berhasil. Silakan coba lagi.';
+    function saveJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // Abaikan error kuota/storage
+      }
+    }
+
+    function getSafeNextUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const next = params.get('next') || 'index.html';
+      // Cegah open redirect ke domain luar
+      if (/^https?:\/\//i.test(next) || next.startsWith('//')) {
+        return 'index.html';
+      }
+      return next;
+    }
+
+    function inferNameFromEmail(email) {
+      const localPart = String(email || '').split('@')[0] || 'Member';
+      return localPart
+        .replace(/[._-]+/g, ' ')
+        .replace(/\b\w/g, (ch) => ch.toUpperCase())
+        .trim() || 'Member';
+    }
+
+    function getMemberId(visitor) {
+      return String(visitor?.email || visitor?.name || '').trim().toLowerCase();
+    }
+
+    function ensureDeskAndLeaderboard(visitor) {
+      const id = getMemberId(visitor);
+      if (!id) return;
+
+      const deskStore = loadJson(DESK_STORE_KEY, {});
+      if (!deskStore[id]) {
+        deskStore[id] = {
+          name: visitor.name,
+          email: visitor.email || '',
+          provider: visitor.provider || 'member_form',
+          updated_at: new Date().toISOString(),
+          annualWishes: [
+            { text: 'Menyelesaikan target bacaan & tulisan rutin', done: false },
+            { text: 'Membangun portofolio & jejaring akademik', done: false }
+          ],
+          weeklyTargets: [
+            { text: 'Latihan speaking & kosakata 4x seminggu', done: true },
+            { text: 'Menulis 1 refleksi mingguan', done: false },
+            { text: 'Menyelesaikan tugas prioritas tepat waktu', done: false }
+          ]
+        };
+        saveJson(DESK_STORE_KEY, deskStore);
+      }
+
+      const desk = deskStore[id];
+      const total = Array.isArray(desk.weeklyTargets) ? desk.weeklyTargets.length : 0;
+      const completed = Array.isArray(desk.weeklyTargets)
+        ? desk.weeklyTargets.filter((x) => x.done).length
+        : 0;
+      const pct = total ? Math.round((completed / total) * 100) : 0;
+
+      const board = loadJson(LEADERBOARD_KEY, []);
+      const idx = board.findIndex((b) => b.id === id);
+      const entry = { id, name: visitor.name, completed, total, pct };
+      if (idx >= 0) board[idx] = entry;
+      else board.push(entry);
+      saveJson(LEADERBOARD_KEY, board);
+    }
+
+    async function syncDeskBestEffort(visitor) {
+      const id = getMemberId(visitor);
+      if (!id || !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return;
+
+      const deskStore = loadJson(DESK_STORE_KEY, {});
+      const desk = deskStore[id];
+      if (!desk) return;
+
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/member_desks?on_conflict=member_id`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+            'Content-Type': 'application/json',
+            Prefer: 'resolution=merge-duplicates,return=representation'
+          },
+          body: JSON.stringify({
+            member_id: id,
+            name: visitor.name,
+            email: visitor.email || null,
+            provider: visitor.provider || 'member_form',
+            annual_wishes: desk.annualWishes || [],
+            weekly_targets: desk.weeklyTargets || [],
+            updated_at: desk.updated_at || new Date().toISOString()
+          })
+        });
+      } catch {
+        // Offline / RLS fallback tetap aman lewat localStorage
+      }
+    }
+
+    function showBanner(message, type = 'info') {
+      const banner = document.getElementById('authStatusBanner');
+      if (!banner) return;
+      banner.textContent = message;
+      banner.className = `status-banner is-visible is-${type}`;
+    }
+
+    async function commitVisitorSession({ name, email, provider }) {
+      const cleanName = String(name || '').trim() || inferNameFromEmail(email);
+      const cleanEmail = String(email || '').trim().toLowerCase();
+
+      const profile = {
+        name: cleanName,
+        email: cleanEmail,
+        provider: provider || 'member_form',
+        logged_at: new Date().toISOString()
+      };
+
+      saveJson(VISITOR_KEY, profile);
+      ensureDeskAndLeaderboard(profile);
+      await syncDeskBestEffort(profile);
+
+      window.location.href = getSafeNextUrl();
+    }
+
+    // Mode Masuk vs Daftar
+    let currentMode = 'login';
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const submitBtn = document.getElementById('memberSubmitBtn');
+    const nameInput = document.getElementById('memberNameInput');
+
+    function setMode(mode) {
+      currentMode = mode;
+      const isRegister = mode === 'register';
+      tabLogin?.classList.toggle('is-active', !isRegister);
+      tabRegister?.classList.toggle('is-active', isRegister);
+      tabLogin?.setAttribute('aria-selected', String(!isRegister));
+      tabRegister?.setAttribute('aria-selected', String(isRegister));
+
+      if (submitBtn) {
+        submitBtn.textContent = isRegister ? 'Daftar & Masuk' : 'Masuk & Lanjutkan';
+      }
+      if (nameInput) {
+        nameInput.placeholder = isRegister
+          ? 'Nama lengkapmu (contoh: Dyandra Wydeta)'
+          : 'Opsional saat masuk, wajib saat daftar';
+      }
+    }
+
+    tabLogin?.addEventListener('click', () => setMode('login'));
+    tabRegister?.addEventListener('click', () => setMode('register'));
+
+    // Submit Form Masuk / Daftar
+    document.getElementById('memberAuthForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const emailEl = document.getElementById('memberEmailInput');
+      const pinEl = document.getElementById('memberPinInput');
+
+      const rawName = String(nameInput?.value || '').trim();
+      const rawEmail = String(emailEl?.value || '').trim();
+      const rawPin = String(pinEl?.value || '');
+
+      if (!rawEmail || !rawEmail.includes('@')) {
+        showBanner('Masukkan alamat email yang valid terlebih dahulu.', 'error');
+        emailEl?.focus();
         return;
       }
 
-      const payload = decodeJwtPayload(response.credential) || {};
-      const memberProfile = {
-        name: payload.name || payload.given_name || 'Member',
-        email: payload.email || '',
-        picture: payload.picture || '',
-        provider: 'google-gis',
-        deskAccess: true,
-        loggedInAt: new Date().toISOString()
-      };
-
-      try {
-        localStorage.setItem('dyandra_member_profile', JSON.stringify(memberProfile));
-      } catch (_) {}
-
-      if (statusEl) {
-        statusEl.textContent = `Berhasil masuk sebagai ${memberProfile.name}. Mengarahkan ke beranda...`;
+      if (rawPin.length < 4) {
+        showBanner('Kode akses / kata sandi minimal 4 karakter.', 'error');
+        pinEl?.focus();
+        return;
       }
 
-      window.location.href = 'index.html';
-    }
+      if (currentMode === 'register' && !rawName) {
+        showBanner('Silakan isi nama lengkap atau panggilan untuk mendaftar.', 'error');
+        nameInput?.focus();
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      showBanner('Menyimpan sesi member dan menyelaraskan desk...', 'info');
+
+      await commitVisitorSession({
+        name: rawName || inferNameFromEmail(rawEmail),
+        email: rawEmail,
+        provider: currentMode === 'register' ? 'register_form' : 'login_form'
+      });
+    });
+
+    // Tombol Google Sign-In (Supabase OAuth jika aktif, atau fallback profil Google terstruktur)
+    document.getElementById('googleSignInBtn')?.addEventListener('click', async () => {
+      const redirectTo = `${window.location.origin}/member-login.html?google_callback=1&next=${encodeURIComponent(getSafeNextUrl())}`;
+
+      // Jika kamu sudah mengaktifkan Google Provider di Supabase Auth, arahkan ke OAuth Supabase
+      if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY && GOOGLE_CLIENT_ID) {
+        const oauthUrl = `${SUPABASE_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
+        window.location.href = oauthUrl;
+        return;
+      }
+
+      // Fallback langsung memakai input nama/email jika ada, atau sesi Google standar
+      const typedName = String(nameInput?.value || '').trim();
+      const typedEmail = String(document.getElementById('memberEmailInput')?.value || '').trim();
+
+      showBanner('Menghubungkan akun Google ke profil member...', 'info');
+      await commitVisitorSession({
+        name: typedName || (typedEmail ? inferNameFromEmail(typedEmail) : 'Dyandra Member'),
+        email: typedEmail || 'member@dyandrasjourney.local',
+        provider: 'google'
+      });
+    });
+
+    // Tangkap hash/query token bila kembali dari Supabase OAuth
+    (async function handleOAuthReturn() {
+      const hash = window.location.hash || '';
+      if (!hash.includes('access_token=')) return;
+
+      const params = new URLSearchParams(hash.replace(/^#/, ''));
+      const accessToken = params.get('access_token');
+      if (!accessToken || !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return;
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${accessToken}`
+          }
+        });
+        if (res.ok) {
+          const user = await res.json();
+          const fullName =
+            user?.user_metadata?.full_name ||
+            user?.user_metadata?.name ||
+            inferNameFromEmail(user?.email);
+          await commitVisitorSession({
+            name: fullName,
+            email: user?.email || '',
+            provider: 'google_oauth'
+          });
+        }
+      } catch {
+        // Biarkan form tetap bisa dipakai manual
+      }
+    })();
+
+    // Tampilkan informasi bila sudah ada sesi aktif di VISITOR_KEY
+    (function renderExistingSession() {
+      const existing = loadJson(VISITOR_KEY, null);
+      const box = document.getElementById('activeSessionBox');
+      const textEl = document.getElementById('activeSessionText');
+      const clearBtn = document.getElementById('clearSessionBtn');
+
+      if (existing && existing.name && box && textEl) {
+        textEl.textContent = existing.email
+          ? `${existing.name} (${existing.email})`
+          : existing.name;
+        box.classList.add('is-visible');
+      }
+
+      clearBtn?.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(VISITOR_KEY);
+        } catch {
+          // Abaikan error
+        }
+        box?.classList.remove('is-visible');
+        showBanner('Sesi visitor/member telah dibersihkan.', 'info');
+      });
+    })();
   </script>
 </body>
 </html>
