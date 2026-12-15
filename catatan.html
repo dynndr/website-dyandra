@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsip Catatan — Dyandra's Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --paper: #FAF9F6;
+      --sheet: #FFFDF9;
+      --ink: #171716;
+      --muted: #615F5A;
+      --rule: #E4DFD5;
+      --accent: #3B5B78;
+      --warm-tint: #F4EFE6;
+      --active-bg: #171716;
+      --active-fg: #FFFFFF;
+    }
+
+    html.dark-mode {
+      --paper: #131518;
+      --sheet: #191C21;
+      --ink: #ECEAE4;
+      --muted: #A6A29A;
+      --rule: #2A2F37;
+      --accent: #8AB4DC;
+      --warm-tint: #20242B;
+      --active-bg: #ECEAE4;
+      --active-fg: #131518;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 22px 96px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 38px;
+    }
+
+    .brand {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      transform: rotate(-2deg);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .theme-toggle {
+      background: var(--sheet);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--ink);
+    }
+
+    .back-link {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+    }
+
+    .back-link:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    /* Header Arsip Ala Substack */
+    .archive-head {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 26px;
+    }
+
+    .archive-byline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .archive-byline strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .archive-head h1 {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2.15rem, 4.8vw, 3.05rem);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .archive-head h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .archive-lead {
+      max-width: 600px;
+      font-size: 0.96rem;
+      color: var(--muted);
+      line-height: 1.78;
+    }
+
+    /* Filter & Pencarian */
+    .archive-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      background: var(--sheet);
+      color: var(--muted);
+      border: 1px solid var(--rule);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .filter-pill.is-active {
+      background: var(--active-bg);
+      color: var(--active-fg);
+      border-color: var(--active-bg);
+    }
+
+    .search-input {
+      background: var(--sheet);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      min-width: 210px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--ink);
+    }
+
+    /* Alur Catatan Ala Substack */
+    .notes-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .substack-note {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 24px 24px 20px;
+      transition: border-color 0.2s ease;
+    }
+
+    .substack-note:hover {
+      border-color: var(--muted);
+    }
+
+    .note-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .note-author-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .note-author-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--warm-tint);
+      border: 1px solid var(--rule);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .note-cat-tag {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .note-card-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.45rem, 3vw, 1.85rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .note-card-title:hover {
+      color: var(--accent);
+    }
+
+    .note-letter-quote {
+      background: var(--warm-tint);
+      border-left: 2.5px solid var(--accent);
+      padding: 12px 16px;
+      margin: 12px 0 14px;
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .note-excerpt {
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    .note-cover-preview {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--rule);
+      margin-bottom: 16px;
+      display: block;
+      cursor: pointer;
+    }
+
+    .note-footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.82rem;
+    }
+
+    .note-actions-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .note-action-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 0;
+    }
+
+    .note-action-btn:hover,
+    .note-action-btn.is-saved {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .note-read-btn {
+      background: none;
+      border: none;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+    }
+
+    .note-read-btn:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Reader Modal */
+    .reader-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 17, 20, 0.62);
+      z-index: 999;
+      padding: 24px 16px;
+      overflow-y: auto;
+    }
+
+    .reader-modal.is-open {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .reader-paper {
+      background: var(--sheet);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      max-width: 700px;
+      width: 100%;
+      border-radius: 8px;
+      padding: 32px 28px;
+      margin: 24px auto;
+    }
+
+    .reader-close {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    .reader-meta {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .reader-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.8rem, 4vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1.18;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .reader-body {
+      font-family: 'Newsreader', serif;
+      font-size: 1.14rem;
+      line-height: 1.88;
+    }
+
+    .reader-body p {
+      margin-bottom: 16px;
+    }
+
+    .reader-body blockquote {
+      border-left: 2.5px solid var(--accent);
+      padding-left: 14px;
+      color: var(--muted);
+      font-style: italic;
+      margin: 16px 0;
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('dyandra_novel_theme') === 'dark') {
+          document.documentElement.classList.add('dark-mode');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a href="index.html" class="brand">dyandra</a>
+      <div class="topbar-right">
+        <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Ganti mode siang atau malam">Mode Malam</button>
+        <a href="index.html#corner-tulisan" class="back-link">← Kembali ke beranda</a>
+      </div>
+    </header>
+
+    <section class="archive-head">
+      <div class="archive-byline">
+        <span>— <strong>dyandra</strong></span>
+        <span>·</span>
+        <span>Arsip Catatan &amp; Surat</span>
+      </div>
+      <h1>Catatan yang disusun seperti <em>surat</em>.</h1>
+      <p class="archive-lead">
+        Kumpulan tulisan panjang maupun potongan pikiran singkat tentang bahasa Inggris, dinamika manusia, dan hal-hal yang pelan-pelan kupahami di sepanjang jalan.
+      </p>
+    </section>
+
+    <div class="archive-controls">
+      <div class="filter-pills" role="tablist" aria-label="Filter kategori catatan">
+        <button type="button" class="filter-pill is-active" data-cat="ALL">Semua</button>
+        <button type="button" class="filter-pill" data-cat="English Corner">English Corner</button>
+        <button type="button" class="filter-pill" data-cat="Psychology Notes">Psychology Notes</button>
+        <button type="button" class="filter-pill" data-cat="Refleksi & Esai">Refleksi &amp; Esai</button>
+      </div>
+      <input
+        type="search"
+        class="search-input"
+        id="noteSearchInput"
+        placeholder="Cari judul atau kata kunci..."
+        aria-label="Cari catatan"
+      />
+    </div>
+
+    <main class="notes-feed" id="notesFeedContainer"></main>
+  </div>
+
+  <div class="reader-modal" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="reader-paper">
+      <button type="button" class="reader-close" id="readerCloseBtn">← Kembali ke Arsip</button>
+      <div class="reader-meta" id="modalMeta"></div>
+      <h2 class="reader-title" id="modalTitle"></h2>
+      <div class="reader-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const THEME_KEY = 'dyandra_novel_theme';
+    const SAVED_NOTES_KEY = 'dyandra_saved_notes_v1';
+    const ARTICLES_KEY = 'dyandra_admin_articles_v1';
+    const SUPABASE_URL = 'https://qeqtadzwlscbfpworefp.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    function syncThemeLabel() {
+      const isDark = document.documentElement.classList.contains('dark-mode');
+      themeToggleBtn.textContent = isDark ? 'Mode Siang' : 'Mode Malam';
+    }
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark-mode');
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeLabel();
+    });
+    syncThemeLabel();
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function stripMd(md) {
+      return String(md || '')
+        .replace(/[#>*_`~-]/g, ' ')
+        .replace(/\[(.*?)\]\(.*?\)/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function renderMd(md) {
+      const raw = String(md || '');
+      try {
+        if (window.marked && typeof window.marked.parse === 'function') {
+          return window.marked.parse(raw);
+        }
+      } catch (e) {}
+      return raw.split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+    }
+
+    function loadJson(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    const DEFAULT_NOTES = [
+      {
+        id: 'berhenti-menerjemahkan',
+        date: '12 Des 2026',
+        title: 'Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris',
+        category: 'English Corner',
+        read_time: '5 menit baca',
+        quote: 'Kelancaran sering macet bukan karena kurang kosakata, melainkan karena setiap kata disaring dulu lewat kamus di kepala.',
+        cover_url: '',
+        body: 'Mulailah dengan melatih **chunking**—mengingat frasa utuh seperti *"From my perspective..."* atau *"What I mean is..."* agar otak tidak perlu menyusun ulang struktur kalimat dari nol.\n\nSaat berlatih berbicara, utamakan alur gagasan yang jelas dulu sebelum mengoreksi detail tata bahasa di tengah kalimat.'
+      },
+      {
+        id: 'takut-gagal-mencoba',
+        date: '04 Des 2026',
+        title: 'Mengapa Kita Sering Takut Gagal Sebelum Benar-Benar Mencoba?',
+        category: 'Psychology Notes',
+        read_time: '6 menit baca',
+        quote: 'Ada jenis lelah yang muncul bukan karena langkahnya terlalu jauh, melainkan karena terlalu lama menimbang kemungkinan jatuh.',
+        cover_url: '',
+        body: 'Kegagalan bukanlah vonis atas nilai dirimu, melainkan data umpan balik untuk strategi berikutnya.\n\nKetika kita menunda mencoba demi terlihat siap, kita sering menyerahkan kendali kepada bayangan terburuk yang belum tentu terjadi.'
+      },
+      {
+        id: 'seni-berpikir-lambat',
+        date: '28 Nov 2026',
+        title: 'Seni Berpikir Lambat di Tengah Dunia yang Serba Terburu-buru',
+        category: 'Refleksi & Esai',
+        read_time: '5 menit baca',
+        quote: 'Tidak semua hal perlu dijawab secepat notifikasi muncul; sebagian pikiran justru butuh waktu mengendap.',
+        cover_url: '',
+        body: 'Keputusan paling jernih lahir ketika kita memberi jeda antara stimulus dan respons.\n\nMenulis catatan pelan-pelan membantu kita membedakan mana suara yang benar-benar datang dari diri sendiri dan mana yang sekadar ikut terbawa arus.'
+      }
+    ];
+
+    let allNotes = [...DEFAULT_NOTES];
+    let activeCat = 'ALL';
+    let searchQuery = '';
+    let savedIds = new Set(loadJson(SAVED_NOTES_KEY, []));
+
+    async function fetchMergedNotes() {
+      const localArr = loadJson(ARTICLES_KEY, []);
+      let cloudArr = [];
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/articles?select=*&order=created_at.desc`, {
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          }
+        });
+        if (res.ok) {
+          const rows = await res.json();
+          if (Array.isArray(rows)) cloudArr = rows;
+        }
+      } catch (e) {}
+
+      const seen = new Set();
+      const merged = [];
+      for (const item of [...cloudArr, ...localArr, ...DEFAULT_NOTES]) {
+        const titleKey = String(item?.title || '').trim().toLowerCase();
+        if (!titleKey || seen.has(titleKey)) continue;
+        seen.add(titleKey);
+        merged.push({
+          id: item.id || titleKey.replace(/\s+/g, '-'),
+          date: item.date || 'Catatan',
+          title: item.title,
+          category: item.category || 'Refleksi & Esai',
+          read_time: item.read_time || '5 menit baca',
+          quote: item.quote || stripMd(item.body || '').slice(0, 130) + '...',
+          cover_url: item.cover_url || '',
+          body: item.body || ''
+        });
+      }
+      allNotes = merged;
+      renderFeed();
+    }
+
+    function openNoteModal(note) {
+      document.getElementById('modalMeta').textContent = `${note.category} · ${note.date} · ${note.read_time}`;
+      document.getElementById('modalTitle').textContent = note.title;
+      const coverHtml = note.cover_url
+        ? `<img src="${esc(note.cover_url)}" alt="${esc(note.title)}" style="width:100%;max-height:300px;object-fit:cover;border-radius:6px;margin-bottom:18px;border:1px solid var(--rule);" />`
+        : '';
+      document.getElementById('modalBody').innerHTML = coverHtml + renderMd(note.body);
+      document.getElementById('readerModal').classList.add('is-open');
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById('notesFeedContainer');
+      const filtered = allNotes.filter(n => {
+        const matchCat = activeCat === 'ALL' || n.category === activeCat;
+        const q = searchQuery.trim().toLowerCase();
+        const matchQ = !q ||
+          n.title.toLowerCase().includes(q) ||
+          n.category.toLowerCase().includes(q) ||
+          stripMd(n.body).toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        feed.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Belum ada catatan yang cocok dengan filter atau kata kunci tersebut.</p>';
+        return;
+      }
+
+      feed.innerHTML = filtered.map((n, idx) => {
+        const isSaved = savedIds.has(n.id);
+        const excerpt = stripMd(n.body).slice(0, 175) + (stripMd(n.body).length > 175 ? '...' : '');
+        const coverEl = n.cover_url
+          ? `<img src="${esc(n.cover_url)}" alt="${esc(n.title)}" class="note-cover-preview" data-open-idx="${idx}" loading="lazy" />`
+          : '';
+
+        return `
+          <article class="substack-note">
+            <div class="note-top-meta">
+              <div class="note-author-row">
+                <span class="note-author-mark">d</span>
+                <span><strong>dyandra</strong> · ${esc(n.date)}</span>
+              </div>
+              <span class="note-cat-tag">${esc(n.category)} · ${esc(n.read_time)}</span>
+            </div>
+
+            <h2 class="note-card-title" data-open-idx="${idx}">${esc(n.title)}</h2>
+
+            ${n.quote ? `<blockquote class="note-letter-quote">${esc(n.quote)}</blockquote>` : ''}
+
+            ${coverEl}
+
+            <p class="note-excerpt">${esc(excerpt)}</p>
+
+            <div class="note-footer-bar">
+              <div class="note-actions-left">
+                <button type="button" class="note-action-btn ${isSaved ? 'is-saved' : ''}" data-save-id="${esc(n.id)}">
+                  ${isSaved ? '★ Tersimpan' : '☆ Simpan'}
+                </button>
+                <button type="button" class="note-action-btn" data-copy-title="${esc(n.title)}">
+                  ↗ Salin judul
+                </button>
+              </div>
+              <button type="button" class="note-read-btn" data-open-idx="${idx}">Baca catatan →</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      feed.querySelectorAll('[data-open-idx]').forEach(el => {
+        el.addEventListener('click', () => {
+          const item = filtered[Number(el.getAttribute('data-open-idx'))];
+          if (item) openNoteModal(item);
+        });
+      });
+
+      feed.querySelectorAll('[data-save-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-save-id');
+          if (savedIds.has(id)) savedIds.delete(id);
+          else savedIds.add(id);
+          try { localStorage.setItem(SAVED_NOTES_KEY, JSON.stringify([...savedIds])); } catch (e) {}
+          renderFeed();
+        });
+      });
+
+      feed.querySelectorAll('[data-copy-title]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const t = btn.getAttribute('data-copy-title') || '';
+          try {
+            await navigator.clipboard.writeText(t);
+            const old = btn.textContent;
+            btn.textContent = '✓ Tersalin';
+            setTimeout(() => { btn.textContent = old; }, 1400);
+          } catch (e) {}
+        });
+      });
+    }
+
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        activeCat = pill.dataset.cat;
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('is-active', p === pill));
+        renderFeed();
+      });
+    });
+
+    document.getElementById('noteSearchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value || '';
+      renderFeed();
+    });
+
+    document.getElementById('readerCloseBtn').addEventListener('click', () => {
+      document.getElementById('readerModal').classList.remove('is-open');
+    });
+
+    document.getElementById('readerModal').addEventListener('click', (e) => {
+      if (e.target.id === 'readerModal') {
+        e.currentTarget.classList.remove('is-open');
+      }
+    });
+
+    renderFeed();
+    fetchMergedNotes();
+  </script>
+</body>
+</html>
