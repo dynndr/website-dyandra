@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dyandra's Journey — Vision, Notes & Safe Space</title>
+  <title>Dyandra's Journey â€” Vision, Notes & Safe Space</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
     :root {
       --bg-page: #FAF9F6;
@@ -28,6 +27,13 @@
       --border-soft: #E6E3DC;
       --tape-color: rgba(235, 224, 195, 0.92);
       --safe-bg: #F3F1EC;
+
+      --passport-navy-top: #162844;
+      --passport-navy-spine: #101C30;
+      --passport-plum: #24223B;
+      --passport-maroon: #4A1C26;
+      --passport-cream: #F6EFE9;
+      --passport-blush: #E7C9C3;
     }
 
     *, *::before, *::after {
@@ -716,12 +722,12 @@
       margin: 0 auto;
       background:
         radial-gradient(circle at 75% 18%, rgba(122, 162, 206, 0.18), transparent 48%),
-        linear-gradient(155deg, #162844 0%, #24223B 46%, var(--maroon-deep) 100%);
+        linear-gradient(155deg, var(--passport-navy-top) 0%, var(--passport-plum) 46%, var(--passport-maroon) 100%);
       border: 1px solid rgba(235, 214, 196, 0.34);
-      border-left: 14px solid #101C30;
+      border-left: 14px solid var(--passport-navy-spine);
       border-radius: 6px 18px 18px 6px;
       padding: 20px;
-      color: #F6EFE9;
+      color: var(--passport-cream);
       cursor: pointer;
       position: relative;
       text-align: center;
@@ -771,7 +777,7 @@
 
     .novel-passport-title em {
       font-style: italic;
-      color: #E7C9C3;
+      color: var(--passport-blush);
     }
 
     .novel-dandelion-wrap {
@@ -1004,46 +1010,69 @@
       margin-bottom: 0 !important;
     }
 
-    /* Jalan yang jauh jangan lupa pulang & Departure Board */
+    /* Perjalanan Header + Departure Board (Warna Paspor + Font Bersih) */
+    .journey-header-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 28px 36px;
+      align-items: start;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 760px) {
+      .journey-header-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
+    .journey-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .journey-kicker::before {
+      content: "";
+      width: 18px;
+      height: 1.5px;
+      background: var(--text-ink);
+      display: inline-block;
+    }
+
+    .journey-main-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.1rem, 4.2vw, 3.05rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--text-ink);
+    }
+
+    .journey-side-desc {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+      padding-top: 24px;
+    }
+
+    @media (max-width: 760px) {
+      .journey-side-desc {
+        padding-top: 0;
+      }
+    }
+
     .jjjlp-intro {
       max-width: 700px;
       margin-bottom: 26px;
-    }
-
-    .jjjlp-artwork-wrap {
-      margin-bottom: 14px;
-    }
-
-    .jjjlp-title-img {
-      max-width: 270px;
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .jjjlp-handwritten-fallback {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: flex-start;
-      font-family: 'Caveat', cursive;
-      font-weight: 700;
-      font-size: clamp(2.15rem, 4.6vw, 2.95rem);
-      line-height: 0.94;
-      color: var(--text-ink);
-      transform: rotate(-1.5deg);
-      margin-bottom: 6px;
-    }
-
-    .jjjlp-handwritten-fallback .plane-doodle {
-      align-self: flex-end;
-      width: 58px;
-      height: 26px;
-      margin-bottom: -4px;
-      color: var(--accent-blue);
-    }
-
-    .jjjlp-handwritten-fallback span.sub-line {
-      color: var(--accent-blue);
     }
 
     .aurora-quote {
@@ -1072,171 +1101,185 @@
       text-align: left;
     }
 
-    .departure-board {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+    .board-sublabel {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: block;
     }
 
-    .board-head {
+    .passport-board {
+      background: var(--bg-card);
+      border: 1px solid #D9CFC7;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(22, 24, 40, 0.08);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .passport-board-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 14px 22px;
-      background: #E8CF78;
-      color: #141414;
-      border-bottom: 1px solid #D9BE62;
-      font-family: monospace;
+      gap: 12px;
+      padding: 15px 22px;
+      background:
+        radial-gradient(circle at 78% 20%, rgba(231, 201, 195, 0.20), transparent 48%),
+        linear-gradient(155deg, var(--passport-navy-top) 0%, var(--passport-plum) 48%, var(--passport-maroon) 100%);
+      border-bottom: 3px solid var(--passport-navy-spine);
+      color: var(--passport-cream);
     }
 
-    .board-title {
-      font-size: 0.84rem;
+    .passport-board-left {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .passport-board-title {
+      font-size: 0.92rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #141414;
+      color: #FFFDFB;
     }
 
-    .board-terminal-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .passport-board-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--passport-blush);
     }
 
-    .board-terminal {
-      font-size: 0.72rem;
+    .passport-board-clock {
+      font-size: 0.88rem;
       font-weight: 700;
-      color: #141414;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(20, 20, 20, 0.16);
       padding: 4px 10px;
       border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(231, 201, 195, 0.28);
+      color: var(--passport-cream);
     }
 
-    .board-table-wrap {
+    .passport-board-table-wrap {
       width: 100%;
       overflow-x: auto;
-      padding: 10px 22px 20px;
+      padding: 8px 22px 16px;
     }
 
-    .departure-table {
+    .passport-departure-table {
       width: 100%;
       border-collapse: collapse;
-      font-family: monospace;
-      font-size: 0.8rem;
-      min-width: 710px;
+      min-width: 680px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    .departure-table th {
+    .passport-departure-table th {
       text-align: left;
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--text-muted);
-      padding: 10px 10px;
-      border-bottom: 1px solid var(--border-soft);
+      color: #6E6C66;
+      padding: 13px 10px 11px;
+      border-bottom: 1px solid #EAE5DC;
     }
 
-    .departure-table td {
-      padding: 11px 10px;
-      border-bottom: 1px dashed var(--border-soft);
+    .passport-departure-table td {
+      padding: 13px 10px;
+      border-bottom: 1px solid #F2EFE9;
       vertical-align: middle;
+      font-size: 0.88rem;
     }
 
-    .departure-table tr:last-child td {
+    .passport-departure-table tr:last-child td {
       border-bottom: none;
     }
 
-    .dep-time {
+    .p-time {
       font-weight: 700;
-      color: var(--text-ink);
+      color: var(--passport-navy-top);
       white-space: nowrap;
     }
 
-    .airline-cell {
+    .p-airline {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      font-weight: 700;
+      gap: 10px;
+      font-weight: 600;
       color: var(--text-ink);
     }
 
-    .airline-logo-img {
-      height: 18px;
+    .p-logo-img {
+      height: 22px;
       width: auto;
-      max-width: 66px;
+      max-width: 88px;
       object-fit: contain;
       display: block;
       flex-shrink: 0;
     }
 
-    .airline-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: monospace;
-      font-size: 0.64rem;
-      font-weight: 800;
+    .p-flight {
+      font-weight: 700;
+      color: var(--text-ink);
+      white-space: nowrap;
+    }
+
+    .p-to {
+      font-weight: 600;
+      color: var(--text-ink);
+    }
+
+    .p-gate {
+      font-weight: 700;
+      color: var(--passport-maroon);
+    }
+
+    .p-remark {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
       letter-spacing: 0.08em;
-      border: 1px solid currentColor;
-      line-height: 1.1;
-      flex-shrink: 0;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
 
-    .mark-blue {
-      color: var(--accent-blue);
-      background: rgba(59, 91, 120, 0.07);
+    .p-remark--arrived {
+      color: #162844;
+      background: #E8EEF5;
+      border: 1px solid #C6D4E5;
     }
 
-    .mark-muted {
-      color: var(--text-muted);
-      background: rgba(92, 91, 87, 0.07);
+    .p-remark--boarding {
+      color: #4A1C26;
+      background: #F6ECEE;
+      border: 1px solid #E3C7CD;
     }
 
-    .mark-gold {
-      color: var(--accent-gold);
-      background: rgba(140, 109, 63, 0.08);
+    .p-remark--scheduled {
+      color: #692634;
+      background: #FAF2EC;
+      border: 1px solid #E8D5C5;
     }
 
-    .mark-ink {
-      color: var(--text-ink);
-      background: rgba(20, 20, 20, 0.06);
+    .p-remark--departed {
+      color: #5C5B57;
+      background: #F4F2ED;
+      border: 1px solid #E2DDD2;
     }
 
-    .mark-leaf {
-      color: var(--accent-leaf);
-      background: rgba(74, 107, 83, 0.08);
-    }
-
-    .rem-departed {
-      color: var(--text-muted);
-    }
-
-    .rem-arrived {
-      color: var(--accent-leaf);
-      font-weight: 700;
-    }
-
-    .rem-boarding {
-      color: var(--accent-blue);
-      font-weight: 700;
-    }
-
-    .rem-scheduled {
-      color: var(--accent-gold);
-      font-weight: 700;
-    }
-
-    .rem-final {
-      color: var(--text-ink);
-      font-weight: 700;
+    .p-remark--final {
+      color: #141414;
+      background: #EFECE6;
+      border: 1px solid #D6D0C4;
     }
 
     /* Field Notes Twine Cards */
@@ -1287,17 +1330,9 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .cafe-slip-card:nth-child(1) {
-      transform: rotate(-1.6deg);
-    }
-
-    .cafe-slip-card:nth-child(2) {
-      transform: rotate(1.3deg);
-    }
-
-    .cafe-slip-card:nth-child(3) {
-      transform: rotate(-1.1deg);
-    }
+    .cafe-slip-card:nth-child(1) { transform: rotate(-1.6deg); }
+    .cafe-slip-card:nth-child(2) { transform: rotate(1.3deg); }
+    .cafe-slip-card:nth-child(3) { transform: rotate(-1.1deg); }
 
     .cafe-slip-card:hover {
       transform: rotate(0deg) translateY(2px);
@@ -1565,13 +1600,8 @@
       display: inline-block;
     }
 
-    .flight-ticket--light .ticket-eyebrow {
-      color: #52799E;
-    }
-
-    .flight-ticket--dark .ticket-eyebrow {
-      color: #93C5FD;
-    }
+    .flight-ticket--light .ticket-eyebrow { color: #52799E; }
+    .flight-ticket--dark .ticket-eyebrow { color: #93C5FD; }
 
     .ticket-title {
       font-family: 'Newsreader', serif;
@@ -1592,13 +1622,8 @@
       line-height: 1.55;
     }
 
-    .flight-ticket--light .ticket-desc {
-      color: var(--text-muted);
-    }
-
-    .flight-ticket--dark .ticket-desc {
-      color: #CBD5E1;
-    }
+    .flight-ticket--light .ticket-desc { color: var(--text-muted); }
+    .flight-ticket--dark .ticket-desc { color: #CBD5E1; }
 
     .ticket-perks {
       list-style: none;
@@ -1610,7 +1635,7 @@
     }
 
     .ticket-perks li::before {
-      content: "✓ ";
+      content: "âœ“ ";
       color: #60A5FA;
       font-weight: 700;
     }
@@ -1624,14 +1649,8 @@
       border-top: 1px dashed rgba(120, 130, 145, 0.25);
     }
 
-    .route-point {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .route-point.right {
-      text-align: right;
-    }
+    .route-point { display: flex; flex-direction: column; }
+    .route-point.right { text-align: right; }
 
     .route-label {
       font-size: 0.6rem;
@@ -1760,13 +1779,8 @@
       line-height: 1;
     }
 
-    .flight-ticket--light .stub-price {
-      color: var(--accent-blue);
-    }
-
-    .flight-ticket--dark .stub-price {
-      color: #93C5FD;
-    }
+    .flight-ticket--light .stub-price { color: var(--accent-blue); }
+    .flight-ticket--dark .stub-price { color: #93C5FD; }
 
     .stub-unit {
       font-size: 0.64rem;
@@ -1793,49 +1807,22 @@
       border-radius: 2px;
     }
 
-    .flight-ticket--light .stub-barcode span {
-      background: #6482A1;
-    }
-
-    .flight-ticket--dark .stub-barcode span {
-      background: #93C5FD;
-    }
-
-    .stub-barcode span:nth-child(odd) {
-      height: 26px;
-    }
-
-    .stub-barcode span:nth-child(even) {
-      height: 18px;
-    }
-
-    .stub-barcode span:nth-child(3n) {
-      width: 3px;
-      height: 23px;
-    }
+    .flight-ticket--light .stub-barcode span { background: #6482A1; }
+    .flight-ticket--dark .stub-barcode span { background: #93C5FD; }
+    .stub-barcode span:nth-child(odd) { height: 26px; }
+    .stub-barcode span:nth-child(even) { height: 18px; }
+    .stub-barcode span:nth-child(3n) { width: 3px; height: 23px; }
 
     @media (max-width: 780px) {
-      .ticket-pair-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .flight-ticket {
-        grid-template-columns: 1fr;
-      }
-
-      .ticket-divider {
-        height: 18px;
-        width: 100%;
-        align-items: center;
-      }
-
+      .ticket-pair-grid { grid-template-columns: 1fr; }
+      .flight-ticket { grid-template-columns: 1fr; }
+      .ticket-divider { height: 18px; width: 100%; align-items: center; }
       .ticket-divider::before {
         border-left: none;
         border-top: 2px dashed rgba(130, 140, 155, 0.35);
         width: 100%;
         height: 0;
       }
-
       .ticket-stub {
         flex-direction: row;
         padding: 14px 20px 18px;
@@ -1843,7 +1830,7 @@
       }
     }
 
-    /* Notes & Substack */
+    /* Notes & Substack (Gaya Capture 5.PNG + Filter Kategori) */
     .notes-hero-heading {
       font-family: 'Newsreader', serif;
       font-size: clamp(2.6rem, 5.5vw, 3.8rem);
@@ -1890,90 +1877,210 @@
       border-color: var(--text-ink);
     }
 
-    .editorial-grid {
+    .substack-feed-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 28px;
     }
 
-    .editorial-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      overflow: hidden;
+    .substack-post-wrap {
+      max-width: 560px;
+      width: 100%;
+    }
+
+    .substack-post-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .substack-author-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--text-ink);
+    }
+
+    .substack-avatar-sm {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      background: #2B2A29;
+      flex-shrink: 0;
+    }
+
+    .substack-author-name {
+      font-weight: 600;
+      color: var(--text-ink);
+      letter-spacing: -0.01em;
+    }
+
+    .substack-time-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .substack-more-dots {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      user-select: none;
+    }
+
+    .substack-hero-card {
+      position: relative;
       display: flex;
       flex-direction: column;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .editorial-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent-blue);
-      box-shadow: 0 10px 24px rgba(20, 20, 20, 0.05);
-    }
-
-    .editorial-cover-wrap {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: var(--safe-bg);
+      justify-content: flex-end;
+      min-height: 330px;
+      border-radius: 16px;
       overflow: hidden;
-      border-bottom: 1px solid var(--border-soft);
+      text-decoration: none;
+      color: #FFFFFF;
+      background: #1B1B1D;
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      box-shadow: 0 12px 28px rgba(20, 20, 20, 0.08);
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
     }
 
-    .editorial-cover-img {
+    .substack-hero-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(20, 20, 20, 0.13);
+    }
+
+    .substack-card-bg {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      filter: grayscale(100%) contrast(1.06) brightness(0.85);
+      transform: scale(1.02);
+      transition: transform 0.4s ease;
     }
 
-    .editorial-card-body {
-      padding: 18px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
+    .substack-hero-card:hover .substack-card-bg {
+      transform: scale(1.05);
     }
 
-    .editorial-cat {
-      font-family: monospace;
+    .substack-card-scrim {
+      position: relative;
+      z-index: 2;
+      padding: 72px 22px 20px;
+      background: linear-gradient(
+        to top,
+        rgba(15, 15, 17, 0.95) 0%,
+        rgba(15, 15, 17, 0.82) 52%,
+        rgba(15, 15, 17, 0.15) 100%
+      );
+    }
+
+    .substack-inner-byline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
-      color: var(--accent-blue);
-      margin-bottom: 6px;
+      color: #D4D2CE;
+      margin-bottom: 10px;
     }
 
-    .editorial-title {
-      font-family: 'Newsreader', serif;
-      font-size: 1.32rem;
-      color: var(--text-ink);
+    .substack-inner-avatar {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      object-fit: cover;
+      object-position: center 20%;
+      background: #333;
+    }
+
+    .substack-card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.18rem, 2.2vw, 1.42rem);
+      font-weight: 700;
       line-height: 1.28;
-      margin-bottom: 8px;
+      color: #FFFFFF;
+      margin-bottom: 10px;
     }
 
-    .editorial-excerpt {
-      font-size: 0.88rem;
-      color: var(--text-muted);
+    .substack-card-subtitle {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: #C8C6C1;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .substack-card-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+    }
+
+    .substack-card-excerpt {
+      font-size: 0.86rem;
       line-height: 1.55;
-      margin-bottom: 14px;
+      color: #DCDAD5;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    .editorial-meta {
-      margin-top: auto;
-      display: flex;
-      justify-content: space-between;
+    .substack-bookmark-btn {
+      background: transparent;
+      border: none;
+      color: #D4D2CE;
+      cursor: pointer;
+      padding: 4px;
+      flex-shrink: 0;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-family: monospace;
-      font-size: 0.74rem;
+      justify-content: center;
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+
+    .substack-bookmark-btn:hover,
+    .substack-bookmark-btn.is-saved {
+      color: #FFFFFF;
+      transform: scale(1.08);
+    }
+
+    .substack-action-bar {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 11px 4px 0;
       color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .substack-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 2px 0;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .substack-action-btn:hover,
+    .substack-action-btn.is-active {
+      color: var(--text-ink);
     }
 
     .notes-more-row {
@@ -1998,9 +2105,7 @@
       gap: 20px;
     }
 
-    .materials-feature-text {
-      max-width: 580px;
-    }
+    .materials-feature-text { max-width: 580px; }
 
     .materials-kicker {
       font-family: monospace;
@@ -2102,13 +2207,8 @@
       position: relative;
     }
 
-    .novel-cover-stage:hover {
-      transform: rotate(0deg);
-    }
-
-    .novel-cover-stage:active {
-      cursor: grabbing;
-    }
+    .novel-cover-stage:hover { transform: rotate(0deg); }
+    .novel-cover-stage:active { cursor: grabbing; }
 
     .novel-cover-img {
       width: 100%;
@@ -2173,9 +2273,7 @@
       justify-content: center;
     }
 
-    .novel-arrow-btn:hover {
-      border-color: var(--text-ink);
-    }
+    .novel-arrow-btn:hover { border-color: var(--text-ink); }
 
     .novel-dots {
       display: flex;
@@ -2235,9 +2333,7 @@
       max-width: 520px;
     }
 
-    .novel-action-row {
-      margin-top: 10px;
-    }
+    .novel-action-row { margin-top: 10px; }
 
     .novel-read-link {
       display: inline-flex;
@@ -2267,9 +2363,7 @@
     }
 
     @media (max-width: 740px) {
-      .dream-paper-intro {
-        grid-template-columns: 1fr;
-      }
+      .dream-paper-intro { grid-template-columns: 1fr; }
     }
 
     .wall-dreams-sheet {
@@ -2297,15 +2391,8 @@
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     }
 
-    .sheet-tape-left {
-      left: 26px;
-      transform: rotate(-4deg);
-    }
-
-    .sheet-tape-right {
-      right: 26px;
-      transform: rotate(3.5deg);
-    }
+    .sheet-tape-left { left: 26px; transform: rotate(-4deg); }
+    .sheet-tape-right { right: 26px; transform: rotate(3.5deg); }
 
     .wall-dreams-heading {
       font-family: 'Caveat', cursive;
@@ -2330,15 +2417,8 @@
       gap: 8px;
     }
 
-    .dream-check-done {
-      color: var(--accent-leaf);
-      font-weight: 700;
-    }
-
-    .dream-box-pending {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-    }
+    .dream-check-done { color: var(--accent-leaf); font-weight: 700; }
+    .dream-box-pending { color: var(--text-muted); font-size: 1.05rem; }
 
     .dream-crossed {
       text-decoration: line-through;
@@ -2347,9 +2427,7 @@
       color: var(--text-muted);
     }
 
-    .dream-next-item {
-      color: var(--accent-blue);
-    }
+    .dream-next-item { color: var(--accent-blue); }
 
     .sheet-sign {
       margin-top: 12px;
@@ -2461,13 +2539,8 @@
     }
 
     @keyframes glideAlongPath {
-      0% {
-        offset-distance: 0%;
-      }
-
-      100% {
-        offset-distance: 100%;
-      }
+      0% { offset-distance: 0%; }
+      100% { offset-distance: 100%; }
     }
 
     .safe-phases-grid {
@@ -2478,9 +2551,7 @@
     }
 
     @media (max-width: 700px) {
-      .safe-phases-grid {
-        grid-template-columns: 1fr;
-      }
+      .safe-phases-grid { grid-template-columns: 1fr; }
     }
 
     .safe-phase-item {
@@ -2529,15 +2600,11 @@
     }
 
     @media (max-width: 720px) {
-      .footer-top-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+      .footer-top-grid { grid-template-columns: 1fr 1fr; }
     }
 
     @media (max-width: 480px) {
-      .footer-top-grid {
-        grid-template-columns: 1fr;
-      }
+      .footer-top-grid { grid-template-columns: 1fr; }
     }
 
     .footer-brand-name {
@@ -2614,9 +2681,7 @@
       transition: color 0.2s;
     }
 
-    .footer-bottom-actions a:hover {
-      color: var(--text-ink);
-    }
+    .footer-bottom-actions a:hover { color: var(--text-ink); }
   </style>
 </head>
 <body id="top">
@@ -2629,7 +2694,7 @@
             <a href="member-login.html" id="headerProfileBtn" class="profile-pill" title="Menu Member" aria-haspopup="menu" aria-expanded="false">
               <span class="profile-avatar" id="headerProfileAvatar">M</span>
               <span id="headerProfileName">Masuk</span>
-              <span class="profile-caret" id="headerProfileCaret" aria-hidden="true">▾</span>
+              <span class="profile-caret" id="headerProfileCaret" aria-hidden="true">â–¾</span>
             </a>
             <div class="profile-dropdown-menu" id="profileDropdownMenu" role="menu">
               <div class="profile-dropdown-header">
@@ -2638,28 +2703,28 @@
               </div>
               <a href="member.html?tab=desk" class="profile-menu-item" role="menuitem">
                 <span>Member Desk</span>
-                <span class="menu-arrow">→</span>
+                <span class="menu-arrow">â†’</span>
               </a>
               <a href="member.html?tab=wishlist" class="profile-menu-item" role="menuitem">
                 <span>Wishlist</span>
-                <span class="menu-arrow">→</span>
+                <span class="menu-arrow">â†’</span>
               </a>
               <a href="member.html?tab=weekly" class="profile-menu-item" role="menuitem">
                 <span>Weekly Target</span>
-                <span class="menu-arrow">→</span>
+                <span class="menu-arrow">â†’</span>
               </a>
               <a href="member.html?tab=progress" class="profile-menu-item" role="menuitem">
                 <span>Progress</span>
-                <span class="menu-arrow">→</span>
+                <span class="menu-arrow">â†’</span>
               </a>
               <a href="leaderboard.html" class="profile-menu-item" role="menuitem">
                 <span>Leaderboard</span>
-                <span class="menu-arrow">→</span>
+                <span class="menu-arrow">â†’</span>
               </a>
               <div class="profile-menu-divider"></div>
               <button type="button" class="profile-menu-item is-danger" id="switchMemberAccountBtn" role="menuitem">
                 <span>Ganti / Keluar Akun</span>
-                <span class="menu-arrow">↺</span>
+                <span class="menu-arrow">â†º</span>
               </button>
             </div>
           </div>
@@ -2684,7 +2749,7 @@
             <a href="#kelas-bahasa" role="menuitem">Kelas</a>
             <a href="#corner-tulisan" role="menuitem">Catatan</a>
             <a href="#rak-cerita-dyandra" role="menuitem">Rak Cerita</a>
-            <a href="#pohon-harapan" role="menuitem">Mimpi & Harapan</a>
+            <a href="#pohon-harapan" role="menuitem">Mimpi &amp; Harapan</a>
             <a href="#ruang-aman" role="menuitem">Ruang Aman</a>
           </div>
         </div>
@@ -2694,7 +2759,7 @@
     <section class="hero-top">
       <div class="location-pill">
         <span class="location-dot"></span>
-        DELI SERDANG → BEYOND THE HORIZON
+        DELI SERDANG â†’ BEYOND THE HORIZON
       </div>
       <h1 class="hero-title">
         dyandra's
@@ -2704,7 +2769,7 @@
         Seorang pemimpi yang merancang masa depan lewat <strong>strategi</strong>, <strong>kata-kata</strong>, dan pemahaman akan <strong>jiwa manusia</strong>. Di ruang ini kamu bisa belajar <strong>bahasa Inggris</strong>, membaca <strong>catatan psikologi</strong>, menumbuhkan target mingguan, merancang mimpi setahun, dan menitipkan ceritamu di <strong>ruang aman</strong> tanpa takut dihakimi.
       </p>
       <div class="cta-group">
-        <a href="#corner-tulisan" class="btn-primary">Baca catatan & esai →</a>
+        <a href="#corner-tulisan" class="btn-primary">Baca catatan &amp; esai â†’</a>
         <a href="#departure-board" class="btn-secondary">Lihat rute perjalanan</a>
       </div>
 
@@ -2731,145 +2796,209 @@
 
         <div class="editorial-polaroid" style="left: 44%; top: 18%; --rot: -3deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/2206473200/photo/aerial-view-of-tower-bridge-and-the-city-of-london-at-sunrise-uk.jpg?s=612x612&w=0&k=20&c=a-2u_WE8pGR-d1Ff5PKYujKNvk7-Zvv8LHQq3cBwkRo=" alt="London, UK"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=400&q=75" alt="London, UK"></div>
           <div class="editorial-polaroid-city">London</div>
           <div class="editorial-polaroid-country">UK</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 58%; top: 24%; --rot: 2.5deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="https://cambridgealumnitours.co.uk/wp-content/uploads/sites/1674/2021/11/Oxford-icnoic-arhitecture-pic-.jpg?w=1000&h=1000&zoom=2" alt="Oxford, UK"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1580655653885-65763b2597d0?auto=format&fit=crop&w=400&q=75" alt="Oxford, UK"></div>
           <div class="editorial-polaroid-city">Oxford</div>
           <div class="editorial-polaroid-country">UK</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 69%; top: 17%; --rot: -2deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Bridge_of_Sighs%2C_St_John%27s_College%2C_Cambridge%2C_UK_-_Diliff.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Cambridge, UK"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1565011523534-747a8601f10a?auto=format&fit=crop&w=400&q=75" alt="Cambridge, UK"></div>
           <div class="editorial-polaroid-city">Cambridge</div>
           <div class="editorial-polaroid-country">UK</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 34%; top: 34%; --rot: 3deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="https://www.grayline.com/wp-content/uploads/2026/09/shutterstock_2717490271-scaled.jpg" alt="Edinburgh, UK"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=400&q=75" alt="Edinburgh, UK"></div>
           <div class="editorial-polaroid-city">Edinburgh</div>
           <div class="editorial-polaroid-country">UK</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 81%; top: 31%; --rot: -2.5deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/1137568153/photo/cherry-blossoms-in-spring-seoul-in-korea.jpg?s=612x612&w=0&k=20&c=SP8py_0WQrn4mMFdrd0bvk7-MfRWxJl6C3AsHxJq8ck=" alt="Seoul, South Korea"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=400&q=75" alt="Seoul, South Korea"></div>
           <div class="editorial-polaroid-city">Seoul</div>
           <div class="editorial-polaroid-country">South Korea</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 50%; top: 45%; --rot: 2deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="https://nordivatours.com/wp-content/uploads/2025/05/13-best-fjords-in-Norway-to-see-and-visit-2.jpg" alt="Oslo, Norwegia"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=75" alt="Oslo, Norwegia"></div>
           <div class="editorial-polaroid-city">Oslo</div>
           <div class="editorial-polaroid-country">Norwegia</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 22%; top: 53%; --rot: -2deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="https://www.germanymagazine.de/wp-content/uploads/2021/06/Berlin-Landmarks-Foto-5.jpg" alt="Berlin, Jerman"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=400&q=75" alt="Berlin, Jerman"></div>
           <div class="editorial-polaroid-city">Berlin</div>
           <div class="editorial-polaroid-country">Jerman</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 63%; top: 56%; --rot: 2.5deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/623930840/photo/switzerland-alps-panorama-at-sunset-from-lake-geneva.jpg?s=612x612&w=0&k=20&c=YnZIdXYauhsGUMrHuSF2A3omu0ahGADDxzWRcunwOBM=" alt="Zurich, Swiss"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1515488764276-beab7607c1e6?auto=format&fit=crop&w=400&q=75" alt="Zurich, Swiss"></div>
           <div class="editorial-polaroid-city">Zurich</div>
           <div class="editorial-polaroid-country">Swiss</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 36%; top: 72%; --rot: -1.8deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="https://www.royalcaribbean.com/media-assets/pmc/content/dam/shore-x/paris-le-havre-leh/lh05-a-taste-of-paris/stock-photo-paris-street-at-night-with-the-arc-de-triomphe-in-paris-france-315886463.jpg?w=1920" alt="Paris, Prancis"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=400&q=75" alt="Paris, Prancis"></div>
           <div class="editorial-polaroid-city">Paris</div>
           <div class="editorial-polaroid-country">Prancis</div>
         </div>
 
         <div class="editorial-polaroid" style="left: 56%; top: 76%; --rot: 2.2deg;">
           <div class="mini-tape"></div>
-          <div class="editorial-polaroid-photo"><img src="https://wp.internationaltraveller.com/wp-content/uploads/2023/07/LittleIslandNYC.jpg?quality=80&w=640" alt="New York, USA"></div>
+          <div class="editorial-polaroid-photo"><img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=400&q=75" alt="New York, USA"></div>
           <div class="editorial-polaroid-city">New York</div>
           <div class="editorial-polaroid-country">USA</div>
         </div>
 
-        <div class="map-origin-tag">Deli Serdang ✈</div>
+        <div class="map-origin-tag">Deli Serdang âœˆ</div>
       </div>
     </section>
 
-    <section class="polaroid-section" id="jejak">
+    <section class="polaroid-section" aria-label="Galeri kenangan dan arsip">
       <div class="strip-header">
-        <span class="strip-caption">arsip langkah & jejak pertumbuhan ↗</span>
-        <span class="scroll-hint">Geser ke samping (11 arsip) →</span>
+        <div class="strip-caption">kenangan &amp; catatan perjalanan</div>
+        <div class="scroll-hint">geser ke samping â†’</div>
       </div>
       <div class="polaroid-track">
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto1.jpg" alt="Duta Siswa" onerror="this.outerHTML='<span>foto1.jpg</span>'"></div><div class="polaroid-tag">DUTA PENDIDIKAN</div><div class="polaroid-place">Duta Siswa Pendidikan Deli Serdang</div><span class="archive-stamp">ARC-01</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto2.jpg" alt="SejutaCita International" onerror="this.outerHTML='<span>foto2.jpg</span>'"></div><div class="polaroid-tag">INT'L WRITING</div><div class="polaroid-place">SejutaCita International Future Leaders</div><span class="archive-stamp">ARC-02</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto3.jpg" alt="Inspirasi Muda Nusantara" onerror="this.outerHTML='<span>foto3.jpg</span>'"></div><div class="polaroid-tag">DELEGATE</div><div class="polaroid-place">Inspirasi Muda Nusantara</div><span class="archive-stamp">ARC-03</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto4.jpg" alt="Olimpiade Sosiologi" onerror="this.outerHTML='<span>foto4.jpg</span>'"></div><div class="polaroid-tag">RUNNER-UP</div><div class="polaroid-place">Olimpiade Nasional Sosiologi (INASO)</div><span class="archive-stamp">ARC-04</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto5.jpg" alt="OSIS MAN 1 Deli Serdang" onerror="this.outerHTML='<span>foto5.jpg</span>'"></div><div class="polaroid-tag">OSIS · 2024/2025</div><div class="polaroid-place">Koord. Pendidikan, Riset & Teknologi</div><span class="archive-stamp">ARC-05</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto6.jpg" alt="English Club" onerror="this.outerHTML='<span>foto6.jpg</span>'"></div><div class="polaroid-tag">LEADERSHIP</div><div class="polaroid-place">Leader of English Club MAN 1 DS</div><span class="archive-stamp">ARC-06</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto7.jpg" alt="Ketua Panitia" onerror="this.outerHTML='<span>foto7.jpg</span>'"></div><div class="polaroid-tag">2023–2024</div><div class="polaroid-place">Ketua Panitia Acara Sekolah</div><span class="archive-stamp">ARC-07</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto8.jpg" alt="Founder Komunitas" onerror="this.outerHTML='<span>foto8.jpg</span>'"></div><div class="polaroid-tag">FOUNDER</div><div class="polaroid-place">Phoenix Aurora & EduCreators</div><span class="archive-stamp">ARC-08</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto9.jpg" alt="Social Connect" onerror="this.outerHTML='<span>foto9.jpg</span>'"></div><div class="polaroid-tag">MENTAL HEALTH</div><div class="polaroid-place">Social Connect & Youth Int'l Connect</div><span class="archive-stamp">ARC-09</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto10.jpg" alt="AIESEC in USU" onerror="this.outerHTML='<span>foto10.jpg</span>'"></div><div class="polaroid-tag">BMKT DEPT</div><div class="polaroid-place">AIESEC in Universitas Sumatera Utara</div><span class="archive-stamp">ARC-10</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto11.jpg" alt="USU" onerror="this.outerHTML='<span>foto11.jpg</span>'"></div><div class="polaroid-tag">D3 ENGLISH</div><div class="polaroid-place">Universitas Sumatera Utara (USU)</div><span class="archive-stamp">ARC-11</span></div>
+        <div class="polaroid-card" style="transform: rotate(-1.5deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto1.jpg" alt="Perjalanan awal"></div>
+          <div class="polaroid-tag">PHASE I Â· ROOTS</div>
+          <div class="polaroid-place">Langkah Pertama &amp; Akar</div>
+          <span class="archive-stamp">#01</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(1.2deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto2.jpg" alt="Duta Siswa Deli Serdang"></div>
+          <div class="polaroid-tag">LEADERSHIP</div>
+          <div class="polaroid-place">Duta Siswa Deli Serdang</div>
+          <span class="archive-stamp">#02</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(-1deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto3.jpg" alt="Sosiologi INASO"></div>
+          <div class="polaroid-tag">SOCIOLOGY</div>
+          <div class="polaroid-place">Runner Up Sosiologi</div>
+          <span class="archive-stamp">#03</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(1.5deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto4.jpg" alt="Bahasa Inggris USU"></div>
+          <div class="polaroid-tag">ACADEMIC</div>
+          <div class="polaroid-place">Bahasa Inggris Â· USU</div>
+          <span class="archive-stamp">#04</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(-1.2deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto5.jpg" alt="AIESEC in USU"></div>
+          <div class="polaroid-tag">GLOBAL COMMUNITY</div>
+          <div class="polaroid-place">AIESEC in USU Â· BMKT</div>
+          <span class="archive-stamp">#05</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(1deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto6.jpg" alt="Catatan sunyi"></div>
+          <div class="polaroid-tag">WRITING</div>
+          <div class="polaroid-place">Buku &amp; Kopi Sore</div>
+          <span class="archive-stamp">#06</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(-1.4deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto7.jpg" alt="Ruang ajar"></div>
+          <div class="polaroid-tag">TEACHING</div>
+          <div class="polaroid-place">Berbagi Kelas Bahasa</div>
+          <span class="archive-stamp">#07</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(1.3deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto8.jpg" alt="Senja kampus"></div>
+          <div class="polaroid-tag">REFLECTION</div>
+          <div class="polaroid-place">Jeda di Sudut Kampus</div>
+          <span class="archive-stamp">#08</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(-0.9deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto9.jpg" alt="Komunitas literasi"></div>
+          <div class="polaroid-tag">COMMUNITY</div>
+          <div class="polaroid-place">Ruang Literasi &amp; Cerita</div>
+          <span class="archive-stamp">#09</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(1.1deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto10.jpg" alt="Persiapan IELTS"></div>
+          <div class="polaroid-tag">PREPARATION</div>
+          <div class="polaroid-place">Catatan Menuju IELTS</div>
+          <span class="archive-stamp">#10</span>
+        </div>
+
+        <div class="polaroid-card" style="transform: rotate(-1.3deg);">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto11.jpg" alt="Cakrawala berikutnya"></div>
+          <div class="polaroid-tag">HORIZON</div>
+          <div class="polaroid-place">Menatap Babak Berikutnya</div>
+          <span class="archive-stamp">#11</span>
+        </div>
       </div>
     </section>
 
-    <section class="novel-book-section" id="buku-paspor" aria-label="Buku paspor biru maroon di tengah halaman">
+    <!-- Buku Paspor Biru Maroon -->
+    <section class="novel-book-section" aria-label="Buku paspor biru maroon">
       <div class="novel-perspective">
         <div class="novel-closed-wrap" id="diaryClosedWrap">
-          <div class="novel-passport-cover" id="diaryCoverBtn" role="button" tabindex="0" aria-expanded="false" aria-controls="diaryOpenBook" aria-label="Buka buku paspor Notes to My Future Self">
+          <div class="novel-passport-cover" id="diaryCoverBtn" role="button" tabindex="0" aria-expanded="false" aria-controls="diaryOpenBook">
             <div class="novel-cover-frame">
               <div>
                 <div class="novel-passport-tag">PASPOR / PASSPORT</div>
                 <h2 class="novel-passport-title">Notes to My<br><em>Future Self</em></h2>
               </div>
 
-              <svg class="novel-dandelion-wrap" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                <path d="M60 108 C59 84, 61 66, 60 52" stroke="#ECD8D4" stroke-width="1.5" stroke-linecap="round"/>
-                <path d="M60 88 C51 82, 45 84, 41 89" stroke="#C5D5E8" stroke-width="1.2" stroke-linecap="round"/>
-                <path d="M60 82 C69 76, 75 78, 79 84" stroke="#C5D5E8" stroke-width="1.2" stroke-linecap="round"/>
-                <circle cx="60" cy="48" r="2.8" fill="#FFF7F5"/>
-                <circle cx="60" cy="48" r="16" stroke="#ECD8D4" stroke-width="0.7" stroke-dasharray="1.8 2.6" opacity="0.65"/>
-                <line x1="60" y1="48" x2="60" y2="21" stroke="#ECD8D4" stroke-width="0.8"/>
-                <circle cx="60" cy="20" r="1.5" fill="#FFF7F5"/>
-                <line x1="60" y1="48" x2="74" y2="25" stroke="#ECD8D4" stroke-width="0.8"/>
-                <circle cx="74.5" cy="24.5" r="1.4" fill="#FFF7F5"/>
-                <line x1="60" y1="48" x2="84" y2="35" stroke="#ECD8D4" stroke-width="0.8"/>
-                <circle cx="84.5" cy="34.5" r="1.4" fill="#FFF7F5"/>
-                <line x1="60" y1="48" x2="87" y2="48" stroke="#ECD8D4" stroke-width="0.8"/>
-                <circle cx="87.5" cy="48" r="1.4" fill="#FFF7F5"/>
-                <line x1="60" y1="48" x2="83" y2="62" stroke="#ECD8D4" stroke-width="0.8"/>
-                <circle cx="83.5" cy="62.5" r="1.4" fill="#FFF7F5"/>
-                <line x1="60" y1="48" x2="72" y2="71" stroke="#ECD8D4" stroke-width="0.8"/>
-                <circle cx="72.5" cy="71.5" r="1.4" fill="#FFF7F5"/>
-                <line x1="60" y1="48" x2="46" y2="25" stroke="#ECD8D4" stroke-width="0.8"/>
-                <circle cx="45.5" cy="24.5" r="1.4" fill="#FFF7F5"/>
-                <line x1="60" y1="48" x2="36" y2="35" stroke="#ECD8D4" stroke-width="0.8"/>
-                <circle cx="35.5" cy="34.5" r="1.4" fill="#FFF7F5"/>
-                <line x1="60" y1="48" x2="33" y2="48" stroke="#ECD8D4" stroke-width="0.8"/>
-                <circle cx="32.5" cy="48" r="1.4" fill="#FFF7F5"/>
-                <line x1="60" y1="48" x2="37" y2="62" stroke="#ECD8D4" stroke-width="0.8"/>
-                <circle cx="36.5" cy="62.5" r="1.4" fill="#FFF7F5"/>
-                <line x1="60" y1="48" x2="48" y2="71" stroke="#ECD8D4" stroke-width="0.8"/>
-                <circle cx="47.5" cy="71.5" r="1.4" fill="#FFF7F5"/>
-                <path d="M89 41 Q99 36 107 31" stroke="#C5D5E8" stroke-width="0.75" stroke-dasharray="1.5 2"/>
-                <circle cx="107.5" cy="30.5" r="1.3" fill="#FFF7F5"/>
-                <path d="M91 48 Q101 46 109 44" stroke="#C5D5E8" stroke-width="0.75" stroke-dasharray="1.5 2"/>
-                <circle cx="109.5" cy="43.8" r="1.2" fill="#FFF7F5"/>
-              </svg>
+              <div class="novel-dandelion-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120" width="112" height="112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M56 108C57 86 58 68 60 52" stroke="#F4E3DC" stroke-width="1.6" stroke-linecap="round"/>
+                  <circle cx="60" cy="48" r="4.2" fill="#E7C9C3"/>
+                  <g stroke="#F6EFE9" stroke-width="1.15" stroke-linecap="round">
+                    <line x1="60" y1="48" x2="60" y2="22"/>
+                    <line x1="60" y1="48" x2="78" y2="30"/>
+                    <line x1="60" y1="48" x2="86" y2="48"/>
+                    <line x1="60" y1="48" x2="78" y2="66"/>
+                    <line x1="60" y1="48" x2="42" y2="66"/>
+                    <line x1="60" y1="48" x2="34" y2="48"/>
+                    <line x1="60" y1="48" x2="42" y2="30"/>
+                  </g>
+                  <g stroke="#E7C9C3" stroke-width="1" stroke-linecap="round" opacity="0.88">
+                    <path d="M84 26L92 22M88 24L90 18"/>
+                    <path d="M96 36L104 34M100 35L103 29"/>
+                    <path d="M90 14L98 12"/>
+                  </g>
+                </svg>
+              </div>
 
               <div class="novel-cover-bottom">
                 <div class="novel-cover-author">Dyandra Wydeta</div>
-                <span class="novel-cover-open-cta">Buka halaman →</span>
+                <span class="novel-cover-open-cta">Buka halaman â†’</span>
               </div>
             </div>
           </div>
@@ -2879,33 +3008,32 @@
         <div class="diary-open-book" id="diaryOpenBook" role="region" aria-label="Halaman buku terbuka">
           <div class="diary-pages-grid">
             <div class="diary-page-left">
-              <span class="diary-rare-banner">RARE ENTRY · HALAMAN AWAL</span>
+              <span class="diary-rare-banner">EDISI BIODATA Â· RARE EDITION</span>
               <div class="diary-photo-frame">
-                <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta" onerror="this.outerHTML='<div style=\'padding:16px;font-size:0.78rem;color:#5C5B57\'>Unggah fotomu ke folder situs sebagai <strong>Dyandra Image.jpeg</strong></div>'">
+                <img src="Dyandra Image.jpeg" alt="Dyandra Wydeta" />
               </div>
-              <div class="diary-photo-cap">dyandra · di sela bab yang ditulis</div>
+              <div class="diary-photo-cap">dyandra Â· halaman awal</div>
             </div>
-
             <div class="diary-page-right">
               <div class="diary-page-top">
-                <span class="diary-page-tag">HALAMAN BIODATA</span>
+                <span class="diary-page-tag">PASSPORT BIO Â· PAGE 01</span>
                 <button type="button" class="diary-close-btn" id="diaryCloseBtn">Tutup buku</button>
               </div>
               <div class="diary-entry-item">
-                <span class="diary-entry-label">NAMA / NAME</span>
+                <span class="diary-entry-label">NAMA LENGKAP</span>
                 <span class="diary-entry-val">Dyandra Wydeta</span>
               </div>
               <div class="diary-entry-item">
-                <span class="diary-entry-label">STUDI / STUDY</span>
-                <span class="diary-entry-val">Bahasa Inggris</span>
+                <span class="diary-entry-label">LATAR STUDI</span>
+                <span class="diary-entry-val">Bahasa Inggris Â· Universitas Sumatera Utara</span>
               </div>
               <div class="diary-entry-item">
-                <span class="diary-entry-label">ASAL / ORIGIN</span>
+                <span class="diary-entry-label">DOMISILI</span>
                 <span class="diary-entry-val">Deli Serdang, Sumatera Utara</span>
               </div>
               <div class="diary-entry-item">
-                <span class="diary-entry-label">TUJUAN / DESTINATION</span>
-                <span class="diary-entry-val">Beyond the Horizon</span>
+                <span class="diary-entry-label">FOKUS &amp; MIMPI</span>
+                <span class="diary-entry-val">Psikologi, Bahasa, &amp; Cakrawala Global</span>
               </div>
             </div>
           </div>
@@ -2914,61 +3042,55 @@
     </section>
 
     <section class="section-block" id="tentang">
-      <span class="section-label">01 — TENTANG & BENANG MERAH</span>
+      <span class="section-label">TENTANG</span>
       <h2 class="section-title">Tentang Dyandra.</h2>
       <div class="bio-box">
         <p>
-          Aku sering lebih dulu mendengarkan dan <strong>membaca pola di balik diam</strong> sebelum ikut bersuara. Bukan karena tidak punya arah, melainkan karena aku percaya memahami <strong>cara manusia berpikir, merasa, dan bertahan</strong> adalah kunci sebelum melangkah terlalu jauh.
+          Aku sering lebih dulu mendengarkan dan <strong>membaca pola di balik diam</strong> sebelum ikut bersuara. Bagiku, memahami cara manusia berpikir, merasa, dan bertahan jauh lebih penting daripada sekadar tampil paling cepat atau paling ramai.
         </p>
         <p>
-          Dari bangku studi <strong>Bahasa Inggris di Universitas Sumatera Utara</strong>, ruang-ruang mengajar, tulisan-tulisan yang lahir dari perenungan, hingga inisiatif literasi dan organisasi yang kujalani di <strong>Sumatra Utara</strong>—semuanya tersambung oleh satu benang merah yang sama: keinginan untuk mengubah gagasan menjadi sesuatu yang <strong>hidup, terarah, dan bermakna</strong>. Bagiku, bahasa bukan sekadar susunan kata, dan mimpi bukan sekadar bayangan yang disimpan sendirian; keduanya adalah jembatan untuk mengerti orang lain sekaligus mengasah <strong>ketajaman diri</strong>.
+          Berangkat dari studi <strong>Bahasa Inggris di Universitas Sumatera Utara</strong>, pengalaman organisasi seperti Duta Siswa Pendidikan Deli Serdang dan AIESEC in USU, serta kecintaan pada dunia menulis dan psikologi, aku membangun ruang ini sebagai arsip hidup yang bertumbuh pelan namun pasti.
         </p>
-        <p>
-          Langkahku mungkin masih berawal di sini, dengan segala keterbatasan dan proses yang tidak selalu mulus, tetapi mataku tertuju jauh ke depan—pada <strong>studi psikologi</strong>, ruang-ruang diskusi yang lebih luas, hingga cakrawala <strong>United Kingdom</strong> yang sedang kusiapkan dari hari ke hari. Aku ingin bertumbuh bukan sekadar untuk sampai di satu titik, melainkan untuk menjadi pribadi yang cukup <strong>matang, jernih, dan berani menghadirkan dampak nyata</strong>.
-        </p>
-        <p class="bio-punchline">
-          <strong>Dari diam yang mengamati, menjadi langkah yang menggerakkan.</strong>
-        </p>
+        <p class="bio-punchline">Pelan, terukur, dan tahu ke mana arah pulang serta melangkah.</p>
       </div>
     </section>
 
+    <!-- Perjalanan & Departure Board (Warna Paspor + Font Bersih + Logo Langsung) -->
     <section class="section-block" id="departure-board">
-      <span class="section-label">02 — CATATAN PERJALANAN</span>
+      <div class="journey-header-grid">
+        <div>
+          <div class="journey-kicker">PERJALANAN</div>
+          <h2 class="journey-main-title">Ke mana hidup<br>membawaku.</h2>
+        </div>
+        <p class="journey-side-desc">
+          Berawal dari Deli Serdang &amp; Medan, perjalanan ini membawaku mengenal berbagai tempat, bertemu orang-orang baru, dan melihat kehidupan dari sudut pandang yang berbeda. Dari setiap tempat yang kusinggahi, selalu ada sesuatu yang bisa kubawa pulang, entah itu kenangan, pelajaran, atau cara baru dalam memandang kehidupan.
+        </p>
+      </div>
 
       <div class="jjjlp-intro">
-        <div class="jjjlp-artwork-wrap">
-          <img
-            src="jjjlp-title.png"
-            alt="Jalan yang jauh jangan lupa pulang"
-            class="jjjlp-title-img"
-            onerror="this.outerHTML='<h2 class=\'jjjlp-handwritten-fallback\'><svg class=\'plane-doodle\' viewBox=\'0 0 80 36\' fill=\'none\'><path d=\'M4 26 L44 10 L32 28 L26 21 Z\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linejoin=\'round\'/><path d=\'M48 10 C58 5, 68 7, 76 3\' stroke=\'currentColor\' stroke-width=\'1.6\' stroke-dasharray=\'3 4\' stroke-linecap=\'round\'/></svg><span>Jalan yang Jauh</span><span class=\'sub-line\'>Jangan Lupa Pulang</span></h2>'"
-          />
-        </div>
-
         <blockquote class="aurora-quote">
-          “Seiring tumbuh, kita akan bertemu dengan banyak hal untuk pertama kalinya, melihat dunia dengan cara yang tak pernah terbayangkan sebelumnya.”
+          â€œSetiap titik keberangkatan selalu menyimpan alasan mengapa kita harus berani melangkah keluar dari zona yang sudah dikenal.â€
         </blockquote>
-
         <div class="jjjlp-narrative">
           <p>
-            Papan keberangkatan ini seperti catatan waktu di sela perjalanan—tempat aku menandai fase-fase yang sedang dan akan kujalani, saat langit yang dulu terasa dekat perlahan menjauh dan membuka ruang-ruang baru yang belum sempat kupahami. Ada yang singgah lalu berlalu, ada yang menetap sebagai ingatan, dan ada yang pelan-pelan mengubah cara mataku membaca dunia.
+            Dari masa ketika mimpi hanya berupa catatan di buku harian, berhadapan dengan keraguan dan penolakan, hingga kembali menyusun strategi menuju studi psikologi dan cakrawala internasional.
           </p>
-          <p class="jjjlp-punchline">
-            Yang jauh sering kali mengajarkan kita cara melihat lebih luas; yang pulang menjaga agar hati tetap punya rumah.
-          </p>
+          <p class="jjjlp-punchline">Setiap penerbangan di papan ini adalah bab yang sedang dan akan kutempuh.</p>
         </div>
       </div>
 
-      <div class="departure-board">
-        <div class="board-head">
-          <span class="board-title">DEPARTURE · TERMINAL DY</span>
-          <div class="board-terminal-group">
-            <span class="board-terminal">DELI SERDANG → HORIZON</span>
-            <span class="board-terminal" id="departureBoardClock">--:--</span>
+      <span class="board-sublabel">DEPARTURE BOARD</span>
+      <div class="passport-board">
+        <div class="passport-board-head">
+          <div class="passport-board-left">
+            <span class="passport-board-title">DEPARTURE</span>
+            <span class="passport-board-sub">TERMINAL DY Â· PASSPORT LOG</span>
           </div>
+          <span class="passport-board-clock" id="passportBoardClock">08:26</span>
         </div>
-        <div class="board-table-wrap">
-          <table class="departure-table">
+
+        <div class="passport-board-table-wrap">
+          <table class="passport-departure-table">
             <thead>
               <tr>
                 <th>TIME</th>
@@ -2979,136 +3101,141 @@
                 <th>REMARK</th>
               </tr>
             </thead>
-            <tbody id="departureBoardBody"></tbody>
+            <tbody id="passportDepartureBody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
     <section class="section-block" id="field-notes">
-      <span class="section-label">03 — FIELD NOTES ON HUMAN BEHAVIOR</span>
-      <h2 class="section-title">Catatan Pola Pikiran & Perilaku.</h2>
+      <span class="section-label">FIELD NOTES</span>
+      <h2 class="section-title">Catatan dari Kursi Sudut.</h2>
       <div class="cafe-twine-stage">
-        <div class="twine-line" aria-hidden="true"></div>
+        <div class="twine-line"></div>
         <div class="twine-cards-grid">
           <article class="cafe-slip-card">
             <div class="wooden-clip" aria-hidden="true"></div>
-            <div class="slip-ticket-row"><span>MEMO #01</span><span>CAFE ORDER</span></div>
-            <h3 class="note-heading">Diam yang Bukan Pasrah</h3>
-            <p class="note-copy">Orang yang memilih diam sering kali sedang membaca pola dan menyusun strategi sebelum mengambil keputusan yang tepat.</p>
+            <div class="slip-ticket-row">
+              <span>NOTE #01</span>
+              <span>OBSERVATION</span>
+            </div>
+            <h3 class="note-heading">Sunyi yang Membaca</h3>
+            <p class="note-copy">
+              Tidak semua jeda berarti tertinggal. Kadang diam adalah cara paling jujur untuk merapikan arah sebelum langkah berikutnya diambil.
+            </p>
           </article>
+
           <article class="cafe-slip-card">
             <div class="wooden-clip" aria-hidden="true"></div>
-            <div class="slip-ticket-row"><span>MEMO #02</span><span>CAFE ORDER</span></div>
-            <h3 class="note-heading">Luka yang Diolah Jadi Arah</h3>
-            <p class="note-copy">Rasa diremehkan atau patah tidak harus menghapus masa depan—ia bisa menjadi kompas tentang apa yang harus diperjuangkan.</p>
+            <div class="slip-ticket-row">
+              <span>NOTE #02</span>
+              <span>LANGUAGE</span>
+            </div>
+            <h3 class="note-heading">Kata sebagai Jembatan</h3>
+            <p class="note-copy">
+              Belajar bahasa baru bukan sekadar menghafal tata bahasa, melainkan membuka pintu cara berpikir manusia dari belahan dunia lain.
+            </p>
           </article>
+
           <article class="cafe-slip-card">
             <div class="wooden-clip" aria-hidden="true"></div>
-            <div class="slip-ticket-row"><span>MEMO #03</span><span>CAFE ORDER</span></div>
-            <h3 class="note-heading">Bahasa & Ruang Aman</h3>
-            <p class="note-copy">Kata-kata yang tepat mampu menenangkan pikiran yang kalut sekaligus membuka pintu kesempatan yang lebih luas.</p>
+            <div class="slip-ticket-row">
+              <span>NOTE #03</span>
+              <span>PSYCHOLOGY</span>
+            </div>
+            <h3 class="note-heading">Luka yang Dipahami</h3>
+            <p class="note-copy">
+              Ketika seseorang mulai memahami pola emosinya sendiri, ia berhenti menyalahkan dunia dan mulai memegang kemudi hidupnya.
+            </p>
           </article>
         </div>
       </div>
     </section>
 
     <section class="section-block" id="the-three-theory">
-      <span class="section-label">04 — THE THREE THEORY</span>
-      <h2 class="section-title">Jembatan Makna di Titik Ketiga.</h2>
       <div class="three-theory-card">
-        <div class="tt-bridge-stage" aria-label="The 3 Theory">
-          <div class="tt-the-slot">
-            <span class="tt-title-italic">The</span>
-          </div>
+        <div class="tt-bridge-stage">
+          <div class="tt-the-slot"><span class="tt-title-italic">The</span></div>
           <div class="tt-digit">3</div>
-          <div class="tt-theory-slot">
-            <span class="tt-word-right">Theory</span>
-          </div>
+          <div class="tt-theory-slot"><span class="tt-word-right">Theory</span></div>
         </div>
         <div class="tt-center">
           <p class="tt-desc">
-            The Three Theory adalah cara membaca perjalanan hidup di luar garis menang-kalah yang kaku: bahwa setiap hasil selalu melahirkan pelajaran, dan setiap jeda di tengah proses menyimpan arah baru untuk bertumbuh lebih utuh.
+            Kerangka berpikir personal tentang tiga hal yang menjaga arah hidup tetap utuh: <strong>kejernihan strategi</strong>, <strong>ketajaman empati</strong>, dan <strong>keberanian mengeksekusi</strong> bahkan saat keadaan belum sempurna.
           </p>
         </div>
         <div class="tt-foot">
-          <a href="three-theory.html" class="tt-btn">Buka Halaman The Three Theory →</a>
+          <a href="#corner-tulisan" class="tt-btn">Jelajahi tulisan terkait â†’</a>
         </div>
       </div>
     </section>
 
-    <section class="section-block" id="letter-self">
-      <span class="section-label">05 — LETTER TO YOUNGER & FUTURE SELF</span>
-      <h2 class="section-title">Surat Kapsul Waktu untuk Diri Sendiri.</h2>
+    <section class="section-block" id="surat-kapsul">
+      <span class="section-label">SURAT KAPSUL WAKTU</span>
+      <h2 class="section-title">Untuk Aku yang Sedang Bertumbuh.</h2>
       <div class="letter-card">
         <p>
-          <strong>Untuk diriku yang dulu diremehkan, patah, dan menghadapi tekanan:</strong> kamu tidak pernah salah karena punya mimpi besar di tengah situasi yang berat. Anak kecil yang dulu terluka dan sendirian di dalam dirimu layak mendapatkan perlindungan, pengertian, dan masa depan yang lebih hangat.
+          Jika hari ini terasa berat dan langkahmu terlihat lebih pelan daripada orang lain di sekitarmu, ingatlah bahwa <strong>fondasi yang kuat tidak pernah dibangun secara tergesa-gesa</strong>. Semua malam yang kau habiskan untuk membaca, menulis, memperbaiki rencana, dan menata ulang mimpi sedang bekerja di balik layar.
         </p>
         <p>
-          <strong>Untuk diriku yang melangkah ke psikologi, United Kingdom, dan panggung diplomasi:</strong> kejar setinggi apa pun cakrawalamu, tetapi jangan pernah lupa merawat anak kecil di dalam dirimu sendiri—dan ulurkan tangan bagi siapa pun yang sedang berjuang menyelamatkan dirinya.
+          Jangan pernah mengecilkan kapasitasmu hanya karena satu pintu tertutup. Teruslah merawat rasa ingin tahu, menjaga integritas, dan melangkah dengan kepala tegak.
         </p>
-        <p class="letter-sign">— Dari Dyandra, untuk masa lalu yang pulih dan masa depan yang terus dibangun.</p>
+        <p class="letter-sign">â€” Dyandra, untuk versi dirimu di masa depan.</p>
       </div>
     </section>
 
     <section class="section-block" id="current-desk">
-      <span class="section-label">06 — CURRENT DESK</span>
-      <h2 class="section-title">Fokus yang Sedang Berjalan.</h2>
+      <span class="section-label">CURRENT DESK</span>
+      <h2 class="section-title">Yang Sedang Dikerjakan.</h2>
       <div class="three-grid">
         <div class="desk-card">
-          <span class="desk-tag">LANGUAGE & STUDY</span>
-          <div class="desk-title">Bahasa Inggris, IELTS & Fondasi Psikologi</div>
+          <span class="desk-tag">01 Â· LANGUAGE &amp; IELTS</span>
+          <h3 class="desk-title">Memperdalam Bahasa Inggris &amp; Persiapan IELTS menuju C1</h3>
         </div>
         <div class="desk-card">
-          <span class="desk-tag">WRITING & MENTORING</span>
-          <div class="desk-title">Esai Reflektif, Mengajar & Ruang Literasi</div>
+          <span class="desk-tag">02 Â· PSYCHOLOGY PATHWAY</span>
+          <h3 class="desk-title">Merancang Jalur Studi Psikologi &amp; Beasiswa Internasional</h3>
         </div>
         <div class="desk-card">
-          <span class="desk-tag">NEXT HORIZON</span>
-          <div class="desk-title">Persiapan Study Abroad · UK & Global Voice</div>
+          <span class="desk-tag">03 Â· WRITING &amp; COMMUNITY</span>
+          <h3 class="desk-title">Menulis Esai Reflektif, Fiksi, &amp; Membangun Ruang Aman</h3>
         </div>
       </div>
     </section>
 
     <section class="section-block" id="kelas-bahasa">
-      <span class="section-label">07 — ENGLISH LEARNING STUDIO</span>
-      <h2 class="section-title">Dua Tiket Kelas Bahasa Inggris.</h2>
+      <span class="section-label">KELAS BAHASA INGGRIS</span>
+      <h2 class="section-title">Dua Tiket Perjalanan Belajarmu.</h2>
       <div class="ticket-pair-grid">
-        <a href="grammar-intensive.html" class="flight-ticket flight-ticket--light">
+        <a href="member-login.html" class="flight-ticket flight-ticket--light">
           <div class="ticket-main">
             <div>
-              <div class="ticket-eyebrow">SMALL GROUP · 90 MENIT / SESI</div>
-              <h3 class="ticket-title">Grammar Intensive</h3>
-              <p class="ticket-desc">
-                Bedah struktur kalimat, pola tenses, dan latihan aplikasi praktis dalam kelompok kecil agar menyusun kalimat bahasa Inggris terasa lebih rapi dan yakin.
-              </p>
+              <span class="ticket-eyebrow">BOARDING PASS Â· COMMUNITY</span>
+              <h3 class="ticket-title">Speaking Circle &amp; Study</h3>
+              <p class="ticket-desc">Ruang latihan percakapan santai, membangun kepercayaan diri, dan membiasakan telinga dengan bahasa Inggris sehari-hari.</p>
             </div>
-            <div>
-              <div class="ticket-route">
-                <div class="route-point">
-                  <span class="route-label">FROM</span>
-                  <span class="route-code">A1/A2</span>
-                </div>
-                <div class="route-line">
-                  <span class="route-plane" aria-hidden="true">✈</span>
-                </div>
-                <div class="route-point right">
-                  <span class="route-label">TO</span>
-                  <span class="route-code">B1+</span>
-                </div>
+            <div class="ticket-route">
+              <div class="route-point">
+                <span class="route-label">FROM</span>
+                <span class="route-code">HESITANT</span>
+              </div>
+              <div class="route-line"><span class="route-plane">âœˆ</span></div>
+              <div class="route-point right">
+                <span class="route-label">TO</span>
+                <span class="route-code">FLUENT</span>
               </div>
             </div>
             <div class="ticket-cta-row">
-              <span class="ticket-pill">Lihat Info Kelas →</span>
-              <span class="ticket-quota-note">4x / bln · 6–10 org</span>
+              <span class="ticket-pill">Ambil kursi â†’</span>
+              <span class="ticket-quota-note">OPEN ACCESS</span>
             </div>
           </div>
-          <div class="ticket-divider" aria-hidden="true"></div>
+          <div class="ticket-divider"></div>
           <div class="ticket-stub">
-            <span class="stub-label">TARIF</span>
+            <span class="stub-label">CLASS</span>
             <div>
-              <div class="stub-price">75rb</div>
-              <div class="stub-unit">PER BULAN</div>
+              <div class="stub-price">FREE</div>
+              <div class="stub-unit">COMMUNITY</div>
             </div>
             <div class="stub-barcode" aria-hidden="true">
               <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
@@ -3116,31 +3243,39 @@
           </div>
         </a>
 
-        <a href="kelas-speaking.html" class="flight-ticket flight-ticket--dark">
+        <a href="member-login.html" class="flight-ticket flight-ticket--dark">
           <div class="ticket-main">
             <div>
-              <div class="ticket-eyebrow">✦ FLUENCY STUDIO · 6–10 PESERTA</div>
-              <h3 class="ticket-title">Conversational & <em>Spoken Fluency</em></h3>
-              <p class="ticket-desc">
-                Ruang praktik berbicara aktif setiap pekan dengan durasi 90 menit per pertemuan untuk melatih kelancaran, pelafalan, dan spontanitas.
-              </p>
+              <span class="ticket-eyebrow">FIRST CLASS Â· 1-ON-1 MENTORING</span>
+              <h3 class="ticket-title">Private <em>English</em> Cabin</h3>
+              <p class="ticket-desc">Pendampingan intensif terstruktur sesuai levelmu dari dasar hingga siap tampil percaya diri.</p>
               <ul class="ticket-perks">
-                <li>4x pertemuan per bulan (90 menit / sesi)</li>
-                <li>Kelompok kecil 6–10 orang agar giliran bicara lega</li>
-                <li>Feedback pengucapan, kosakata & alur kalimat</li>
+                <li>Modul personal &amp; koreksi langsung</li>
+                <li>Latihan speaking &amp; struktur kalimat</li>
               </ul>
             </div>
+            <div class="ticket-route">
+              <div class="route-point">
+                <span class="route-label">FROM</span>
+                <span class="route-code">A1 BASE</span>
+              </div>
+              <div class="route-line"><span class="route-plane">âœˆ</span></div>
+              <div class="route-point right">
+                <span class="route-label">TO</span>
+                <span class="route-code">CONFIDENT</span>
+              </div>
+            </div>
             <div class="ticket-cta-row">
-              <span class="ticket-pill">Lihat Info Kelas →</span>
-              <span class="ticket-quota-note">Kuota Terbatas</span>
+              <span class="ticket-pill">Daftar privat â†’</span>
+              <span class="ticket-quota-note">LIMITED SEAT</span>
             </div>
           </div>
-          <div class="ticket-divider" aria-hidden="true"></div>
+          <div class="ticket-divider"></div>
           <div class="ticket-stub">
-            <span class="stub-label">HARGA</span>
+            <span class="stub-label">CABIN</span>
             <div>
-              <div class="stub-price">75rb</div>
-              <div class="stub-unit">PER BULAN</div>
+              <div class="stub-price">1:1</div>
+              <div class="stub-unit">PRIVATE</div>
             </div>
             <div class="stub-barcode" aria-hidden="true">
               <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
@@ -3150,287 +3285,287 @@
       </div>
     </section>
 
+    <!-- Catatan (Gaya Capture 5.PNG + Filter Kategori) -->
     <section class="section-block" id="corner-tulisan">
-      <span class="section-label">08 — CATATAN & SUBSTACK</span>
       <h2 class="notes-hero-heading">Catatan<span>.</span></h2>
       <p class="notes-subcopy">
-        Isi hati dan kepala Dyandra. Refleksi, cerita perjalanan, serta catatan dan esai Substack yang sedang kupelajari sepanjang proses.
+        Kumpulan esai reflektif, catatan psikologi, dan sudut pandang tentang bahasa Inggris yang kutulis pelan-pelan di sela perjalanan.
       </p>
 
-      <div class="filter-bar">
-        <button type="button" class="filter-pill active" data-cat="ALL">Semua Tulisan</button>
-        <button type="button" class="filter-pill" data-cat="English Corner">English Corner</button>
-        <button type="button" class="filter-pill" data-cat="Psychology Notes">Psychology Notes</button>
-        <button type="button" class="filter-pill" data-cat="Refleksi & Esai">Refleksi & Esai</button>
+      <div class="filter-bar" id="notesFilterBar">
+        <button type="button" class="filter-pill active" data-filter="all">Semua Tulisan</button>
+        <button type="button" class="filter-pill" data-filter="refleksi">Refleksi &amp; Esai</button>
+        <button type="button" class="filter-pill" data-filter="psikologi">Psychology Notes</button>
+        <button type="button" class="filter-pill" data-filter="english">English Corner</button>
       </div>
-      <div class="editorial-grid" id="editorialList"></div>
+
+      <div class="substack-feed-grid" id="substackNotesGrid"></div>
 
       <div class="notes-more-row">
-        <span style="font-size: 0.82rem; color: var(--text-muted);">Ingin melihat seluruh catatan & arsip Substack?</span>
-        <a href="catatan.html" class="btn-primary">Lihat selengkapnya · Semua catatan →</a>
+        <a href="semua-catatan.html" class="btn-secondary">Lihat semua arsip catatan â†’</a>
       </div>
 
       <div class="materials-feature-box">
         <div class="materials-feature-text">
-          <span class="materials-kicker">MATERI BAHASA INGGRIS</span>
-          <h3 class="materials-feature-title">Belajar pelan-pelan, <em>nyambung</em> ke percakapan nyata.</h3>
+          <span class="materials-kicker">STUDY ARCHIVE Â· ENGLISH CORNER</span>
+          <h3 class="materials-feature-title">Materi &amp; Ringkasan <em>Bahasa Inggris</em></h3>
           <p class="materials-feature-desc">
-            Ringkasan pola kalimat, frasa sehari-hari, dan latihan praktis bahasa Inggris yang dirangkum ringkas supaya mudah dibaca ulang tanpa bikin kepala penuh.
+            Kumpulan catatan tata bahasa, kosakata esensial, dan panduan praktis yang disusun rapi agar mudah dipelajari kapan saja.
           </p>
         </div>
-        <a href="materi-bahasa-inggris.html" class="btn-primary">Kunjungi materi →</a>
+        <a href="materi-bahasa-inggris.html" class="btn-primary">Buka materi belajar â†’</a>
       </div>
     </section>
 
-    <section class="novel-rack-section" id="rak-cerita-dyandra" aria-label="Rak Cerita Dyandra">
-      <h2 class="novel-rack-heading">Cerita yang pelan-pelan <em>kutulis</em>.</h2>
+    <section class="novel-rack-section" id="rak-cerita-dyandra">
+      <span class="section-label">FICTION &amp; NARRATIVE</span>
+      <h2 class="novel-rack-heading">Rak Cerita <em>Dyandra.</em></h2>
       <p class="novel-rack-sub">
-        Ada bagian dari isi kepala yang lebih pas diceritakan lewat tokoh dan adegan daripada esai langsung. Geser sampulnya kalau mau intip judul yang lain.
+        Kumpulan naskah fiksi dan cerita panjang tentang perasaan yang tak selalu sempat diucapkan, ruang tunggu emosional, dan manusia yang belajar berdamai dengan dirinya.
       </p>
 
       <div class="novel-rack-sheet">
         <div class="novel-swipe-column">
-          <div
-            class="novel-cover-stage"
-            id="novelCoverStage"
-            role="region"
-            aria-label="Sampul cerita yang bisa digeser"
-            tabindex="0"
-          >
-            <div id="novelCoverContainer" style="width: 100%; height: 100%;"></div>
+          <div class="novel-cover-stage" id="novelCoverStage">
+            <div class="novel-cover-paper">
+              <div class="novel-cover-paper__top">manuscript Â· 01</div>
+              <div class="novel-cover-paper__title">Am I Your<br>Backburner?</div>
+              <div class="novel-cover-paper__foot">â€” dyandra</div>
+            </div>
           </div>
 
           <div class="novel-swipe-controls">
-            <button type="button" class="novel-arrow-btn" id="novelPrevBtn" aria-label="Cerita sebelumnya">←</button>
-            <div class="novel-dots" id="novelDots" aria-label="Pilihan cerita"></div>
-            <button type="button" class="novel-arrow-btn" id="novelNextBtn" aria-label="Cerita berikutnya">→</button>
+            <button type="button" class="novel-arrow-btn" id="novelPrevBtn" aria-label="Cerita sebelumnya">â†</button>
+            <div class="novel-dots" id="novelDots"></div>
+            <button type="button" class="novel-arrow-btn" id="novelNextBtn" aria-label="Cerita berikutnya">â†’</button>
           </div>
-          <div class="novel-swipe-hint">geser sampul atau klik panah</div>
+          <div class="novel-swipe-hint">geser atau pilih naskah</div>
         </div>
 
         <div class="novel-info-column">
-          <h3 class="novel-book-title" id="novelTitleEl"></h3>
-          <div class="novel-genre-line" id="novelGenreEl"></div>
-          <p class="novel-synopsis-text" id="novelSynopsisEl"></p>
-
+          <h3 class="novel-book-title" id="novelBookTitle">Am I Your Backburner?</h3>
+          <div class="novel-genre-line" id="novelGenreLine">Literary Fiction Â· Psychological Romance</div>
+          <p class="novel-synopsis-text" id="novelSynopsisText">
+            Tentang seseorang yang selalu hadir di setiap jeda, namun tak pernah benar-benar dipilih sebagai tujuan akhirâ€”hingga ia belajar mengenali nilai dirinya sendiri.
+          </p>
           <div class="novel-action-row">
-            <a href="novel.html" class="novel-read-link" id="novelReadBtn">
-              Lihat daftar bab →
-            </a>
+            <a href="baca-novel.html" id="novelReadLink" class="novel-read-link">Baca naskah lengkap â†’</a>
           </div>
         </div>
       </div>
     </section>
 
     <section class="section-block" id="pohon-harapan">
-      <span class="section-label">09 — MIMPI DI DINDING KAMAR & POHON HARAPAN</span>
-      <h2 class="section-title">Dari Kertas Mimpi ke Pohon Harapan.</h2>
-
+      <span class="section-label">MIMPI &amp; POHON HARAPAN</span>
       <div class="dream-paper-intro">
         <div class="wall-dreams-sheet">
-          <div class="sheet-tape-left" aria-hidden="true"></div>
-          <div class="sheet-tape-right" aria-hidden="true"></div>
-          <div class="wall-dreams-heading">mimpi-mimpi di dinding kamarku:</div>
+          <div class="sheet-tape-left"></div>
+          <div class="sheet-tape-right"></div>
+          <div class="wall-dreams-heading">mimpi di dinding kamar:</div>
           <ul class="wall-dreams-list">
-            <li><span class="dream-check-done">✓</span> <span class="dream-crossed">menemukan diriku</span></li>
-            <li><span class="dream-check-done">✓</span> <span class="dream-crossed">berprestasi & berkarya lewat tulisan</span></li>
-            <li><span class="dream-box-pending">□</span> <span>fasih berbahasa Inggris & menembus standar global</span></li>
-            <li><span class="dream-box-pending">□</span> <span>menekuni jalur psikologi</span></li>
-            <li><span class="dream-box-pending">□</span> <span>menjejakkan langkah studi ke luar negeri / UK</span></li>
-            <li class="dream-next-item"><span class="dream-box-pending">□</span> <span>mimpimu selanjutnya...</span></li>
+            <li><span class="dream-check-done">âœ“</span> Duta Siswa Pendidikan Deli Serdang</li>
+            <li><span class="dream-check-done">âœ“</span> Mahasiswa Universitas Sumatera Utara</li>
+            <li><span class="dream-check-done">âœ“</span> Membangun ruang belajar &amp; menulis</li>
+            <li><span class="dream-box-pending">â–¡</span> <span class="dream-next-item">IELTS Band 7.5+ &amp; Studi Psikologi</span></li>
+            <li><span class="dream-box-pending">â–¡</span> Menjejakkan kaki di UK &amp; Eropa</li>
           </ul>
-          <div class="sheet-sign">— Dyandra</div>
+          <div class="sheet-sign">â€” catatan dinding, 2026</div>
         </div>
 
         <div class="dream-narrative-box">
-          <span class="narrative-kicker">POHON HARAPAN</span>
-          <h3>Dulu aku menulis <em>mimpi-mimpi</em> yang terasa mustahil.</h3>
+          <span class="narrative-kicker">WISH BOARD &amp; TARGET</span>
+          <h3>Titipkan Harapanmu di <em>Pohon Harapan.</em></h3>
           <p>
-            Ada masa ketika mimpi terasa terlalu jauh dari titik awal. Banyak hal terlihat mustahil saat pertama kali dituliskan, sampai satu per satu mulai pelan-pelan dijawab oleh langkah nyata yang dijalani.
-          </p>
-          <p>
-            Sekarang giliranmu meletakkan mimpimu di Pohon Harapan—baik yang baru tumbuh di kepala maupun yang sedang kamu perjuangkan hari ini.
+            Setiap mimpi besar selalu dimulai dari keberanian menuliskannya secara jujur. Kamu bisa menggantungkan satu harapan atau target besarmu di Pohon Harapan agar ikut bertumbuh bersama perjalanan ini.
           </p>
           <div class="dream-narrative-actions">
-            <a href="pohon-harapan.html" class="btn-primary">Mulai tulis mimpimu di Pohon Harapan →</a>
+            <a href="pohon-harapan.html" class="btn-primary">Gantungkan harapan â†’</a>
+            <a href="member-login.html" class="btn-secondary">Atur target mingguan</a>
           </div>
         </div>
       </div>
     </section>
 
     <section class="section-block" id="ruang-aman">
-      <span class="section-label">10 — RUANG AMAN</span>
-      <h2 class="section-title">Ruang Aman untuk Meletakkan Cerita.</h2>
-
       <div class="safe-cover-card">
-        <span class="safe-cover-kicker">COVER RUANG AMAN</span>
-        <h3 class="safe-cover-title">Tempat meletakkan cerita tanpa <em>takut dihakimi</em>.</h3>
+        <span class="safe-cover-kicker">SAFE SPACE Â· ANONYMOUS CONFESSION</span>
+        <h2 class="safe-cover-title">Titipkan Ceritamu di <em>Ruang Aman.</em></h2>
         <p class="safe-cover-desc">
-          Ruang aman adalah jeda singkat untuk menurunkan beban pikiran yang menumpuk—baik berupa cerita, kegagalan, rasa lelah, maupun harapan yang belum sempat terucap.
+          Tidak semua hal harus dipikul sendirian. Jika ada beban pikiran, keresahan, atau cerita yang sulit kamu sampaikan kepada orang terdekat, kirimkan secara anonim di sini.
         </p>
 
         <div class="flight-path-stage" aria-hidden="true">
-          <svg class="flight-path-svg" viewBox="0 0 940 92" fill="none">
-            <path d="M 36 58 C 175 10, 275 86, 470 36 C 635 -4, 735 76, 904 28" stroke="#3B5B78" stroke-width="1.6" stroke-dasharray="5 6" opacity="0.55"/>
-            <circle cx="36" cy="58" r="4" fill="#3B5B78"/>
-            <circle cx="470" cy="36" r="4" fill="#8C6D3F"/>
-            <circle cx="904" cy="28" r="4" fill="#4A6B53"/>
+          <svg class="flight-path-svg" viewBox="0 0 940 92" preserveAspectRatio="none">
+            <path
+              d="M 36 58 C 175 10, 275 86, 470 36 C 635 -4, 735 76, 904 28"
+              fill="none"
+              stroke="rgba(59, 91, 120, 0.35)"
+              stroke-width="1.8"
+              stroke-dasharray="5 6"
+            />
             <g class="paper-plane-mover">
-              <polygon points="12,0 -10,-7 -5,0 -10,7" fill="#141414"/>
-              <line x1="-5" y1="0" x2="12" y2="0" stroke="#FAF9F6" stroke-width="1"/>
+              <polygon points="-10,-6 12,0 -10,6 -5,0" fill="#3B5B78" />
             </g>
           </svg>
         </div>
 
         <div class="safe-phases-grid">
           <div class="safe-phase-item">
-            <span class="safe-phase-step">FASE 01 · MELETAKKAN</span>
-            <h4 class="safe-phase-name">Menuliskan Isi Kepala</h4>
-            <p class="safe-phase-copy">Menuangkan cerita atau perasaan apa adanya tanpa harus merangkainya sempurna terlebih dahulu.</p>
+            <span class="safe-phase-step">01 Â· TULIS</span>
+            <h3 class="safe-phase-name">Lepaskan Tanpa Nama</h3>
+            <p class="safe-phase-copy">Identitasmu sepenuhnya terlindungi. Ceritakan apa adanya tanpa rasa takut dihakimi.</p>
           </div>
           <div class="safe-phase-item">
-            <span class="safe-phase-step">FASE 02 · MENGURAI</span>
-            <h4 class="safe-phase-name">Memberi Ruang Bernapas</h4>
-            <p class="safe-phase-copy">Memilah mana yang sekadar lewat di pikiran dan mana yang sebenarnya membutuhkan perhatian lebih tenang.</p>
+            <span class="safe-phase-step">02 Â· DENGAR</span>
+            <h3 class="safe-phase-name">Dibaca dengan Empati</h3>
+            <p class="safe-phase-copy">Setiap pesan diterima dengan tenang, penuh penghargaan, dan perspektif yang membumi.</p>
           </div>
           <div class="safe-phase-item">
-            <span class="safe-phase-step">FASE 03 · MELANGKAH</span>
-            <h4 class="safe-phase-name">Menyimpan & Meneruskan</h4>
-            <p class="safe-phase-copy">Meletakkan cerita di tempatnya agar langkah berikutnya bisa diambil dengan kepala yang lebih ringan.</p>
+            <span class="safe-phase-step">03 Â· RINGAN</span>
+            <h3 class="safe-phase-name">Melangkah Lebih Lega</h3>
+            <p class="safe-phase-copy">Kadang kejernihan muncul tepat setelah perasaan diberi ruang untuk diakui.</p>
           </div>
         </div>
 
-        <a href="ruang-aman.html" class="btn-primary">Kunjungi ruang aman →</a>
+        <a href="ruang-aman.html" class="btn-primary">Buka Ruang Aman â†’</a>
       </div>
     </section>
 
-    <footer class="editorial-footer" id="kontak">
+    <footer class="editorial-footer">
       <div class="footer-top-grid">
         <div>
           <div class="footer-brand-name">Dyandra Wydeta</div>
-          <div class="footer-brand-italic">Notes to my future self.</div>
+          <div class="footer-brand-italic">dyandra's journey</div>
           <p class="footer-brand-note">
-            Mimpi masih dirancang, langkah masih berjalan, dan setiap tulisan adalah pengingat agar kita tidak kehilangan arah.
+            Ruang catatan perjalanan, bahasa Inggris, psikologi, dan tempat pulang bagi cerita-cerita yang butuh didengar.
           </p>
-          <div class="follow-strip">
-            <span class="follow-label">IKUTIN PERJALANANKU</span>
-            <div class="follow-icons">
-              <a href="https://www.instagram.com/dynndr_" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram" title="Instagram">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-              </a>
-              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn" title="LinkedIn">
-                in
-              </a>
-              <a href="https://substack.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Substack" title="Substack">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 2H2v2.8h20V2zm0 5.6H2v2.8h20V7.6zM2 13.2V22l10-5.4L22 22v-8.8H2z"/></svg>
-              </a>
-            </div>
-          </div>
         </div>
 
         <div>
-          <div class="footer-col-title">TENTANG</div>
+          <div class="footer-col-title">NAVIGASI</div>
           <ul class="footer-links">
-            <li><a href="#tentang">Tentang aku</a></li>
-            <li><a href="#departure-board">Departure Board</a></li>
-            <li><a href="three-theory.html">The Three Theory</a></li>
-            <li><a href="#letter-self">Surat Kapsul Waktu</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#departure-board">Perjalanan</a></li>
+            <li><a href="#the-three-theory">The 3 Theory</a></li>
+            <li><a href="#corner-tulisan">Catatan</a></li>
           </ul>
         </div>
 
         <div>
-          <div class="footer-col-title">TULISAN & KELAS</div>
+          <div class="footer-col-title">RUANG INTERAKTIF</div>
           <ul class="footer-links">
-            <li><a href="catatan.html">Semua Catatan & Substack</a></li>
+            <li><a href="ruang-aman.html">Ruang Aman</a></li>
+            <li><a href="pohon-harapan.html">Pohon Harapan</a></li>
             <li><a href="materi-bahasa-inggris.html">Materi Bahasa Inggris</a></li>
-            <li><a href="grammar-intensive.html">Kelas Grammar</a></li>
-            <li><a href="kelas-speaking.html">Kelas Speaking</a></li>
+            <li><a href="member-login.html">Member Space</a></li>
           </ul>
         </div>
 
         <div>
-          <div class="footer-col-title">RUANG BERSAMA</div>
+          <div class="footer-col-title">TERHUBUNG</div>
           <ul class="footer-links">
-            <li><a href="pohon-harapan.html">Halaman Pohon Harapan</a></li>
-            <li><a href="ruang-aman.html">Halaman Ruang Aman</a></li>
-            <li><a href="leaderboard.html">Top 5 Weekly Target</a></li>
-            <li><a href="member-login.html">Masuk Member</a></li>
+            <li><a href="https://www.instagram.com/dynndr_" target="_blank" rel="noopener noreferrer">Instagram (@dynndr_)</a></li>
+            <li><a href="https://substack.com" target="_blank" rel="noopener noreferrer">Substack Notes</a></li>
+            <li><a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom-bar">
-        <div>© 2026 Dyandra Wydeta</div>
+        <div>Â© 2026 Dyandra Wydeta Â· Deli Serdang, Indonesia</div>
         <div class="footer-bottom-actions">
-          <a href="login.html">Architect's Desk</a>
-          <a href="#top">Kembali ke atas ↑</a>
+          <a href="#top">Kembali ke atas â†‘</a>
         </div>
       </div>
     </footer>
   </div>
 
   <script>
-    const SUPABASE_URL = 'https://qeqtadzwlscbfpworefp.supabase.co';
-    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
-    const ARTICLES_KEY = 'dyandra_admin_articles_v1';
-    const FLIGHTS_KEY = 'dyandra_admin_flights_v1';
-    const VISITOR_KEY = 'dyandra_visitor_profile_v1';
-    const DESK_STORE_KEY = 'dyandra_member_desks_v1';
-    const LEADERBOARD_KEY = 'dyandra_leaderboard_scores_v1';
-
-    const DEFAULT_COVER_SVG =
-      'data:image/svg+xml,' +
-      encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">' +
-        '<rect width="800" height="500" fill="#F3F1EC"/>' +
-        '<circle cx="640" cy="110" r="140" fill="#E6E3DC" opacity="0.65"/>' +
-        '<text x="56" y="235" font-family="Georgia, serif" font-size="38" fill="#141414">dyandra\'s notes</text>' +
-        '<text x="56" y="282" font-family="monospace" font-size="16" fill="#5C5B57">ESSAYS · REFLECTIONS · SUBSTACK</text>' +
-        '</svg>'
-      );
-
     function esc(s) {
       return String(s ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    function slugify(str) {
-      return String(str || '')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '');
-    }
+    /* 1. Header Account Menu & Hamburger Drawer */
+    (function initHeaderNavigation() {
+      const accountGroup = document.getElementById('headerAccountGroup');
+      const profileWrap = document.getElementById('profileMenuWrap');
+      const profileBtn = document.getElementById('headerProfileBtn');
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const drawer = document.getElementById('hamburgerDrawer');
+      const switchBtn = document.getElementById('switchMemberAccountBtn');
 
-    function loadStorageJson(key, fallback) {
       try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
+        const raw = localStorage.getItem('dyandra_member_profile');
+        if (raw) {
+          const member = JSON.parse(raw);
+          if (member && member.name) {
+            const nameEl = document.getElementById('headerProfileName');
+            const avatarEl = document.getElementById('headerProfileAvatar');
+            const dropName = document.getElementById('dropdownMemberName');
+            if (nameEl) nameEl.textContent = member.name;
+            if (avatarEl) avatarEl.textContent = member.name.charAt(0).toUpperCase();
+            if (dropName) dropName.textContent = member.name;
+          }
+        }
+      } catch (_) {}
+
+      if (profileBtn && profileWrap) {
+        profileBtn.addEventListener('click', (e) => {
+          const hasMember = Boolean(localStorage.getItem('dyandra_member_profile'));
+          if (!hasMember) return;
+          e.preventDefault();
+          const isOpen = profileWrap.classList.toggle('open');
+          profileBtn.setAttribute('aria-expanded', String(isOpen));
+          if (accountGroup && hamburgerBtn) {
+            accountGroup.classList.remove('drawer-open');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
       }
-    }
 
-    function saveStorageJson(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch {
-        // Abaikan jika storage penuh atau diblokir browser
+      if (hamburgerBtn && accountGroup) {
+        hamburgerBtn.addEventListener('click', () => {
+          const isOpen = accountGroup.classList.toggle('drawer-open');
+          hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+          if (profileWrap && profileBtn) {
+            profileWrap.classList.remove('open');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
       }
-    }
 
-    function stripMarkdownPreview(md) {
-      return String(md || '')
-        .replace(/[#>*_`~-]/g, ' ')
-        .replace(/\[(.*?)\]\(.*?\)/g, '$1')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
+      if (drawer && accountGroup && hamburgerBtn) {
+        drawer.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            accountGroup.classList.remove('drawer-open');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
 
-    /* 1. Peta Titik Dunia & Animasi Pesawat (Terisolasi & Aman) */
+      if (switchBtn) {
+        switchBtn.addEventListener('click', () => {
+          localStorage.removeItem('dyandra_member_profile');
+          window.location.href = 'member-login.html';
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (accountGroup && !accountGroup.contains(e.target)) {
+          accountGroup.classList.remove('drawer-open');
+          if (hamburgerBtn) hamburgerBtn.setAttribute('aria-expanded', 'false');
+          if (profileWrap) profileWrap.classList.remove('open');
+          if (profileBtn) profileBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+
+    /* 2. Dotted World Map + Glowing Blue Origin Dot + Routes + Moving Planes */
     (function initDottedWorldStage() {
       const canvas = document.getElementById('dottedWorldCanvas');
       const stage = document.querySelector('.dotted-map-stage');
@@ -3571,16 +3706,16 @@
 
         ctx.clearRect(0, 0, width, height);
 
-        ctx.fillStyle = 'rgba(59, 91, 120, 0.22)';
+        ctx.fillStyle = 'rgba(59, 91, 120, 0.24)';
         for (let i = 0; i < dots.length; i++) {
           ctx.beginPath();
-          ctx.arc(dots[i].x, dots[i].y, 1.4, 0, Math.PI * 2);
+          ctx.arc(dots[i].x, dots[i].y, 1.45, 0, Math.PI * 2);
           ctx.fill();
         }
 
         ctx.save();
-        ctx.strokeStyle = 'rgba(59, 91, 120, 0.28)';
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = 'rgba(59, 91, 120, 0.30)';
+        ctx.lineWidth = 1.25;
         ctx.setLineDash([4, 5]);
         routes.forEach((r) => {
           ctx.beginPath();
@@ -3591,7 +3726,7 @@
           ctx.setLineDash([]);
           ctx.fillStyle = '#3B5B78';
           ctx.beginPath();
-          ctx.arc(r.p2.x, r.p2.y, 2.5, 0, Math.PI * 2);
+          ctx.arc(r.p2.x, r.p2.y, 2.6, 0, Math.PI * 2);
           ctx.fill();
           ctx.setLineDash([4, 5]);
         });
@@ -3601,12 +3736,12 @@
           const ox = routes[0].p0.x;
           const oy = routes[0].p0.y;
           const pulse = 0.5 + 0.5 * Math.sin(safeNow * 0.004);
-          const glowRadius = 11 + pulse * 8;
+          const glowRadius = 12 + pulse * 9;
 
           ctx.save();
           const grad = ctx.createRadialGradient(ox, oy, 1.5, ox, oy, glowRadius);
-          grad.addColorStop(0, 'rgba(37, 99, 235, 0.85)');
-          grad.addColorStop(0.45, 'rgba(37, 99, 235, 0.35)');
+          grad.addColorStop(0, 'rgba(37, 99, 235, 0.90)');
+          grad.addColorStop(0.45, 'rgba(37, 99, 235, 0.38)');
           grad.addColorStop(1, 'rgba(37, 99, 235, 0)');
           ctx.fillStyle = grad;
           ctx.beginPath();
@@ -3615,12 +3750,12 @@
 
           ctx.fillStyle = '#2563EB';
           ctx.beginPath();
-          ctx.arc(ox, oy, 4.2, 0, Math.PI * 2);
+          ctx.arc(ox, oy, 4.4, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.fillStyle = '#FFFFFF';
           ctx.beginPath();
-          ctx.arc(ox, oy, 1.5, 0, Math.PI * 2);
+          ctx.arc(ox, oy, 1.6, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
@@ -3635,8 +3770,8 @@
 
           if (idx > trailStart) {
             ctx.save();
-            ctx.strokeStyle = 'rgba(37, 99, 235, 0.72)';
-            ctx.lineWidth = 1.7;
+            ctx.strokeStyle = 'rgba(37, 99, 235, 0.78)';
+            ctx.lineWidth = 1.8;
             ctx.beginPath();
             for (let k = trailStart; k <= idx; k++) {
               const pt = pts[k];
@@ -3662,607 +3797,348 @@
       requestAnimationFrame(render);
     })();
 
-    /* 2. Departure Board (Nama file langsung di root & fallback DOM aman) */
-    (function initDepartureBoard() {
-      const tbody = document.getElementById('departureBoardBody');
-      const clockEl = document.getElementById('departureBoardClock');
-      if (!tbody) return;
-
-      const defaultFlights = [
-        { time: '06:10', mark: 'GA', badge: 'mark-blue', logo: 'garuda-indonesia.png', airline: 'Garuda Indonesia', flight: 'GAJT', to: 'Benih mimpi di kepala', gate: 'A1', remark: 'DEPARTED' },
-        { time: '06:45', mark: 'JT', badge: 'mark-gold', logo: 'lion-air.png', airline: 'Lion Air', flight: 'JT 02', to: 'Suara ragu & jarak pandang sempit', gate: 'A2', remark: 'DEPARTED' },
-        { time: '07:20', mark: 'ID', badge: 'mark-ink', logo: 'batik-air.png', airline: 'Batik Air', flight: 'ID 03', to: 'Tekanan yang menempa keteguhan', gate: 'B1', remark: 'DEPARTED' },
-        { time: '08:00', mark: 'AK', badge: 'mark-leaf', logo: 'airasia.png', airline: 'AirAsia', flight: 'AK 04', to: 'Bangkit & mengambil alih kendali', gate: 'B4', remark: 'ARRIVED' },
-        { time: '08:45', mark: 'QG', badge: 'mark-leaf', logo: 'citilink.png', airline: 'Citilink', flight: 'QG 05', to: 'Langkah nyata, tulisan, & jejak karya', gate: 'C2', remark: 'BOARDING' },
-        { time: '09:30', mark: 'BA', badge: 'mark-blue', logo: 'british-airways.png', airline: 'British Airways', flight: 'BA 06', to: 'Cakrawala studi & ruang baru di UK', gate: 'D1', remark: 'SCHEDULED' },
-        { time: '10:15', mark: 'GA', badge: 'mark-gold', logo: 'garuda-indonesia.png', airline: 'Garuda Indonesia', flight: 'GA 07', to: 'Berbicara & berdiplomasi di panggung UN', gate: 'D3', remark: 'SCHEDULED' },
-        { time: '11:00', mark: 'ID', badge: 'mark-ink', logo: 'batik-air.png', airline: 'Batik Air', flight: 'ID 08', to: 'Menjaga anak kecil yang dulu tertinggal', gate: 'E1', remark: 'FINAL DEST' }
-      ];
-
-      function getRemarkClass(remark) {
-        if (remark === 'ARRIVED') return 'rem-arrived';
-        if (remark === 'BOARDING') return 'rem-boarding';
-        if (remark === 'SCHEDULED') return 'rem-scheduled';
-        if (remark === 'FINAL DEST') return 'rem-final';
-        return 'rem-departed';
-      }
-
-      function updateClock() {
-        if (!clockEl) return;
-        const now = new Date();
-        clockEl.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      }
-
-      updateClock();
-      setInterval(updateClock, 30000);
-
-      const savedFlights = loadStorageJson(FLIGHTS_KEY, null);
-      const rows = defaultFlights.map((item, idx) => {
-        const override = Array.isArray(savedFlights) ? savedFlights[idx] : null;
-        return {
-          ...item,
-          time: override?.time || item.time,
-          airline: override?.airline || item.airline,
-          to: override?.to || item.to,
-          remark: override?.remark || item.remark
-        };
-      });
-
-      tbody.innerHTML = rows.map((r, idx) => {
-        const visual = r.logo
-          ? `<img src="${esc(r.logo)}" alt="${esc(r.airline)}" class="airline-logo-img" />`
-          : `<span class="airline-mark ${esc(r.badge)}">${esc(r.mark)}</span>`;
-
-        return `
-          <tr>
-            <td class="dep-time">${esc(r.time)}</td>
-            <td><span class="airline-cell" data-row-idx="${idx}">${visual}<span>${esc(r.airline)}</span></span></td>
-            <td>${esc(r.flight)}</td>
-            <td>${esc(r.to)}</td>
-            <td>${esc(r.gate)}</td>
-            <td class="${getRemarkClass(r.remark)}">${esc(r.remark)}</td>
-          </tr>
-        `;
-      }).join('');
-
-      tbody.querySelectorAll('.airline-logo-img').forEach((img) => {
-        img.addEventListener('error', () => {
-          const cell = img.closest('.airline-cell');
-          const idx = Number(cell && cell.getAttribute('data-row-idx'));
-          const item = rows[idx];
-          if (!item) return;
-          const badge = document.createElement('span');
-          badge.className = `airline-mark ${item.badge}`;
-          badge.textContent = item.mark;
-          img.replaceWith(badge);
-        }, { once: true });
-      });
-    })();
-
-    /* 3. Buku Paspor Interaktif */
-    (function initNovelBookAnimation() {
+    /* 3. Passport Book Toggle */
+    (function initPassportBook() {
       const closedWrap = document.getElementById('diaryClosedWrap');
       const coverBtn = document.getElementById('diaryCoverBtn');
       const openBook = document.getElementById('diaryOpenBook');
       const closeBtn = document.getElementById('diaryCloseBtn');
-      if (!coverBtn || !openBook || !closedWrap) return;
+      if (!closedWrap || !coverBtn || !openBook || !closeBtn) return;
 
-      let hideTimer = null;
-
-      function openDiary() {
-        if (hideTimer) clearTimeout(hideTimer);
+      coverBtn.addEventListener('click', () => {
         closedWrap.style.display = 'none';
-        coverBtn.setAttribute('aria-expanded', 'true');
         openBook.classList.add('is-open');
         requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            openBook.classList.add('is-visible');
-          });
+          openBook.classList.add('is-visible');
         });
-      }
+        coverBtn.setAttribute('aria-expanded', 'true');
+      });
 
-      function closeDiary() {
-        openBook.classList.remove('is-visible');
-        coverBtn.setAttribute('aria-expanded', 'false');
-        hideTimer = setTimeout(() => {
-          openBook.classList.remove('is-open');
-          closedWrap.style.display = '';
-        }, 460);
-      }
-
-      coverBtn.addEventListener('click', openDiary);
       coverBtn.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openDiary();
+          coverBtn.click();
         }
       });
-      closeBtn?.addEventListener('click', closeDiary);
+
+      closeBtn.addEventListener('click', () => {
+        openBook.classList.remove('is-visible');
+        setTimeout(() => {
+          openBook.classList.remove('is-open');
+          closedWrap.style.display = '';
+          coverBtn.setAttribute('aria-expanded', 'false');
+        }, 250);
+      });
     })();
 
-    /* 4. Rak Cerita Dyandra */
-    (function initNovelRackSwipe() {
-      const NOVELS = [
+    /* 4. Departure Board (Warna Paspor + Font Bersih + Logo Maskapai Langsung) */
+    (function initPassportDepartureBoard() {
+      const tbody = document.getElementById('passportDepartureBody');
+      const clockEl = document.getElementById('passportBoardClock');
+      if (!tbody) return;
+
+      const flights = [
+        { time: '06:10', logo: 'garuda-indonesia.png', airline: 'Garuda Indonesia', flight: 'GA 0215', to: 'BENIH MIMPI DI KEPALA', gate: 'A1', remark: 'ARRIVED', type: 'arrived' },
+        { time: '06:35', logo: 'lion-air.png', airline: 'Lion Air', flight: 'JT 0412', to: 'SUARA RAGU & JARAK PANDANG', gate: 'A2', remark: 'ARRIVED', type: 'arrived' },
+        { time: '07:00', logo: 'batik-air.png', airline: 'Batik Air', flight: 'ID 6366', to: 'TEKANAN YANG MENEMPA DIRI', gate: 'A3', remark: 'BOARDING', type: 'boarding' },
+        { time: '07:25', logo: 'airasia.png', airline: 'AirAsia', flight: 'QZ 7650', to: 'BANGKIT & MENGAMBIL KENDALI', gate: 'A4', remark: 'SCHEDULED', type: 'scheduled' },
+        { time: '07:50', logo: 'citilink.png', airline: 'Citilink', flight: 'QG 0512', to: 'STUDI PSIKOLOGI & CAKRAWALA UK', gate: 'A5', remark: 'SCHEDULED', type: 'scheduled' },
+        { time: '08:15', logo: 'british-airways.png', airline: 'British Airways', flight: 'BA 0016', to: 'LONDON / CAMBRIDGE HORIZON', gate: 'B1', remark: 'FINAL CALL', type: 'final' }
+      ];
+
+      tbody.innerHTML = flights.map((r) => `
+        <tr>
+          <td class="p-time">${esc(r.time)}</td>
+          <td>
+            <span class="p-airline">
+              <img src="${esc(r.logo)}" alt="${esc(r.airline)}" class="p-logo-img" />
+              <span>${esc(r.airline)}</span>
+            </span>
+          </td>
+          <td class="p-flight">${esc(r.flight)}</td>
+          <td class="p-to">${esc(r.to)}</td>
+          <td class="p-gate">${esc(r.gate)}</td>
+          <td><span class="p-remark p-remark--${esc(r.type)}">${esc(r.remark)}</span></td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.p-logo-img').forEach((img) => {
+        img.addEventListener('error', () => {
+          const span = document.createElement('span');
+          span.style.fontSize = '0.72rem';
+          span.style.color = '#6B645E';
+          span.textContent = `[${img.alt}]`;
+          img.replaceWith(span);
+        }, { once: true });
+      });
+
+      function syncClock() {
+        if (!clockEl) return;
+        const d = new Date();
+        clockEl.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      }
+      syncClock();
+      setInterval(syncClock, 30000);
+    })();
+
+    /* 5. Catatan (Gaya Capture 5.PNG + Filter Kategori) */
+    (function initSubstackNotes() {
+      const grid = document.getElementById('substackNotesGrid');
+      const filterBar = document.getElementById('notesFilterBar');
+      if (!grid) return;
+
+      const notesData = [
         {
-          id: 'am-i-your-backburner',
-          title: 'Am I Your Backburner',
-          cover: '',
-          genre: 'Fiksi Relasi · Drama Keseharian',
-          readUrl: 'novel.html#am-i-your-backburner',
-          synopsis:
-            'Cerita tentang orang yang selalu ada di jam-jam sisa—saat obrolan lain sudah selesai atau hari mulai larut—tapi tidak pernah benar-benar diajak duduk di kursi utama.'
+          id: 'tinggalkan-aku-jika-lupa-berterima-kasih',
+          category: 'refleksi',
+          author: 'dyandra',
+          timeAgo: '3h',
+          avatar: 'Dyandra Image.jpeg',
+          cover: 'foto6.jpg',
+          title: 'Tinggalkan Aku Jika Kamu Lupa Berterima Kasih',
+          subtitle: 'Namun, jika tidak, bacalah.',
+          excerpt: 'Rasanya baru beberapa hari yang lalu, hari-hari berat yang kujalani itu berlalu. Bagaimana suara tawa mereka saat melihatku menangis bergema di...',
+          href: 'baca-catatan.html?id=tinggalkan-aku-jika-lupa-berterima-kasih',
+          likes: 14,
+          comments: 3,
+          reposts: 2
         },
         {
-          id: 'halaman-di-balik-jendela',
-          title: 'Halaman di Balik Jendela',
-          cover: '',
-          genre: 'Prosa Reflektif · Catatan Pindah Ruang',
-          readUrl: 'novel.html#halaman-di-balik-jendela',
-          synopsis:
-            'Potongan kisah tentang kardus yang belum sempat dibongkar semua, suara jalanan yang pelan-pelan jadi biasa, dan hari-hari saat harus menyesuaikan diri dengan tempat baru.'
+          id: 'membaca-pola-di-balik-diam',
+          category: 'psikologi',
+          author: 'dyandra',
+          timeAgo: '1d',
+          avatar: 'Dyandra Image.jpeg',
+          cover: 'foto8.jpg',
+          title: 'Membaca Pola di Balik Diam, Cara Jiwa Melindungi Diri',
+          subtitle: 'Catatan kecil tentang regulasi emosi dan jarak pandang.',
+          excerpt: 'Tidak semua ketenangan berarti tidak peduli. Sering kali seseorang hanya sedang menjaga kejernihan agar tidak bereaksi dari luka...',
+          href: 'baca-catatan.html?id=membaca-pola-di-balik-diam',
+          likes: 21,
+          comments: 5,
+          reposts: 4
+        },
+        {
+          id: 'berpikir-dalam-bahasa-kedua',
+          category: 'english',
+          author: 'dyandra',
+          timeAgo: '3d',
+          avatar: 'Dyandra Image.jpeg',
+          cover: 'foto10.jpg',
+          title: 'Berpikir dalam Bahasa Kedua Tanpa Kehilangan Suara Diri',
+          subtitle: 'Dari kosakata sederhana menuju keberanian berargumen.',
+          excerpt: 'Kefasihan bukan tentang aksen yang sempurna, melainkan keberanian menyampaikan pikiran yang utuh dengan struktur yang jernih...',
+          href: 'baca-catatan.html?id=berpikir-dalam-bahasa-kedua',
+          likes: 18,
+          comments: 2,
+          reposts: 3
         }
       ];
 
-      if (!NOVELS.length) return;
+      function renderNotes(filterCategory) {
+        const list = filterCategory === 'all'
+          ? notesData
+          : notesData.filter((item) => item.category === filterCategory);
 
-      let activeIndex = 0;
-      let pointerStartX = 0;
-      let isDragging = false;
-
-      const coverContainer = document.getElementById('novelCoverContainer');
-      const coverStage = document.getElementById('novelCoverStage');
-      const prevBtn = document.getElementById('novelPrevBtn');
-      const nextBtn = document.getElementById('novelNextBtn');
-      const dotsEl = document.getElementById('novelDots');
-      const titleEl = document.getElementById('novelTitleEl');
-      const genreEl = document.getElementById('novelGenreEl');
-      const readBtn = document.getElementById('novelReadBtn');
-      const synopsisEl = document.getElementById('novelSynopsisEl');
-
-      function renderDots() {
-        if (!dotsEl) return;
-        dotsEl.innerHTML = NOVELS.map((item, idx) => {
-          const cls = idx === activeIndex ? 'novel-dot-btn is-active' : 'novel-dot-btn';
-          return `<button type="button" class="${cls}" data-dot-idx="${idx}" aria-label="Pilih cerita ${esc(item.title)}"></button>`;
-        }).join('');
-
-        dotsEl.querySelectorAll('.novel-dot-btn').forEach((dot) => {
-          dot.addEventListener('click', () => {
-            const idx = Number(dot.getAttribute('data-dot-idx'));
-            if (!Number.isNaN(idx)) goToNovel(idx);
-          });
-        });
-      }
-
-      function renderNovel() {
-        const book = NOVELS[activeIndex];
-        if (!book) return;
-
-        if (coverContainer) {
-          if (book.cover) {
-            coverContainer.innerHTML = `<img src="${esc(book.cover)}" alt="Sampul ${esc(book.title)}" class="novel-cover-img" draggable="false" />`;
-          } else {
-            coverContainer.innerHTML = `
-              <div class="novel-cover-paper">
-                <span class="novel-cover-paper__top">naskah #0${activeIndex + 1}</span>
-                <div class="novel-cover-paper__title">${esc(book.title)}</div>
-                <span class="novel-cover-paper__foot">dyandra</span>
+        grid.innerHTML = list.map((n) => `
+          <article class="substack-post-wrap">
+            <div class="substack-post-head">
+              <div class="substack-author-row">
+                <img src="${esc(n.avatar)}" alt="${esc(n.author)}" class="substack-avatar-sm" />
+                <span class="substack-author-name">â€” ${esc(n.author)}</span>
+                <span class="substack-time-label">${esc(n.timeAgo)}</span>
               </div>
-            `;
-          }
-        }
+              <span class="substack-more-dots" aria-hidden="true">â€¢â€¢â€¢</span>
+            </div>
 
-        if (titleEl) titleEl.textContent = book.title;
-        if (genreEl) genreEl.textContent = book.genre;
-        if (readBtn) readBtn.setAttribute('href', book.readUrl || 'novel.html');
-        if (synopsisEl) synopsisEl.textContent = book.synopsis;
-
-        renderDots();
-      }
-
-      function goToNovel(nextIdx) {
-        const total = NOVELS.length;
-        activeIndex = ((nextIdx % total) + total) % total;
-        renderNovel();
-      }
-
-      prevBtn?.addEventListener('click', () => goToNovel(activeIndex - 1));
-      nextBtn?.addEventListener('click', () => goToNovel(activeIndex + 1));
-
-      coverStage?.addEventListener('pointerdown', (e) => {
-        pointerStartX = e.clientX;
-        isDragging = true;
-      });
-
-      window.addEventListener('pointerup', (e) => {
-        if (!isDragging) return;
-        isDragging = false;
-        const diffX = e.clientX - pointerStartX;
-        if (Math.abs(diffX) > 40) {
-          if (diffX < 0) goToNovel(activeIndex + 1);
-          else goToNovel(activeIndex - 1);
-        }
-      });
-
-      coverStage?.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') goToNovel(activeIndex + 1);
-        if (e.key === 'ArrowLeft') goToNovel(activeIndex - 1);
-      });
-
-      renderNovel();
-    })();
-
-    /* 5. Catatan & Substack */
-    (function initArticlesSection() {
-      const defaultArticles = [
-        {
-          id: 'berhenti-menerjemahkan',
-          title: 'Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris',
-          category: 'English Corner',
-          read_time: '5 menit baca',
-          cover_url: '',
-          body: 'Mulailah dengan melatih chunking—mengingat frasa utuh seperti "From my perspective..." agar otak tidak perlu menyusun ulang struktur kalimat dari nol.'
-        },
-        {
-          id: 'takut-gagal-mencoba',
-          title: 'Mengapa Kita Sering Takut Gagal Sebelum Benar-Benar Mencoba?',
-          category: 'Psychology Notes',
-          read_time: '6 menit baca',
-          cover_url: '',
-          body: 'Kegagalan bukanlah vonis atas nilai dirimu, melainkan data umpan balik untuk strategi berikutnya.'
-        },
-        {
-          id: 'seni-berpikir-lambat',
-          title: 'Seni Berpikir Lambat di Tengah Dunia yang Serba Terburu-buru',
-          category: 'Refleksi & Esai',
-          read_time: '5 menit baca',
-          cover_url: '',
-          body: 'Keputusan paling jernih lahir ketika kita memberi jeda antara stimulus dan respons.'
-        }
-      ];
-
-      let currentCat = 'ALL';
-
-      async function loadArticlesMerged() {
-        const localArticles = loadStorageJson(ARTICLES_KEY, []);
-        let cloudArticles = [];
-
-        if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
-          try {
-            const res = await fetch(
-              `${SUPABASE_URL}/rest/v1/articles?select=*&order=created_at.desc`,
-              {
-                headers: {
-                  apikey: SUPABASE_PUBLISHABLE_KEY,
-                  Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
-                }
-              }
-            );
-            if (res.ok) {
-              const rows = await res.json();
-              if (Array.isArray(rows)) {
-                cloudArticles = rows;
-                saveStorageJson(ARTICLES_KEY, rows);
-              }
-            }
-          } catch {
-            // Gunakan data lokal atau bawaan jika offline
-          }
-        }
-
-        const seenIds = new Set();
-        const merged = [];
-
-        for (const item of [...cloudArticles, ...localArticles, ...defaultArticles]) {
-          const titleStr = String(item?.title || '').trim();
-          if (!titleStr) continue;
-          const noteId = String(item.id || slugify(titleStr)).trim();
-          const dedupKey = noteId.toLowerCase();
-          if (!dedupKey || seenIds.has(dedupKey)) continue;
-          seenIds.add(dedupKey);
-          merged.push({
-            ...item,
-            id: noteId,
-            title: titleStr
-          });
-        }
-
-        return merged;
-      }
-
-      async function renderArticles(cat = currentCat) {
-        currentCat = cat;
-        const box = document.getElementById('editorialList');
-        if (!box) return;
-
-        const all = await loadArticlesMerged();
-        const list = cat === 'ALL' ? all : all.filter(a => a.category === cat);
-
-        if (!list.length) {
-          box.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">Belum ada tulisan untuk kategori ini.</p>';
-          return;
-        }
-
-        box.innerHTML = list.map((a) => {
-          const coverSrc = a.cover_url || DEFAULT_COVER_SVG;
-          const plainExcerpt = stripMarkdownPreview(a.summary || a.raw_body || a.body || '');
-          const songBadge = a.song?.title ? ` · ♪ ${esc(a.song.title)}` : '';
-          const detailHref = `baca-catatan.html?id=${encodeURIComponent(a.id)}`;
-
-          return `
-            <a href="${esc(detailHref)}" class="editorial-card">
-              <div class="editorial-cover-wrap">
-                <img
-                  class="editorial-cover-img"
-                  src="${esc(coverSrc)}"
-                  alt="${esc(a.title)}"
-                  loading="lazy"
-                />
-              </div>
-              <div class="editorial-card-body">
-                <div class="editorial-cat">${esc(a.category || 'Catatan')}</div>
-                <h3 class="editorial-title">${esc(a.title)}</h3>
-                <p class="editorial-excerpt">${esc(plainExcerpt)}</p>
-                <div class="editorial-meta">
-                  <span>${esc(a.read_time || '5 menit baca')}${songBadge}</span>
-                  <span>Baca →</span>
+            <a href="${esc(n.href)}" class="substack-hero-card">
+              <img src="${esc(n.cover)}" alt="${esc(n.title)}" class="substack-card-bg" />
+              <div class="substack-card-scrim">
+                <div class="substack-inner-byline">
+                  <img src="${esc(n.avatar)}" alt="${esc(n.author)}" class="substack-inner-avatar" />
+                  <span>â€” ${esc(n.author.toUpperCase())}</span>
+                </div>
+                <h3 class="substack-card-title">${esc(n.title)}</h3>
+                <p class="substack-card-subtitle">${esc(n.subtitle)}</p>
+                <div class="substack-card-bottom-row">
+                  <p class="substack-card-excerpt">${esc(n.excerpt)}</p>
+                  <button
+                    type="button"
+                    class="substack-bookmark-btn"
+                    aria-label="Simpan catatan"
+                    data-action="bookmark"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                  </button>
                 </div>
               </div>
             </a>
-          `;
-        }).join('');
 
-        box.querySelectorAll('.editorial-cover-img').forEach((img) => {
-          img.addEventListener('error', () => {
-            if (img.src !== DEFAULT_COVER_SVG) {
-              img.src = DEFAULT_COVER_SVG;
+            <div class="substack-action-bar">
+              <button type="button" class="substack-action-btn" data-action="like" aria-label="Sukai catatan">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path>
+                </svg>
+                <span class="count-val">${esc(n.likes)}</span>
+              </button>
+
+              <a href="${esc(n.href)}" class="substack-action-btn" aria-label="Komentar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>${esc(n.comments)}</span>
+              </a>
+
+              <button type="button" class="substack-action-btn" data-action="repost" aria-label="Bagikan ulang">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polyline points="17 1 21 5 17 9"></polyline>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+                <span class="count-val">${esc(n.reposts)}</span>
+              </button>
+
+              <button type="button" class="substack-action-btn" data-action="share" aria-label="Salin tautan catatan">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                  <polyline points="16 6 12 2 8 6"></polyline>
+                  <line x1="12" y1="2" x2="12" y2="15"></line>
+                </svg>
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('.substack-bookmark-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            btn.classList.toggle('is-saved');
+          });
+        });
+
+        grid.querySelectorAll('.substack-action-btn[data-action="like"], .substack-action-btn[data-action="repost"]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const active = btn.classList.toggle('is-active');
+            const countSpan = btn.querySelector('.count-val');
+            if (countSpan) {
+              const base = Number(countSpan.textContent) || 0;
+              countSpan.textContent = String(active ? base + 1 : Math.max(0, base - 1));
             }
+          });
+        });
+
+        grid.querySelectorAll('.substack-action-btn[data-action="share"]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (navigator.clipboard && window.location.href) {
+              navigator.clipboard.writeText(window.location.href).catch(() => {});
+            }
+          });
+        });
+
+        grid.querySelectorAll('img').forEach((img) => {
+          img.addEventListener('error', () => {
+            img.style.display = 'none';
           }, { once: true });
         });
       }
 
-      document.querySelectorAll('.filter-pill').forEach((pill) => {
-        pill.addEventListener('click', () => {
-          const cat = pill.dataset.cat || 'ALL';
-          document.querySelectorAll('.filter-pill').forEach(x => x.classList.toggle('active', x.dataset.cat === cat));
-          renderArticles(cat);
+      if (filterBar) {
+        filterBar.querySelectorAll('.filter-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            filterBar.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
+            pill.classList.add('active');
+            renderNotes(pill.dataset.filter || 'all');
+          });
         });
-      });
+      }
 
-      renderArticles('ALL');
+      renderNotes('all');
     })();
 
-    /* 6. Menu Profil, Drawer & Sinkronisasi Member */
-    (function initProfileMenuAndSync() {
-      function getMemberId(visitor) {
-        if (!visitor) return '';
-        return String(visitor.email || visitor.name || '').trim().toLowerCase();
-      }
+    /* 6. Rak Cerita Dyandra Carousel */
+    (function initNovelRack() {
+      const stage = document.getElementById('novelCoverStage');
+      const titleEl = document.getElementById('novelBookTitle');
+      const genreEl = document.getElementById('novelGenreLine');
+      const synopsisEl = document.getElementById('novelSynopsisText');
+      const readLink = document.getElementById('novelReadLink');
+      const dotsWrap = document.getElementById('novelDots');
+      const prevBtn = document.getElementById('novelPrevBtn');
+      const nextBtn = document.getElementById('novelNextBtn');
+      if (!stage || !titleEl || !genreEl || !synopsisEl || !dotsWrap) return;
 
-      function getDefaultDesk(visitor) {
-        return {
-          name: visitor?.name || 'Member',
-          email: visitor?.email || '',
-          provider: visitor?.provider || 'Member',
-          updated_at: new Date(0).toISOString(),
-          annualWishes: [
-            { text: 'Menyelesaikan target bacaan & tulisan rutin', done: false },
-            { text: 'Membangun portofolio & jejaring akademik', done: false }
-          ],
-          weeklyTargets: [
-            { text: 'Latihan speaking & kosakata 4x seminggu', done: true },
-            { text: 'Menulis 1 refleksi mingguan', done: false },
-            { text: 'Menyelesaikan tugas prioritas tepat waktu', done: false }
-          ]
-        };
-      }
+      const books = [
+        {
+          tag: 'manuscript Â· 01',
+          coverTitle: 'Am I Your<br>Backburner?',
+          title: 'Am I Your Backburner?',
+          genre: 'Literary Fiction Â· Psychological Romance',
+          synopsis: 'Tentang seseorang yang selalu hadir di setiap jeda, namun tak pernah benar-benar dipilih sebagai tujuan akhirâ€”hingga ia belajar mengenali nilai dirinya sendiri.',
+          href: 'baca-novel.html?book=backburner'
+        },
+        {
+          tag: 'manuscript Â· 02',
+          coverTitle: 'The Fate We<br>Painted in Grey',
+          title: 'The Fate We Painted in Grey',
+          genre: 'Drama Â· Coming of Age',
+          synopsis: 'Dua garis hidup yang bertemu di tengah musim penuh ketidakpastian, mencoba memaknai jarak, waktu, dan keberanian untuk tumbuh.',
+          href: 'baca-novel.html?book=painted-in-grey'
+        },
+        {
+          tag: 'manuscript Â· 03',
+          coverTitle: 'Letters Never<br>Sent at Midnight',
+          title: 'Letters Never Sent at Midnight',
+          genre: 'Reflective Anthology Â· Short Stories',
+          synopsis: 'Kumpulan surat dan potongan cerita tentang hal-hal yang tertahan di tenggorokan, doa-doa sunyi, dan perjalanan pulang ke diri sendiri.',
+          href: 'baca-novel.html?book=midnight-letters'
+        }
+      ];
 
-      function readLocalDesk(visitor) {
-        const id = getMemberId(visitor);
-        if (!id) return null;
-        const store = loadStorageJson(DESK_STORE_KEY, {});
-        return store[id] || getDefaultDesk(visitor);
-      }
+      let currentIndex = 0;
 
-      function writeLocalDesk(visitor, deskData) {
-        const id = getMemberId(visitor);
-        if (!id) return;
-        const store = loadStorageJson(DESK_STORE_KEY, {});
-        store[id] = {
-          ...deskData,
-          updated_at: deskData.updated_at || new Date().toISOString()
-        };
-        saveStorageJson(DESK_STORE_KEY, store);
-      }
+      function renderBook(idx) {
+        currentIndex = (idx + books.length) % books.length;
+        const b = books[currentIndex];
+        stage.innerHTML = `
+          <div class="novel-cover-paper">
+            <div class="novel-cover-paper__top">${esc(b.tag)}</div>
+            <div class="novel-cover-paper__title">${b.coverTitle}</div>
+            <div class="novel-cover-paper__foot">â€” dyandra</div>
+          </div>
+        `;
+        titleEl.textContent = b.title;
+        genreEl.textContent = b.genre;
+        synopsisEl.textContent = b.synopsis;
+        if (readLink) readLink.href = b.href;
 
-      async function pullDeskFromSupabase(visitor) {
-        const id = getMemberId(visitor);
-        if (!id || !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return null;
+        dotsWrap.innerHTML = books.map((_, i) => `
+          <button type="button" class="novel-dot-btn ${i === currentIndex ? 'is-active' : ''}" aria-label="Pilih naskah ${i + 1}" data-idx="${i}"></button>
+        `).join('');
 
-        const url = `${SUPABASE_URL}/rest/v1/member_desks?member_id=eq.${encodeURIComponent(id)}&select=*`;
-        const res = await fetch(url, {
-          headers: {
-            apikey: SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
-          }
+        dotsWrap.querySelectorAll('.novel-dot-btn').forEach((dot) => {
+          dot.addEventListener('click', () => {
+            renderBook(Number(dot.dataset.idx) || 0);
+          });
         });
-        if (!res.ok) return null;
-        const rows = await res.json();
-        if (!Array.isArray(rows) || !rows.length) return null;
-
-        const row = rows[0];
-        return {
-          name: row.name || visitor.name || 'Member',
-          email: row.email || visitor.email || '',
-          provider: row.provider || visitor.provider || 'Member',
-          annualWishes: Array.isArray(row.annual_wishes) ? row.annual_wishes : [],
-          weeklyTargets: Array.isArray(row.weekly_targets) ? row.weekly_targets : [],
-          updated_at: row.updated_at || new Date().toISOString()
-        };
       }
 
-      async function pushDeskToSupabase(visitor, deskData) {
-        const id = getMemberId(visitor);
-        if (!id || !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return deskData;
+      if (prevBtn) prevBtn.addEventListener('click', () => renderBook(currentIndex - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => renderBook(currentIndex + 1));
 
-        const nowIso = new Date().toISOString();
-        const payload = {
-          member_id: id,
-          name: deskData.name || visitor.name || 'Member',
-          email: deskData.email || visitor.email || null,
-          provider: deskData.provider || visitor.provider || 'Member',
-          annual_wishes: deskData.annualWishes || [],
-          weekly_targets: deskData.weeklyTargets || [],
-          updated_at: nowIso
-        };
-
-        const url = `${SUPABASE_URL}/rest/v1/member_desks?on_conflict=member_id`;
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: {
-            apikey: SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-            'Content-Type': 'application/json',
-            Prefer: 'resolution=merge-duplicates,return=representation'
-          },
-          body: JSON.stringify(payload)
-        });
-
-        const updated = { ...deskData, updated_at: nowIso };
-        writeLocalDesk(visitor, updated);
-        return res.ok ? updated : deskData;
-      }
-
-      async function syncDeskBidirectional(visitor) {
-        const local = readLocalDesk(visitor);
-        if (!local) return null;
-
-        try {
-          const remote = await pullDeskFromSupabase(visitor);
-          if (!remote) {
-            return await pushDeskToSupabase(visitor, local);
-          }
-
-          const localTime = Date.parse(local.updated_at || 0) || 0;
-          const remoteTime = Date.parse(remote.updated_at || 0) || 0;
-
-          if (remoteTime >= localTime) {
-            writeLocalDesk(visitor, remote);
-            return remote;
-          }
-
-          return await pushDeskToSupabase(visitor, local);
-        } catch {
-          return local;
-        }
-      }
-
-      const visitor = loadStorageJson(VISITOR_KEY, null);
-      const accountGroup = document.getElementById('headerAccountGroup');
-      const wrap = document.getElementById('profileMenuWrap');
-      const pill = document.getElementById('headerProfileBtn');
-      const avatar = document.getElementById('headerProfileAvatar');
-      const nameEl = document.getElementById('headerProfileName');
-      const caretEl = document.getElementById('headerProfileCaret');
-      const menuName = document.getElementById('dropdownMemberName');
-      const menuSub = document.getElementById('dropdownMemberSub');
-      const switchBtn = document.getElementById('switchMemberAccountBtn');
-      const hamburgerBtn = document.getElementById('hamburgerBtn');
-      const hamburgerDrawer = document.getElementById('hamburgerDrawer');
-
-      function setProfileMenuOpen(isOpen) {
-        if (!wrap || !pill) return;
-        wrap.classList.toggle('open', isOpen);
-        pill.setAttribute('aria-expanded', String(isOpen));
-      }
-
-      function setDrawerOpen(isOpen) {
-        if (!accountGroup || !hamburgerBtn) return;
-        accountGroup.classList.toggle('drawer-open', isOpen);
-        hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
-      }
-
-      hamburgerBtn?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const willOpen = !accountGroup?.classList.contains('drawer-open');
-        setProfileMenuOpen(false);
-        setDrawerOpen(willOpen);
-      });
-
-      hamburgerDrawer?.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => setDrawerOpen(false));
-      });
-
-      if (visitor && visitor.name) {
-        const firstName = visitor.name.trim().split(/\s+/)[0] || 'Member';
-        if (pill) {
-          pill.href = '#member-menu';
-          pill.setAttribute('aria-expanded', 'false');
-        }
-        if (avatar) avatar.textContent = firstName.charAt(0).toUpperCase() || 'M';
-        if (nameEl) nameEl.textContent = firstName;
-        if (caretEl) caretEl.style.display = 'inline';
-        if (menuName) menuName.textContent = visitor.name.trim();
-        if (menuSub) menuSub.textContent = visitor.email ? visitor.email : 'MEMBER ACCOUNT';
-
-        function syncLeaderboardFromDesk(desk) {
-          const id = getMemberId(visitor);
-          if (!id || !desk) return;
-          const total = Array.isArray(desk.weeklyTargets) ? desk.weeklyTargets.length : 0;
-          const completed = Array.isArray(desk.weeklyTargets)
-            ? desk.weeklyTargets.filter(x => x.done).length
-            : 0;
-          const pct = total ? Math.round((completed / total) * 100) : 0;
-
-          const board = loadStorageJson(LEADERBOARD_KEY, []);
-          const idx = board.findIndex(b => b.id === id);
-          const entry = { id, name: desk.name || visitor.name, completed, total, pct };
-          if (idx >= 0) board[idx] = entry;
-          else board.push(entry);
-          saveStorageJson(LEADERBOARD_KEY, board);
-        }
-
-        syncDeskBidirectional(visitor).then((syncedDesk) => {
-          syncLeaderboardFromDesk(syncedDesk);
-        });
-
-        pill?.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const willOpen = !wrap?.classList.contains('open');
-          setDrawerOpen(false);
-          setProfileMenuOpen(willOpen);
-        });
-      } else {
-        if (nameEl) nameEl.textContent = 'Masuk';
-        if (caretEl) caretEl.style.display = 'none';
-        if (pill) pill.href = 'member-login.html';
-      }
-
-      document.addEventListener('click', (e) => {
-        if (wrap && !wrap.contains(e.target)) {
-          setProfileMenuOpen(false);
-        }
-        if (accountGroup && !accountGroup.contains(e.target)) {
-          setDrawerOpen(false);
+      let startX = 0;
+      stage.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+      stage.addEventListener('pointerup', (e) => {
+        const diff = e.clientX - startX;
+        if (Math.abs(diff) > 32) {
+          renderBook(diff < 0 ? currentIndex + 1 : currentIndex - 1);
         }
       });
 
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          setProfileMenuOpen(false);
-          setDrawerOpen(false);
-        }
-      });
-
-      switchBtn?.addEventListener('click', () => {
-        try {
-          localStorage.removeItem(VISITOR_KEY);
-        } catch {
-          // Abaikan error storage
-        }
-        window.location.href = 'member-login.html';
-      });
+      renderBook(0);
     })();
   </script>
 </body>
