@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dyandra's Journey â€” Vision, Notes & Safe Space</title>
+  <title>Dyandra's Journey — Vision, Notes & Safe Space</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -28,7 +28,9 @@
       --navy-soft: #E9EFF7;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -1025,7 +1027,7 @@
       margin-bottom: 0 !important;
     }
 
-    /* 02 â€” CATATAN PERJALANAN (2 Kolom Sejajar + Departure Board) */
+    /* 02 — CATATAN PERJALANAN */
     .journey-split-row {
       display: grid;
       grid-template-columns: minmax(240px, 0.92fr) minmax(300px, 1.18fr);
@@ -1133,7 +1135,6 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
     }
 
-    /* Header senada warna passport (biru navy keunguan) */
     .board-head {
       display: flex;
       justify-content: space-between;
@@ -1709,7 +1710,7 @@
     }
 
     .ticket-perks li::before {
-      content: "âœ“ ";
+      content: "✓ ";
       color: #60A5FA;
       font-weight: 700;
     }
@@ -2132,7 +2133,7 @@
       line-height: 1.65;
     }
 
-    /* Rak Cerita Dyandra (Editorial Humanize) */
+    /* Rak Cerita Dyandra */
     .novel-rack-section {
       margin: 64px 0;
     }
@@ -2728,7 +2729,7 @@
             <a href="member-login.html" id="headerProfileBtn" class="profile-pill" title="Menu Member" aria-haspopup="menu" aria-expanded="false">
               <span class="profile-avatar" id="headerProfileAvatar">M</span>
               <span id="headerProfileName">Masuk</span>
-              <span class="profile-caret" id="headerProfileCaret" aria-hidden="true">â–¾</span>
+              <span class="profile-caret" id="headerProfileCaret" aria-hidden="true">▾</span>
             </a>
             <div class="profile-dropdown-menu" id="profileDropdownMenu" role="menu">
               <div class="profile-dropdown-header">
@@ -2737,28 +2738,28 @@
               </div>
               <a href="member.html?tab=desk" class="profile-menu-item" role="menuitem">
                 <span>Member Desk</span>
-                <span class="menu-arrow">â†’</span>
+                <span class="menu-arrow">→</span>
               </a>
               <a href="member.html?tab=wishlist" class="profile-menu-item" role="menuitem">
                 <span>Wishlist</span>
-                <span class="menu-arrow">â†’</span>
+                <span class="menu-arrow">→</span>
               </a>
               <a href="member.html?tab=weekly" class="profile-menu-item" role="menuitem">
                 <span>Weekly Target</span>
-                <span class="menu-arrow">â†’</span>
+                <span class="menu-arrow">→</span>
               </a>
               <a href="member.html?tab=progress" class="profile-menu-item" role="menuitem">
                 <span>Progress</span>
-                <span class="menu-arrow">â†’</span>
+                <span class="menu-arrow">→</span>
               </a>
               <a href="leaderboard.html" class="profile-menu-item" role="menuitem">
                 <span>Leaderboard</span>
-                <span class="menu-arrow">â†’</span>
+                <span class="menu-arrow">→</span>
               </a>
               <div class="profile-menu-divider"></div>
               <button type="button" class="profile-menu-item is-danger" id="switchMemberAccountBtn" role="menuitem">
                 <span>Ganti / Keluar Akun</span>
-                <span class="menu-arrow">â†º</span>
+                <span class="menu-arrow">↺</span>
               </button>
             </div>
           </div>
@@ -2793,7 +2794,7 @@
     <section class="hero-top">
       <div class="location-pill">
         <span class="location-dot"></span>
-        DELI SERDANG â†’ BEYOND THE HORIZON
+        DELI SERDANG → BEYOND THE HORIZON
       </div>
       <h1 class="hero-title">
         dyandra's
@@ -2803,7 +2804,7 @@
         Seorang pemimpi yang merancang masa depan lewat <strong>strategi</strong>, <strong>kata-kata</strong>, dan pemahaman akan <strong>jiwa manusia</strong>. Di ruang ini kamu bisa belajar <strong>bahasa Inggris</strong>, membaca <strong>catatan psikologi</strong>, menumbuhkan target mingguan, merancang mimpi setahun, dan menitipkan ceritamu di <strong>ruang aman</strong> tanpa takut dihakimi.
       </p>
       <div class="cta-group">
-        <a href="#corner-tulisan" class="btn-primary">Baca catatan & esai â†’</a>
+        <a href="#corner-tulisan" class="btn-primary">Baca catatan & esai →</a>
         <a href="#departure-board" class="btn-secondary">Lihat rute perjalanan</a>
       </div>
 
@@ -2898,23 +2899,23 @@
           <div class="editorial-polaroid-country">USA</div>
         </div>
 
-        <div class="map-origin-tag">Deli Serdang âœˆ</div>
+        <div class="map-origin-tag">Deli Serdang ✈</div>
       </div>
     </section>
 
     <section class="polaroid-section" id="jejak">
       <div class="strip-header">
-        <span class="strip-caption">arsip langkah & jejak pertumbuhan â†—</span>
-        <span class="scroll-hint">Geser ke samping (11 arsip) â†’</span>
+        <span class="strip-caption">arsip langkah & jejak pertumbuhan ↗</span>
+        <span class="scroll-hint">Geser ke samping (11 arsip) →</span>
       </div>
       <div class="polaroid-track">
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto1.jpg" alt="Duta Siswa" onerror="this.outerHTML='<span>foto1.jpg</span>'"></div><div class="polaroid-tag">DUTA PENDIDIKAN</div><div class="polaroid-place">Duta Siswa Pendidikan Deli Serdang</div><span class="archive-stamp">ARC-01</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto2.jpg" alt="SejutaCita International" onerror="this.outerHTML='<span>foto2.jpg</span>'"></div><div class="polaroid-tag">INT'L WRITING</div><div class="polaroid-place">SejutaCita International Future Leaders</div><span class="archive-stamp">ARC-02</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto3.jpg" alt="Inspirasi Muda Nusantara" onerror="this.outerHTML='<span>foto3.jpg</span>'"></div><div class="polaroid-tag">DELEGATE</div><div class="polaroid-place">Inspirasi Muda Nusantara</div><span class="archive-stamp">ARC-03</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto4.jpg" alt="Olimpiade Sosiologi" onerror="this.outerHTML='<span>foto4.jpg</span>'"></div><div class="polaroid-tag">RUNNER-UP</div><div class="polaroid-place">Olimpiade Nasional Sosiologi (INASO)</div><span class="archive-stamp">ARC-04</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto5.jpg" alt="OSIS MAN 1 Deli Serdang" onerror="this.outerHTML='<span>foto5.jpg</span>'"></div><div class="polaroid-tag">OSIS Â· 2024/2025</div><div class="polaroid-place">Koord. Pendidikan, Riset & Teknologi</div><span class="archive-stamp">ARC-05</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto5.jpg" alt="OSIS MAN 1 Deli Serdang" onerror="this.outerHTML='<span>foto5.jpg</span>'"></div><div class="polaroid-tag">OSIS · 2024/2025</div><div class="polaroid-place">Koord. Pendidikan, Riset & Teknologi</div><span class="archive-stamp">ARC-05</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto6.jpg" alt="English Club" onerror="this.outerHTML='<span>foto6.jpg</span>'"></div><div class="polaroid-tag">LEADERSHIP</div><div class="polaroid-place">Leader of English Club MAN 1 DS</div><span class="archive-stamp">ARC-06</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto7.jpg" alt="Ketua Panitia" onerror="this.outerHTML='<span>foto7.jpg</span>'"></div><div class="polaroid-tag">2023â€“2024</div><div class="polaroid-place">Ketua Panitia Acara Sekolah</div><span class="archive-stamp">ARC-07</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto7.jpg" alt="Ketua Panitia" onerror="this.outerHTML='<span>foto7.jpg</span>'"></div><div class="polaroid-tag">2023–2024</div><div class="polaroid-place">Ketua Panitia Acara Sekolah</div><span class="archive-stamp">ARC-07</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto8.jpg" alt="Founder Komunitas" onerror="this.outerHTML='<span>foto8.jpg</span>'"></div><div class="polaroid-tag">FOUNDER</div><div class="polaroid-place">Phoenix Aurora & EduCreators</div><span class="archive-stamp">ARC-08</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto9.jpg" alt="Social Connect" onerror="this.outerHTML='<span>foto9.jpg</span>'"></div><div class="polaroid-tag">MENTAL HEALTH</div><div class="polaroid-place">Social Connect & Youth Int'l Connect</div><span class="archive-stamp">ARC-09</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto10.jpg" alt="AIESEC in USU" onerror="this.outerHTML='<span>foto10.jpg</span>'"></div><div class="polaroid-tag">BMKT DEPT</div><div class="polaroid-place">AIESEC in Universitas Sumatera Utara</div><span class="archive-stamp">ARC-10</span></div>
@@ -2968,7 +2969,7 @@
 
               <div class="novel-cover-bottom">
                 <div class="novel-cover-author">Dyandra Wydeta</div>
-                <span class="novel-cover-open-cta">Buka halaman â†’</span>
+                <span class="novel-cover-open-cta">Buka halaman →</span>
               </div>
             </div>
           </div>
@@ -2978,11 +2979,11 @@
         <div class="diary-open-book" id="diaryOpenBook" role="region" aria-label="Halaman buku terbuka">
           <div class="diary-pages-grid">
             <div class="diary-page-left">
-              <span class="diary-rare-banner">RARE ENTRY Â· HALAMAN AWAL</span>
+              <span class="diary-rare-banner">RARE ENTRY · HALAMAN AWAL</span>
               <div class="diary-photo-frame">
-                <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta" onerror="this.outerHTML='<div style='padding:16px;font-size:0.78rem;color:#5C5B57'>Unggah fotomu ke folder situs sebagai <strong>Dyandra Image.jpeg</strong></div>'">
+                <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta" onerror="this.outerHTML='<div style=\'padding:16px;font-size:0.78rem;color:#5C5B57\'>Unggah fotomu ke folder situs sebagai <strong>Dyandra Image.jpeg</strong></div>'">
               </div>
-              <div class="diary-photo-cap">dyandra Â· di sela bab yang ditulis</div>
+              <div class="diary-photo-cap">dyandra · di sela bab yang ditulis</div>
             </div>
 
             <div class="diary-page-right">
@@ -3013,17 +3014,17 @@
     </section>
 
     <section class="section-block" id="tentang">
-      <span class="section-label">01 â€” TENTANG & BENANG MERAH</span>
+      <span class="section-label">01 — TENTANG & BENANG MERAH</span>
       <h2 class="section-title">Tentang Dyandra.</h2>
       <div class="bio-box">
         <p>
           Aku sering lebih dulu mendengarkan dan <strong>membaca pola di balik diam</strong> sebelum ikut bersuara. Bukan karena tidak punya arah, melainkan karena aku percaya memahami <strong>cara manusia berpikir, merasa, dan bertahan</strong> adalah kunci sebelum melangkah terlalu jauh.
         </p>
         <p>
-          Dari bangku studi <strong>Bahasa Inggris di Universitas Sumatera Utara</strong>, ruang-ruang mengajar, tulisan-tulisan yang lahir dari perenungan, hingga inisiatif literasi dan organisasi yang kujalani di <strong>Sumatra Utara</strong>â€”semuanya tersambung oleh satu benang merah yang sama: keinginan untuk mengubah gagasan menjadi sesuatu yang <strong>hidup, terarah, dan bermakna</strong>. Bagiku, bahasa bukan sekadar susunan kata, dan mimpi bukan sekadar bayangan yang disimpan sendirian; keduanya adalah jembatan untuk mengerti orang lain sekaligus mengasah <strong>ketajaman diri</strong>.
+          Dari bangku studi <strong>Bahasa Inggris di Universitas Sumatera Utara</strong>, ruang-ruang mengajar, tulisan-tulisan yang lahir dari perenungan, hingga inisiatif literasi dan organisasi yang kujalani di <strong>Sumatra Utara</strong>—semuanya tersambung oleh satu benang merah yang sama: keinginan untuk mengubah gagasan menjadi sesuatu yang <strong>hidup, terarah, dan bermakna</strong>. Bagiku, bahasa bukan sekadar susunan kata, dan mimpi bukan sekadar bayangan yang disimpan sendirian; keduanya adalah jembatan untuk mengerti orang lain sekaligus mengasah <strong>ketajaman diri</strong>.
         </p>
         <p>
-          Langkahku mungkin masih berawal di sini, dengan segala keterbatasan dan proses yang tidak selalu mulus, tetapi mataku tertuju jauh ke depanâ€”pada <strong>studi psikologi</strong>, ruang-ruang diskusi yang lebih luas, hingga cakrawala <strong>United Kingdom</strong> yang sedang kusiapkan dari hari ke hari. Aku ingin bertumbuh bukan sekadar untuk sampai di satu titik, melainkan untuk menjadi pribadi yang cukup <strong>matang, jernih, dan berani menghadirkan dampak nyata</strong>.
+          Langkahku mungkin masih berawal di sini, dengan segala keterbatasan dan proses yang tidak selalu mulus, tetapi mataku tertuju jauh ke depan—pada <strong>studi psikologi</strong>, ruang-ruang diskusi yang lebih luas, hingga cakrawala <strong>United Kingdom</strong> yang sedang kusiapkan dari hari ke hari. Aku ingin bertumbuh bukan sekadar untuk sampai di satu titik, melainkan untuk menjadi pribadi yang cukup <strong>matang, jernih, dan berani menghadirkan dampak nyata</strong>.
         </p>
         <p class="bio-punchline">
           <strong>Dari diam yang mengamati, menjadi langkah yang menggerakkan.</strong>
@@ -3031,11 +3032,11 @@
       </div>
     </section>
 
-    <!-- 02 â€” CATATAN PERJALANAN (2 Kolom Sejajar + Departure Board) -->
+    <!-- 02 — CATATAN PERJALANAN -->
     <section class="section-block" id="departure-board">
       <div class="journey-split-row">
         <div class="journey-left-col">
-          <span class="section-label">02 â€” CATATAN PERJALANAN</span>
+          <span class="section-label">02 — CATATAN PERJALANAN</span>
           <div class="jjjlp-artwork-wrap">
             <img
               src="jjjlp-title.png"
@@ -3060,10 +3061,10 @@
         <div class="journey-right-col">
           <div class="jjjlp-narrative">
             <p>
-              Papan keberangkatan ini seperti catatan waktu di sela perjalananâ€”tempat aku menandai fase-fase yang sedang dan akan kujalani, saat langit yang dulu terasa dekat perlahan menjauh dan membuka ruang-ruang baru yang belum sempat kupahami.
+              Papan keberangkatan ini seperti catatan waktu di sela perjalanan—tempat aku menandai fase-fase yang sedang dan akan kujalani, saat langit yang dulu terasa dekat perlahan menjauh dan membuka ruang-ruang baru yang belum sempat kupahami.
             </p>
             <blockquote class="aurora-quote">
-              â€œSeiring tumbuh, kita akan bertemu dengan banyak hal untuk pertama kalinya, melihat dunia dengan cara yang tak pernah terbayangkan sebelumnya.â€
+              “Seiring tumbuh, kita akan bertemu dengan banyak hal untuk pertama kalinya, melihat dunia dengan cara yang tak pernah terbayangkan sebelumnya.”
             </blockquote>
             <p>
               Ada yang singgah lalu berlalu, ada yang menetap sebagai ingatan, dan ada yang pelan-pelan mengubah cara mataku membaca dunia. Yang jauh sering kali mengajarkan kita cara melihat lebih luas; yang pulang menjaga agar hati tetap punya rumah.
@@ -3101,7 +3102,7 @@
     </section>
 
     <section class="section-block" id="field-notes">
-      <span class="section-label">03 â€” FIELD NOTES ON HUMAN BEHAVIOR</span>
+      <span class="section-label">03 — FIELD NOTES ON HUMAN BEHAVIOR</span>
       <h2 class="section-title">Catatan Pola Pikiran & Perilaku.</h2>
       <div class="cafe-twine-stage">
         <div class="twine-line" aria-hidden="true"></div>
@@ -3116,7 +3117,7 @@
             <div class="wooden-clip" aria-hidden="true"></div>
             <div class="slip-ticket-row"><span>MEMO #02</span><span>CAFE ORDER</span></div>
             <h3 class="note-heading">Luka yang Diolah Jadi Arah</h3>
-            <p class="note-copy">Rasa diremehkan atau patah tidak harus menghapus masa depanâ€”ia bisa menjadi kompas tentang apa yang harus diperjuangkan.</p>
+            <p class="note-copy">Rasa diremehkan atau patah tidak harus menghapus masa depan—ia bisa menjadi kompas tentang apa yang harus diperjuangkan.</p>
           </article>
           <article class="cafe-slip-card">
             <div class="wooden-clip" aria-hidden="true"></div>
@@ -3129,7 +3130,7 @@
     </section>
 
     <section class="section-block" id="the-three-theory">
-      <span class="section-label">04 â€” THE THREE THEORY</span>
+      <span class="section-label">04 — THE THREE THEORY</span>
       <h2 class="section-title">Jembatan Makna di Titik Ketiga.</h2>
       <div class="three-theory-card">
         <div class="tt-bridge-stage" aria-label="The 3 Theory">
@@ -3147,27 +3148,27 @@
           </p>
         </div>
         <div class="tt-foot">
-          <a href="three-theory.html" class="tt-btn">Buka Halaman The Three Theory â†’</a>
+          <a href="three-theory.html" class="tt-btn">Buka Halaman The Three Theory →</a>
         </div>
       </div>
     </section>
 
     <section class="section-block" id="letter-self">
-      <span class="section-label">05 â€” LETTER TO YOUNGER & FUTURE SELF</span>
+      <span class="section-label">05 — LETTER TO YOUNGER & FUTURE SELF</span>
       <h2 class="section-title">Surat Kapsul Waktu untuk Diri Sendiri.</h2>
       <div class="letter-card">
         <p>
           <strong>Untuk diriku yang dulu diremehkan, patah, dan menghadapi tekanan:</strong> kamu tidak pernah salah karena punya mimpi besar di tengah situasi yang berat. Anak kecil yang dulu terluka dan sendirian di dalam dirimu layak mendapatkan perlindungan, pengertian, dan masa depan yang lebih hangat.
         </p>
         <p>
-          <strong>Untuk diriku yang melangkah ke psikologi, United Kingdom, dan panggung diplomasi:</strong> kejar setinggi apa pun cakrawalamu, tetapi jangan pernah lupa merawat anak kecil di dalam dirimu sendiriâ€”dan ulurkan tangan bagi siapa pun yang sedang berjuang menyelamatkan dirinya.
+          <strong>Untuk diriku yang melangkah ke psikologi, United Kingdom, dan panggung diplomasi:</strong> kejar setinggi apa pun cakrawalamu, tetapi jangan pernah lupa merawat anak kecil di dalam dirimu sendiri—dan ulurkan tangan bagi siapa pun yang sedang berjuang menyelamatkan dirinya.
         </p>
-        <p class="letter-sign">â€” Dari Dyandra, untuk masa lalu yang pulih dan masa depan yang terus dibangun.</p>
+        <p class="letter-sign">— Dari Dyandra, untuk masa lalu yang pulih dan masa depan yang terus dibangun.</p>
       </div>
     </section>
 
     <section class="section-block" id="current-desk">
-      <span class="section-label">06 â€” CURRENT DESK</span>
+      <span class="section-label">06 — CURRENT DESK</span>
       <h2 class="section-title">Fokus yang Sedang Berjalan.</h2>
       <div class="three-grid">
         <div class="desk-card">
@@ -3180,19 +3181,19 @@
         </div>
         <div class="desk-card">
           <span class="desk-tag">NEXT HORIZON</span>
-          <div class="desk-title">Persiapan Study Abroad Â· UK & Global Voice</div>
+          <div class="desk-title">Persiapan Study Abroad · UK & Global Voice</div>
         </div>
       </div>
     </section>
 
     <section class="section-block" id="kelas-bahasa">
-      <span class="section-label">07 â€” ENGLISH LEARNING STUDIO</span>
+      <span class="section-label">07 — ENGLISH LEARNING STUDIO</span>
       <h2 class="section-title">Dua Tiket Kelas Bahasa Inggris.</h2>
       <div class="ticket-pair-grid">
         <a href="grammar-intensive.html" class="flight-ticket flight-ticket--light">
           <div class="ticket-main">
             <div>
-              <div class="ticket-eyebrow">SMALL GROUP Â· 90 MENIT / SESI</div>
+              <div class="ticket-eyebrow">SMALL GROUP · 90 MENIT / SESI</div>
               <h3 class="ticket-title">Grammar Intensive</h3>
               <p class="ticket-desc">
                 Bedah struktur kalimat, pola tenses, dan latihan aplikasi praktis dalam kelompok kecil agar menyusun kalimat bahasa Inggris terasa lebih rapi dan yakin.
@@ -3205,7 +3206,7 @@
                   <span class="route-code">A1/A2</span>
                 </div>
                 <div class="route-line">
-                  <span class="route-plane" aria-hidden="true">âœˆ</span>
+                  <span class="route-plane" aria-hidden="true">✈</span>
                 </div>
                 <div class="route-point right">
                   <span class="route-label">TO</span>
@@ -3214,8 +3215,8 @@
               </div>
             </div>
             <div class="ticket-cta-row">
-              <span class="ticket-pill">Lihat Info Kelas â†’</span>
-              <span class="ticket-quota-note">4x / bln Â· 6â€“10 org</span>
+              <span class="ticket-pill">Lihat Info Kelas →</span>
+              <span class="ticket-quota-note">4x / bln · 6–10 org</span>
             </div>
           </div>
           <div class="ticket-divider" aria-hidden="true"></div>
@@ -3234,19 +3235,19 @@
         <a href="kelas-speaking.html" class="flight-ticket flight-ticket--dark">
           <div class="ticket-main">
             <div>
-              <div class="ticket-eyebrow">âœ¦ FLUENCY STUDIO Â· 6â€“10 PESERTA</div>
+              <div class="ticket-eyebrow">✦ FLUENCY STUDIO · 6–10 PESERTA</div>
               <h3 class="ticket-title">Conversational & <em>Spoken Fluency</em></h3>
               <p class="ticket-desc">
                 Ruang praktik berbicara aktif setiap pekan dengan durasi 90 menit per pertemuan untuk melatih kelancaran, pelafalan, dan spontanitas.
               </p>
               <ul class="ticket-perks">
                 <li>4x pertemuan per bulan (90 menit / sesi)</li>
-                <li>Kelompok kecil 6â€“10 orang agar giliran bicara lega</li>
+                <li>Kelompok kecil 6–10 orang agar giliran bicara lega</li>
                 <li>Feedback pengucapan, kosakata & alur kalimat</li>
               </ul>
             </div>
             <div class="ticket-cta-row">
-              <span class="ticket-pill">Lihat Info Kelas â†’</span>
+              <span class="ticket-pill">Lihat Info Kelas →</span>
               <span class="ticket-quota-note">Kuota Terbatas</span>
             </div>
           </div>
@@ -3266,7 +3267,7 @@
     </section>
 
     <section class="section-block" id="corner-tulisan">
-      <span class="section-label">08 â€” CATATAN & SUBSTACK</span>
+      <span class="section-label">08 — CATATAN & SUBSTACK</span>
       <h2 class="notes-hero-heading">Catatan<span>.</span></h2>
       <p class="notes-subcopy">
         Isi hati dan kepala Dyandra. Refleksi, cerita perjalanan, serta catatan dan esai Substack yang sedang kupelajari sepanjang proses.
@@ -3282,7 +3283,7 @@
 
       <div class="notes-more-row">
         <span style="font-size: 0.82rem; color: var(--text-muted);">Ingin melihat seluruh catatan & arsip Substack?</span>
-        <a href="catatan.html" class="btn-primary">Lihat selengkapnya Â· Semua catatan â†’</a>
+        <a href="catatan.html" class="btn-primary">Lihat selengkapnya · Semua catatan →</a>
       </div>
 
       <div class="materials-feature-box">
@@ -3293,7 +3294,7 @@
             Ringkasan pola kalimat, frasa sehari-hari, dan latihan praktis bahasa Inggris yang dirangkum ringkas supaya mudah dibaca ulang tanpa bikin kepala penuh.
           </p>
         </div>
-        <a href="materi-bahasa-inggris.html" class="btn-primary">Kunjungi materi â†’</a>
+        <a href="materi-bahasa-inggris.html" class="btn-primary">Kunjungi materi →</a>
       </div>
     </section>
 
@@ -3316,9 +3317,9 @@
           </div>
 
           <div class="novel-swipe-controls">
-            <button type="button" class="novel-arrow-btn" id="novelPrevBtn" aria-label="Cerita sebelumnya">â†</button>
+            <button type="button" class="novel-arrow-btn" id="novelPrevBtn" aria-label="Cerita sebelumnya">←</button>
             <div class="novel-dots" id="novelDots" aria-label="Pilihan cerita"></div>
-            <button type="button" class="novel-arrow-btn" id="novelNextBtn" aria-label="Cerita berikutnya">â†’</button>
+            <button type="button" class="novel-arrow-btn" id="novelNextBtn" aria-label="Cerita berikutnya">→</button>
           </div>
           <div class="novel-swipe-hint">geser sampul atau klik panah</div>
         </div>
@@ -3330,7 +3331,7 @@
 
           <div class="novel-action-row">
             <a href="novel.html" class="novel-read-link" id="novelReadBtn">
-              Lihat daftar bab â†’
+              Lihat daftar bab →
             </a>
           </div>
         </div>
@@ -3338,7 +3339,7 @@
     </section>
 
     <section class="section-block" id="pohon-harapan">
-      <span class="section-label">09 â€” MIMPI DI DINDING KAMAR & POHON HARAPAN</span>
+      <span class="section-label">09 — MIMPI DI DINDING KAMAR & POHON HARAPAN</span>
       <h2 class="section-title">Dari Kertas Mimpi ke Pohon Harapan.</h2>
 
       <div class="dream-paper-intro">
@@ -3347,14 +3348,14 @@
           <div class="sheet-tape-right" aria-hidden="true"></div>
           <div class="wall-dreams-heading">mimpi-mimpi di dinding kamarku:</div>
           <ul class="wall-dreams-list">
-            <li><span class="dream-check-done">âœ“</span> <span class="dream-crossed">menemukan diriku</span></li>
-            <li><span class="dream-check-done">âœ“</span> <span class="dream-crossed">berprestasi & berkarya lewat tulisan</span></li>
-            <li><span class="dream-box-pending">â–¡</span> <span>fasih berbahasa Inggris & menembus standar global</span></li>
-            <li><span class="dream-box-pending">â–¡</span> <span>menekuni jalur psikologi</span></li>
-            <li><span class="dream-box-pending">â–¡</span> <span>menjejakkan langkah studi ke luar negeri / UK</span></li>
-            <li class="dream-next-item"><span class="dream-box-pending">â–¡</span> <span>mimpimu selanjutnya...</span></li>
+            <li><span class="dream-check-done">✓</span> <span class="dream-crossed">menemukan diriku</span></li>
+            <li><span class="dream-check-done">✓</span> <span class="dream-crossed">berprestasi & berkarya lewat tulisan</span></li>
+            <li><span class="dream-box-pending">□</span> <span>fasih berbahasa Inggris & menembus standar global</span></li>
+            <li><span class="dream-box-pending">□</span> <span>menekuni jalur psikologi</span></li>
+            <li><span class="dream-box-pending">□</span> <span>menjejakkan langkah studi ke luar negeri / UK</span></li>
+            <li class="dream-next-item"><span class="dream-box-pending">□</span> <span>mimpimu selanjutnya...</span></li>
           </ul>
-          <div class="sheet-sign">â€” Dyandra</div>
+          <div class="sheet-sign">— Dyandra</div>
         </div>
 
         <div class="dream-narrative-box">
@@ -3364,24 +3365,24 @@
             Ada masa ketika mimpi terasa terlalu jauh dari titik awal. Banyak hal terlihat mustahil saat pertama kali dituliskan, sampai satu per satu mulai pelan-pelan dijawab oleh langkah nyata yang dijalani.
           </p>
           <p>
-            Sekarang giliranmu meletakkan mimpimu di Pohon Harapanâ€”baik yang baru tumbuh di kepala maupun yang sedang kamu perjuangkan hari ini.
+            Sekarang giliranmu meletakkan mimpimu di Pohon Harapan—baik yang baru tumbuh di kepala maupun yang sedang kamu perjuangkan hari ini.
           </p>
           <div class="dream-narrative-actions">
-            <a href="pohon-harapan.html" class="btn-primary">Mulai tulis mimpimu di Pohon Harapan â†’</a>
+            <a href="pohon-harapan.html" class="btn-primary">Mulai tulis mimpimu di Pohon Harapan →</a>
           </div>
         </div>
       </div>
     </section>
 
     <section class="section-block" id="ruang-aman">
-      <span class="section-label">10 â€” RUANG AMAN</span>
+      <span class="section-label">10 — RUANG AMAN</span>
       <h2 class="section-title">Ruang Aman untuk Meletakkan Cerita.</h2>
 
       <div class="safe-cover-card">
         <span class="safe-cover-kicker">COVER RUANG AMAN</span>
         <h3 class="safe-cover-title">Tempat meletakkan cerita tanpa <em>takut dihakimi</em>.</h3>
         <p class="safe-cover-desc">
-          Ruang aman adalah jeda singkat untuk menurunkan beban pikiran yang menumpukâ€”baik berupa cerita, kegagalan, rasa lelah, maupun harapan yang belum sempat terucap.
+          Ruang aman adalah jeda singkat untuk menurunkan beban pikiran yang menumpuk—baik berupa cerita, kegagalan, rasa lelah, maupun harapan yang belum sempat terucap.
         </p>
 
         <div class="flight-path-stage" aria-hidden="true">
@@ -3399,23 +3400,23 @@
 
         <div class="safe-phases-grid">
           <div class="safe-phase-item">
-            <span class="safe-phase-step">FASE 01 Â· MELETAKKAN</span>
+            <span class="safe-phase-step">FASE 01 · MELETAKKAN</span>
             <h4 class="safe-phase-name">Menuliskan Isi Kepala</h4>
             <p class="safe-phase-copy">Menuangkan cerita atau perasaan apa adanya tanpa harus merangkainya sempurna terlebih dahulu.</p>
           </div>
           <div class="safe-phase-item">
-            <span class="safe-phase-step">FASE 02 Â· MENGURAI</span>
+            <span class="safe-phase-step">FASE 02 · MENGURAI</span>
             <h4 class="safe-phase-name">Memberi Ruang Bernapas</h4>
             <p class="safe-phase-copy">Memilah mana yang sekadar lewat di pikiran dan mana yang sebenarnya membutuhkan perhatian lebih tenang.</p>
           </div>
           <div class="safe-phase-item">
-            <span class="safe-phase-step">FASE 03 Â· MELANGKAH</span>
+            <span class="safe-phase-step">FASE 03 · MELANGKAH</span>
             <h4 class="safe-phase-name">Menyimpan & Meneruskan</h4>
             <p class="safe-phase-copy">Meletakkan cerita di tempatnya agar langkah berikutnya bisa diambil dengan kepala yang lebih ringan.</p>
           </div>
         </div>
 
-        <a href="ruang-aman.html" class="btn-primary">Kunjungi ruang aman â†’</a>
+        <a href="ruang-aman.html" class="btn-primary">Kunjungi ruang aman →</a>
       </div>
     </section>
 
@@ -3475,10 +3476,10 @@
       </div>
 
       <div class="footer-bottom-bar">
-        <div>Â© 2026 Dyandra Wydeta</div>
+        <div>© 2026 Dyandra Wydeta</div>
         <div class="footer-bottom-actions">
           <a href="login.html">Architect's Desk</a>
-          <a href="#top">Kembali ke atas â†‘</a>
+          <a href="#top">Kembali ke atas ↑</a>
         </div>
       </div>
     </footer>
@@ -3499,18 +3500,18 @@
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">' +
         '<rect width="800" height="500" fill="#F3F1EC"/>' +
         '<circle cx="640" cy="110" r="140" fill="#E6E3DC" opacity="0.65"/>' +
-        '<text x="56" y="235" font-family="Georgia, serif" font-size="38" fill="#141414">dyandra's notes</text>' +
-        '<text x="56" y="282" font-family="monospace" font-size="16" fill="#5C5B57">ESSAYS Â· REFLECTIONS Â· SUBSTACK</text>' +
+        '<text x="56" y="235" font-family="Georgia, serif" font-size="38" fill="#141414">dyandra\'s notes</text>' +
+        '<text x="56" y="282" font-family="monospace" font-size="16" fill="#5C5B57">ESSAYS · REFLECTIONS · SUBSTACK</text>' +
         '</svg>'
       );
 
     function esc(s) {
       return String(s ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
     }
 
     function slugify(str) {
@@ -3537,7 +3538,6 @@
         .trim();
     }
 
-    /* Sinkronisasi Member Desk */
     function getMemberId(visitor) {
       if (!visitor) return '';
       return String(visitor.email || visitor.name || '').trim().toLowerCase();
@@ -3848,16 +3848,16 @@
 
         ctx.clearRect(0, 0, width, height);
 
-        ctx.fillStyle = 'rgba(59, 91, 120, 0.15)';
+        ctx.fillStyle = 'rgba(59, 91, 120, 0.22)';
         for (let i = 0; i < dots.length; i++) {
           ctx.beginPath();
-          ctx.arc(dots[i].x, dots[i].y, 1.25, 0, Math.PI * 2);
+          ctx.arc(dots[i].x, dots[i].y, 1.45, 0, Math.PI * 2);
           ctx.fill();
         }
 
         ctx.save();
-        ctx.strokeStyle = 'rgba(59, 91, 120, 0.25)';
-        ctx.lineWidth = 1.15;
+        ctx.strokeStyle = 'rgba(59, 91, 120, 0.3)';
+        ctx.lineWidth = 1.25;
         ctx.setLineDash([4, 5]);
         routes.forEach((r) => {
           ctx.beginPath();
@@ -3868,7 +3868,7 @@
           ctx.setLineDash([]);
           ctx.fillStyle = '#3B5B78';
           ctx.beginPath();
-          ctx.arc(r.p2.x, r.p2.y, 2.4, 0, Math.PI * 2);
+          ctx.arc(r.p2.x, r.p2.y, 2.8, 0, Math.PI * 2);
           ctx.fill();
           ctx.setLineDash([4, 5]);
         });
@@ -3878,7 +3878,7 @@
           const ox = routes[0].p0.x;
           const oy = routes[0].p0.y;
           const pulse = 0.5 + 0.5 * Math.sin((now || 0) * 0.004);
-          const glowRadius = 11 + pulse * 8;
+          const glowRadius = 12 + pulse * 8;
 
           ctx.save();
           const grad = ctx.createRadialGradient(ox, oy, 1.5, ox, oy, glowRadius);
@@ -3892,12 +3892,12 @@
 
           ctx.fillStyle = '#2563EB';
           ctx.beginPath();
-          ctx.arc(ox, oy, 4.2, 0, Math.PI * 2);
+          ctx.arc(ox, oy, 4.5, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.fillStyle = '#FFFFFF';
           ctx.beginPath();
-          ctx.arc(ox, oy, 1.5, 0, Math.PI * 2);
+          ctx.arc(ox, oy, 1.6, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
@@ -3912,8 +3912,8 @@
 
           if (idx > trailStart) {
             ctx.save();
-            ctx.strokeStyle = 'rgba(37, 99, 235, 0.68)';
-            ctx.lineWidth = 1.65;
+            ctx.strokeStyle = 'rgba(37, 99, 235, 0.72)';
+            ctx.lineWidth = 1.75;
             ctx.beginPath();
             for (let k = trailStart; k <= idx; k++) {
               const pt = pts[k];
@@ -3939,7 +3939,7 @@
       requestAnimationFrame(render);
     })();
 
-    /* Departure Board dengan Logo Maskapai Asli */
+    /* Departure Board */
     const defaultFlights = [
       {
         time: '06:10',
@@ -4098,23 +4098,23 @@
       }).join('');
     }
 
-    /* Rak Cerita Dyandra (Mengarah ke Daftar Bab di novel.html) */
+    /* Rak Cerita Dyandra */
     (function initNovelRackSwipe() {
       const NOVELS = [
         {
           id: 'am-i-your-backburner',
           title: 'Am I Your Backburner',
           cover: '',
-          genre: 'Fiksi Relasi Â· Drama Keseharian',
+          genre: 'Fiksi Relasi · Drama Keseharian',
           readUrl: 'novel.html#am-i-your-backburner',
           synopsis:
-            'Cerita tentang orang yang selalu ada di jam-jam sisaâ€”saat obrolan lain sudah selesai atau hari mulai larutâ€”tapi tidak pernah benar-benar diajak duduk di kursi utama.'
+            'Cerita tentang orang yang selalu ada di jam-jam sisa—saat obrolan lain sudah selesai atau hari mulai larut—tapi tidak pernah benar-benar diajak duduk di kursi utama.'
         },
         {
           id: 'halaman-di-balik-jendela',
           title: 'Halaman di Balik Jendela',
           cover: '',
-          genre: 'Prosa Reflektif Â· Catatan Pindah Ruang',
+          genre: 'Prosa Reflektif · Catatan Pindah Ruang',
           readUrl: 'novel.html#halaman-di-balik-jendela',
           synopsis:
             'Potongan kisah tentang kardus yang belum sempat dibongkar semua, suara jalanan yang pelan-pelan jadi biasa, dan hari-hari saat harus menyesuaikan diri dengan tempat baru.'
@@ -4210,7 +4210,7 @@
       renderNovel();
     })();
 
-    /* Catatan & Substack -> langsung ke baca-catatan.html?id=... */
+    /* Catatan & Substack */
     const defaultArticles = [
       {
         id: 'berhenti-menerjemahkan',
@@ -4218,7 +4218,7 @@
         category: 'English Corner',
         read_time: '5 menit baca',
         cover_url: '',
-        body: 'Mulailah dengan melatih **chunking**â€”mengingat frasa utuh seperti *"From my perspective..."* agar otak tidak perlu menyusun ulang struktur kalimat dari nol.'
+        body: 'Mulailah dengan melatih **chunking**—mengingat frasa utuh seperti *"From my perspective..."* agar otak tidak perlu menyusun ulang struktur kalimat dari nol.'
       },
       {
         id: 'takut-gagal-mencoba',
@@ -4301,7 +4301,7 @@
       box.innerHTML = list.map((a) => {
         const coverSrc = a.cover_url || DEFAULT_COVER_SVG;
         const plainExcerpt = stripMarkdownPreview(a.summary || a.raw_body || a.body || '');
-        const songBadge = a.song?.title ? ` Â· â™ª ${esc(a.song.title)}` : '';
+        const songBadge = a.song?.title ? ` · ♪ ${esc(a.song.title)}` : '';
         const detailHref = `baca-catatan.html?id=${encodeURIComponent(a.id)}`;
 
         return `
@@ -4321,7 +4321,7 @@
               <p class="editorial-excerpt">${esc(plainExcerpt)}</p>
               <div class="editorial-meta">
                 <span>${esc(a.read_time || '5 menit baca')}${songBadge}</span>
-                <span>Baca â†’</span>
+                <span>Baca →</span>
               </div>
             </div>
           </a>
