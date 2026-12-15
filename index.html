@@ -7,30 +7,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
     :root {
-      --bg-paper: #FAF9F6;
+      --bg-page: #FAF9F6;
       --bg-card: #FFFFFF;
-      --safe-bg: #F6F4EF;
       --text-ink: #141414;
       --text-muted: #5C5B57;
-      --border-soft: #E6E3DC;
       --accent-blue: #3B5B78;
-      --accent-leaf: #4A6B53;
+      --glow-blue: #2563EB;
       --accent-gold: #8C6D3F;
-      --tape-color: rgba(217, 206, 178, 0.72);
-      --maroon-deep: #2B1018;
-      --maroon-rich: #4A1C26;
+      --accent-leaf: #4A6B53;
       --navy-deep: #132238;
-      --navy-soft: #E9EFF7;
+      --navy-soft: #DCE5F2;
+      --maroon-deep: #4A1C26;
+      --maroon-rich: #692634;
+      --border-soft: #E6E3DC;
+      --tape-color: rgba(235, 224, 195, 0.92);
+      --safe-bg: #F3F1EC;
     }
 
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -41,43 +41,44 @@
     }
 
     body {
-      background-color: var(--bg-paper);
+      background-color: var(--bg-page);
       color: var(--text-ink);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.72;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
 
     .wrapper {
-      max-width: 980px;
+      max-width: 940px;
       margin: 0 auto;
-      padding: 28px 24px 100px;
+      padding: 28px 24px 72px;
     }
 
-    /* Header */
+    /* Header & Account Menu */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0 36px;
-      border-bottom: 1px solid var(--border-soft);
-      margin-bottom: 44px;
-      gap: 12px;
-      flex-wrap: nowrap;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 16px;
       position: relative;
-      z-index: 40;
     }
 
     .signature-logo {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-weight: 500;
-      font-size: 1.55rem;
+      font-family: 'Caveat', cursive;
+      font-size: 2.15rem;
+      font-weight: 700;
       color: var(--text-ink);
       text-decoration: none;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      flex-shrink: 0;
+      transform: rotate(-3deg);
+      display: inline-block;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
     }
 
     .header-account-group {
@@ -85,7 +86,6 @@
       align-items: center;
       gap: 8px;
       position: relative;
-      flex-shrink: 0;
     }
 
     .profile-menu-wrap {
@@ -97,63 +97,56 @@
     .profile-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 10px 5px 6px;
+      gap: 7px;
+      padding: 4px 11px 4px 5px;
       border-radius: 999px;
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      color: var(--text-ink);
-      text-decoration: none;
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+      text-decoration: none;
+      color: var(--text-ink);
       cursor: pointer;
-      white-space: nowrap;
     }
 
     .profile-pill:hover {
       border-color: var(--accent-blue);
-      transform: translateY(-1px);
+      color: var(--accent-blue);
     }
 
     .profile-avatar {
       width: 22px;
       height: 22px;
-      border-radius: 999px;
-      background: var(--accent-blue);
+      border-radius: 50%;
+      background: var(--accent-leaf);
       color: #FFFFFF;
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
     }
 
     .profile-caret {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       color: var(--text-muted);
-      transition: transform 0.2s ease;
-    }
-
-    .profile-menu-wrap.open .profile-caret {
-      transform: rotate(180deg);
+      line-height: 1;
     }
 
     .profile-dropdown-menu {
+      display: none;
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      min-width: 220px;
+      min-width: 205px;
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      box-shadow: 0 14px 32px rgba(20, 20, 20, 0.1);
-      padding: 8px;
-      display: none;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 14px 30px rgba(20, 20, 20, 0.1);
+      z-index: 120;
       flex-direction: column;
       gap: 2px;
-      z-index: 60;
     }
 
     .profile-menu-wrap.open .profile-dropdown-menu {
@@ -161,25 +154,22 @@
     }
 
     .profile-dropdown-header {
-      padding: 8px 10px 10px;
-      border-bottom: 1px solid var(--border-soft);
+      padding: 7px 10px 8px;
+      border-bottom: 1px dashed var(--border-soft);
       margin-bottom: 4px;
     }
 
     .profile-dropdown-name {
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text-ink);
       line-height: 1.25;
     }
 
     .profile-dropdown-sub {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-family: monospace;
     }
 
     .profile-menu-item {
@@ -188,17 +178,17 @@
       justify-content: space-between;
       width: 100%;
       padding: 8px 10px;
-      border-radius: 10px;
-      border: none;
+      border-radius: 9px;
+      text-decoration: none;
       background: transparent;
-      color: var(--text-ink);
+      border: none;
       font-family: inherit;
       font-size: 0.82rem;
       font-weight: 500;
-      text-decoration: none;
-      text-align: left;
+      color: var(--text-ink);
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      text-align: left;
+      transition: background 0.15s, color 0.15s;
     }
 
     .profile-menu-item:hover {
@@ -206,7 +196,7 @@
       color: var(--accent-blue);
     }
 
-    .profile-menu-item .menu-arrow {
+    .profile-menu-item span.menu-arrow {
       font-size: 0.75rem;
       color: var(--text-muted);
     }
@@ -214,16 +204,11 @@
     .profile-menu-divider {
       height: 1px;
       background: var(--border-soft);
-      margin: 4px 0;
+      margin: 4px 6px;
     }
 
     .profile-menu-item.is-danger {
-      color: #9E3B33;
-    }
-
-    .profile-menu-item.is-danger:hover {
-      background: #FDF2F1;
-      color: #842B24;
+      color: var(--accent-gold);
     }
 
     .hamburger-btn {
@@ -239,49 +224,50 @@
       justify-content: center;
       gap: 3.5px;
       cursor: pointer;
-      transition: border-color 0.2s, transform 0.2s, background 0.2s;
-      flex-shrink: 0;
+      padding: 0;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
     }
 
     .hamburger-btn:hover {
       border-color: var(--accent-blue);
-      transform: translateY(-1px);
+      background: var(--safe-bg);
     }
 
     .hamburger-line {
       width: 14px;
-      height: 1.5px;
+      height: 1.6px;
       border-radius: 2px;
-      background: var(--text-ink);
+      background: currentColor;
+      display: block;
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
-    .header-account-group.drawer-open .hamburger-line:nth-child(1) {
-      transform: translateY(5px) rotate(45deg);
+    .hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(1) {
+      transform: translateY(5.1px) rotate(45deg);
     }
 
-    .header-account-group.drawer-open .hamburger-line:nth-child(2) {
+    .hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(2) {
       opacity: 0;
     }
 
-    .header-account-group.drawer-open .hamburger-line:nth-child(3) {
-      transform: translateY(-5px) rotate(-45deg);
+    .hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(3) {
+      transform: translateY(-5.1px) rotate(-45deg);
     }
 
     .hamburger-drawer {
+      display: none;
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
       min-width: 215px;
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      box-shadow: 0 14px 32px rgba(20, 20, 20, 0.1);
-      padding: 8px;
-      display: none;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 14px 30px rgba(20, 20, 20, 0.1);
+      z-index: 125;
       flex-direction: column;
       gap: 2px;
-      z-index: 65;
     }
 
     .header-account-group.drawer-open .hamburger-drawer {
@@ -289,16 +275,13 @@
     }
 
     .hamburger-drawer a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 11px;
-      border-radius: 10px;
       text-decoration: none;
       color: var(--text-ink);
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 500;
-      transition: background 0.15s ease, color 0.15s ease;
+      padding: 8px 11px;
+      border-radius: 9px;
+      transition: background 0.15s, color 0.15s;
     }
 
     .hamburger-drawer a:hover {
@@ -306,51 +289,10 @@
       color: var(--accent-blue);
     }
 
-    /* Buttons */
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--text-ink);
-      color: #FFFFFF;
-      padding: 12px 22px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .btn-primary:hover {
-      background: #2C2C2A;
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: transparent;
-      color: var(--text-ink);
-      padding: 11px 20px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      border: 1px solid var(--border-soft);
-      transition: border-color 0.2s;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--text-ink);
-    }
-
     /* Hero */
     .hero-top {
-      max-width: 720px;
-      margin-bottom: 42px;
+      margin-bottom: 32px;
+      padding-bottom: 8px;
     }
 
     .location-pill {
@@ -358,43 +300,42 @@
       align-items: center;
       gap: 8px;
       font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
+      font-weight: 600;
       text-transform: uppercase;
-      color: var(--accent-blue);
-      background: rgba(59, 91, 120, 0.08);
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
     }
 
     .location-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
+      background-color: var(--glow-blue);
       border-radius: 50%;
-      background: var(--accent-leaf);
+      box-shadow: 0 0 8px rgba(37, 99, 235, 0.8);
     }
 
     .hero-title {
       font-family: 'Newsreader', serif;
-      font-size: clamp(2.6rem, 6.2vw, 4.4rem);
+      font-size: clamp(2.9rem, 6.5vw, 4.5rem);
       font-weight: 400;
-      line-height: 1.06;
-      letter-spacing: -0.025em;
-      margin-bottom: 18px;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
     }
 
     .hero-title span {
+      display: block;
       font-style: italic;
       color: var(--accent-blue);
-      display: block;
     }
 
     .hero-desc {
+      max-width: 720px;
       font-size: 1.02rem;
+      line-height: 1.78;
       color: var(--text-muted);
-      max-width: 640px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
       text-align: justify;
     }
 
@@ -405,17 +346,53 @@
 
     .cta-group {
       display: flex;
-      gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background-color: var(--text-ink);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-ink);
+      border: 1px solid var(--border-soft);
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
     }
 
     .follow-strip {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+      margin-top: 22px;
       flex-wrap: wrap;
-      margin-top: 12px;
     }
 
     .follow-label {
@@ -1027,28 +1004,14 @@
       margin-bottom: 0 !important;
     }
 
-    /* 02 — CATATAN PERJALANAN */
-    .journey-split-row {
-      display: grid;
-      grid-template-columns: minmax(240px, 0.92fr) minmax(300px, 1.18fr);
-      gap: 28px 40px;
-      align-items: start;
-      margin-bottom: 24px;
+    /* Jalan yang jauh jangan lupa pulang & Departure Board */
+    .jjjlp-intro {
+      max-width: 700px;
+      margin-bottom: 26px;
     }
 
-    @media (max-width: 760px) {
-      .journey-split-row {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-    }
-
-    .journey-left-col .section-label {
-      margin-bottom: 10px;
-    }
-
-    .journey-left-col .jjjlp-artwork-wrap {
-      margin-bottom: 12px;
+    .jjjlp-artwork-wrap {
+      margin-bottom: 14px;
     }
 
     .jjjlp-title-img {
@@ -1083,54 +1046,36 @@
       color: var(--accent-blue);
     }
 
-    .journey-big-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(2rem, 4.2vw, 2.95rem);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      color: var(--text-ink);
-    }
-
-    .journey-right-col {
-      padding-top: 2px;
-    }
-
-    .journey-right-col .jjjlp-narrative p {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      color: var(--text-ink);
-      font-size: 1rem;
-      line-height: 1.82;
-      margin-bottom: 14px;
-      text-align: left;
-    }
-
-    .journey-right-col .aurora-quote {
+    .aurora-quote {
       font-family: 'Newsreader', serif;
       font-style: italic;
-      font-size: 1.12rem;
+      font-size: 1.16rem;
       line-height: 1.62;
       color: var(--text-ink);
       padding-left: 14px;
       border-left: 2.5px solid var(--accent-gold);
-      margin: 10px 0 14px;
+      margin: 14px 0 16px;
     }
 
-    .departure-board-kicker {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+    .jjjlp-narrative p {
       color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.82;
       margin-bottom: 12px;
-      display: block;
+      text-align: justify;
+    }
+
+    .jjjlp-narrative .jjjlp-punchline {
+      color: var(--text-ink);
+      font-weight: 600;
+      margin-bottom: 0;
+      text-align: left;
     }
 
     .departure-board {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      border-radius: 16px;
+      border-radius: 20px;
       overflow: hidden;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
     }
@@ -1141,76 +1086,65 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 15px 22px;
-      background:
-        radial-gradient(circle at 82% 20%, rgba(154, 122, 168, 0.24), transparent 52%),
-        linear-gradient(155deg, #162844 0%, #24223B 55%, #3A2033 100%);
-      color: #F6EFE9;
-      border-bottom: 1px solid rgba(235, 214, 196, 0.22);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    .board-head-left {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-      flex-wrap: wrap;
+      padding: 14px 22px;
+      background: #E8CF78;
+      color: #141414;
+      border-bottom: 1px solid #D9BE62;
+      font-family: monospace;
     }
 
     .board-title {
-      font-size: 1.05rem;
+      font-size: 0.84rem;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #FFFFFF;
+      color: #141414;
+    }
+
+    .board-terminal-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .board-terminal {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #E7C9C3;
-    }
-
-    .board-clock {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #FFFFFF;
+      color: #141414;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(20, 20, 20, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .board-table-wrap {
       width: 100%;
       overflow-x: auto;
-      padding: 6px 22px 18px;
+      padding: 10px 22px 20px;
     }
 
     .departure-table {
       width: 100%;
       border-collapse: collapse;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: monospace;
+      font-size: 0.8rem;
       min-width: 710px;
     }
 
     .departure-table th {
       text-align: left;
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 0.68rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text-muted);
-      padding: 16px 12px 14px;
+      padding: 10px 10px;
       border-bottom: 1px solid var(--border-soft);
     }
 
     .departure-table td {
-      padding: 15px 12px;
-      border-bottom: 1px solid #EFECE6;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text-ink);
+      padding: 11px 10px;
+      border-bottom: 1px dashed var(--border-soft);
       vertical-align: middle;
     }
 
@@ -1219,29 +1153,7 @@
     }
 
     .dep-time {
-      font-weight: 800;
-      font-size: 0.96rem;
-      color: var(--text-ink);
-      white-space: nowrap;
-    }
-
-    .dep-flight {
       font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--text-ink);
-      white-space: nowrap;
-    }
-
-    .dep-to {
-      font-weight: 800;
-      font-size: 0.94rem;
-      letter-spacing: 0.01em;
-      color: var(--text-ink);
-    }
-
-    .dep-gate {
-      font-weight: 800;
-      font-size: 0.94rem;
       color: var(--text-ink);
       white-space: nowrap;
     }
@@ -1249,15 +1161,15 @@
     .airline-cell {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-weight: 700;
       color: var(--text-ink);
     }
 
     .airline-logo-img {
-      height: 24px;
+      height: 18px;
       width: auto;
-      max-width: 88px;
+      max-width: 66px;
       object-fit: contain;
       display: block;
       flex-shrink: 0;
@@ -1267,76 +1179,64 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 30px;
-      height: 24px;
-      padding: 0 7px;
-      border-radius: 6px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.64rem;
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
+      border: 1px solid currentColor;
+      line-height: 1.1;
       flex-shrink: 0;
     }
 
     .mark-blue {
       color: var(--accent-blue);
-      background: rgba(59, 91, 120, 0.14);
+      background: rgba(59, 91, 120, 0.07);
     }
 
     .mark-muted {
       color: var(--text-muted);
-      background: rgba(92, 91, 87, 0.12);
+      background: rgba(92, 91, 87, 0.07);
     }
 
     .mark-gold {
       color: var(--accent-gold);
-      background: rgba(140, 109, 63, 0.16);
+      background: rgba(140, 109, 63, 0.08);
     }
 
     .mark-ink {
       color: var(--text-ink);
-      background: rgba(20, 20, 20, 0.1);
+      background: rgba(20, 20, 20, 0.06);
     }
 
     .mark-leaf {
       color: var(--accent-leaf);
-      background: rgba(74, 107, 83, 0.15);
-    }
-
-    .rem-badge {
-      display: inline-block;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      white-space: nowrap;
+      background: rgba(74, 107, 83, 0.08);
     }
 
     .rem-departed {
-      color: var(--accent-leaf);
-      background: rgba(74, 107, 83, 0.14);
+      color: var(--text-muted);
     }
 
     .rem-arrived {
       color: var(--accent-leaf);
-      background: rgba(74, 107, 83, 0.14);
+      font-weight: 700;
     }
 
     .rem-boarding {
       color: var(--accent-blue);
-      background: rgba(59, 91, 120, 0.14);
+      font-weight: 700;
     }
 
     .rem-scheduled {
       color: var(--accent-gold);
-      background: rgba(140, 109, 63, 0.15);
+      font-weight: 700;
     }
 
     .rem-final {
-      color: var(--maroon-rich);
-      background: rgba(74, 28, 38, 0.14);
+      color: var(--text-ink);
+      font-weight: 700;
     }
 
     /* Field Notes Twine Cards */
@@ -3032,56 +2932,40 @@
       </div>
     </section>
 
-    <!-- 02 — CATATAN PERJALANAN -->
     <section class="section-block" id="departure-board">
-      <div class="journey-split-row">
-        <div class="journey-left-col">
-          <span class="section-label">02 — CATATAN PERJALANAN</span>
-          <div class="jjjlp-artwork-wrap">
-            <img
-              src="jjjlp-title.png"
-              alt="Jalan yang jauh jangan lupa pulang"
-              class="jjjlp-title-img"
-              data-ref="https://share.google/DvqBDZdzOsgrnB73j"
-              onload="const fb=this.nextElementSibling;if(fb)fb.style.display='none'"
-              onerror="this.style.display='none';const fb=this.nextElementSibling;if(fb)fb.style.display='inline-flex'"
-            />
-            <div class="jjjlp-handwritten-fallback" aria-hidden="true">
-              <svg class="plane-doodle" viewBox="0 0 80 36" fill="none">
-                <path d="M4 26 L44 10 L32 28 L26 21 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M48 10 C58 5, 68 7, 76 3" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round"/>
-              </svg>
-              <span>Jalan yang Jauh</span>
-              <span class="sub-line">Jangan Lupa Pulang</span>
-            </div>
-          </div>
-          <h2 class="journey-big-title">Ke mana arah langkah membawaku.</h2>
+      <span class="section-label">02 — CATATAN PERJALANAN</span>
+
+      <div class="jjjlp-intro">
+        <div class="jjjlp-artwork-wrap">
+          <img
+            src="jjjlp-title.png"
+            alt="Jalan yang jauh jangan lupa pulang"
+            class="jjjlp-title-img"
+            onerror="this.outerHTML='<h2 class=\'jjjlp-handwritten-fallback\'><svg class=\'plane-doodle\' viewBox=\'0 0 80 36\' fill=\'none\'><path d=\'M4 26 L44 10 L32 28 L26 21 Z\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linejoin=\'round\'/><path d=\'M48 10 C58 5, 68 7, 76 3\' stroke=\'currentColor\' stroke-width=\'1.6\' stroke-dasharray=\'3 4\' stroke-linecap=\'round\'/></svg><span>Jalan yang Jauh</span><span class=\'sub-line\'>Jangan Lupa Pulang</span></h2>'"
+          />
         </div>
 
-        <div class="journey-right-col">
-          <div class="jjjlp-narrative">
-            <p>
-              Papan keberangkatan ini seperti catatan waktu di sela perjalanan—tempat aku menandai fase-fase yang sedang dan akan kujalani, saat langit yang dulu terasa dekat perlahan menjauh dan membuka ruang-ruang baru yang belum sempat kupahami.
-            </p>
-            <blockquote class="aurora-quote">
-              “Seiring tumbuh, kita akan bertemu dengan banyak hal untuk pertama kalinya, melihat dunia dengan cara yang tak pernah terbayangkan sebelumnya.”
-            </blockquote>
-            <p>
-              Ada yang singgah lalu berlalu, ada yang menetap sebagai ingatan, dan ada yang pelan-pelan mengubah cara mataku membaca dunia. Yang jauh sering kali mengajarkan kita cara melihat lebih luas; yang pulang menjaga agar hati tetap punya rumah.
-            </p>
-          </div>
+        <blockquote class="aurora-quote">
+          “Seiring tumbuh, kita akan bertemu dengan banyak hal untuk pertama kalinya, melihat dunia dengan cara yang tak pernah terbayangkan sebelumnya.”
+        </blockquote>
+
+        <div class="jjjlp-narrative">
+          <p>
+            Papan keberangkatan ini seperti catatan waktu di sela perjalanan—tempat aku menandai fase-fase yang sedang dan akan kujalani, saat langit yang dulu terasa dekat perlahan menjauh dan membuka ruang-ruang baru yang belum sempat kupahami. Ada yang singgah lalu berlalu, ada yang menetap sebagai ingatan, dan ada yang pelan-pelan mengubah cara mataku membaca dunia.
+          </p>
+          <p class="jjjlp-punchline">
+            Yang jauh sering kali mengajarkan kita cara melihat lebih luas; yang pulang menjaga agar hati tetap punya rumah.
+          </p>
         </div>
       </div>
 
-      <span class="departure-board-kicker">DEPARTURE BOARD</span>
-
       <div class="departure-board">
         <div class="board-head">
-          <div class="board-head-left">
-            <span class="board-title">DEPARTURE</span>
-            <span class="board-terminal">TERMINAL 1</span>
+          <span class="board-title">DEPARTURE · TERMINAL DY</span>
+          <div class="board-terminal-group">
+            <span class="board-terminal">DELI SERDANG → HORIZON</span>
+            <span class="board-terminal" id="departureBoardClock">--:--</span>
           </div>
-          <span class="board-clock" id="departureBoardClock">08:39</span>
         </div>
         <div class="board-table-wrap">
           <table class="departure-table">
@@ -3530,6 +3414,14 @@
       }
     }
 
+    function saveStorageJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // Abaikan jika storage penuh atau diblokir browser
+      }
+    }
+
     function stripMarkdownPreview(md) {
       return String(md || '')
         .replace(/[#>*_`~-]/g, ' ')
@@ -3538,183 +3430,13 @@
         .trim();
     }
 
-    function getMemberId(visitor) {
-      if (!visitor) return '';
-      return String(visitor.email || visitor.name || '').trim().toLowerCase();
-    }
-
-    function getDefaultDesk(visitor) {
-      return {
-        name: visitor?.name || 'Member',
-        email: visitor?.email || '',
-        provider: visitor?.provider || 'Member',
-        updated_at: new Date(0).toISOString(),
-        annualWishes: [
-          { text: 'Menyelesaikan target bacaan & tulisan rutin', done: false },
-          { text: 'Membangun portofolio & jejaring akademik', done: false }
-        ],
-        weeklyTargets: [
-          { text: 'Latihan speaking & kosakata 4x seminggu', done: true },
-          { text: 'Menulis 1 refleksi mingguan', done: false },
-          { text: 'Menyelesaikan tugas prioritas tepat waktu', done: false }
-        ]
-      };
-    }
-
-    function readLocalDesk(visitor) {
-      const id = getMemberId(visitor);
-      if (!id) return null;
-      const store = loadStorageJson(DESK_STORE_KEY, {});
-      return store[id] || getDefaultDesk(visitor);
-    }
-
-    function writeLocalDesk(visitor, deskData) {
-      const id = getMemberId(visitor);
-      if (!id) return;
-      try {
-        const store = loadStorageJson(DESK_STORE_KEY, {});
-        store[id] = {
-          ...deskData,
-          updated_at: deskData.updated_at || new Date().toISOString()
-        };
-        localStorage.setItem(DESK_STORE_KEY, JSON.stringify(store));
-      } catch (err) {
-        console.warn('Gagal menyimpan desk lokal:', err);
-      }
-    }
-
-    async function pullDeskFromSupabase(visitor) {
-      const id = getMemberId(visitor);
-      if (!id) return null;
-
-      const url = `${SUPABASE_URL}/rest/v1/member_desks?member_id=eq.${encodeURIComponent(id)}&select=*`;
-      const res = await fetch(url, {
-        headers: {
-          apikey: SUPABASE_PUBLISHABLE_KEY,
-          Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
-        }
-      });
-
-      if (!res.ok) throw new Error(`Gagal memuat data member (${res.status})`);
-      const rows = await res.json();
-      if (!Array.isArray(rows) || !rows.length) return null;
-
-      const row = rows[0];
-      return {
-        name: row.name || visitor.name || 'Member',
-        email: row.email || visitor.email || '',
-        provider: row.provider || visitor.provider || 'Member',
-        annualWishes: Array.isArray(row.annual_wishes) ? row.annual_wishes : [],
-        weeklyTargets: Array.isArray(row.weekly_targets) ? row.weekly_targets : [],
-        updated_at: row.updated_at || new Date().toISOString()
-      };
-    }
-
-    async function pushDeskToSupabase(visitor, deskData) {
-      const id = getMemberId(visitor);
-      if (!id) return null;
-
-      const nowIso = new Date().toISOString();
-      const payload = {
-        member_id: id,
-        name: deskData.name || visitor.name || 'Member',
-        email: deskData.email || visitor.email || null,
-        provider: deskData.provider || visitor.provider || 'Member',
-        annual_wishes: deskData.annualWishes || [],
-        weekly_targets: deskData.weeklyTargets || [],
-        updated_at: nowIso
-      };
-
-      const url = `${SUPABASE_URL}/rest/v1/member_desks?on_conflict=member_id`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: {
-          apikey: SUPABASE_PUBLISHABLE_KEY,
-          Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-          'Content-Type': 'application/json',
-          Prefer: 'resolution=merge-duplicates,return=representation'
-        },
-        body: JSON.stringify(payload)
-      });
-
-      if (!res.ok) throw new Error(`Gagal menyinkronkan data member (${res.status})`);
-      const updated = { ...deskData, updated_at: nowIso };
-      writeLocalDesk(visitor, updated);
-      return updated;
-    }
-
-    async function syncDeskBidirectional(visitor) {
-      const local = readLocalDesk(visitor);
-      if (!local) return null;
-
-      try {
-        const remote = await pullDeskFromSupabase(visitor);
-        if (!remote) {
-          return await pushDeskToSupabase(visitor, local);
-        }
-
-        const localTime = Date.parse(local.updated_at || 0) || 0;
-        const remoteTime = Date.parse(remote.updated_at || 0) || 0;
-
-        if (remoteTime >= localTime) {
-          writeLocalDesk(visitor, remote);
-          return remote;
-        }
-
-        return await pushDeskToSupabase(visitor, local);
-      } catch (err) {
-        console.warn('Sinkronisasi Supabase tertunda, pakai data lokal:', err);
-        return local;
-      }
-    }
-
-    /* Buku Paspor Interaktif */
-    (function initNovelBookAnimation() {
-      const closedWrap = document.getElementById('diaryClosedWrap');
-      const coverBtn = document.getElementById('diaryCoverBtn');
-      const openBook = document.getElementById('diaryOpenBook');
-      const closeBtn = document.getElementById('diaryCloseBtn');
-      if (!coverBtn || !openBook || !closedWrap) return;
-
-      let hideTimer = null;
-
-      function openDiary() {
-        if (hideTimer) clearTimeout(hideTimer);
-        closedWrap.style.display = 'none';
-        coverBtn.setAttribute('aria-expanded', 'true');
-        openBook.classList.add('is-open');
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            openBook.classList.add('is-visible');
-          });
-        });
-      }
-
-      function closeDiary() {
-        openBook.classList.remove('is-visible');
-        coverBtn.setAttribute('aria-expanded', 'false');
-        hideTimer = setTimeout(() => {
-          openBook.classList.remove('is-open');
-          closedWrap.style.display = '';
-        }, 460);
-      }
-
-      coverBtn.addEventListener('click', openDiary);
-      coverBtn.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openDiary();
-        }
-      });
-      if (closeBtn) closeBtn.addEventListener('click', closeDiary);
-    })();
-
-    /* Peta Titik Dunia & Animasi Pesawat */
+    /* 1. Peta Titik Dunia & Animasi Pesawat (Terisolasi & Aman) */
     (function initDottedWorldStage() {
       const canvas = document.getElementById('dottedWorldCanvas');
       const stage = document.querySelector('.dotted-map-stage');
       if (!canvas || !stage) return;
       const ctx = canvas.getContext('2d');
+      if (!ctx) return;
 
       const landRects = [
         [0.09, 0.20, 0.21, 0.24],
@@ -3758,8 +3480,8 @@
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         width = Math.max(300, rect.width);
         height = Math.max(260, rect.height);
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         dots = [];
@@ -3843,21 +3565,22 @@
       }
 
       function render(now) {
-        const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
-        lastTime = now;
+        const safeNow = typeof now === 'number' ? now : performance.now();
+        const dt = lastTime ? Math.min(0.05, (safeNow - lastTime) / 1000) : 0.016;
+        lastTime = safeNow;
 
         ctx.clearRect(0, 0, width, height);
 
         ctx.fillStyle = 'rgba(59, 91, 120, 0.22)';
         for (let i = 0; i < dots.length; i++) {
           ctx.beginPath();
-          ctx.arc(dots[i].x, dots[i].y, 1.45, 0, Math.PI * 2);
+          ctx.arc(dots[i].x, dots[i].y, 1.4, 0, Math.PI * 2);
           ctx.fill();
         }
 
         ctx.save();
-        ctx.strokeStyle = 'rgba(59, 91, 120, 0.3)';
-        ctx.lineWidth = 1.25;
+        ctx.strokeStyle = 'rgba(59, 91, 120, 0.28)';
+        ctx.lineWidth = 1.2;
         ctx.setLineDash([4, 5]);
         routes.forEach((r) => {
           ctx.beginPath();
@@ -3868,7 +3591,7 @@
           ctx.setLineDash([]);
           ctx.fillStyle = '#3B5B78';
           ctx.beginPath();
-          ctx.arc(r.p2.x, r.p2.y, 2.8, 0, Math.PI * 2);
+          ctx.arc(r.p2.x, r.p2.y, 2.5, 0, Math.PI * 2);
           ctx.fill();
           ctx.setLineDash([4, 5]);
         });
@@ -3877,8 +3600,8 @@
         if (routes[0]) {
           const ox = routes[0].p0.x;
           const oy = routes[0].p0.y;
-          const pulse = 0.5 + 0.5 * Math.sin((now || 0) * 0.004);
-          const glowRadius = 12 + pulse * 8;
+          const pulse = 0.5 + 0.5 * Math.sin(safeNow * 0.004);
+          const glowRadius = 11 + pulse * 8;
 
           ctx.save();
           const grad = ctx.createRadialGradient(ox, oy, 1.5, ox, oy, glowRadius);
@@ -3892,12 +3615,12 @@
 
           ctx.fillStyle = '#2563EB';
           ctx.beginPath();
-          ctx.arc(ox, oy, 4.5, 0, Math.PI * 2);
+          ctx.arc(ox, oy, 4.2, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.fillStyle = '#FFFFFF';
           ctx.beginPath();
-          ctx.arc(ox, oy, 1.6, 0, Math.PI * 2);
+          ctx.arc(ox, oy, 1.5, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
@@ -3913,7 +3636,7 @@
           if (idx > trailStart) {
             ctx.save();
             ctx.strokeStyle = 'rgba(37, 99, 235, 0.72)';
-            ctx.lineWidth = 1.75;
+            ctx.lineWidth = 1.7;
             ctx.beginPath();
             for (let k = trailStart; k <= idx; k++) {
               const pt = pts[k];
@@ -3939,127 +3662,39 @@
       requestAnimationFrame(render);
     })();
 
-    /* Departure Board */
-    const defaultFlights = [
-      {
-        time: '06:10',
-        mark: 'GA',
-        badge: 'mark-blue',
-        logo: 'garuda-indonesia.png',
-        refUrl: 'https://share.google/j5xtumCpWeQJOMkQk',
-        airline: 'Garuda Indonesia',
-        flight: 'GAJT',
-        to: 'BENIH MIMPI DI KEPALA',
-        gate: 'A1',
-        remark: 'DEPARTED'
-      },
-      {
-        time: '06:45',
-        mark: 'JT',
-        badge: 'mark-gold',
-        logo: 'lion-air.png',
-        refUrl: 'https://share.google/u9Z5KOpnYReJPYPfT',
-        airline: 'Lion Air',
-        flight: 'JT 02',
-        to: 'SUARA RAGU & JARAK PANDANG SEMPIT',
-        gate: 'A2',
-        remark: 'DEPARTED'
-      },
-      {
-        time: '07:20',
-        mark: 'ID',
-        badge: 'mark-ink',
-        logo: 'batik-air.png',
-        refUrl: 'https://share.google/oX4Vwvg3fMbPTpkeK',
-        airline: 'Batik Air',
-        flight: 'ID 03',
-        to: 'TEKANAN YANG MENEMPA KETEGUHAN',
-        gate: 'B1',
-        remark: 'DEPARTED'
-      },
-      {
-        time: '08:00',
-        mark: 'AK',
-        badge: 'mark-leaf',
-        logo: 'airasia.png',
-        refUrl: 'https://share.google/LsOqXaHKpAbTdon6X',
-        airline: 'AirAsia',
-        flight: 'AK 04',
-        to: 'BANGKIT & MENGAMBIL ALIH KENDALI',
-        gate: 'B4',
-        remark: 'ARRIVED'
-      },
-      {
-        time: '08:45',
-        mark: 'QG',
-        badge: 'mark-leaf',
-        logo: 'citilink.png',
-        refUrl: 'https://share.google/DkK3as1y3XLLnbsTP',
-        airline: 'Citilink',
-        flight: 'QG 05',
-        to: 'LANGKAH NYATA, TULISAN & JEJAK KARYA',
-        gate: 'C2',
-        remark: 'BOARDING'
-      },
-      {
-        time: '09:30',
-        mark: 'BA',
-        badge: 'mark-blue',
-        logo: 'british-airways.png',
-        refUrl: 'https://share.google/6v3nYldVQlICQiyk3',
-        airline: 'British Airways',
-        flight: 'BA 06',
-        to: 'CAKRAWALA STUDI & RUANG BARU DI UK',
-        gate: 'D1',
-        remark: 'SCHEDULED'
-      },
-      {
-        time: '10:15',
-        mark: 'GA',
-        badge: 'mark-gold',
-        logo: 'garuda-indonesia.png',
-        refUrl: 'https://share.google/j5xtumCpWeQJOMkQk',
-        airline: 'Garuda Indonesia',
-        flight: 'GA 07',
-        to: 'BERBICARA & BERDIPLOMASI DI PANGGUNG UN',
-        gate: 'D3',
-        remark: 'SCHEDULED'
-      },
-      {
-        time: '11:00',
-        mark: 'ID',
-        badge: 'mark-ink',
-        logo: 'batik-air.png',
-        refUrl: 'https://share.google/oX4Vwvg3fMbPTpkeK',
-        airline: 'Batik Air',
-        flight: 'ID 08',
-        to: 'MENJAGA ANAK KECIL YANG DULU TERTINGGAL',
-        gate: 'E1',
-        remark: 'FINAL DEST'
-      }
-    ];
-
-    function getRemarkClass(remark) {
-      if (remark === 'ARRIVED') return 'rem-badge rem-arrived';
-      if (remark === 'BOARDING') return 'rem-badge rem-boarding';
-      if (remark === 'SCHEDULED') return 'rem-badge rem-scheduled';
-      if (remark === 'FINAL DEST') return 'rem-badge rem-final';
-      return 'rem-badge rem-departed';
-    }
-
-    function updateDepartureClock() {
-      const el = document.getElementById('departureBoardClock');
-      if (!el) return;
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      el.textContent = `${hh}:${mm}`;
-    }
-
-    function renderDepartureBoard() {
+    /* 2. Departure Board (Nama file langsung di root & fallback DOM aman) */
+    (function initDepartureBoard() {
       const tbody = document.getElementById('departureBoardBody');
+      const clockEl = document.getElementById('departureBoardClock');
       if (!tbody) return;
-      updateDepartureClock();
+
+      const defaultFlights = [
+        { time: '06:10', mark: 'GA', badge: 'mark-blue', logo: 'garuda-indonesia.png', airline: 'Garuda Indonesia', flight: 'GAJT', to: 'Benih mimpi di kepala', gate: 'A1', remark: 'DEPARTED' },
+        { time: '06:45', mark: 'JT', badge: 'mark-gold', logo: 'lion-air.png', airline: 'Lion Air', flight: 'JT 02', to: 'Suara ragu & jarak pandang sempit', gate: 'A2', remark: 'DEPARTED' },
+        { time: '07:20', mark: 'ID', badge: 'mark-ink', logo: 'batik-air.png', airline: 'Batik Air', flight: 'ID 03', to: 'Tekanan yang menempa keteguhan', gate: 'B1', remark: 'DEPARTED' },
+        { time: '08:00', mark: 'AK', badge: 'mark-leaf', logo: 'airasia.png', airline: 'AirAsia', flight: 'AK 04', to: 'Bangkit & mengambil alih kendali', gate: 'B4', remark: 'ARRIVED' },
+        { time: '08:45', mark: 'QG', badge: 'mark-leaf', logo: 'citilink.png', airline: 'Citilink', flight: 'QG 05', to: 'Langkah nyata, tulisan, & jejak karya', gate: 'C2', remark: 'BOARDING' },
+        { time: '09:30', mark: 'BA', badge: 'mark-blue', logo: 'british-airways.png', airline: 'British Airways', flight: 'BA 06', to: 'Cakrawala studi & ruang baru di UK', gate: 'D1', remark: 'SCHEDULED' },
+        { time: '10:15', mark: 'GA', badge: 'mark-gold', logo: 'garuda-indonesia.png', airline: 'Garuda Indonesia', flight: 'GA 07', to: 'Berbicara & berdiplomasi di panggung UN', gate: 'D3', remark: 'SCHEDULED' },
+        { time: '11:00', mark: 'ID', badge: 'mark-ink', logo: 'batik-air.png', airline: 'Batik Air', flight: 'ID 08', to: 'Menjaga anak kecil yang dulu tertinggal', gate: 'E1', remark: 'FINAL DEST' }
+      ];
+
+      function getRemarkClass(remark) {
+        if (remark === 'ARRIVED') return 'rem-arrived';
+        if (remark === 'BOARDING') return 'rem-boarding';
+        if (remark === 'SCHEDULED') return 'rem-scheduled';
+        if (remark === 'FINAL DEST') return 'rem-final';
+        return 'rem-departed';
+      }
+
+      function updateClock() {
+        if (!clockEl) return;
+        const now = new Date();
+        clockEl.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      }
+
+      updateClock();
+      setInterval(updateClock, 30000);
 
       const savedFlights = loadStorageJson(FLIGHTS_KEY, null);
       const rows = defaultFlights.map((item, idx) => {
@@ -4073,32 +3708,79 @@
         };
       });
 
-      tbody.innerHTML = rows.map(r => {
-        const cleanFile = String(r.logo || '').replace(/^assets\//, '');
-        const imgHtml = cleanFile
-          ? `<img src="${esc(cleanFile)}" alt="${esc(r.airline)}" class="airline-logo-img" data-ref="${esc(r.refUrl || '')}" onload="if(this.nextElementSibling)this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">`
-          : '';
+      tbody.innerHTML = rows.map((r, idx) => {
+        const visual = r.logo
+          ? `<img src="${esc(r.logo)}" alt="${esc(r.airline)}" class="airline-logo-img" />`
+          : `<span class="airline-mark ${esc(r.badge)}">${esc(r.mark)}</span>`;
 
         return `
           <tr>
             <td class="dep-time">${esc(r.time)}</td>
-            <td>
-              <span class="airline-cell">
-                ${imgHtml}
-                <span class="airline-mark ${esc(r.badge)}">${esc(r.mark)}</span>
-                <span>${esc(r.airline)}</span>
-              </span>
-            </td>
-            <td class="dep-flight">${esc(r.flight)}</td>
-            <td class="dep-to">${esc(r.to)}</td>
-            <td class="dep-gate">${esc(r.gate)}</td>
-            <td><span class="${getRemarkClass(r.remark)}">${esc(r.remark)}</span></td>
+            <td><span class="airline-cell" data-row-idx="${idx}">${visual}<span>${esc(r.airline)}</span></span></td>
+            <td>${esc(r.flight)}</td>
+            <td>${esc(r.to)}</td>
+            <td>${esc(r.gate)}</td>
+            <td class="${getRemarkClass(r.remark)}">${esc(r.remark)}</td>
           </tr>
         `;
       }).join('');
-    }
 
-    /* Rak Cerita Dyandra */
+      tbody.querySelectorAll('.airline-logo-img').forEach((img) => {
+        img.addEventListener('error', () => {
+          const cell = img.closest('.airline-cell');
+          const idx = Number(cell && cell.getAttribute('data-row-idx'));
+          const item = rows[idx];
+          if (!item) return;
+          const badge = document.createElement('span');
+          badge.className = `airline-mark ${item.badge}`;
+          badge.textContent = item.mark;
+          img.replaceWith(badge);
+        }, { once: true });
+      });
+    })();
+
+    /* 3. Buku Paspor Interaktif */
+    (function initNovelBookAnimation() {
+      const closedWrap = document.getElementById('diaryClosedWrap');
+      const coverBtn = document.getElementById('diaryCoverBtn');
+      const openBook = document.getElementById('diaryOpenBook');
+      const closeBtn = document.getElementById('diaryCloseBtn');
+      if (!coverBtn || !openBook || !closedWrap) return;
+
+      let hideTimer = null;
+
+      function openDiary() {
+        if (hideTimer) clearTimeout(hideTimer);
+        closedWrap.style.display = 'none';
+        coverBtn.setAttribute('aria-expanded', 'true');
+        openBook.classList.add('is-open');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            openBook.classList.add('is-visible');
+          });
+        });
+      }
+
+      function closeDiary() {
+        openBook.classList.remove('is-visible');
+        coverBtn.setAttribute('aria-expanded', 'false');
+        hideTimer = setTimeout(() => {
+          openBook.classList.remove('is-open');
+          closedWrap.style.display = '';
+        }, 460);
+      }
+
+      coverBtn.addEventListener('click', openDiary);
+      coverBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openDiary();
+        }
+      });
+      closeBtn?.addEventListener('click', closeDiary);
+    })();
+
+    /* 4. Rak Cerita Dyandra */
     (function initNovelRackSwipe() {
       const NOVELS = [
         {
@@ -4210,136 +3892,271 @@
       renderNovel();
     })();
 
-    /* Catatan & Substack */
-    const defaultArticles = [
-      {
-        id: 'berhenti-menerjemahkan',
-        title: 'Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris',
-        category: 'English Corner',
-        read_time: '5 menit baca',
-        cover_url: '',
-        body: 'Mulailah dengan melatih **chunking**—mengingat frasa utuh seperti *"From my perspective..."* agar otak tidak perlu menyusun ulang struktur kalimat dari nol.'
-      },
-      {
-        id: 'takut-gagal-mencoba',
-        title: 'Mengapa Kita Sering Takut Gagal Sebelum Benar-Benar Mencoba?',
-        category: 'Psychology Notes',
-        read_time: '6 menit baca',
-        cover_url: '',
-        body: 'Kegagalan bukanlah vonis atas nilai dirimu, melainkan data umpan balik untuk strategi berikutnya.'
-      },
-      {
-        id: 'seni-berpikir-lambat',
-        title: 'Seni Berpikir Lambat di Tengah Dunia yang Serba Terburu-buru',
-        category: 'Refleksi & Esai',
-        read_time: '5 menit baca',
-        cover_url: '',
-        body: 'Keputusan paling jernih lahir ketika kita memberi jeda antara stimulus dan respons.'
-      }
-    ];
+    /* 5. Catatan & Substack */
+    (function initArticlesSection() {
+      const defaultArticles = [
+        {
+          id: 'berhenti-menerjemahkan',
+          title: 'Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris',
+          category: 'English Corner',
+          read_time: '5 menit baca',
+          cover_url: '',
+          body: 'Mulailah dengan melatih chunking—mengingat frasa utuh seperti "From my perspective..." agar otak tidak perlu menyusun ulang struktur kalimat dari nol.'
+        },
+        {
+          id: 'takut-gagal-mencoba',
+          title: 'Mengapa Kita Sering Takut Gagal Sebelum Benar-Benar Mencoba?',
+          category: 'Psychology Notes',
+          read_time: '6 menit baca',
+          cover_url: '',
+          body: 'Kegagalan bukanlah vonis atas nilai dirimu, melainkan data umpan balik untuk strategi berikutnya.'
+        },
+        {
+          id: 'seni-berpikir-lambat',
+          title: 'Seni Berpikir Lambat di Tengah Dunia yang Serba Terburu-buru',
+          category: 'Refleksi & Esai',
+          read_time: '5 menit baca',
+          cover_url: '',
+          body: 'Keputusan paling jernih lahir ketika kita memberi jeda antara stimulus dan respons.'
+        }
+      ];
 
-    let currentArticleCategory = 'ALL';
+      let currentCat = 'ALL';
 
-    async function loadArticlesMerged() {
-      const localArticles = loadStorageJson(ARTICLES_KEY, []);
-      let cloudArticles = [];
+      async function loadArticlesMerged() {
+        const localArticles = loadStorageJson(ARTICLES_KEY, []);
+        let cloudArticles = [];
 
-      try {
-        const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/articles?select=*&order=created_at.desc`,
-          {
-            headers: {
-              apikey: SUPABASE_PUBLISHABLE_KEY,
-              Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+        if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+          try {
+            const res = await fetch(
+              `${SUPABASE_URL}/rest/v1/articles?select=*&order=created_at.desc`,
+              {
+                headers: {
+                  apikey: SUPABASE_PUBLISHABLE_KEY,
+                  Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+                }
+              }
+            );
+            if (res.ok) {
+              const rows = await res.json();
+              if (Array.isArray(rows)) {
+                cloudArticles = rows;
+                saveStorageJson(ARTICLES_KEY, rows);
+              }
             }
-          }
-        );
-        if (res.ok) {
-          const rows = await res.json();
-          if (Array.isArray(rows)) {
-            cloudArticles = rows;
-            localStorage.setItem(ARTICLES_KEY, JSON.stringify(rows));
+          } catch {
+            // Gunakan data lokal atau bawaan jika offline
           }
         }
-      } catch (err) {
-        console.warn('Gagal mengambil artikel dari Supabase, memakai data lokal/bawaan:', err);
+
+        const seenIds = new Set();
+        const merged = [];
+
+        for (const item of [...cloudArticles, ...localArticles, ...defaultArticles]) {
+          const titleStr = String(item?.title || '').trim();
+          if (!titleStr) continue;
+          const noteId = String(item.id || slugify(titleStr)).trim();
+          const dedupKey = noteId.toLowerCase();
+          if (!dedupKey || seenIds.has(dedupKey)) continue;
+          seenIds.add(dedupKey);
+          merged.push({
+            ...item,
+            id: noteId,
+            title: titleStr
+          });
+        }
+
+        return merged;
       }
 
-      const seenIds = new Set();
-      const merged = [];
+      async function renderArticles(cat = currentCat) {
+        currentCat = cat;
+        const box = document.getElementById('editorialList');
+        if (!box) return;
 
-      for (const item of [...cloudArticles, ...localArticles, ...defaultArticles]) {
-        const titleStr = String(item?.title || '').trim();
-        if (!titleStr) continue;
-        const noteId = String(item.id || slugify(titleStr)).trim();
-        const dedupKey = noteId.toLowerCase();
-        if (!dedupKey || seenIds.has(dedupKey)) continue;
-        seenIds.add(dedupKey);
-        merged.push({
-          ...item,
-          id: noteId,
-          title: titleStr
+        const all = await loadArticlesMerged();
+        const list = cat === 'ALL' ? all : all.filter(a => a.category === cat);
+
+        if (!list.length) {
+          box.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">Belum ada tulisan untuk kategori ini.</p>';
+          return;
+        }
+
+        box.innerHTML = list.map((a) => {
+          const coverSrc = a.cover_url || DEFAULT_COVER_SVG;
+          const plainExcerpt = stripMarkdownPreview(a.summary || a.raw_body || a.body || '');
+          const songBadge = a.song?.title ? ` · ♪ ${esc(a.song.title)}` : '';
+          const detailHref = `baca-catatan.html?id=${encodeURIComponent(a.id)}`;
+
+          return `
+            <a href="${esc(detailHref)}" class="editorial-card">
+              <div class="editorial-cover-wrap">
+                <img
+                  class="editorial-cover-img"
+                  src="${esc(coverSrc)}"
+                  alt="${esc(a.title)}"
+                  loading="lazy"
+                />
+              </div>
+              <div class="editorial-card-body">
+                <div class="editorial-cat">${esc(a.category || 'Catatan')}</div>
+                <h3 class="editorial-title">${esc(a.title)}</h3>
+                <p class="editorial-excerpt">${esc(plainExcerpt)}</p>
+                <div class="editorial-meta">
+                  <span>${esc(a.read_time || '5 menit baca')}${songBadge}</span>
+                  <span>Baca →</span>
+                </div>
+              </div>
+            </a>
+          `;
+        }).join('');
+
+        box.querySelectorAll('.editorial-cover-img').forEach((img) => {
+          img.addEventListener('error', () => {
+            if (img.src !== DEFAULT_COVER_SVG) {
+              img.src = DEFAULT_COVER_SVG;
+            }
+          }, { once: true });
         });
       }
 
-      return merged;
-    }
+      document.querySelectorAll('.filter-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const cat = pill.dataset.cat || 'ALL';
+          document.querySelectorAll('.filter-pill').forEach(x => x.classList.toggle('active', x.dataset.cat === cat));
+          renderArticles(cat);
+        });
+      });
 
-    async function renderArticles(cat = currentArticleCategory) {
-      currentArticleCategory = cat;
-      const box = document.getElementById('editorialList');
-      if (!box) return;
+      renderArticles('ALL');
+    })();
 
-      const all = await loadArticlesMerged();
-      const list = cat === 'ALL' ? all : all.filter(a => a.category === cat);
-
-      if (!list.length) {
-        box.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">Belum ada tulisan untuk kategori ini.</p>';
-        return;
+    /* 6. Menu Profil, Drawer & Sinkronisasi Member */
+    (function initProfileMenuAndSync() {
+      function getMemberId(visitor) {
+        if (!visitor) return '';
+        return String(visitor.email || visitor.name || '').trim().toLowerCase();
       }
 
-      box.innerHTML = list.map((a) => {
-        const coverSrc = a.cover_url || DEFAULT_COVER_SVG;
-        const plainExcerpt = stripMarkdownPreview(a.summary || a.raw_body || a.body || '');
-        const songBadge = a.song?.title ? ` · ♪ ${esc(a.song.title)}` : '';
-        const detailHref = `baca-catatan.html?id=${encodeURIComponent(a.id)}`;
+      function getDefaultDesk(visitor) {
+        return {
+          name: visitor?.name || 'Member',
+          email: visitor?.email || '',
+          provider: visitor?.provider || 'Member',
+          updated_at: new Date(0).toISOString(),
+          annualWishes: [
+            { text: 'Menyelesaikan target bacaan & tulisan rutin', done: false },
+            { text: 'Membangun portofolio & jejaring akademik', done: false }
+          ],
+          weeklyTargets: [
+            { text: 'Latihan speaking & kosakata 4x seminggu', done: true },
+            { text: 'Menulis 1 refleksi mingguan', done: false },
+            { text: 'Menyelesaikan tugas prioritas tepat waktu', done: false }
+          ]
+        };
+      }
 
-        return `
-          <a href="${esc(detailHref)}" class="editorial-card">
-            <div class="editorial-cover-wrap">
-              <img
-                class="editorial-cover-img"
-                src="${esc(coverSrc)}"
-                alt="${esc(a.title)}"
-                loading="lazy"
-                onerror="this.onerror=null;this.src='${DEFAULT_COVER_SVG}';"
-              />
-            </div>
-            <div class="editorial-card-body">
-              <div class="editorial-cat">${esc(a.category || 'Catatan')}</div>
-              <h3 class="editorial-title">${esc(a.title)}</h3>
-              <p class="editorial-excerpt">${esc(plainExcerpt)}</p>
-              <div class="editorial-meta">
-                <span>${esc(a.read_time || '5 menit baca')}${songBadge}</span>
-                <span>Baca →</span>
-              </div>
-            </div>
-          </a>
-        `;
-      }).join('');
-    }
+      function readLocalDesk(visitor) {
+        const id = getMemberId(visitor);
+        if (!id) return null;
+        const store = loadStorageJson(DESK_STORE_KEY, {});
+        return store[id] || getDefaultDesk(visitor);
+      }
 
-    function setFilter(cat) {
-      document.querySelectorAll('.filter-pill').forEach(x => x.classList.toggle('active', x.dataset.cat === cat));
-      renderArticles(cat);
-    }
+      function writeLocalDesk(visitor, deskData) {
+        const id = getMemberId(visitor);
+        if (!id) return;
+        const store = loadStorageJson(DESK_STORE_KEY, {});
+        store[id] = {
+          ...deskData,
+          updated_at: deskData.updated_at || new Date().toISOString()
+        };
+        saveStorageJson(DESK_STORE_KEY, store);
+      }
 
-    document.querySelectorAll('.filter-pill').forEach(p => {
-      p.addEventListener('click', () => setFilter(p.dataset.cat));
-    });
+      async function pullDeskFromSupabase(visitor) {
+        const id = getMemberId(visitor);
+        if (!id || !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return null;
 
-    /* Menu Profil, Drawer & Sinkronisasi Skor Leaderboard */
-    (async function initProfileMenuAndSync() {
+        const url = `${SUPABASE_URL}/rest/v1/member_desks?member_id=eq.${encodeURIComponent(id)}&select=*`;
+        const res = await fetch(url, {
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          }
+        });
+        if (!res.ok) return null;
+        const rows = await res.json();
+        if (!Array.isArray(rows) || !rows.length) return null;
+
+        const row = rows[0];
+        return {
+          name: row.name || visitor.name || 'Member',
+          email: row.email || visitor.email || '',
+          provider: row.provider || visitor.provider || 'Member',
+          annualWishes: Array.isArray(row.annual_wishes) ? row.annual_wishes : [],
+          weeklyTargets: Array.isArray(row.weekly_targets) ? row.weekly_targets : [],
+          updated_at: row.updated_at || new Date().toISOString()
+        };
+      }
+
+      async function pushDeskToSupabase(visitor, deskData) {
+        const id = getMemberId(visitor);
+        if (!id || !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return deskData;
+
+        const nowIso = new Date().toISOString();
+        const payload = {
+          member_id: id,
+          name: deskData.name || visitor.name || 'Member',
+          email: deskData.email || visitor.email || null,
+          provider: deskData.provider || visitor.provider || 'Member',
+          annual_wishes: deskData.annualWishes || [],
+          weekly_targets: deskData.weeklyTargets || [],
+          updated_at: nowIso
+        };
+
+        const url = `${SUPABASE_URL}/rest/v1/member_desks?on_conflict=member_id`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+            'Content-Type': 'application/json',
+            Prefer: 'resolution=merge-duplicates,return=representation'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const updated = { ...deskData, updated_at: nowIso };
+        writeLocalDesk(visitor, updated);
+        return res.ok ? updated : deskData;
+      }
+
+      async function syncDeskBidirectional(visitor) {
+        const local = readLocalDesk(visitor);
+        if (!local) return null;
+
+        try {
+          const remote = await pullDeskFromSupabase(visitor);
+          if (!remote) {
+            return await pushDeskToSupabase(visitor, local);
+          }
+
+          const localTime = Date.parse(local.updated_at || 0) || 0;
+          const remoteTime = Date.parse(remote.updated_at || 0) || 0;
+
+          if (remoteTime >= localTime) {
+            writeLocalDesk(visitor, remote);
+            return remote;
+          }
+
+          return await pushDeskToSupabase(visitor, local);
+        } catch {
+          return local;
+        }
+      }
+
       const visitor = loadStorageJson(VISITOR_KEY, null);
       const accountGroup = document.getElementById('headerAccountGroup');
       const wrap = document.getElementById('profileMenuWrap');
@@ -4372,7 +4189,7 @@
         setDrawerOpen(willOpen);
       });
 
-      hamburgerDrawer?.querySelectorAll('a').forEach(link => {
+      hamburgerDrawer?.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', () => setDrawerOpen(false));
       });
 
@@ -4402,11 +4219,12 @@
           const entry = { id, name: desk.name || visitor.name, completed, total, pct };
           if (idx >= 0) board[idx] = entry;
           else board.push(entry);
-          localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(board));
+          saveStorageJson(LEADERBOARD_KEY, board);
         }
 
-        const syncedDesk = await syncDeskBidirectional(visitor);
-        syncLeaderboardFromDesk(syncedDesk);
+        syncDeskBidirectional(visitor).then((syncedDesk) => {
+          syncLeaderboardFromDesk(syncedDesk);
+        });
 
         pill?.addEventListener('click', (e) => {
           e.preventDefault();
@@ -4440,14 +4258,12 @@
       switchBtn?.addEventListener('click', () => {
         try {
           localStorage.removeItem(VISITOR_KEY);
-        } catch (err) {}
+        } catch {
+          // Abaikan error storage
+        }
         window.location.href = 'member-login.html';
       });
     })();
-
-    renderDepartureBoard();
-    renderArticles('ALL');
-    setInterval(updateDepartureClock, 30000);
   </script>
 </body>
 </html>
