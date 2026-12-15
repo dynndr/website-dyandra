@@ -4,9 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dyandra's Journey — Vision, Notes & Safe Space</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
     :root {
@@ -26,8 +29,17 @@
       --tape-color: rgba(235, 224, 195, 0.92);
       --safe-bg: #F3F1EC;
     }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--bg-page);
       color: var(--text-ink);
@@ -35,7 +47,14 @@
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
-    .wrapper { max-width: 940px; margin: 0 auto; padding: 28px 24px 72px; }
+
+    .wrapper {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    /* Header & Account Menu */
     header {
       display: flex;
       justify-content: space-between;
@@ -45,6 +64,7 @@
       gap: 16px;
       position: relative;
     }
+
     .signature-logo {
       font-family: 'Caveat', cursive;
       font-size: 2.15rem;
@@ -54,9 +74,13 @@
       transform: rotate(-3deg);
       display: inline-block;
     }
-    nav { display: flex; gap: 10px; align-items: center; }
 
-    /* Grup Kanan Header: Profil + Hamburger Line di Sebelah Profil */
+    nav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
     .header-account-group {
       display: inline-flex;
       align-items: center;
@@ -64,12 +88,12 @@
       position: relative;
     }
 
-    /* Menu Vertikal Profil Member */
     .profile-menu-wrap {
       position: relative;
       display: inline-flex;
       align-items: center;
     }
+
     .profile-pill {
       display: inline-flex;
       align-items: center;
@@ -84,7 +108,12 @@
       color: var(--text-ink);
       cursor: pointer;
     }
-    .profile-pill:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+    .profile-pill:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
     .profile-avatar {
       width: 22px;
       height: 22px;
@@ -97,11 +126,13 @@
       align-items: center;
       justify-content: center;
     }
+
     .profile-caret {
       font-size: 0.65rem;
       color: var(--text-muted);
       line-height: 1;
     }
+
     .profile-dropdown-menu {
       display: none;
       position: absolute;
@@ -117,25 +148,30 @@
       flex-direction: column;
       gap: 2px;
     }
+
     .profile-menu-wrap.open .profile-dropdown-menu {
       display: flex;
     }
+
     .profile-dropdown-header {
       padding: 7px 10px 8px;
       border-bottom: 1px dashed var(--border-soft);
       margin-bottom: 4px;
     }
+
     .profile-dropdown-name {
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--text-ink);
       line-height: 1.25;
     }
+
     .profile-dropdown-sub {
       font-size: 0.68rem;
       color: var(--text-muted);
       font-family: monospace;
     }
+
     .profile-menu-item {
       display: flex;
       align-items: center;
@@ -154,24 +190,27 @@
       text-align: left;
       transition: background 0.15s, color 0.15s;
     }
+
     .profile-menu-item:hover {
       background: var(--safe-bg);
       color: var(--accent-blue);
     }
+
     .profile-menu-item span.menu-arrow {
       font-size: 0.75rem;
       color: var(--text-muted);
     }
+
     .profile-menu-divider {
       height: 1px;
       background: var(--border-soft);
       margin: 4px 6px;
     }
+
     .profile-menu-item.is-danger {
       color: var(--accent-gold);
     }
 
-    /* Tombol Hamburger Line di Sebelah Profile */
     .hamburger-btn {
       width: 34px;
       height: 34px;
@@ -188,10 +227,12 @@
       padding: 0;
       transition: border-color 0.2s, background 0.2s, transform 0.2s;
     }
+
     .hamburger-btn:hover {
       border-color: var(--accent-blue);
       background: var(--safe-bg);
     }
+
     .hamburger-line {
       width: 14px;
       height: 1.6px;
@@ -200,15 +241,19 @@
       display: block;
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
+
     .hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(1) {
       transform: translateY(5.1px) rotate(45deg);
     }
+
     .hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(2) {
       opacity: 0;
     }
+
     .hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(3) {
       transform: translateY(-5.1px) rotate(-45deg);
     }
+
     .hamburger-drawer {
       display: none;
       position: absolute;
@@ -224,9 +269,11 @@
       flex-direction: column;
       gap: 2px;
     }
+
     .header-account-group.drawer-open .hamburger-drawer {
       display: flex;
     }
+
     .hamburger-drawer a {
       text-decoration: none;
       color: var(--text-ink);
@@ -236,16 +283,18 @@
       border-radius: 9px;
       transition: background 0.15s, color 0.15s;
     }
+
     .hamburger-drawer a:hover {
       background: var(--safe-bg);
       color: var(--accent-blue);
     }
 
-    /* Hero Editorial Bersih Satu Kolom */
+    /* Hero */
     .hero-top {
       margin-bottom: 32px;
       padding-bottom: 8px;
     }
+
     .location-pill {
       display: inline-flex;
       align-items: center;
@@ -257,6 +306,7 @@
       color: var(--text-muted);
       margin-bottom: 14px;
     }
+
     .location-dot {
       width: 7px;
       height: 7px;
@@ -264,6 +314,7 @@
       border-radius: 50%;
       box-shadow: 0 0 8px rgba(37, 99, 235, 0.8);
     }
+
     .hero-title {
       font-family: 'Newsreader', serif;
       font-size: clamp(2.9rem, 6.5vw, 4.5rem);
@@ -272,11 +323,13 @@
       letter-spacing: -0.03em;
       margin-bottom: 20px;
     }
+
     .hero-title span {
       display: block;
       font-style: italic;
       color: var(--accent-blue);
     }
+
     .hero-desc {
       max-width: 720px;
       font-size: 1.02rem;
@@ -285,8 +338,19 @@
       margin-bottom: 26px;
       text-align: justify;
     }
-    .hero-desc strong { color: var(--text-ink); font-weight: 600; }
-    .cta-group { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    .hero-desc strong {
+      color: var(--text-ink);
+      font-weight: 600;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
     .btn-primary {
       background-color: var(--text-ink);
       color: #FFFFFF;
@@ -302,7 +366,12 @@
       cursor: pointer;
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
-    .btn-primary:hover { transform: translateY(-1px); opacity: 0.94; }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+
     .btn-secondary {
       background-color: var(--bg-card);
       color: var(--text-ink);
@@ -325,6 +394,7 @@
       margin-top: 22px;
       flex-wrap: wrap;
     }
+
     .follow-label {
       font-size: 0.68rem;
       font-weight: 700;
@@ -332,7 +402,13 @@
       text-transform: uppercase;
       color: var(--text-muted);
     }
-    .follow-icons { display: inline-flex; align-items: center; gap: 10px; }
+
+    .follow-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .social-icon-btn {
       width: 34px;
       height: 34px;
@@ -348,14 +424,18 @@
       font-weight: 700;
       transition: transform 0.2s, border-color 0.2s, color 0.2s;
     }
+
     .social-icon-btn:hover {
       transform: translateY(-2px);
       border-color: var(--accent-blue);
       color: var(--accent-blue);
     }
 
-    /* My Dream Maps */
-    .dream-maps-wrap { margin: 28px 0 68px; }
+    /* Dream Maps */
+    .dream-maps-wrap {
+      margin: 28px 0 68px;
+    }
+
     .dream-maps-heading {
       font-family: 'Newsreader', serif;
       font-size: 1.95rem;
@@ -365,6 +445,7 @@
       text-align: center;
       letter-spacing: -0.02em;
     }
+
     .dotted-map-stage {
       position: relative;
       width: 100%;
@@ -374,6 +455,7 @@
       background: #FAF9F6;
       border: 1px solid var(--border-soft);
     }
+
     #dottedWorldCanvas {
       position: absolute;
       inset: 0;
@@ -382,6 +464,7 @@
       display: block;
       z-index: 1;
     }
+
     .editorial-polaroid {
       position: absolute;
       z-index: 2;
@@ -393,10 +476,12 @@
       transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
       transition: transform 0.22s ease, z-index 0.2s;
     }
+
     .editorial-polaroid:hover {
       transform: translate(-50%, -50%) rotate(0deg) scale(1.08);
       z-index: 6;
     }
+
     .mini-tape {
       position: absolute;
       top: -5px;
@@ -406,6 +491,7 @@
       height: 8px;
       background: var(--tape-color);
     }
+
     .editorial-polaroid-photo {
       width: 100%;
       aspect-ratio: 4 / 3;
@@ -413,12 +499,14 @@
       overflow: hidden;
       margin-bottom: 4px;
     }
+
     .editorial-polaroid-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
+
     .editorial-polaroid-city {
       font-family: 'Caveat', cursive;
       font-size: 0.94rem;
@@ -429,6 +517,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
     .editorial-polaroid-country {
       font-size: 0.54rem;
       font-weight: 600;
@@ -441,6 +530,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
     .map-origin-tag {
       position: absolute;
       right: 18px;
@@ -450,15 +540,31 @@
       font-size: 1.15rem;
       color: var(--text-muted);
     }
+
     @media (max-width: 640px) {
-      .dotted-map-stage { height: 420px; }
-      .editorial-polaroid { width: 68px; padding: 3px 3px 5px; }
-      .editorial-polaroid-city { font-size: 0.78rem; }
-      .editorial-polaroid-country { font-size: 0.48rem; }
+      .dotted-map-stage {
+        height: 420px;
+      }
+
+      .editorial-polaroid {
+        width: 68px;
+        padding: 3px 3px 5px;
+      }
+
+      .editorial-polaroid-city {
+        font-size: 0.78rem;
+      }
+
+      .editorial-polaroid-country {
+        font-size: 0.48rem;
+      }
     }
 
-    /* Polaroid Strip Jejak */
-    .polaroid-section { margin: 24px 0 68px; }
+    /* Polaroid Strip */
+    .polaroid-section {
+      margin: 24px 0 68px;
+    }
+
     .strip-header {
       display: flex;
       justify-content: space-between;
@@ -467,8 +573,18 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    .strip-caption { font-family: 'Caveat', cursive; font-size: 1.45rem; color: var(--text-muted); }
-    .scroll-hint { font-size: 0.74rem; color: var(--text-muted); }
+
+    .strip-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      color: var(--text-muted);
+    }
+
+    .scroll-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
     .polaroid-track {
       display: flex;
       gap: 20px;
@@ -476,6 +592,7 @@
       padding: 18px 6px 22px;
       scroll-snap-type: x mandatory;
     }
+
     .polaroid-card {
       flex: 0 0 205px;
       scroll-snap-align: start;
@@ -486,7 +603,11 @@
       position: relative;
       transition: transform 0.22s ease;
     }
-    .polaroid-card:hover { transform: translateY(-3px); }
+
+    .polaroid-card:hover {
+      transform: translateY(-3px);
+    }
+
     .tape {
       position: absolute;
       top: -9px;
@@ -496,6 +617,7 @@
       height: 18px;
       background-color: var(--tape-color);
     }
+
     .archive-stamp {
       position: absolute;
       bottom: 10px;
@@ -507,6 +629,7 @@
       padding: 1px 5px;
       border-radius: 3px;
     }
+
     .polaroid-photo {
       width: 100%;
       aspect-ratio: 4 / 3;
@@ -521,7 +644,13 @@
       text-align: center;
       padding: 6px;
     }
-    .polaroid-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .polaroid-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     .polaroid-tag {
       font-size: 0.6rem;
       font-weight: 700;
@@ -530,6 +659,7 @@
       color: var(--accent-blue);
       margin-bottom: 2px;
     }
+
     .polaroid-place {
       font-family: 'Newsreader', serif;
       font-size: 0.98rem;
@@ -539,7 +669,10 @@
     }
 
     /* Sections */
-    .section-block { margin-bottom: 78px; }
+    .section-block {
+      margin-bottom: 78px;
+    }
+
     .section-label {
       font-size: 0.72rem;
       font-weight: 700;
@@ -549,6 +682,7 @@
       margin-bottom: 10px;
       display: block;
     }
+
     .section-title {
       font-family: 'Newsreader', serif;
       font-size: 2.1rem;
@@ -557,19 +691,24 @@
       margin-bottom: 18px;
     }
 
-    /* Satu Buku Novel Interaktif di Tengah Halaman (Tertutup & Terbuka 2 Halaman) */
-    .novel-book-section { margin-bottom: 74px; }
+    /* Interactive Passport Book */
+    .novel-book-section {
+      margin-bottom: 74px;
+    }
+
     .novel-perspective {
       perspective: 1600px;
       max-width: 860px;
       margin: 0 auto;
     }
+
     .novel-closed-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
+
     .novel-passport-cover {
       width: 100%;
       max-width: 310px;
@@ -594,12 +733,14 @@
       display: flex;
       flex-direction: column;
     }
+
     .novel-passport-cover:hover {
       transform: translateY(-2px) scale(1.01);
       box-shadow:
         inset 3px 0 12px rgba(255, 240, 224, 0.16),
         0 22px 42px rgba(20, 20, 28, 0.24);
     }
+
     .novel-cover-frame {
       flex: 1;
       border: 1px solid rgba(236, 218, 201, 0.28);
@@ -610,6 +751,7 @@
       justify-content: space-between;
       align-items: center;
     }
+
     .novel-passport-tag {
       font-family: monospace;
       font-size: 0.64rem;
@@ -617,6 +759,7 @@
       text-transform: uppercase;
       color: #D7C5CE;
     }
+
     .novel-passport-title {
       font-family: 'Newsreader', serif;
       font-size: 1.55rem;
@@ -625,26 +768,31 @@
       color: #FFFDFB;
       margin-top: 8px;
     }
+
     .novel-passport-title em {
       font-style: italic;
       color: #E7C9C3;
     }
+
     .novel-dandelion-wrap {
       width: 112px;
       height: 112px;
       margin: 8px auto;
     }
+
     .novel-cover-bottom {
       width: 100%;
       border-top: 1px solid rgba(236, 218, 201, 0.22);
       padding-top: 10px;
     }
+
     .novel-cover-author {
       font-family: 'Newsreader', serif;
       font-style: italic;
       font-size: 1.06rem;
       color: #F7ECE8;
     }
+
     .novel-cover-open-cta {
       display: inline-block;
       margin-top: 6px;
@@ -654,6 +802,7 @@
       text-transform: uppercase;
       color: #DFC7C6;
     }
+
     .novel-open-clue {
       margin-top: 10px;
       font-size: 0.78rem;
@@ -675,11 +824,16 @@
       opacity: 0;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
-    .diary-open-book.is-open { display: block; }
+
+    .diary-open-book.is-open {
+      display: block;
+    }
+
     .diary-open-book.is-visible {
       transform: scale(1);
       opacity: 1;
     }
+
     .diary-pages-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -689,6 +843,7 @@
       overflow: hidden;
       position: relative;
     }
+
     @media (min-width: 681px) {
       .diary-pages-grid::before {
         content: "";
@@ -703,21 +858,27 @@
         z-index: 2;
       }
     }
+
     @media (max-width: 680px) {
-      .diary-pages-grid { grid-template-columns: 1fr; }
+      .diary-pages-grid {
+        grid-template-columns: 1fr;
+      }
     }
+
     .diary-page-left {
       background: #FAF7F0;
       border-right: 1px dashed #DFD6C5;
       padding: 20px;
       text-align: center;
     }
+
     @media (max-width: 680px) {
       .diary-page-left {
         border-right: none;
         border-bottom: 1px dashed #DFD6C5;
       }
     }
+
     .diary-rare-banner {
       font-family: monospace;
       font-size: 0.64rem;
@@ -727,6 +888,7 @@
       margin-bottom: 8px;
       display: block;
     }
+
     .diary-photo-frame {
       width: 100%;
       max-width: 240px;
@@ -738,6 +900,7 @@
       box-shadow: 0 6px 16px rgba(20, 20, 20, 0.08);
       background: #ECE9E1;
     }
+
     .diary-photo-frame img {
       width: 100%;
       height: 100%;
@@ -745,12 +908,14 @@
       object-position: center 20%;
       display: block;
     }
+
     .diary-photo-cap {
       font-family: 'Newsreader', serif;
       font-style: italic;
       font-size: 1.05rem;
       color: var(--maroon-deep);
     }
+
     .diary-page-right {
       background: var(--bg-card);
       padding: 20px 24px;
@@ -758,6 +923,7 @@
       flex-direction: column;
       gap: 12px;
     }
+
     .diary-page-top {
       display: flex;
       justify-content: space-between;
@@ -765,6 +931,7 @@
       border-bottom: 1px solid var(--border-soft);
       padding-bottom: 10px;
     }
+
     .diary-page-tag {
       font-family: monospace;
       font-size: 0.7rem;
@@ -773,6 +940,7 @@
       text-transform: uppercase;
       color: var(--accent-blue);
     }
+
     .diary-close-btn {
       background: #F6F1E7;
       border: 1px solid #DFD6C5;
@@ -784,11 +952,17 @@
       font-family: inherit;
       font-weight: 600;
     }
+
     .diary-entry-item {
       border-bottom: 1px dashed var(--border-soft);
       padding-bottom: 8px;
     }
-    .diary-entry-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .diary-entry-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
     .diary-entry-label {
       font-size: 0.68rem;
       font-weight: 700;
@@ -798,12 +972,14 @@
       display: block;
       margin-bottom: 2px;
     }
+
     .diary-entry-val {
       font-family: 'Newsreader', serif;
       font-size: 1.14rem;
       color: var(--text-ink);
     }
 
+    /* Bio */
     .bio-box {
       color: var(--text-muted);
       max-width: 680px;
@@ -811,8 +987,16 @@
       line-height: 1.85;
       text-align: justify;
     }
-    .bio-box p { margin-bottom: 18px; }
-    .bio-box strong { color: var(--text-ink); font-weight: 600; }
+
+    .bio-box p {
+      margin-bottom: 18px;
+    }
+
+    .bio-box strong {
+      color: var(--text-ink);
+      font-weight: 600;
+    }
+
     .bio-punchline {
       color: var(--text-ink);
       font-weight: 600;
@@ -820,7 +1004,7 @@
       margin-bottom: 0 !important;
     }
 
-    /* Departure Board dengan Header Kuning & Logo */
+    /* Departure Board */
     .departure-board {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -828,6 +1012,7 @@
       overflow: hidden;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
     }
+
     .board-head {
       display: flex;
       justify-content: space-between;
@@ -840,6 +1025,7 @@
       border-bottom: 1px solid #D9BE62;
       font-family: monospace;
     }
+
     .board-title {
       font-size: 0.84rem;
       font-weight: 800;
@@ -847,6 +1033,7 @@
       text-transform: uppercase;
       color: #141414;
     }
+
     .board-terminal {
       font-size: 0.72rem;
       font-weight: 700;
@@ -856,7 +1043,13 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
-    .board-table-wrap { width: 100%; overflow-x: auto; padding: 10px 22px 20px; }
+
+    .board-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding: 10px 22px 20px;
+    }
+
     .departure-table {
       width: 100%;
       border-collapse: collapse;
@@ -864,6 +1057,7 @@
       font-size: 0.8rem;
       min-width: 710px;
     }
+
     .departure-table th {
       text-align: left;
       font-size: 0.68rem;
@@ -873,13 +1067,23 @@
       padding: 10px 10px;
       border-bottom: 1px solid var(--border-soft);
     }
+
     .departure-table td {
       padding: 11px 10px;
       border-bottom: 1px dashed var(--border-soft);
       vertical-align: middle;
     }
-    .departure-table tr:last-child td { border-bottom: none; }
-    .dep-time { font-weight: 700; color: var(--text-ink); white-space: nowrap; }
+
+    .departure-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .dep-time {
+      font-weight: 700;
+      color: var(--text-ink);
+      white-space: nowrap;
+    }
+
     .airline-cell {
       display: inline-flex;
       align-items: center;
@@ -887,6 +1091,7 @@
       font-weight: 700;
       color: var(--text-ink);
     }
+
     .airline-mark {
       display: inline-flex;
       align-items: center;
@@ -901,18 +1106,57 @@
       line-height: 1.1;
       flex-shrink: 0;
     }
-    .mark-blue { color: var(--accent-blue); background: rgba(59, 91, 120, 0.07); }
-    .mark-muted { color: var(--text-muted); background: rgba(92, 91, 87, 0.07); }
-    .mark-gold { color: var(--accent-gold); background: rgba(140, 109, 63, 0.08); }
-    .mark-ink { color: var(--text-ink); background: rgba(20, 20, 20, 0.06); }
-    .mark-leaf { color: var(--accent-leaf); background: rgba(74, 107, 83, 0.08); }
-    .rem-departed { color: var(--text-muted); }
-    .rem-arrived { color: var(--accent-leaf); font-weight: 700; }
-    .rem-boarding { color: var(--accent-blue); font-weight: 700; }
-    .rem-scheduled { color: var(--accent-gold); font-weight: 700; }
-    .rem-final { color: var(--text-ink); font-weight: 700; }
 
-    /* Section 03: Secarik Kertas Catatan Kafe pada Seutas Tali */
+    .mark-blue {
+      color: var(--accent-blue);
+      background: rgba(59, 91, 120, 0.07);
+    }
+
+    .mark-muted {
+      color: var(--text-muted);
+      background: rgba(92, 91, 87, 0.07);
+    }
+
+    .mark-gold {
+      color: var(--accent-gold);
+      background: rgba(140, 109, 63, 0.08);
+    }
+
+    .mark-ink {
+      color: var(--text-ink);
+      background: rgba(20, 20, 20, 0.06);
+    }
+
+    .mark-leaf {
+      color: var(--accent-leaf);
+      background: rgba(74, 107, 83, 0.08);
+    }
+
+    .rem-departed {
+      color: var(--text-muted);
+    }
+
+    .rem-arrived {
+      color: var(--accent-leaf);
+      font-weight: 700;
+    }
+
+    .rem-boarding {
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    .rem-scheduled {
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .rem-final {
+      color: var(--text-ink);
+      font-weight: 700;
+    }
+
+    /* Field Notes Twine Cards */
     .cafe-twine-stage {
       position: relative;
       padding: 28px 18px 20px;
@@ -921,6 +1165,7 @@
       border: 1px solid var(--border-soft);
       overflow: hidden;
     }
+
     .twine-line {
       position: absolute;
       left: 0;
@@ -937,6 +1182,7 @@
       opacity: 0.72;
       z-index: 1;
     }
+
     .twine-cards-grid {
       position: relative;
       z-index: 2;
@@ -945,6 +1191,7 @@
       gap: 20px;
       padding-top: 12px;
     }
+
     .cafe-slip-card {
       position: relative;
       background: #FFFDF9;
@@ -956,13 +1203,24 @@
       transform-origin: top center;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .cafe-slip-card:nth-child(1) { transform: rotate(-1.6deg); }
-    .cafe-slip-card:nth-child(2) { transform: rotate(1.3deg); }
-    .cafe-slip-card:nth-child(3) { transform: rotate(-1.1deg); }
+
+    .cafe-slip-card:nth-child(1) {
+      transform: rotate(-1.6deg);
+    }
+
+    .cafe-slip-card:nth-child(2) {
+      transform: rotate(1.3deg);
+    }
+
+    .cafe-slip-card:nth-child(3) {
+      transform: rotate(-1.1deg);
+    }
+
     .cafe-slip-card:hover {
       transform: rotate(0deg) translateY(2px);
       box-shadow: 0 12px 24px rgba(20, 20, 20, 0.08);
     }
+
     .wooden-clip {
       position: absolute;
       top: -19px;
@@ -975,6 +1233,7 @@
       border: 1px solid #7D5935;
       box-shadow: 0 3px 6px rgba(20, 20, 20, 0.14);
     }
+
     .wooden-clip::after {
       content: "";
       position: absolute;
@@ -984,6 +1243,7 @@
       height: 2px;
       background: rgba(20, 20, 20, 0.28);
     }
+
     .slip-ticket-row {
       display: flex;
       justify-content: space-between;
@@ -996,12 +1256,14 @@
       padding-bottom: 7px;
       margin-bottom: 10px;
     }
+
     .note-heading {
       font-family: 'Newsreader', serif;
       font-size: 1.24rem;
       margin-bottom: 8px;
       color: var(--text-ink);
     }
+
     .note-copy {
       font-family: 'Newsreader', serif;
       font-size: 0.96rem;
@@ -1009,7 +1271,7 @@
       line-height: 1.65;
     }
 
-    /* The Three Theory: "The" dekat kiri-atas "3", "3" di tengah sebagai jembatan, "Theory" di kanan-bawah */
+    /* The Three Theory */
     .three-theory-card {
       background:
         radial-gradient(circle at 20% 20%, rgba(125, 168, 224, 0.14), transparent 48%),
@@ -1020,6 +1282,7 @@
       border: 1px solid rgba(186, 208, 238, 0.22);
       box-shadow: 0 18px 38px rgba(13, 24, 41, 0.18);
     }
+
     .tt-bridge-stage {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -1028,12 +1291,14 @@
       margin: 0 auto 20px;
       gap: 4px;
     }
+
     .tt-the-slot {
       align-self: start;
       justify-self: end;
       padding-top: 10px;
       padding-right: 4px;
     }
+
     .tt-title-italic {
       font-family: 'Newsreader', serif;
       font-style: italic;
@@ -1041,6 +1306,7 @@
       line-height: 1;
       color: #F4F7FC;
     }
+
     .tt-digit {
       font-family: 'Newsreader', serif;
       font-size: clamp(4.8rem, 11vw, 7.6rem);
@@ -1049,22 +1315,26 @@
       text-align: center;
       padding: 0 6px;
     }
+
     .tt-theory-slot {
       align-self: end;
       justify-self: start;
       padding-bottom: 6px;
       padding-left: 4px;
     }
+
     .tt-word-right {
       font-family: 'Newsreader', serif;
       font-size: clamp(2rem, 4.2vw, 2.85rem);
       line-height: 1;
       color: #F4F7FC;
     }
+
     .tt-center {
       text-align: center;
       padding-bottom: 22px;
     }
+
     .tt-desc {
       max-width: 570px;
       margin: 0 auto;
@@ -1072,12 +1342,14 @@
       line-height: 1.78;
       color: #D2DEEE;
     }
+
     .tt-foot {
       display: flex;
       justify-content: center;
       padding-top: 18px;
       border-top: 1px dashed rgba(186, 208, 238, 0.22);
     }
+
     .tt-btn {
       display: inline-flex;
       align-items: center;
@@ -1091,6 +1363,7 @@
       font-weight: 700;
       transition: transform 0.2s ease, background 0.2s ease;
     }
+
     .tt-btn:hover {
       transform: translateY(-1px);
       background: #E8F0FA;
@@ -1102,12 +1375,14 @@
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 16px;
     }
+
     .letter-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: 20px;
       padding: 28px 26px;
     }
+
     .letter-card p {
       color: var(--text-muted);
       font-size: 0.98rem;
@@ -1115,7 +1390,11 @@
       margin-bottom: 16px;
       text-align: justify;
     }
-    .letter-card p strong { color: var(--text-ink); }
+
+    .letter-card p strong {
+      color: var(--text-ink);
+    }
+
     .letter-sign {
       font-family: 'Newsreader', serif;
       font-style: italic;
@@ -1131,6 +1410,7 @@
       border-radius: 14px;
       padding: 18px;
     }
+
     .desk-tag {
       font-size: 0.68rem;
       font-weight: 700;
@@ -1140,19 +1420,21 @@
       margin-bottom: 6px;
       display: block;
     }
+
     .desk-title {
       font-family: 'Newsreader', serif;
       font-size: 1.12rem;
       color: var(--text-ink);
     }
 
-    /* Dua Tiket Kelas Bahasa Inggris */
+    /* English Class Tickets */
     .ticket-pair-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
       align-items: stretch;
     }
+
     .flight-ticket {
       --notch-bg: var(--bg-page);
       position: relative;
@@ -1163,13 +1445,18 @@
       text-decoration: none;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .flight-ticket:hover { transform: translateY(-4px); }
+
+    .flight-ticket:hover {
+      transform: translateY(-4px);
+    }
+
     .flight-ticket--light {
       background: linear-gradient(150deg, #FFFFFF 0%, #F5F7FA 100%);
       color: var(--text-ink);
       border: 1px solid #E2E6EC;
       box-shadow: 0 14px 30px rgba(20, 20, 20, 0.06);
     }
+
     .flight-ticket--dark {
       background:
         radial-gradient(circle at 18% 18%, rgba(59, 130, 246, 0.18), transparent 48%),
@@ -1178,7 +1465,15 @@
       border: 1px solid #262B34;
       box-shadow: 0 16px 34px rgba(10, 13, 18, 0.2);
     }
-    .ticket-main { padding: 22px 20px 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+
+    .ticket-main {
+      padding: 22px 20px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
     .ticket-eyebrow {
       font-size: 0.66rem;
       font-weight: 700;
@@ -1187,15 +1482,57 @@
       margin-bottom: 6px;
       display: inline-block;
     }
-    .flight-ticket--light .ticket-eyebrow { color: #52799E; }
-    .flight-ticket--dark .ticket-eyebrow { color: #93C5FD; }
-    .ticket-title { font-family: 'Newsreader', serif; font-size: 1.62rem; line-height: 1.12; font-weight: 400; margin-bottom: 6px; }
-    .flight-ticket--dark .ticket-title em { font-style: italic; font-weight: 500; color: #FFFFFF; }
-    .ticket-desc { font-size: 0.83rem; line-height: 1.55; }
-    .flight-ticket--light .ticket-desc { color: var(--text-muted); }
-    .flight-ticket--dark .ticket-desc { color: #CBD5E1; }
-    .ticket-perks { list-style: none; display: grid; gap: 4px; font-size: 0.78rem; color: #E2E8F0; margin-top: 8px; }
-    .ticket-perks li::before { content: "✓ "; color: #60A5FA; font-weight: 700; }
+
+    .flight-ticket--light .ticket-eyebrow {
+      color: #52799E;
+    }
+
+    .flight-ticket--dark .ticket-eyebrow {
+      color: #93C5FD;
+    }
+
+    .ticket-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.62rem;
+      line-height: 1.12;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .flight-ticket--dark .ticket-title em {
+      font-style: italic;
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+
+    .ticket-desc {
+      font-size: 0.83rem;
+      line-height: 1.55;
+    }
+
+    .flight-ticket--light .ticket-desc {
+      color: var(--text-muted);
+    }
+
+    .flight-ticket--dark .ticket-desc {
+      color: #CBD5E1;
+    }
+
+    .ticket-perks {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+      font-size: 0.78rem;
+      color: #E2E8F0;
+      margin-top: 8px;
+    }
+
+    .ticket-perks li::before {
+      content: "✓ ";
+      color: #60A5FA;
+      font-weight: 700;
+    }
+
     .ticket-route {
       display: grid;
       grid-template-columns: auto 1fr auto;
@@ -1204,59 +1541,227 @@
       padding-top: 10px;
       border-top: 1px dashed rgba(120, 130, 145, 0.25);
     }
-    .route-point { display: flex; flex-direction: column; }
-    .route-point.right { text-align: right; }
-    .route-label { font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; opacity: 0.65; }
-    .route-code { font-family: 'Newsreader', serif; font-size: 1.2rem; font-weight: 600; line-height: 1.1; }
-    .route-line { position: relative; display: flex; align-items: center; justify-content: center; }
-    .route-line::before { content: ""; width: 100%; border-top: 1.5px dashed rgba(120, 130, 145, 0.45); }
-    .route-plane { position: relative; z-index: 2; padding: 0 6px; font-size: 0.86rem; line-height: 1; }
-    .flight-ticket--light .route-plane { background: #F7F9FB; color: var(--accent-blue); }
-    .flight-ticket--dark .route-plane { background: #12151B; color: #93C5FD; }
-    .ticket-cta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .ticket-pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
-    .flight-ticket--light .ticket-pill { background: var(--text-ink); color: #FFFFFF; }
-    .flight-ticket--dark .ticket-pill { background: #2563EB; color: #FFFFFF; }
-    .ticket-quota-note { font-size: 0.72rem; font-family: monospace; opacity: 0.75; }
-    .ticket-divider { position: relative; display: flex; justify-content: center; align-items: stretch; }
-    .ticket-divider::before { content: ""; border-left: 2px dashed rgba(130, 140, 155, 0.35); height: 100%; }
-    .ticket-divider::after {
-      content: "";
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--notch-bg);
-      box-shadow: 0 220px 0 var(--notch-bg);
-    }
-    .ticket-stub { padding: 22px 14px 18px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; }
-    .flight-ticket--light .ticket-stub { background: rgba(226, 234, 244, 0.34); color: var(--text-ink); }
-    .flight-ticket--dark .ticket-stub { background: rgba(255, 255, 255, 0.03); color: #F8FAFC; }
-    .stub-label { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; opacity: 0.7; }
-    .stub-price { font-family: 'Newsreader', serif; font-size: 1.7rem; font-weight: 600; line-height: 1; }
-    .flight-ticket--light .stub-price { color: var(--accent-blue); }
-    .flight-ticket--dark .stub-price { color: #93C5FD; }
-    .stub-unit { font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; opacity: 0.72; }
-    .stub-barcode { display: flex; align-items: flex-end; justify-content: center; gap: 2.5px; height: 28px; width: 100%; max-width: 72px; opacity: 0.62; }
-    .stub-barcode span { display: block; width: 2px; border-radius: 2px; }
-    .flight-ticket--light .stub-barcode span { background: #6482A1; }
-    .flight-ticket--dark .stub-barcode span { background: #93C5FD; }
-    .stub-barcode span:nth-child(odd) { height: 26px; }
-    .stub-barcode span:nth-child(even) { height: 18px; }
-    .stub-barcode span:nth-child(3n) { width: 3px; height: 23px; }
-    @media (max-width: 780px) {
-      .ticket-pair-grid { grid-template-columns: 1fr; }
-      .flight-ticket { grid-template-columns: 1fr; }
-      .ticket-divider { height: 18px; width: 100%; align-items: center; }
-      .ticket-divider::before { border-left: none; border-top: 2px dashed rgba(130, 140, 155, 0.35); width: 100%; height: 0; }
-      .ticket-divider::after { top: 50%; left: -10px; transform: translateY(-50%); box-shadow: calc(100vw - 28px) 0 0 var(--notch-bg); }
-      .ticket-stub { flex-direction: row; padding: 14px 20px 18px; text-align: left; }
+
+    .route-point {
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Corner Tulisan ("Catatan.") + Sampul Kartu + Tombol Lihat Selengkapnya + Blok Materi */
+    .route-point.right {
+      text-align: right;
+    }
+
+    .route-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.65;
+    }
+
+    .route-code {
+      font-family: 'Newsreader', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .route-line {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .route-line::before {
+      content: "";
+      width: 100%;
+      border-top: 1.5px dashed rgba(120, 130, 145, 0.45);
+    }
+
+    .route-plane {
+      position: relative;
+      z-index: 2;
+      padding: 0 6px;
+      font-size: 0.86rem;
+      line-height: 1;
+    }
+
+    .flight-ticket--light .route-plane {
+      background: #F7F9FB;
+      color: var(--accent-blue);
+    }
+
+    .flight-ticket--dark .route-plane {
+      background: #12151B;
+      color: #93C5FD;
+    }
+
+    .ticket-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ticket-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .flight-ticket--light .ticket-pill {
+      background: var(--text-ink);
+      color: #FFFFFF;
+    }
+
+    .flight-ticket--dark .ticket-pill {
+      background: #2563EB;
+      color: #FFFFFF;
+    }
+
+    .ticket-quota-note {
+      font-size: 0.72rem;
+      font-family: monospace;
+      opacity: 0.75;
+    }
+
+    .ticket-divider {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .ticket-divider::before {
+      content: "";
+      border-left: 2px dashed rgba(130, 140, 155, 0.35);
+      height: 100%;
+    }
+
+    .ticket-stub {
+      padding: 22px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    .flight-ticket--light .ticket-stub {
+      background: rgba(226, 234, 244, 0.34);
+      color: var(--text-ink);
+    }
+
+    .flight-ticket--dark .ticket-stub {
+      background: rgba(255, 255, 255, 0.03);
+      color: #F8FAFC;
+    }
+
+    .stub-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.7;
+    }
+
+    .stub-price {
+      font-family: 'Newsreader', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .flight-ticket--light .stub-price {
+      color: var(--accent-blue);
+    }
+
+    .flight-ticket--dark .stub-price {
+      color: #93C5FD;
+    }
+
+    .stub-unit {
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.72;
+    }
+
+    .stub-barcode {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2.5px;
+      height: 28px;
+      width: 100%;
+      max-width: 72px;
+      opacity: 0.62;
+    }
+
+    .stub-barcode span {
+      display: block;
+      width: 2px;
+      border-radius: 2px;
+    }
+
+    .flight-ticket--light .stub-barcode span {
+      background: #6482A1;
+    }
+
+    .flight-ticket--dark .stub-barcode span {
+      background: #93C5FD;
+    }
+
+    .stub-barcode span:nth-child(odd) {
+      height: 26px;
+    }
+
+    .stub-barcode span:nth-child(even) {
+      height: 18px;
+    }
+
+    .stub-barcode span:nth-child(3n) {
+      width: 3px;
+      height: 23px;
+    }
+
+    @media (max-width: 780px) {
+      .ticket-pair-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flight-ticket {
+        grid-template-columns: 1fr;
+      }
+
+      .ticket-divider {
+        height: 18px;
+        width: 100%;
+        align-items: center;
+      }
+
+      .ticket-divider::before {
+        border-left: none;
+        border-top: 2px dashed rgba(130, 140, 155, 0.35);
+        width: 100%;
+        height: 0;
+      }
+
+      .ticket-stub {
+        flex-direction: row;
+        padding: 14px 20px 18px;
+        text-align: left;
+      }
+    }
+
+    /* Notes & Substack */
     .notes-hero-heading {
       font-family: 'Newsreader', serif;
       font-size: clamp(2.6rem, 5.5vw, 3.8rem);
@@ -1266,16 +1771,25 @@
       color: var(--text-ink);
       margin-bottom: 10px;
     }
+
     .notes-hero-heading span {
       color: #D4A338;
     }
+
     .notes-subcopy {
       color: var(--text-muted);
       max-width: 620px;
       font-size: 0.98rem;
       line-height: 1.7;
     }
-    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 24px; }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 20px 0 24px;
+    }
+
     .filter-pill {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -1286,16 +1800,20 @@
       color: var(--text-muted);
       cursor: pointer;
     }
-    .filter-pill.active, .filter-pill:hover {
+
+    .filter-pill.active,
+    .filter-pill:hover {
       background: var(--text-ink);
       color: #FFFFFF;
       border-color: var(--text-ink);
     }
+
     .editorial-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 20px;
     }
+
     .editorial-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -1306,11 +1824,13 @@
       cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
+
     .editorial-card:hover {
       transform: translateY(-2px);
       border-color: var(--accent-blue);
       box-shadow: 0 10px 24px rgba(20, 20, 20, 0.05);
     }
+
     .editorial-cover-wrap {
       width: 100%;
       aspect-ratio: 16 / 10;
@@ -1318,18 +1838,21 @@
       overflow: hidden;
       border-bottom: 1px solid var(--border-soft);
     }
+
     .editorial-cover-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
+
     .editorial-card-body {
       padding: 18px 20px 20px;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
+
     .editorial-cat {
       font-family: monospace;
       font-size: 0.68rem;
@@ -1339,6 +1862,7 @@
       color: var(--accent-blue);
       margin-bottom: 6px;
     }
+
     .editorial-title {
       font-family: 'Newsreader', serif;
       font-size: 1.32rem;
@@ -1346,6 +1870,7 @@
       line-height: 1.28;
       margin-bottom: 8px;
     }
+
     .editorial-excerpt {
       font-size: 0.88rem;
       color: var(--text-muted);
@@ -1356,6 +1881,7 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+
     .editorial-meta {
       margin-top: auto;
       display: flex;
@@ -1366,6 +1892,7 @@
       font-size: 0.74rem;
       color: var(--text-muted);
     }
+
     .notes-more-row {
       margin-top: 24px;
       display: flex;
@@ -1375,7 +1902,6 @@
       gap: 12px;
     }
 
-    /* Blok Materi Bahasa Inggris di Bawah Catatan */
     .materials-feature-box {
       margin-top: 34px;
       background: linear-gradient(145deg, #FFFDF9 0%, #F4F7FB 100%);
@@ -1388,9 +1914,11 @@
       flex-wrap: wrap;
       gap: 20px;
     }
+
     .materials-feature-text {
       max-width: 580px;
     }
+
     .materials-kicker {
       font-family: monospace;
       font-size: 0.68rem;
@@ -1401,6 +1929,7 @@
       margin-bottom: 6px;
       display: block;
     }
+
     .materials-feature-title {
       font-family: 'Newsreader', serif;
       font-size: 1.65rem;
@@ -1409,432 +1938,279 @@
       line-height: 1.18;
       margin-bottom: 8px;
     }
+
     .materials-feature-title em {
       font-style: italic;
       color: var(--accent-blue);
     }
+
     .materials-feature-desc {
       font-size: 0.92rem;
       color: var(--text-muted);
       line-height: 1.65;
     }
 
-    <!-- MULAI BLOK RAK CERITA DYANDRA (CSS + HTML + JS TERGABUNG) -->
-<style>
-  .novel-rack-section {
-    margin: 56px 0;
-  }
+    /* Rak Cerita Dyandra */
+    .novel-rack-section {
+      margin: 56px 0;
+    }
 
-  .novel-rack-card {
-    background: #FFFDF8;
-    border: 1px solid #E5DFD3;
-    border-radius: 22px;
-    padding: 26px 24px;
-    box-shadow: 0 12px 28px rgba(20, 20, 20, 0.04);
-    display: grid;
-    grid-template-columns: 230px 1fr;
-    gap: 26px;
-    align-items: start;
-  }
+    .novel-rack-kicker {
+      font-family: monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #3B5B78;
+      display: block;
+      margin-bottom: 6px;
+    }
 
-  @media (max-width: 720px) {
+    .novel-rack-heading {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: #141414;
+      margin-bottom: 8px;
+    }
+
+    .novel-rack-sub {
+      font-size: 0.95rem;
+      color: #5C5B57;
+      max-width: 620px;
+      margin-bottom: 22px;
+    }
+
     .novel-rack-card {
-      grid-template-columns: 1fr;
-      padding: 20px 18px;
-    }
-  }
-
-  .novel-swipe-column {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .novel-cover-stage {
-    width: 100%;
-    max-width: 220px;
-    aspect-ratio: 2 / 3;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid #DDD4C3;
-    background: #141820;
-    touch-action: pan-y;
-    user-select: none;
-    cursor: grab;
-    position: relative;
-  }
-
-  .novel-cover-stage:active {
-    cursor: grabbing;
-  }
-
-  .novel-cover-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .novel-cover-fallback {
-    width: 100%;
-    height: 100%;
-    padding: 20px 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: linear-gradient(160deg, #161C28 0%, #0D1118 100%);
-    color: #F8FAFC;
-  }
-
-  .novel-cover-fallback__kicker {
-    font-family: monospace;
-    font-size: 0.64rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #93C5FD;
-  }
-
-  .novel-cover-fallback__title {
-    font-family: 'Newsreader', serif;
-    font-size: 1.38rem;
-    line-height: 1.18;
-    color: #FFFFFF;
-  }
-
-  .novel-cover-fallback__foot {
-    font-family: monospace;
-    font-size: 0.66rem;
-    color: #94A3B8;
-  }
-
-  .novel-swipe-controls {
-    width: 100%;
-    max-width: 220px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .novel-arrow-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: 999px;
-    border: 1px solid #E5DFD3;
-    background: #FAF9F6;
-    color: #141414;
-    font-size: 0.85rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .novel-arrow-btn:hover {
-    border-color: #3B5B78;
-    background: #EBF1F6;
-  }
-
-  .novel-dots {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .novel-dot-btn {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    border: none;
-    background: #D6CFC0;
-    cursor: pointer;
-    padding: 0;
-  }
-
-  .novel-dot-btn.is-active {
-    background: #141414;
-    transform: scale(1.2);
-  }
-
-  .novel-swipe-hint {
-    font-family: monospace;
-    font-size: 0.66rem;
-    letter-spacing: 0.08em;
-    color: #7C786F;
-    text-align: center;
-  }
-
-  .novel-info-column {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .novel-book-title {
-    font-family: 'Newsreader', serif;
-    font-size: clamp(1.55rem, 3vw, 2.05rem);
-    font-weight: 400;
-    line-height: 1.16;
-    color: #141414;
-  }
-
-  .novel-meta-row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 0.84rem;
-    color: #5C5B57;
-  }
-
-  .novel-status-chip {
-    font-family: monospace;
-    font-size: 0.68rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: #F7EFE0;
-    color: #8A5E1B;
-  }
-
-  .novel-status-chip.is-selesai {
-    background: #E7F0EA;
-    color: #396247;
-  }
-
-  .novel-release-date {
-    font-family: monospace;
-    font-size: 0.76rem;
-    color: #7C786F;
-  }
-
-  .novel-action-row {
-    margin-top: 4px;
-    margin-bottom: 4px;
-  }
-
-  .novel-read-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: #141414;
-    color: #FFFFFF;
-    text-decoration: none;
-    padding: 10px 20px;
-    border-radius: 999px;
-    font-size: 0.86rem;
-    font-weight: 600;
-  }
-
-  .novel-read-btn:hover {
-    opacity: 0.92;
-  }
-
-  .novel-synopsis-wrap {
-    padding-top: 10px;
-    border-top: 1px solid #ECE6DA;
-  }
-
-  .novel-synopsis-label {
-    font-family: monospace;
-    font-size: 0.66rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #7C786F;
-    display: block;
-    margin-bottom: 5px;
-  }
-
-  .novel-synopsis-text {
-    font-size: 0.93rem;
-    line-height: 1.72;
-    color: #4A4843;
-  }
-</style>
-
-<section class="novel-rack-section" id="rak-cerita-dyandra" aria-label="Rak Cerita Dyandra">
-  <span style="font-family: monospace; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: #3B5B78; display: block; margin-bottom: 6px;">
-    RAK CERITA DYANDRA · FIKSI & PROSA PANJANG
-  </span>
-  <h2 style="font-family: 'Newsreader', serif; font-size: clamp(1.75rem, 3.4vw, 2.25rem); font-weight: 400; line-height: 1.15; color: #141414; margin-bottom: 8px;">
-    Ketika Kata Menjadi Cerita.
-  </h2>
-  <p style="font-size: 0.95rem; color: #5C5B57; max-width: 620px; margin-bottom: 22px;">
-    Geser cover buku untuk melihat judul cerita lainnya, cek status dan jadwal rilisnya, lalu masuk ke ruang baca.
-  </p>
-
-  <div class="novel-rack-card">
-    <div class="novel-swipe-column">
-      <div
-        class="novel-cover-stage"
-        id="novelCoverStage"
-        role="region"
-        aria-label="Cover buku novel yang dapat digeser"
-        tabindex="0"
-      >
-        <div id="novelCoverContainer" style="width: 100%; height: 100%;"></div>
-      </div>
-
-      <div class="novel-swipe-controls">
-        <button type="button" class="novel-arrow-btn" id="novelPrevBtn" aria-label="Novel sebelumnya">←</button>
-        <div class="novel-dots" id="novelDots" aria-label="Indikator daftar novel"></div>
-        <button type="button" class="novel-arrow-btn" id="novelNextBtn" aria-label="Novel berikutnya">→</button>
-      </div>
-      <div class="novel-swipe-hint">Geser cover atau klik panah</div>
-    </div>
-
-    <div class="novel-info-column">
-      <h3 class="novel-book-title" id="novelTitleEl"></h3>
-
-      <div class="novel-meta-row">
-        <span class="novel-status-chip" id="novelStatusEl"></span>
-        <span class="novel-release-date" id="novelReleaseEl"></span>
-      </div>
-
-      <div class="novel-action-row">
-        <a href="novel.html#bab-1" class="novel-read-btn" id="novelReadBtn">
-          Mulai Baca →
-        </a>
-      </div>
-
-      <div class="novel-synopsis-wrap">
-        <span class="novel-synopsis-label">SINOPSIS</span>
-        <p class="novel-synopsis-text" id="novelSynopsisEl"></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<script>
-  (function initNovelRackSwipe() {
-    const NOVELS = [
-      {
-        id: "am-i-your-backburner",
-        title: "Am I Your Backburner",
-        cover: "",
-        status: "Ongoing",
-        statusType: "ongoing",
-        release: "Rilis · Desember 2026",
-        readUrl: "novel.html#bab-1",
-        synopsis:
-          "Tentang ruang tunggu emosional yang tidak pernah diberi nama jelas—ketika seseorang selalu hadir saat dibutuhkan, namun belum pernah benar-benar dipilih sebagai prioritas pertama."
-      },
-      {
-        id: "halaman-di-balik-jendela",
-        title: "Halaman di Balik Jendela",
-        cover: "",
-        status: "Selesai",
-        statusType: "selesai",
-        release: "Rilis · November 2026",
-        readUrl: "novel.html#bab-2",
-        synopsis:
-          "Kumpulan bab reflektif tentang percakapan yang tertahan, pagi yang berjalan lambat, dan cara berdamai dengan pikiran sendiri tanpa harus terburu-buru menemukan jawaban."
-      }
-    ];
-
-    if (!NOVELS.length) return;
-
-    let activeIndex = 0;
-    let pointerStartX = 0;
-    let isDragging = false;
-
-    const coverContainer = document.getElementById("novelCoverContainer");
-    const coverStage = document.getElementById("novelCoverStage");
-    const prevBtn = document.getElementById("novelPrevBtn");
-    const nextBtn = document.getElementById("novelNextBtn");
-    const dotsEl = document.getElementById("novelDots");
-    const titleEl = document.getElementById("novelTitleEl");
-    const statusEl = document.getElementById("novelStatusEl");
-    const releaseEl = document.getElementById("novelReleaseEl");
-    const readBtn = document.getElementById("novelReadBtn");
-    const synopsisEl = document.getElementById("novelSynopsisEl");
-
-    function renderDots() {
-      if (!dotsEl) return;
-      dotsEl.innerHTML = NOVELS.map((item, idx) => {
-        const cls = idx === activeIndex ? "novel-dot-btn is-active" : "novel-dot-btn";
-        return `<button type="button" class="${cls}" data-dot-idx="${idx}" aria-label="Pilih novel ${item.title}"></button>`;
-      }).join("");
-
-      dotsEl.querySelectorAll(".novel-dot-btn").forEach((dot) => {
-        dot.addEventListener("click", () => {
-          const idx = Number(dot.getAttribute("data-dot-idx"));
-          if (!Number.isNaN(idx)) goToNovel(idx);
-        });
-      });
+      background: #FFFDF8;
+      border: 1px solid #E5DFD3;
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: 0 12px 28px rgba(20, 20, 20, 0.04);
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 26px;
+      align-items: start;
     }
 
-    function renderNovel() {
-      const book = NOVELS[activeIndex];
-      if (!book) return;
-
-      if (coverContainer) {
-        if (book.cover) {
-          coverContainer.innerHTML = `<img src="${book.cover}" alt="Cover novel ${book.title}" class="novel-cover-img" draggable="false" />`;
-        } else {
-          coverContainer.innerHTML = `
-            <div class="novel-cover-fallback">
-              <span class="novel-cover-fallback__kicker">DYANDRA'S NOVEL · 0${activeIndex + 1}</span>
-              <div class="novel-cover-fallback__title">${book.title}</div>
-              <span class="novel-cover-fallback__foot">${book.status}</span>
-            </div>
-          `;
-        }
+    @media (max-width: 720px) {
+      .novel-rack-card {
+        grid-template-columns: 1fr;
+        padding: 20px 18px;
       }
-
-      if (titleEl) titleEl.textContent = book.title;
-
-      if (statusEl) {
-        statusEl.textContent = book.status;
-        statusEl.className =
-          book.statusType === "selesai" ? "novel-status-chip is-selesai" : "novel-status-chip";
-      }
-
-      if (releaseEl) releaseEl.textContent = book.release;
-      if (readBtn) readBtn.setAttribute("href", book.readUrl || "novel.html");
-      if (synopsisEl) synopsisEl.textContent = book.synopsis;
-
-      renderDots();
     }
 
-    function goToNovel(nextIdx) {
-      const total = NOVELS.length;
-      activeIndex = ((nextIdx % total) + total) % total;
-      renderNovel();
+    .novel-swipe-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
 
-    prevBtn?.addEventListener("click", () => goToNovel(activeIndex - 1));
-    nextBtn?.addEventListener("click", () => goToNovel(activeIndex + 1));
+    .novel-cover-stage {
+      width: 100%;
+      max-width: 220px;
+      aspect-ratio: 2 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #DDD4C3;
+      background: #141820;
+      touch-action: pan-y;
+      user-select: none;
+      cursor: grab;
+      position: relative;
+    }
 
-    coverStage?.addEventListener("pointerdown", (e) => {
-      pointerStartX = e.clientX;
-      isDragging = true;
-    });
+    .novel-cover-stage:active {
+      cursor: grabbing;
+    }
 
-    window.addEventListener("pointerup", (e) => {
-      if (!isDragging) return;
-      isDragging = false;
-      const diffX = e.clientX - pointerStartX;
-      if (Math.abs(diffX) > 40) {
-        if (diffX < 0) goToNovel(activeIndex + 1);
-        else goToNovel(activeIndex - 1);
-      }
-    });
+    .novel-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-    coverStage?.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") goToNovel(activeIndex + 1);
-      if (e.key === "ArrowLeft") goToNovel(activeIndex - 1);
-    });
+    .novel-cover-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(160deg, #161C28 0%, #0D1118 100%);
+      color: #F8FAFC;
+    }
 
-    renderNovel();
-  })();
-</script>
-<!-- AKHIR BLOK RAK CERITA DYANDRA -->
-  
-    /* Mimpi di Dinding Kamar (2 Tercoret, 3 Proses) + Narasi & Link Pohon Harapan */
+    .novel-cover-fallback__kicker {
+      font-family: monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #93C5FD;
+    }
+
+    .novel-cover-fallback__title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.38rem;
+      line-height: 1.18;
+      color: #FFFFFF;
+    }
+
+    .novel-cover-fallback__foot {
+      font-family: monospace;
+      font-size: 0.66rem;
+      color: #94A3B8;
+    }
+
+    .novel-swipe-controls {
+      width: 100%;
+      max-width: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .novel-arrow-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid #E5DFD3;
+      background: #FAF9F6;
+      color: #141414;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .novel-arrow-btn:hover {
+      border-color: #3B5B78;
+      background: #EBF1F6;
+    }
+
+    .novel-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .novel-dot-btn {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: #D6CFC0;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .novel-dot-btn.is-active {
+      background: #141414;
+      transform: scale(1.2);
+    }
+
+    .novel-swipe-hint {
+      font-family: monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      color: #7C786F;
+      text-align: center;
+    }
+
+    .novel-info-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .novel-book-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      font-weight: 400;
+      line-height: 1.16;
+      color: #141414;
+    }
+
+    .novel-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: #5C5B57;
+    }
+
+    .novel-status-chip {
+      font-family: monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #F7EFE0;
+      color: #8A5E1B;
+    }
+
+    .novel-status-chip.is-selesai {
+      background: #E7F0EA;
+      color: #396247;
+    }
+
+    .novel-release-date {
+      font-family: monospace;
+      font-size: 0.76rem;
+      color: #7C786F;
+    }
+
+    .novel-action-row {
+      margin-top: 4px;
+      margin-bottom: 4px;
+    }
+
+    .novel-read-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #141414;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .novel-read-btn:hover {
+      opacity: 0.92;
+    }
+
+    .novel-synopsis-wrap {
+      padding-top: 10px;
+      border-top: 1px solid #ECE6DA;
+    }
+
+    .novel-synopsis-label {
+      font-family: monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7C786F;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .novel-synopsis-text {
+      font-size: 0.93rem;
+      line-height: 1.72;
+      color: #4A4843;
+    }
+
+    /* Wall Dreams & Pohon Harapan */
     .dream-paper-intro {
       display: grid;
       grid-template-columns: 0.96fr 1.14fr;
@@ -1842,9 +2218,13 @@
       align-items: center;
       margin-top: 20px;
     }
+
     @media (max-width: 740px) {
-      .dream-paper-intro { grid-template-columns: 1fr; }
+      .dream-paper-intro {
+        grid-template-columns: 1fr;
+      }
     }
+
     .wall-dreams-sheet {
       position: relative;
       background: #FFFDF8;
@@ -1859,7 +2239,9 @@
         rgba(59, 91, 120, 0.11) 30px
       );
     }
-    .sheet-tape-left, .sheet-tape-right {
+
+    .sheet-tape-left,
+    .sheet-tape-right {
       position: absolute;
       top: -9px;
       width: 54px;
@@ -1867,14 +2249,24 @@
       background: var(--tape-color);
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     }
-    .sheet-tape-left { left: 26px; transform: rotate(-4deg); }
-    .sheet-tape-right { right: 26px; transform: rotate(3.5deg); }
+
+    .sheet-tape-left {
+      left: 26px;
+      transform: rotate(-4deg);
+    }
+
+    .sheet-tape-right {
+      right: 26px;
+      transform: rotate(3.5deg);
+    }
+
     .wall-dreams-heading {
       font-family: 'Caveat', cursive;
       font-size: 1.55rem;
       color: var(--text-ink);
       margin-bottom: 10px;
     }
+
     .wall-dreams-list {
       list-style: none;
       display: flex;
@@ -1884,28 +2276,34 @@
       font-size: 1.32rem;
       color: var(--text-ink);
     }
+
     .wall-dreams-list li {
       display: flex;
       align-items: center;
       gap: 8px;
     }
+
     .dream-check-done {
       color: var(--accent-leaf);
       font-weight: 700;
     }
+
     .dream-box-pending {
       color: var(--text-muted);
       font-size: 1.05rem;
     }
+
     .dream-crossed {
       text-decoration: line-through;
       text-decoration-color: #C25959;
       text-decoration-thickness: 1.5px;
       color: var(--text-muted);
     }
+
     .dream-next-item {
       color: var(--accent-blue);
     }
+
     .sheet-sign {
       margin-top: 12px;
       text-align: right;
@@ -1913,6 +2311,7 @@
       font-size: 1.18rem;
       color: var(--text-muted);
     }
+
     .dream-narrative-box .narrative-kicker {
       font-family: monospace;
       font-size: 0.7rem;
@@ -1922,6 +2321,7 @@
       margin-bottom: 8px;
       display: block;
     }
+
     .dream-narrative-box h3 {
       font-family: 'Newsreader', serif;
       font-size: clamp(1.75rem, 3.4vw, 2.35rem);
@@ -1930,10 +2330,12 @@
       color: var(--text-ink);
       margin-bottom: 12px;
     }
+
     .dream-narrative-box h3 em {
       font-style: italic;
       color: var(--accent-blue);
     }
+
     .dream-narrative-box p {
       font-size: 0.94rem;
       color: var(--text-muted);
@@ -1941,6 +2343,7 @@
       margin-bottom: 12px;
       text-align: justify;
     }
+
     .dream-narrative-actions {
       display: flex;
       gap: 10px;
@@ -1948,7 +2351,7 @@
       margin-top: 16px;
     }
 
-    /* Cover Ruang Aman + 3 Fase + Jalur Pesawat Melengkung Naik-Turun */
+    /* Ruang Aman */
     .safe-cover-card {
       background-color: var(--safe-bg);
       border: 1px solid var(--border-soft);
@@ -1956,6 +2359,7 @@
       padding: 32px 28px;
       box-shadow: 0 10px 26px rgba(20, 20, 20, 0.03);
     }
+
     .safe-cover-kicker {
       font-family: monospace;
       font-size: 0.68rem;
@@ -1966,6 +2370,7 @@
       margin-bottom: 8px;
       display: block;
     }
+
     .safe-cover-title {
       font-family: 'Newsreader', serif;
       font-size: clamp(1.75rem, 3.4vw, 2.35rem);
@@ -1974,10 +2379,12 @@
       color: var(--text-ink);
       margin-bottom: 10px;
     }
+
     .safe-cover-title em {
       font-style: italic;
       color: var(--accent-blue);
     }
+
     .safe-cover-desc {
       max-width: 640px;
       font-size: 0.96rem;
@@ -1985,42 +2392,57 @@
       line-height: 1.72;
       margin-bottom: 18px;
     }
+
     .flight-path-stage {
       position: relative;
       width: 100%;
       height: 92px;
       margin-bottom: 6px;
     }
+
     .flight-path-svg {
       width: 100%;
       height: 100%;
       overflow: visible;
       display: block;
     }
+
     .paper-plane-mover {
       offset-path: path("M 36 58 C 175 10, 275 86, 470 36 C 635 -4, 735 76, 904 28");
       offset-rotate: auto;
       animation: glideAlongPath 7.5s ease-in-out infinite alternate;
     }
+
     @keyframes glideAlongPath {
-      0% { offset-distance: 0%; }
-      100% { offset-distance: 100%; }
+      0% {
+        offset-distance: 0%;
+      }
+
+      100% {
+        offset-distance: 100%;
+      }
     }
+
     .safe-phases-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
       margin-bottom: 24px;
     }
+
     @media (max-width: 700px) {
-      .safe-phases-grid { grid-template-columns: 1fr; }
+      .safe-phases-grid {
+        grid-template-columns: 1fr;
+      }
     }
+
     .safe-phase-item {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: 16px;
       padding: 18px 18px 20px;
     }
+
     .safe-phase-step {
       font-family: monospace;
       font-size: 0.68rem;
@@ -2031,42 +2453,53 @@
       display: block;
       margin-bottom: 6px;
     }
+
     .safe-phase-name {
       font-family: 'Newsreader', serif;
       font-size: 1.24rem;
       color: var(--text-ink);
       margin-bottom: 6px;
     }
+
     .safe-phase-copy {
       font-size: 0.86rem;
       color: var(--text-muted);
       line-height: 1.58;
     }
 
-    /* Footer Multi-Kolom Editorial */
+    /* Footer */
     .editorial-footer {
       border-top: 1px solid var(--border-soft);
       padding-top: 52px;
       margin-top: 80px;
     }
+
     .footer-top-grid {
       display: grid;
       grid-template-columns: 1.4fr 1fr 1fr 1fr;
       gap: 32px;
       margin-bottom: 44px;
     }
+
     @media (max-width: 720px) {
-      .footer-top-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
+
     @media (max-width: 480px) {
-      .footer-top-grid { grid-template-columns: 1fr; }
+      .footer-top-grid {
+        grid-template-columns: 1fr;
+      }
     }
+
     .footer-brand-name {
       font-size: 1.25rem;
       font-weight: 600;
       color: var(--text-ink);
       margin-bottom: 6px;
     }
+
     .footer-brand-italic {
       font-family: 'Newsreader', serif;
       font-style: italic;
@@ -2074,11 +2507,13 @@
       color: var(--text-ink);
       margin-bottom: 8px;
     }
+
     .footer-brand-note {
       font-size: 0.88rem;
       color: var(--text-muted);
       line-height: 1.6;
     }
+
     .footer-col-title {
       font-size: 0.7rem;
       font-weight: 700;
@@ -2087,12 +2522,14 @@
       color: var(--text-muted);
       margin-bottom: 14px;
     }
+
     .footer-links {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
+
     .footer-links a {
       text-decoration: none;
       color: var(--text-ink);
@@ -2100,10 +2537,12 @@
       opacity: 0.85;
       transition: opacity 0.2s, color 0.2s;
     }
+
     .footer-links a:hover {
       opacity: 1;
       color: var(--accent-blue);
     }
+
     .footer-bottom-bar {
       border-top: 1px solid var(--border-soft);
       padding-top: 20px;
@@ -2115,18 +2554,24 @@
       font-size: 0.82rem;
       color: var(--text-muted);
     }
+
     .footer-bottom-actions {
       display: flex;
       gap: 22px;
       align-items: center;
     }
+
     .footer-bottom-actions a {
       text-decoration: none;
       color: var(--text-muted);
       transition: color 0.2s;
     }
-    .footer-bottom-actions a:hover { color: var(--text-ink); }
 
+    .footer-bottom-actions a:hover {
+      color: var(--text-ink);
+    }
+
+    /* Reader Modal */
     .reader-modal {
       display: none;
       position: fixed;
@@ -2136,7 +2581,13 @@
       padding: 24px 16px;
       overflow-y: auto;
     }
-    .reader-modal.active { display: flex; justify-content: center; align-items: flex-start; }
+
+    .reader-modal.active {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
     .reader-paper {
       background: var(--bg-page);
       max-width: 700px;
@@ -2145,6 +2596,7 @@
       padding: 34px 30px;
       margin: 24px auto;
     }
+
     .reader-close {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -2155,6 +2607,7 @@
       margin-bottom: 22px;
       font-family: inherit;
     }
+
     .reader-meta {
       font-size: 0.75rem;
       text-transform: uppercase;
@@ -2162,6 +2615,7 @@
       font-weight: 700;
       margin-bottom: 8px;
     }
+
     .reader-title {
       font-family: 'Newsreader', serif;
       font-size: 2.15rem;
@@ -2170,8 +2624,16 @@
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border-soft);
     }
-    .reader-body { font-size: 1.02rem; line-height: 1.85; }
-    .reader-body p { margin-bottom: 14px; }
+
+    .reader-body {
+      font-size: 1.02rem;
+      line-height: 1.85;
+    }
+
+    .reader-body p {
+      margin-bottom: 14px;
+    }
+
     .reader-body blockquote {
       border-left: 3px solid var(--accent-gold);
       padding-left: 14px;
@@ -2245,6 +2707,7 @@
             <a href="#the-three-theory" role="menuitem">Three Theory</a>
             <a href="#kelas-bahasa" role="menuitem">Kelas</a>
             <a href="#corner-tulisan" role="menuitem">Catatan</a>
+            <a href="#rak-cerita-dyandra" role="menuitem">Rak Cerita</a>
             <a href="#pohon-harapan" role="menuitem">Mimpi & Harapan</a>
             <a href="#ruang-aman" role="menuitem">Ruang Aman</a>
           </div>
@@ -2265,7 +2728,7 @@
         Seorang pemimpi yang merancang masa depan lewat <strong>strategi</strong>, <strong>kata-kata</strong>, dan pemahaman akan <strong>jiwa manusia</strong>. Di ruang ini kamu bisa belajar <strong>bahasa Inggris</strong>, membaca <strong>catatan psikologi</strong>, menumbuhkan target mingguan, merancang mimpi setahun, dan menitipkan ceritamu di <strong>ruang aman</strong> tanpa takut dihakimi.
       </p>
       <div class="cta-group">
-        <a href="#corner-tulisan" class="btn-primary">Baca catatan & esai →</a>
+        <a href="#corner-tulisan" class="btn-primary">Baca catatan &amp; esai →</a>
         <a href="#departure-board" class="btn-secondary">Lihat rute perjalanan</a>
       </div>
 
@@ -2366,7 +2829,7 @@
 
     <section class="polaroid-section" id="jejak">
       <div class="strip-header">
-        <span class="strip-caption">arsip langkah & jejak pertumbuhan ↗</span>
+        <span class="strip-caption">arsip langkah &amp; jejak pertumbuhan ↗</span>
         <span class="scroll-hint">Geser ke samping (11 arsip) →</span>
       </div>
       <div class="polaroid-track">
@@ -2374,11 +2837,11 @@
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto2.jpg" alt="SejutaCita International" onerror="this.outerHTML='<span>foto2.jpg</span>'"></div><div class="polaroid-tag">INT'L WRITING</div><div class="polaroid-place">SejutaCita International Future Leaders</div><span class="archive-stamp">ARC-02</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto3.jpg" alt="Inspirasi Muda Nusantara" onerror="this.outerHTML='<span>foto3.jpg</span>'"></div><div class="polaroid-tag">DELEGATE</div><div class="polaroid-place">Inspirasi Muda Nusantara</div><span class="archive-stamp">ARC-03</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto4.jpg" alt="Olimpiade Sosiologi" onerror="this.outerHTML='<span>foto4.jpg</span>'"></div><div class="polaroid-tag">RUNNER-UP</div><div class="polaroid-place">Olimpiade Nasional Sosiologi (INASO)</div><span class="archive-stamp">ARC-04</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto5.jpg" alt="OSIS MAN 1 Deli Serdang" onerror="this.outerHTML='<span>foto5.jpg</span>'"></div><div class="polaroid-tag">OSIS · 2024/2025</div><div class="polaroid-place">Koord. Pendidikan, Riset & Teknologi</div><span class="archive-stamp">ARC-05</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto5.jpg" alt="OSIS MAN 1 Deli Serdang" onerror="this.outerHTML='<span>foto5.jpg</span>'"></div><div class="polaroid-tag">OSIS · 2024/2025</div><div class="polaroid-place">Koord. Pendidikan, Riset &amp; Teknologi</div><span class="archive-stamp">ARC-05</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto6.jpg" alt="English Club" onerror="this.outerHTML='<span>foto6.jpg</span>'"></div><div class="polaroid-tag">LEADERSHIP</div><div class="polaroid-place">Leader of English Club MAN 1 DS</div><span class="archive-stamp">ARC-06</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto7.jpg" alt="Ketua Panitia" onerror="this.outerHTML='<span>foto7.jpg</span>'"></div><div class="polaroid-tag">2023–2024</div><div class="polaroid-place">Ketua Panitia Acara Sekolah</div><span class="archive-stamp">ARC-07</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto8.jpg" alt="Founder Komunitas" onerror="this.outerHTML='<span>foto8.jpg</span>'"></div><div class="polaroid-tag">FOUNDER</div><div class="polaroid-place">Phoenix Aurora & EduCreators</div><span class="archive-stamp">ARC-08</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto9.jpg" alt="Social Connect" onerror="this.outerHTML='<span>foto9.jpg</span>'"></div><div class="polaroid-tag">MENTAL HEALTH</div><div class="polaroid-place">Social Connect & Youth Int'l Connect</div><span class="archive-stamp">ARC-09</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto8.jpg" alt="Founder Komunitas" onerror="this.outerHTML='<span>foto8.jpg</span>'"></div><div class="polaroid-tag">FOUNDER</div><div class="polaroid-place">Phoenix Aurora &amp; EduCreators</div><span class="archive-stamp">ARC-08</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto9.jpg" alt="Social Connect" onerror="this.outerHTML='<span>foto9.jpg</span>'"></div><div class="polaroid-tag">MENTAL HEALTH</div><div class="polaroid-place">Social Connect &amp; Youth Int'l Connect</div><span class="archive-stamp">ARC-09</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto10.jpg" alt="AIESEC in USU" onerror="this.outerHTML='<span>foto10.jpg</span>'"></div><div class="polaroid-tag">BMKT DEPT</div><div class="polaroid-place">AIESEC in Universitas Sumatera Utara</div><span class="archive-stamp">ARC-10</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto11.jpg" alt="USU" onerror="this.outerHTML='<span>foto11.jpg</span>'"></div><div class="polaroid-tag">D3 ENGLISH</div><div class="polaroid-place">Universitas Sumatera Utara (USU)</div><span class="archive-stamp">ARC-11</span></div>
       </div>
@@ -2475,7 +2938,7 @@
     </section>
 
     <section class="section-block" id="tentang">
-      <span class="section-label">01 — TENTANG & BENANG MERAH</span>
+      <span class="section-label">01 — TENTANG &amp; BENANG MERAH</span>
       <h2 class="section-title">Tentang Dyandra.</h2>
       <div class="bio-box">
         <p>
@@ -2494,8 +2957,8 @@
     </section>
 
     <section class="section-block" id="departure-board">
-      <span class="section-label">02 — DEPARTURE BOARD & HORIZON</span>
-      <h2 class="section-title">Papan Keberangkatan Langkah & Arah.</h2>
+      <span class="section-label">02 — DEPARTURE BOARD &amp; HORIZON</span>
+      <h2 class="section-title">Papan Keberangkatan Langkah &amp; Arah.</h2>
       <div class="departure-board">
         <div class="board-head">
           <span class="board-title">DEPARTURE · TERMINAL DY</span>
@@ -2521,7 +2984,7 @@
 
     <section class="section-block" id="field-notes">
       <span class="section-label">03 — FIELD NOTES ON HUMAN BEHAVIOR</span>
-      <h2 class="section-title">Catatan Pola Pikiran & Perilaku.</h2>
+      <h2 class="section-title">Catatan Pola Pikiran &amp; Perilaku.</h2>
       <div class="cafe-twine-stage">
         <div class="twine-line" aria-hidden="true"></div>
         <div class="twine-cards-grid">
@@ -2540,7 +3003,7 @@
           <article class="cafe-slip-card">
             <div class="wooden-clip" aria-hidden="true"></div>
             <div class="slip-ticket-row"><span>MEMO #03</span><span>CAFE ORDER</span></div>
-            <h3 class="note-heading">Bahasa & Ruang Aman</h3>
+            <h3 class="note-heading">Bahasa &amp; Ruang Aman</h3>
             <p class="note-copy">Kata-kata yang tepat mampu menenangkan pikiran yang kalut sekaligus membuka pintu kesempatan yang lebih luas.</p>
           </article>
         </div>
@@ -2572,7 +3035,7 @@
     </section>
 
     <section class="section-block" id="letter-self">
-      <span class="section-label">05 — LETTER TO YOUNGER & FUTURE SELF</span>
+      <span class="section-label">05 — LETTER TO YOUNGER &amp; FUTURE SELF</span>
       <h2 class="section-title">Surat Kapsul Waktu untuk Diri Sendiri.</h2>
       <div class="letter-card">
         <p>
@@ -2590,16 +3053,16 @@
       <h2 class="section-title">Fokus yang Sedang Berjalan.</h2>
       <div class="three-grid">
         <div class="desk-card">
-          <span class="desk-tag">LANGUAGE & STUDY</span>
-          <div class="desk-title">Bahasa Inggris, IELTS & Fondasi Psikologi</div>
+          <span class="desk-tag">LANGUAGE &amp; STUDY</span>
+          <div class="desk-title">Bahasa Inggris, IELTS &amp; Fondasi Psikologi</div>
         </div>
         <div class="desk-card">
-          <span class="desk-tag">WRITING & MENTORING</span>
-          <div class="desk-title">Esai Reflektif, Mengajar & Ruang Literasi</div>
+          <span class="desk-tag">WRITING &amp; MENTORING</span>
+          <div class="desk-title">Esai Reflektif, Mengajar &amp; Ruang Literasi</div>
         </div>
         <div class="desk-card">
           <span class="desk-tag">NEXT HORIZON</span>
-          <div class="desk-title">Persiapan Study Abroad · UK & Global Voice</div>
+          <div class="desk-title">Persiapan Study Abroad · UK &amp; Global Voice</div>
         </div>
       </div>
     </section>
@@ -2654,14 +3117,14 @@
           <div class="ticket-main">
             <div>
               <div class="ticket-eyebrow">✦ FLUENCY STUDIO · 6–10 PESERTA</div>
-              <h3 class="ticket-title">Conversational & <em>Spoken Fluency</em></h3>
+              <h3 class="ticket-title">Conversational &amp; <em>Spoken Fluency</em></h3>
               <p class="ticket-desc">
                 Ruang praktik berbicara aktif setiap pekan dengan durasi 90 menit per pertemuan untuk melatih kelancaran, pelafalan, dan spontanitas.
               </p>
               <ul class="ticket-perks">
                 <li>4x pertemuan per bulan (90 menit / sesi)</li>
                 <li>Kelompok kecil 6–10 orang agar giliran bicara lega</li>
-                <li>Feedback pengucapan, kosakata & alur kalimat</li>
+                <li>Feedback pengucapan, kosakata &amp; alur kalimat</li>
               </ul>
             </div>
             <div class="ticket-cta-row">
@@ -2685,7 +3148,7 @@
     </section>
 
     <section class="section-block" id="corner-tulisan">
-      <span class="section-label">08 — CATATAN & SUBSTACK</span>
+      <span class="section-label">08 — CATATAN &amp; SUBSTACK</span>
       <h2 class="notes-hero-heading">Catatan<span>.</span></h2>
       <p class="notes-subcopy">
         Isi hati dan kepala Dyandra. Refleksi, cerita perjalanan, serta catatan dan esai Substack yang sedang kupelajari sepanjang proses.
@@ -2695,12 +3158,12 @@
         <button type="button" class="filter-pill active" data-cat="ALL">Semua Tulisan</button>
         <button type="button" class="filter-pill" data-cat="English Corner">English Corner</button>
         <button type="button" class="filter-pill" data-cat="Psychology Notes">Psychology Notes</button>
-        <button type="button" class="filter-pill" data-cat="Refleksi & Esai">Refleksi & Esai</button>
+        <button type="button" class="filter-pill" data-cat="Refleksi & Esai">Refleksi &amp; Esai</button>
       </div>
       <div class="editorial-grid" id="editorialList"></div>
 
       <div class="notes-more-row">
-        <span style="font-size: 0.82rem; color: var(--text-muted);">Ingin melihat seluruh catatan & arsip Substack?</span>
+        <span style="font-size: 0.82rem; color: var(--text-muted);">Ingin melihat seluruh catatan &amp; arsip Substack?</span>
         <a href="catatan.html" class="btn-primary">Lihat selengkapnya · Semua catatan →</a>
       </div>
 
@@ -2716,8 +3179,57 @@
       </div>
     </section>
 
+    <section class="novel-rack-section" id="rak-cerita-dyandra" aria-label="Rak Cerita Dyandra">
+      <span class="novel-rack-kicker">RAK CERITA DYANDRA · FIKSI &amp; PROSA PANJANG</span>
+      <h2 class="novel-rack-heading">Ketika Kata Menjadi Cerita.</h2>
+      <p class="novel-rack-sub">
+        Geser cover buku untuk melihat judul cerita lainnya, cek status dan jadwal rilisnya, lalu masuk ke ruang baca.
+      </p>
+
+      <div class="novel-rack-card">
+        <div class="novel-swipe-column">
+          <div
+            class="novel-cover-stage"
+            id="novelCoverStage"
+            role="region"
+            aria-label="Cover buku novel yang dapat digeser"
+            tabindex="0"
+          >
+            <div id="novelCoverContainer" style="width: 100%; height: 100%;"></div>
+          </div>
+
+          <div class="novel-swipe-controls">
+            <button type="button" class="novel-arrow-btn" id="novelPrevBtn" aria-label="Novel sebelumnya">←</button>
+            <div class="novel-dots" id="novelDots" aria-label="Indikator daftar novel"></div>
+            <button type="button" class="novel-arrow-btn" id="novelNextBtn" aria-label="Novel berikutnya">→</button>
+          </div>
+          <div class="novel-swipe-hint">Geser cover atau klik panah</div>
+        </div>
+
+        <div class="novel-info-column">
+          <h3 class="novel-book-title" id="novelTitleEl"></h3>
+
+          <div class="novel-meta-row">
+            <span class="novel-status-chip" id="novelStatusEl"></span>
+            <span class="novel-release-date" id="novelReleaseEl"></span>
+          </div>
+
+          <div class="novel-action-row">
+            <a href="novel.html#bab-1" class="novel-read-btn" id="novelReadBtn">
+              Mulai Baca →
+            </a>
+          </div>
+
+          <div class="novel-synopsis-wrap">
+            <span class="novel-synopsis-label">SINOPSIS</span>
+            <p class="novel-synopsis-text" id="novelSynopsisEl"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section-block" id="pohon-harapan">
-      <span class="section-label">09 — MIMPI DI DINDING KAMAR & POHON HARAPAN</span>
+      <span class="section-label">09 — MIMPI DI DINDING KAMAR &amp; POHON HARAPAN</span>
       <h2 class="section-title">Dari Kertas Mimpi ke Pohon Harapan.</h2>
 
       <div class="dream-paper-intro">
@@ -2727,8 +3239,8 @@
           <div class="wall-dreams-heading">mimpi-mimpi di dinding kamarku:</div>
           <ul class="wall-dreams-list">
             <li><span class="dream-check-done">✓</span> <span class="dream-crossed">menemukan diriku</span></li>
-            <li><span class="dream-check-done">✓</span> <span class="dream-crossed">berprestasi & berkarya lewat tulisan</span></li>
-            <li><span class="dream-box-pending">□</span> <span>fasih berbahasa Inggris & menembus standar global</span></li>
+            <li><span class="dream-check-done">✓</span> <span class="dream-crossed">berprestasi &amp; berkarya lewat tulisan</span></li>
+            <li><span class="dream-box-pending">□</span> <span>fasih berbahasa Inggris &amp; menembus standar global</span></li>
             <li><span class="dream-box-pending">□</span> <span>menekuni jalur psikologi</span></li>
             <li><span class="dream-box-pending">□</span> <span>menjejakkan langkah studi ke luar negeri / UK</span></li>
             <li class="dream-next-item"><span class="dream-box-pending">□</span> <span>mimpimu selanjutnya...</span></li>
@@ -2789,7 +3301,7 @@
           </div>
           <div class="safe-phase-item">
             <span class="safe-phase-step">FASE 03 · MELANGKAH</span>
-            <h4 class="safe-phase-name">Menyimpan & Meneruskan</h4>
+            <h4 class="safe-phase-name">Menyimpan &amp; Meneruskan</h4>
             <p class="safe-phase-copy">Meletakkan cerita di tempatnya agar langkah berikutnya bisa diambil dengan kepala yang lebih ringan.</p>
           </div>
         </div>
@@ -2833,9 +3345,9 @@
         </div>
 
         <div>
-          <div class="footer-col-title">TULISAN & KELAS</div>
+          <div class="footer-col-title">TULISAN &amp; KELAS</div>
           <ul class="footer-links">
-            <li><a href="catatan.html">Semua Catatan & Substack</a></li>
+            <li><a href="catatan.html">Semua Catatan &amp; Substack</a></li>
             <li><a href="materi-bahasa-inggris.html">Materi Bahasa Inggris</a></li>
             <li><a href="grammar-intensive.html">Kelas Grammar</a></li>
             <li><a href="kelas-speaking.html">Kelas Speaking</a></li>
@@ -2893,7 +3405,11 @@
       );
 
     function esc(s) {
-      return String(s ?? '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function renderMarkdownSafe(md) {
@@ -2928,7 +3444,7 @@
         .trim();
     }
 
-    /* Helper Sinkronisasi Member Desk (Lokal + Supabase member_desks) */
+    /* Sinkronisasi Member Desk */
     function getMemberId(visitor) {
       if (!visitor) return '';
       return String(visitor.email || visitor.name || '').trim().toLowerCase();
@@ -3059,7 +3575,7 @@
       }
     }
 
-    /* Satu Buku Novel Interaktif dengan Cover Paspor Biru Maroon */
+    /* Buku Paspor Interaktif */
     (function initNovelBookAnimation() {
       const closedWrap = document.getElementById('diaryClosedWrap');
       const coverBtn = document.getElementById('diaryCoverBtn');
@@ -3100,7 +3616,7 @@
       if (closeBtn) closeBtn.addEventListener('click', closeDiary);
     })();
 
-    /* Peta Titik Dunia Lega + 5 Pesawat Mulus Tanpa Garis Nyasar */
+    /* Peta Titik Dunia & Animasi Pesawat */
     (function initDottedWorldStage() {
       const canvas = document.getElementById('dottedWorldCanvas');
       const stage = document.querySelector('.dotted-map-stage');
@@ -3110,7 +3626,7 @@
       const landRects = [
         [0.09, 0.20, 0.21, 0.24],
         [0.21, 0.50, 0.11, 0.32],
-        [0.45, 0.18, 0.14, 0.18],
+        [0.47, 0.18, 0.14, 0.18],
         [0.47, 0.38, 0.14, 0.34],
         [0.58, 0.18, 0.29, 0.36],
         [0.72, 0.56, 0.12, 0.10],
@@ -3330,7 +3846,7 @@
       requestAnimationFrame(render);
     })();
 
-    /* Departure Board (11 Rute + Jam + Logo/Badge Termasuk LNR) */
+    /* Departure Board */
     const defaultFlights = [
       { time: '06:10', mark: 'LNR', badge: 'mark-blue', airline: 'LNR · Sparkline', flight: 'DW 01', to: 'Benih mimpi di kepala', gate: 'G01', remark: 'DEPARTED' },
       { time: '06:35', mark: 'QTC', badge: 'mark-muted', airline: 'Quiet Compass', flight: 'DW 02', to: 'Suara ragu & jarak pandang sempit', gate: 'G02', remark: 'DEPARTED' },
@@ -3380,7 +3896,131 @@
       `).join('');
     }
 
-    /* Catatan & Substack: Supabase + Sampul Kartu Sebelum Dibuka */
+    /* Rak Cerita Dyandra */
+    (function initNovelRackSwipe() {
+      const NOVELS = [
+        {
+          id: "am-i-your-backburner",
+          title: "Am I Your Backburner",
+          cover: "",
+          status: "Ongoing",
+          statusType: "ongoing",
+          release: "Rilis · Desember 2026",
+          readUrl: "novel.html#bab-1",
+          synopsis:
+            "Tentang ruang tunggu emosional yang tidak pernah diberi nama jelas—ketika seseorang selalu hadir saat dibutuhkan, namun belum pernah benar-benar dipilih sebagai prioritas pertama."
+        },
+        {
+          id: "halaman-di-balik-jendela",
+          title: "Halaman di Balik Jendela",
+          cover: "",
+          status: "Selesai",
+          statusType: "selesai",
+          release: "Rilis · November 2026",
+          readUrl: "novel.html#bab-2",
+          synopsis:
+            "Kumpulan bab reflektif tentang percakapan yang tertahan, pagi yang berjalan lambat, dan cara berdamai dengan pikiran sendiri tanpa harus terburu-buru menemukan jawaban."
+        }
+      ];
+
+      if (!NOVELS.length) return;
+
+      let activeIndex = 0;
+      let pointerStartX = 0;
+      let isDragging = false;
+
+      const coverContainer = document.getElementById("novelCoverContainer");
+      const coverStage = document.getElementById("novelCoverStage");
+      const prevBtn = document.getElementById("novelPrevBtn");
+      const nextBtn = document.getElementById("novelNextBtn");
+      const dotsEl = document.getElementById("novelDots");
+      const titleEl = document.getElementById("novelTitleEl");
+      const statusEl = document.getElementById("novelStatusEl");
+      const releaseEl = document.getElementById("novelReleaseEl");
+      const readBtn = document.getElementById("novelReadBtn");
+      const synopsisEl = document.getElementById("novelSynopsisEl");
+
+      function renderDots() {
+        if (!dotsEl) return;
+        dotsEl.innerHTML = NOVELS.map((item, idx) => {
+          const cls = idx === activeIndex ? "novel-dot-btn is-active" : "novel-dot-btn";
+          return `<button type="button" class="${cls}" data-dot-idx="${idx}" aria-label="Pilih novel ${esc(item.title)}"></button>`;
+        }).join("");
+
+        dotsEl.querySelectorAll(".novel-dot-btn").forEach((dot) => {
+          dot.addEventListener("click", () => {
+            const idx = Number(dot.getAttribute("data-dot-idx"));
+            if (!Number.isNaN(idx)) goToNovel(idx);
+          });
+        });
+      }
+
+      function renderNovel() {
+        const book = NOVELS[activeIndex];
+        if (!book) return;
+
+        if (coverContainer) {
+          if (book.cover) {
+            coverContainer.innerHTML = `<img src="${esc(book.cover)}" alt="Cover novel ${esc(book.title)}" class="novel-cover-img" draggable="false" />`;
+          } else {
+            coverContainer.innerHTML = `
+              <div class="novel-cover-fallback">
+                <span class="novel-cover-fallback__kicker">DYANDRA'S NOVEL · 0${activeIndex + 1}</span>
+                <div class="novel-cover-fallback__title">${esc(book.title)}</div>
+                <span class="novel-cover-fallback__foot">${esc(book.status)}</span>
+              </div>
+            `;
+          }
+        }
+
+        if (titleEl) titleEl.textContent = book.title;
+
+        if (statusEl) {
+          statusEl.textContent = book.status;
+          statusEl.className =
+            book.statusType === "selesai" ? "novel-status-chip is-selesai" : "novel-status-chip";
+        }
+
+        if (releaseEl) releaseEl.textContent = book.release;
+        if (readBtn) readBtn.setAttribute("href", book.readUrl || "novel.html");
+        if (synopsisEl) synopsisEl.textContent = book.synopsis;
+
+        renderDots();
+      }
+
+      function goToNovel(nextIdx) {
+        const total = NOVELS.length;
+        activeIndex = ((nextIdx % total) + total) % total;
+        renderNovel();
+      }
+
+      prevBtn?.addEventListener("click", () => goToNovel(activeIndex - 1));
+      nextBtn?.addEventListener("click", () => goToNovel(activeIndex + 1));
+
+      coverStage?.addEventListener("pointerdown", (e) => {
+        pointerStartX = e.clientX;
+        isDragging = true;
+      });
+
+      window.addEventListener("pointerup", (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        const diffX = e.clientX - pointerStartX;
+        if (Math.abs(diffX) > 40) {
+          if (diffX < 0) goToNovel(activeIndex + 1);
+          else goToNovel(activeIndex - 1);
+        }
+      });
+
+      coverStage?.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") goToNovel(activeIndex + 1);
+        if (e.key === "ArrowLeft") goToNovel(activeIndex - 1);
+      });
+
+      renderNovel();
+    })();
+
+    /* Catatan & Substack */
     const defaultArticles = [
       {
         title: 'Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris',
@@ -3517,7 +4157,7 @@
       document.getElementById('readerModal').classList.remove('active');
     });
 
-    /* Menu Vertikal Profil, Hamburger Line di Sebelah Profil & Sinkronisasi Skor Leaderboard */
+    /* Menu Profil, Drawer & Sinkronisasi Skor Leaderboard */
     (async function initProfileMenuAndSync() {
       const visitor = loadStorageJson(VISITOR_KEY, null);
       const accountGroup = document.getElementById('headerAccountGroup');
