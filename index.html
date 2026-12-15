@@ -1820,7 +1820,8 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -2532,77 +2533,6 @@
 
     .footer-bottom-actions a:hover {
       color: var(--text-ink);
-    }
-
-    /* Reader Modal */
-    .reader-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 20, 20, 0.55);
-      z-index: 999;
-      padding: 24px 16px;
-      overflow-y: auto;
-    }
-
-    .reader-modal.active {
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    .reader-paper {
-      background: var(--bg-page);
-      max-width: 700px;
-      width: 100%;
-      border-radius: 16px;
-      padding: 34px 30px;
-      margin: 24px auto;
-    }
-
-    .reader-close {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      margin-bottom: 22px;
-      font-family: inherit;
-    }
-
-    .reader-meta {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      color: var(--accent-blue);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .reader-title {
-      font-family: 'Newsreader', serif;
-      font-size: 2.15rem;
-      font-weight: 400;
-      margin-bottom: 22px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .reader-body {
-      font-size: 1.02rem;
-      line-height: 1.85;
-    }
-
-    .reader-body p {
-      margin-bottom: 14px;
-    }
-
-    .reader-body blockquote {
-      border-left: 3px solid var(--accent-gold);
-      padding-left: 14px;
-      color: var(--text-muted);
-      font-style: italic;
-      margin: 14px 0;
     }
   </style>
 </head>
@@ -3329,15 +3259,6 @@
     </footer>
   </div>
 
-  <div class="reader-modal" id="readerModal">
-    <div class="reader-paper">
-      <button type="button" class="reader-close" id="readerCloseBtn">← Kembali ke Beranda</button>
-      <div class="reader-meta" id="modalMeta"></div>
-      <h2 class="reader-title" id="modalTitle"></h2>
-      <div class="reader-body" id="modalBody"></div>
-    </div>
-  </div>
-
   <script>
     const SUPABASE_URL = 'https://qeqtadzwlscbfpworefp.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
@@ -3360,25 +3281,17 @@
 
     function esc(s) {
       return String(s ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function renderMarkdownSafe(md) {
-      const text = String(md || '');
-      try {
-        if (window.marked && typeof window.marked.parse === 'function') {
-          return window.marked.parse(text);
-        }
-      } catch (err) {
-        console.warn('marked.parse fallback:', err);
-      }
-      return text
-        .split(/\n\s*\n/)
-        .map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`)
-        .join('');
+    function slugify(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
     }
 
     function loadStorageJson(key, fallback) {
@@ -3962,9 +3875,10 @@
       renderNovel();
     })();
 
-    /* Catatan & Substack */
+    /* Catatan & Substack -> langsung ke baca-catatan.html?id=... */
     const defaultArticles = [
       {
+        id: 'berhenti-menerjemahkan',
         title: 'Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris',
         category: 'English Corner',
         read_time: '5 menit baca',
@@ -3972,6 +3886,7 @@
         body: 'Mulailah dengan melatih **chunking**—mengingat frasa utuh seperti *"From my perspective..."* agar otak tidak perlu menyusun ulang struktur kalimat dari nol.'
       },
       {
+        id: 'takut-gagal-mencoba',
         title: 'Mengapa Kita Sering Takut Gagal Sebelum Benar-Benar Mencoba?',
         category: 'Psychology Notes',
         read_time: '6 menit baca',
@@ -3979,6 +3894,7 @@
         body: 'Kegagalan bukanlah vonis atas nilai dirimu, melainkan data umpan balik untuk strategi berikutnya.'
       },
       {
+        id: 'seni-berpikir-lambat',
         title: 'Seni Berpikir Lambat di Tengah Dunia yang Serba Terburu-buru',
         category: 'Refleksi & Esai',
         read_time: '5 menit baca',
@@ -4014,14 +3930,21 @@
         console.warn('Gagal mengambil artikel dari Supabase, memakai data lokal/bawaan:', err);
       }
 
-      const seenTitles = new Set();
+      const seenIds = new Set();
       const merged = [];
 
       for (const item of [...cloudArticles, ...localArticles, ...defaultArticles]) {
-        const key = String(item?.title || '').trim().toLowerCase();
-        if (!key || seenTitles.has(key)) continue;
-        seenTitles.add(key);
-        merged.push(item);
+        const titleStr = String(item?.title || '').trim();
+        if (!titleStr) continue;
+        const noteId = String(item.id || slugify(titleStr)).trim();
+        const dedupKey = noteId.toLowerCase();
+        if (!dedupKey || seenIds.has(dedupKey)) continue;
+        seenIds.add(dedupKey);
+        merged.push({
+          ...item,
+          id: noteId,
+          title: titleStr
+        });
       }
 
       return merged;
@@ -4040,13 +3963,14 @@
         return;
       }
 
-      box.innerHTML = list.map((a, idx) => {
+      box.innerHTML = list.map((a) => {
         const coverSrc = a.cover_url || DEFAULT_COVER_SVG;
-        const plainExcerpt = stripMarkdownPreview(a.raw_body || a.body || '');
+        const plainExcerpt = stripMarkdownPreview(a.summary || a.raw_body || a.body || '');
         const songBadge = a.song?.title ? ` · ♪ ${esc(a.song.title)}` : '';
+        const detailHref = `baca-catatan.html?id=${encodeURIComponent(a.id)}`;
 
         return `
-          <article class="editorial-card" data-art-idx="${idx}">
+          <a href="${esc(detailHref)}" class="editorial-card">
             <div class="editorial-cover-wrap">
               <img
                 class="editorial-cover-img"
@@ -4065,25 +3989,9 @@
                 <span>Baca →</span>
               </div>
             </div>
-          </article>
+          </a>
         `;
       }).join('');
-
-      box.querySelectorAll('.editorial-card').forEach(card => {
-        card.addEventListener('click', () => {
-          const art = list[Number(card.dataset.artIdx)];
-          if (!art) return;
-
-          const modalCover = art.cover_url
-            ? `<img src="${esc(art.cover_url)}" alt="${esc(art.title)}" onerror="this.remove();" style="width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin-bottom:16px;border:1px solid var(--border-soft);" />`
-            : '';
-
-          document.getElementById('modalMeta').textContent = `${art.category || 'Catatan'} · ${art.read_time || '5 menit baca'}`;
-          document.getElementById('modalTitle').textContent = art.title;
-          document.getElementById('modalBody').innerHTML = modalCover + renderMarkdownSafe(art.body || '');
-          document.getElementById('readerModal').classList.add('active');
-        });
-      });
     }
 
     function setFilter(cat) {
@@ -4093,10 +4001,6 @@
 
     document.querySelectorAll('.filter-pill').forEach(p => {
       p.addEventListener('click', () => setFilter(p.dataset.cat));
-    });
-
-    document.getElementById('readerCloseBtn').addEventListener('click', () => {
-      document.getElementById('readerModal').classList.remove('active');
     });
 
     /* Menu Profil, Drawer & Sinkronisasi Skor Leaderboard */
