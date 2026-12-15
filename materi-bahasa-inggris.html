@@ -3,180 +3,114 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Parts of Speech Fieldbook — Catatan Bahasa Inggris</title>
+  <title>Parts of Speech — Dandelion Fieldbook</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --desk: #e5dfd3;
-      --paper-left: #faf7f0;
-      --paper-right: #f4efe4;
-      --ink: #211e1a;
-      --ink-soft: #4b463e;
-      --ink-muted: #7c756a;
-      --sage: #3d594a;
-      --sage-wash: rgba(61, 89, 74, 0.1);
-      --ochre: #9c6234;
-      --ochre-wash: rgba(156, 98, 52, 0.1);
-      --line: rgba(33, 30, 26, 0.14);
-      --line-strong: rgba(33, 30, 26, 0.28);
-      --font-serif: "Cormorant Garamond", Georgia, serif;
-      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-hand: "Caveat", cursive;
-      --font-mono: "JetBrains Mono", monospace;
+      --sunset-top: #e8b798;
+      --sunset-mid: #d99b82;
+      --sunset-low: #c98678;
+      --sunset-glow: rgba(255, 224, 186, 0.45);
+      --paper-left: #fbf8f1;
+      --paper-right: #f5efe3;
+      --ink: #1e1b18;
+      --ink-soft: #4a453e;
+      --ink-muted: #7c7469;
+      --sage: #3c594a;
+      --sage-soft: rgba(60, 89, 74, 0.09);
+      --amber: #9c5b34;
+      --amber-soft: rgba(156, 91, 52, 0.1);
+      --rule: rgba(30, 27, 24, 0.14);
+      --rule-strong: rgba(30, 27, 24, 0.28);
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-editorial: "Lora", Georgia, serif;
+      --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", monospace;
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html,
     body {
       margin: 0;
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(255, 252, 245, 0.65), transparent 45%),
-        radial-gradient(circle at 85% 90%, rgba(61, 89, 74, 0.08), transparent 50%),
-        var(--desk);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      line-height: 1.68;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
-    /* Subtle paper texture */
+    body {
+      background:
+        radial-gradient(circle at 72% 18%, var(--sunset-glow), transparent 46%),
+        radial-gradient(circle at 22% 84%, rgba(255, 206, 163, 0.28), transparent 50%),
+        linear-gradient(155deg, var(--sunset-top) 0%, var(--sunset-mid) 52%, var(--sunset-low) 100%);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 3vw, 36px);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Soft atmospheric grain over sunset backdrop */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 60;
-      opacity: 0.032;
-      background-image: radial-gradient(#211e1a 0.6px, transparent 0.6px);
-      background-size: 13px 13px;
+      z-index: 2;
+      opacity: 0.04;
+      background-image: radial-gradient(#1e1b18 0.65px, transparent 0.65px);
+      background-size: 14px 14px;
     }
 
-    /* Floating dandelion seeds */
-    .dandelion-field {
+    /* Subtle drifting dandelion seeds on the sunset breeze */
+    .dandelion-breeze {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 4;
+      z-index: 3;
       overflow: hidden;
     }
 
-    .floating-seed {
+    .breeze-seed {
       position: absolute;
       width: 34px;
       height: 34px;
-      opacity: 0.36;
-      color: var(--sage);
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      color: rgba(255, 248, 236, 0.65);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .wrap {
+    /* Pure book wrapper — nothing else outside the book */
+    .book-scene {
+      width: 100%;
       max-width: 1140px;
-      margin: 0 auto;
-      padding: 20px 18px 72px;
       position: relative;
       z-index: 10;
+      perspective: 2300px;
     }
 
-    /* Top bar */
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .topbar a {
-      color: var(--ink-soft);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-    }
-
-    .topbar a:hover {
-      color: var(--ink);
-      border-bottom-color: var(--ink);
-    }
-
-    /* Topic bookmarks */
-    .topic-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin: 16px 0 18px;
-    }
-
-    .topic-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .topic-tab {
-      appearance: none;
-      background: rgba(250, 247, 240, 0.65);
-      border: 1px solid var(--line);
-      border-bottom: 2px solid transparent;
-      border-radius: 6px 6px 2px 2px;
-      padding: 6px 11px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-soft);
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .topic-tab:hover {
-      background: var(--paper-left);
-      color: var(--ink);
-    }
-
-    .topic-tab[aria-selected="true"] {
-      background: var(--paper-left);
-      color: var(--ink);
-      border-color: var(--line-strong);
-      border-bottom-color: var(--ochre);
-      font-weight: 600;
-      transform: translateY(-2px);
-    }
-
-    .page-counter {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--ink-soft);
-    }
-
-    /* Open Book Frame */
-    .book-frame {
-      background: #474037;
+    .book-binding {
+      background: #3a302b;
       padding: 10px;
       border-radius: 18px;
       box-shadow:
-        0 24px 52px rgba(28, 24, 19, 0.22),
-        0 4px 12px rgba(28, 24, 19, 0.14);
+        0 30px 68px rgba(38, 20, 14, 0.34),
+        0 6px 18px rgba(38, 20, 14, 0.18);
       position: relative;
-      perspective: 2200px;
     }
 
-    .book-frame::before,
-    .book-frame::after {
+    /* Page stack edges */
+    .book-binding::before,
+    .book-binding::after {
       content: "";
       position: absolute;
       top: 14px;
@@ -184,41 +118,40 @@
       width: 7px;
       background: repeating-linear-gradient(
         to right,
-        #ece6d9 0px,
-        #ece6d9 1px,
-        #d7cfc0 1px,
-        #d7cfc0 2px
+        #efe9dc 0px,
+        #efe9dc 1px,
+        #d8cfc0 1px,
+        #d8cfc0 2px
       );
       z-index: 1;
     }
 
-    .book-frame::before {
+    .book-binding::before {
       left: 5px;
       border-radius: 6px 0 0 6px;
     }
 
-    .book-frame::after {
+    .book-binding::after {
       right: 5px;
       border-radius: 0 6px 6px 0;
     }
 
-    .spread-viewport {
+    .book-viewport {
       position: relative;
       z-index: 2;
       border-radius: 10px;
       overflow: hidden;
-      background: #dbd4c6;
+      background: #dfd6c6;
       touch-action: pan-y;
       cursor: grab;
       user-select: none;
     }
 
-    .spread-viewport.dragging {
+    .book-viewport.dragging {
       cursor: grabbing;
     }
 
-    /* Underlying next/prev page preview revealed while dragging */
-    .under-layer {
+    .under-spread {
       position: absolute;
       inset: 0;
       display: grid;
@@ -227,42 +160,22 @@
       z-index: 1;
     }
 
-    /* Top draggable / flippable spread */
-    .active-spread {
+    .top-spread {
       display: grid;
       grid-template-columns: 1fr 1fr;
       min-height: 620px;
       position: relative;
       z-index: 3;
       transform-origin: center center;
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease;
-      box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease, opacity 0.25s ease;
     }
 
-    .active-spread.no-anim {
+    .top-spread.instant {
       transition: none;
     }
 
-    /* Crease shadow that follows drag position */
-    .drag-crease {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      width: 44px;
-      pointer-events: none;
-      z-index: 55;
-      opacity: 0;
-      background: linear-gradient(
-        to right,
-        transparent 0%,
-        rgba(255, 255, 255, 0.35) 38%,
-        rgba(33, 30, 26, 0.24) 55%,
-        transparent 100%
-      );
-      transition: opacity 0.15s ease;
-    }
-
-    .spread-viewport::after {
+    /* Center book gutter */
+    .book-viewport::after {
       content: "";
       position: absolute;
       top: 0;
@@ -274,61 +187,79 @@
       background: linear-gradient(
         to right,
         transparent 0%,
-        rgba(33, 30, 26, 0.04) 36%,
-        rgba(33, 30, 26, 0.14) 50%,
-        rgba(33, 30, 26, 0.04) 64%,
+        rgba(30, 27, 24, 0.04) 36%,
+        rgba(30, 27, 24, 0.14) 50%,
+        rgba(30, 27, 24, 0.04) 64%,
         transparent 100%
       );
       z-index: 6;
     }
 
-    .leaf {
-      padding: clamp(22px, 3.4vw, 40px);
+    .drag-fold-line {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 42px;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0;
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(255, 252, 245, 0.42) 38%,
+        rgba(30, 27, 24, 0.24) 56%,
+        transparent 100%
+      );
+      transition: opacity 0.12s ease;
+    }
+
+    .page-leaf {
+      padding: clamp(22px, 3.5vw, 40px);
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .leaf-left {
+    .leaf-l {
       background:
-        linear-gradient(to left, rgba(33, 30, 26, 0.03), transparent 14%),
+        linear-gradient(to left, rgba(30, 27, 24, 0.03), transparent 14%),
         var(--paper-left);
-      border-right: 1px solid rgba(33, 30, 26, 0.08);
+      border-right: 1px solid rgba(30, 27, 24, 0.08);
     }
 
-    .leaf-right {
+    .leaf-r {
       background:
-        linear-gradient(to right, rgba(33, 30, 26, 0.03), transparent 14%),
+        linear-gradient(to right, rgba(30, 27, 24, 0.03), transparent 14%),
         var(--paper-right);
     }
 
-    /* Dandelion ornaments */
-    .dandelion-ornament {
+    /* Dandelion ornaments inside leaves */
+    .dandelion-art {
       position: absolute;
       pointer-events: none;
-      opacity: 0.22;
+      opacity: 0.2;
     }
 
-    .dandelion-ornament.bl {
+    .dandelion-art.bottom-l {
       bottom: 14px;
       left: 14px;
-      width: 118px;
-      height: 136px;
+      width: 116px;
+      height: 134px;
       color: var(--sage);
     }
 
-    .dandelion-ornament.tr {
+    .dandelion-art.top-r {
       top: 14px;
       right: 16px;
-      width: 96px;
-      height: 96px;
-      color: var(--ochre);
-      opacity: 0.19;
+      width: 92px;
+      height: 92px;
+      color: var(--amber);
+      opacity: 0.18;
     }
 
-    /* Page typography */
-    .leaf-head {
+    /* Editorial page header & typography */
+    .running-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -338,72 +269,74 @@
       text-transform: uppercase;
       color: var(--ink-muted);
       padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--rule);
       margin-bottom: 18px;
     }
 
-    .leaf-title {
-      font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 2.7vw, 2.3rem);
+    .leaf-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 2.6vw, 2.25rem);
       font-weight: 600;
-      line-height: 1.14;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
       margin: 0 0 12px;
       color: var(--ink);
     }
 
-    .leaf-title em {
+    .leaf-heading em {
       font-style: italic;
-      color: var(--sage);
       font-weight: 500;
+      color: var(--sage);
     }
 
-    .leaf p {
+    .page-leaf p {
       margin: 0 0 12px;
       font-size: 0.94rem;
       color: var(--ink-soft);
     }
 
-    .leaf p strong {
+    .page-leaf p strong {
       color: var(--ink);
     }
 
-    .callout-strip {
+    .note-box {
       margin: 14px 0;
       padding: 12px 14px;
       border-left: 3px solid var(--sage);
-      background: var(--sage-wash);
-      font-size: 0.9rem;
+      background: var(--sage-soft);
+      font-family: var(--font-editorial);
+      font-size: 0.94rem;
       color: var(--ink);
     }
 
-    .callout-strip.warn {
-      border-left-color: var(--ochre);
-      background: var(--ochre-wash);
+    .note-box.caution {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
     }
 
-    .hand-note {
+    .marginal-quote {
       margin-top: 12px;
       padding: 10px 14px;
-      border-left: 2px solid var(--ochre);
-      background: var(--ochre-wash);
-      font-family: var(--font-hand);
-      font-size: 1.28rem;
-      line-height: 1.3;
+      border-left: 2px solid var(--amber);
+      background: var(--amber-soft);
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 0.98rem;
       color: var(--ink);
     }
 
-    /* Structured points */
-    .point-list {
+    /* Topic breakdown rows */
+    .anatomy-list {
       margin: 10px 0 14px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--rule);
     }
 
-    .point-item {
+    .anatomy-row {
       padding: 11px 0;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--rule);
     }
 
-    .point-top {
+    .anatomy-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -411,14 +344,14 @@
       margin-bottom: 4px;
     }
 
-    .point-name {
-      font-family: var(--font-serif);
-      font-size: 1.22rem;
+    .anatomy-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
       font-weight: 600;
       color: var(--ink);
     }
 
-    .point-tag {
+    .anatomy-tag {
       font-family: var(--font-mono);
       font-size: 10px;
       text-transform: uppercase;
@@ -426,53 +359,53 @@
       color: var(--sage);
     }
 
-    .example-line {
-      font-family: var(--font-serif);
+    .sample-sentence {
+      font-family: var(--font-editorial);
       font-style: italic;
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       color: var(--ink);
       margin-top: 4px;
     }
 
-    /* Question blocks: Pilgan, Uraian, Essay */
-    .q-block {
+    /* Quiz styles: Pilgan, Uraian, Essay */
+    .exercise-item {
       padding: 14px 0;
-      border-top: 1px dashed var(--line-strong);
+      border-top: 1px dashed var(--rule-strong);
     }
 
-    .q-block:first-child {
+    .exercise-item:first-child {
       border-top: none;
       padding-top: 0;
     }
 
-    .q-type {
+    .exercise-tag {
       font-family: var(--font-mono);
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--ochre);
+      color: var(--amber);
       display: block;
       margin-bottom: 4px;
     }
 
-    .q-prompt {
+    .exercise-q {
       font-weight: 600;
       font-size: 0.93rem;
       color: var(--ink);
       margin: 0 0 9px;
     }
 
-    .choice-row {
+    .option-group {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
       margin-bottom: 8px;
     }
 
-    .choice-btn {
+    .opt-btn {
       appearance: none;
       background: transparent;
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--rule-strong);
       border-radius: 4px;
       padding: 6px 11px;
       font-size: 0.85rem;
@@ -481,48 +414,47 @@
       transition: all 0.15s ease;
     }
 
-    .choice-btn:hover {
-      background: rgba(33, 30, 26, 0.05);
+    .opt-btn:hover {
+      background: rgba(30, 27, 24, 0.05);
     }
 
-    .choice-btn.ok {
+    .opt-btn.right {
       background: var(--sage);
       border-color: var(--sage);
-      color: #faf7f0;
+      color: #fbf8f1;
     }
 
-    .choice-btn.no {
-      background: var(--ochre);
-      border-color: var(--ochre);
-      color: #faf7f0;
+    .opt-btn.wrong {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #fbf8f1;
     }
 
-    .answer-box,
-    .essay-box {
+    .field-uraian,
+    .field-essay {
       width: 100%;
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--rule-strong);
       border-radius: 6px;
       padding: 9px 11px;
-      font-family: var(--font-sans);
+      font-family: var(--font-body);
       font-size: 0.88rem;
-      background: rgba(255, 253, 248, 0.8);
+      background: rgba(255, 253, 248, 0.82);
       color: var(--ink);
     }
 
-    .essay-box {
-      min-height: 78px;
+    .field-essay {
+      min-height: 76px;
       resize: vertical;
     }
 
-    .check-row {
+    .action-line {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: 8px;
       margin-top: 8px;
     }
 
-    .mini-btn {
+    .small-act {
       appearance: none;
       background: var(--ink);
       color: var(--paper-left);
@@ -534,132 +466,140 @@
       cursor: pointer;
     }
 
-    .mini-btn.sec {
+    .small-act.outline {
       background: transparent;
       color: var(--ink);
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--rule-strong);
     }
 
-    .q-feedback {
+    .reply-line {
       margin-top: 7px;
-      font-size: 0.85rem;
-      color: var(--ink-soft);
+      font-family: var(--font-editorial);
       font-style: italic;
+      font-size: 0.89rem;
+      color: var(--ink-soft);
     }
 
-    /* Final CTA cards on last page */
-    .cta-pair {
+    /* Final page CTA buttons to class homepages */
+    .class-doors {
       display: grid;
       gap: 12px;
       margin-top: 10px;
     }
 
-    .cta-box {
+    .class-door {
       padding: 15px 16px;
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--rule-strong);
       border-radius: 8px;
-      background: rgba(255, 253, 248, 0.8);
+      background: rgba(255, 253, 248, 0.82);
     }
 
-    .cta-box h3 {
-      font-family: var(--font-serif);
+    .class-door h3 {
+      font-family: var(--font-display);
       font-size: 1.35rem;
       margin: 2px 0 5px;
     }
 
-    .cta-box p {
+    .class-door p {
       font-size: 0.88rem;
-      margin: 0 0 10px;
+      margin: 0 0 11px;
     }
 
-    .cta-go {
+    .door-link {
       display: inline-block;
-      padding: 8px 15px;
+      padding: 8px 16px;
       border-radius: 999px;
       background: var(--ink);
       color: var(--paper-left);
       text-decoration: none;
       font-size: 0.83rem;
       font-weight: 600;
+      transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
-    /* Bottom turn bar */
-    .leaf-foot {
+    .door-link:hover {
+      background: #363029;
+      transform: translateY(-1px);
+    }
+
+    /* Subtle page turner & chapter jump inside book footer */
+    .leaf-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       padding-top: 12px;
       margin-top: 16px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--rule);
       font-family: var(--font-mono);
       font-size: 10.5px;
       color: var(--ink-muted);
     }
 
-    .turn-btn {
+    .chapter-pick {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-soft);
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .turn-control {
       appearance: none;
       background: transparent;
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--rule-strong);
       border-radius: 999px;
       padding: 6px 13px;
-      font-family: var(--font-sans);
+      font-family: var(--font-body);
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--ink);
       cursor: pointer;
     }
 
-    .turn-btn:hover:not(:disabled) {
+    .turn-control:hover:not(:disabled) {
       background: var(--ink);
       color: var(--paper-left);
     }
 
-    .turn-btn:disabled {
+    .turn-control:disabled {
       opacity: 0.32;
       cursor: not-allowed;
     }
 
     @media (max-width: 880px) {
-      .active-spread,
-      .under-layer {
+      .top-spread,
+      .under-spread {
         grid-template-columns: 1fr;
         min-height: auto;
       }
 
-      .spread-viewport::after {
+      .book-viewport::after {
         display: none;
       }
 
-      .leaf-left {
+      .leaf-l {
         border-right: none;
-        border-bottom: 1px dashed var(--line-strong);
+        border-bottom: 1px dashed var(--rule-strong);
       }
     }
   </style>
 </head>
 <body>
-  <div class="dandelion-field" id="dandelionField" aria-hidden="true"></div>
-  <div class="drag-crease" id="dragCrease" aria-hidden="true"></div>
+  <div class="dandelion-breeze" id="dandelionBreeze" aria-hidden="true"></div>
+  <div class="drag-fold-line" id="dragFoldLine" aria-hidden="true"></div>
 
-  <div class="wrap">
-    <header class="topbar">
-      <a href="index.html">← Kembali ke Ruang Belajar</a>
-      <span>Parts of Speech · Swipe Kertas Mengikuti Jari</span>
-    </header>
-
-    <div class="topic-bar">
-      <div class="topic-tabs" id="topicTabs" role="tablist"></div>
-      <div class="page-counter" id="pageCounter"></div>
-    </div>
-
-    <div class="book-frame">
-      <div class="spread-viewport" id="spreadViewport">
-        <div class="under-layer" id="underLayer" aria-hidden="true"></div>
-        <div class="active-spread" id="activeSpread"></div>
+  <main class="book-scene" aria-label="Buku Saku Parts of Speech">
+    <div class="book-binding">
+      <div class="book-viewport" id="bookViewport">
+        <div class="under-spread" id="underSpread" aria-hidden="true"></div>
+        <div class="top-spread" id="topSpread" role="region" aria-live="polite"></div>
       </div>
     </div>
-  </div>
+  </main>
 
   <script>
     const SEED_SVG = `
@@ -693,29 +633,26 @@
       </svg>
     `;
 
-    // Each topic has 4–5 pages (rendered in 2-page spreads, with step-by-step page states)
-    // We build a flat array of 28 single pages (4 pages x 7 parts of speech) so every single page (1..28)
-    // can be swiped and turned one by one, paired as left/right leaves in the open book!
     const PAGES = [
-      // ================= 1. NOUN (4 halaman) =================
+      // 1. NOUN (4 halaman)
       {
         topic: "01 · Noun",
         part: "Noun (Kata Benda)",
         pageNo: 1,
-        step: "Hal. 1 / 4 · Akar & Fungsi",
+        step: "1 / 4 · Akar & Fungsi",
         title: "Noun: Akar dari 'Sesuatu' di Kalimat",
         paragraphs: [
           "Bayangin kalimat itu kayak panggung. <strong>Noun</strong> adalah tokoh, benda, tempat, atau ide yang naik ke panggung tersebut—seperti <em>book, coffee, student, idea,</em> atau <em>patience</em>.",
-          "Tanpa noun, kamu sering bingung mau ngomongin 'siapa' atau 'apa' yang lagi dibahas. Di kalimat, posisi paling sering dari noun adalah jadi <strong>subjek</strong> (yang melakukan/dialami) atau <strong>objek</strong> (yang dikenai aksi)."
+          "Tanpa noun, kamu sering bingung mau ngomongin 'siapa' atau 'apa' yang lagi dibahas. Posisi paling umum noun adalah jadi <strong>subjek</strong> atau <strong>objek</strong>."
         ],
-        callout: "Rumus cepat ngecek noun: coba pasang kata 'a/an/the' atau 'many/much' di depannya. Kalau masih masuk akal sebagai benda/konsep, kemungkinan besar itu noun.",
-        hand: "Mulai dari benda yang kelihatan sampai rasa abstrak—semuanya bisa jadi noun."
+        note: "Tes cepat: coba taruh 'a/an/the' atau 'many/much' di depannya. Kalau nyambung sebagai benda/konsep, kemungkinan besar itu noun.",
+        quote: "Dari benda nyata sampai rasa abstrak—semuanya bisa jadi noun."
       },
       {
         topic: "01 · Noun",
         part: "Noun (Kata Benda)",
         pageNo: 2,
-        step: "Hal. 2 / 4 · Jenis Utama",
+        step: "2 / 4 · Jenis Utama",
         title: "Countable, Uncountable & Proper Noun",
         points: [
           {
@@ -726,8 +663,8 @@
           },
           {
             name: "Uncountable Noun",
-            tag: "Tidak dihitung per biji",
-            desc: "Dianggap satu kesatuan/zat/konsep. Biasanya nggak pakai 'a/an' langsung dan nggak ditambah -s. Contoh: <em>water, information, advice, rice, homework</em>.",
+            tag: "Tidak dihitung satuan langsung",
+            desc: "Dianggap satu kesatuan/zat/konsep; jarang pakai 'a/an' langsung atau '-s'. Contoh: <em>water, information, advice, rice, homework</em>.",
             ex: "Thanks for the practical advice."
           },
           {
@@ -737,81 +674,81 @@
             ex: "Rina studies in Medan every Monday."
           }
         ],
-        hand: "Tip: 'Advice' dan 'information' di bahasa Inggris itu uncountable—nggak pakai 'informations'."
+        quote: "'Advice' dan 'information' di bahasa Inggris itu uncountable—nggak pakai 'informations'."
       },
       {
         topic: "01 · Noun",
         part: "Noun (Kata Benda)",
         pageNo: 3,
-        step: "Hal. 3 / 4 · Jebakan Umum",
+        step: "3 / 4 · Jebakan Umum",
         title: "Kenapa 'Many Information' Itu Keliru?",
         paragraphs: [
-          "Kesalahan paling umum penutur Indonesia adalah menyamakan sifat noun bahasa Indonesia dengan bahasa Inggris. Di kita, 'informasi' atau 'saran' bisa langsung dibilang 'banyak informasi' tanpa mikir bentuk jamaknya.",
+          "Kesalahan umum penutur Indonesia adalah menyamakan sifat noun bahasa Indonesia dengan bahasa Inggris. Di kita, 'banyak informasi' atau 'banyak saran' terdengar wajar tanpa mikir bentuk jamaknya.",
           "Di bahasa Inggris, kalau noun bersifat <strong>uncountable</strong>, pakainya <strong>much</strong> atau <strong>a lot of</strong>, dan kalau mau menghitung satuan, pakai wadah/satuan pengukurnya (<em>a piece of advice, two glasses of water</em>)."
         ],
-        callout: {
-          warn: true,
+        note: {
+          caution: true,
           text: "Jebakan: 'I need more informations.' → Perbaikan: 'I need more information' atau 'some extra details'."
         },
-        hand: "Jangan lawan logika bahasa target—pakai wadahnya kalau mau dihitung."
+        quote: "Pakai satuan pengukurnya kalau mau dihitung."
       },
       {
         topic: "01 · Noun",
         part: "Noun (Kata Benda)",
         pageNo: 4,
-        step: "Hal. 4 / 4 · Latihan Campuran",
+        step: "4 / 4 · Latihan Campuran",
         title: "Latihan Noun: Pilgan, Uraian & Essay",
         quiz: {
           pilgan: {
-            prompt: "1. [Pilgan] Kalimat mana yang paling tepat secara tata bahasa?",
+            prompt: "1. [Pilgan] Kalimat mana yang paling tepat?",
             options: [
-              { label: "She gave me good advice.", ok: true, fb: "Benar! 'Advice' uncountable dan tidak perlu '-s' atau 'an'." },
+              { label: "She gave me good advice.", ok: true, fb: "Benar! 'Advice' uncountable dan tidak pakai '-s'." },
               { label: "She gave me many advices.", ok: false, fb: "Kurang tepat—'advice' tidak dijamakkan dengan '-s'." },
               { label: "She gave me an informations.", ok: false, fb: "Kurang tepat—'information' uncountable." }
             ]
           },
           uraian: {
-            prompt: "2. [Uraian] Ubah kalimat ini agar benar: 'He has two homeworks tonight.' Jelaskan alasannya singkat.",
+            prompt: "2. [Uraian] Perbaiki: 'He has two homeworks tonight.' Jelaskan alasannya.",
             sample: "He has two homework assignments tonight. ('Homework' uncountable, jadi pakai satuan seperti 'assignments' atau 'a lot of homework')."
           },
           essay: {
-            prompt: "3. [Essay Singkat] Tulis 2 kalimat tentang aktivitas belajarmu yang memakai minimal 1 countable noun dan 1 uncountable noun.",
-            sample: "Contoh: I bring one notebook and some water to my study desk. Writing short notes helps me keep my focus."
+            prompt: "3. [Essay] Tulis 2 kalimat tentang aktivitas belajarmu yang memakai minimal 1 countable noun dan 1 uncountable noun.",
+            sample: "Contoh: I bring one notebook and some water to my desk. Writing short notes helps me keep focus."
           }
         }
       },
 
-      // ================= 2. PRONOUN (4 halaman) =================
+      // 2. PRONOUN (4 halaman)
       {
         topic: "02 · Pronoun",
         part: "Pronoun (Kata Ganti)",
         pageNo: 5,
-        step: "Hal. 1 / 4 · Akar & Fungsi",
+        step: "1 / 4 · Akar & Fungsi",
         title: "Pronoun: Pengganti Biar Kalimat Nggak Muter",
         paragraphs: [
-          "Bayangin kalau tiap kali nyebut nama temanmu, kamu harus ngulang terus: <em>'Dito datang. Dito bawa tas. Dito duduk.'</em> Capek dan kaku banget, kan? Di situlah <strong>pronoun</strong> bekerja: menggantikan noun yang konteksnya sudah jelas.",
-          "Bedanya pronoun sama noun: pronoun tidak berdiri sebagai nama benda baru, tapi menunjuk balik atau menunjuk langsung ke pihak/benda tertentu."
+          "Kalau tiap kali nyebut nama teman kamu harus ngulang terus—<em>'Dito datang. Dito bawa tas. Dito duduk.'</em>—kalimatnya bakal terasa berat. Di situlah <strong>pronoun</strong> dipakai: menggantikan noun yang konteksnya sudah jelas.",
+          "Pronoun membantu menjaga alur kalimat tetap ringkas tanpa mengulang kata yang sama."
         ],
-        callout: "Fungsi utama pronoun: menjaga alur kalimat tetap ringkas dan jelas tanpa mengulang kata yang sama terus-menerus.",
-        hand: "Pronoun itu seperti bayangan—mengikuti noun aslinya sesuai posisi di kalimat."
+        note: "Pronoun mengikuti perannya di kalimat—apakah sebagai pelaku (subjek), sasaran (objek), atau penunjuk milik.",
+        quote: "Pronoun itu penunjuk jalan ringkas biar kalimat nggak berputar di kata yang sama."
       },
       {
         topic: "02 · Pronoun",
         part: "Pronoun (Kata Ganti)",
         pageNo: 6,
-        step: "Hal. 2 / 4 · Jenis Utama",
+        step: "2 / 4 · Jenis Utama",
         title: "Subject, Object, Possessive & Reflexive",
         points: [
           {
             name: "Subject vs. Object Pronoun",
-            tag: "Posisi pelaku vs sasaran",
+            tag: "Pelaku vs sasaran",
             desc: "Subjek: <em>I, you, we, they, he, she, it</em>. Objek: <em>me, you, us, them, him, her, it</em>.",
             ex: "She called me, and then I replied to her."
           },
           {
             name: "Possessive Adjective vs. Pronoun",
             tag: "Kepemilikan",
-            desc: "Diikuti noun: <em>my, your, our, their, his, her</em>. Berdiri sendiri tanpa noun: <em>mine, yours, ours, theirs, his, hers</em>.",
+            desc: "Diikuti noun: <em>my, your, our, their, his, her</em>. Berdiri sendiri: <em>mine, yours, ours, theirs, his, hers</em>.",
             ex: "This pen is mine, not your pen."
           },
           {
@@ -821,33 +758,33 @@
             ex: "I fixed the slide myself using this template."
           }
         ],
-        hand: "Ingat bedanya: 'my book' butuh benda di belakangnya, kalau 'this book is mine' sudah selesai di 'mine'."
+        quote: "'My book' butuh benda di belakangnya; kalau berdiri sendiri pakainya 'mine'."
       },
       {
         topic: "02 · Pronoun",
         part: "Pronoun (Kata Ganti)",
         pageNo: 7,
-        step: "Hal. 3 / 4 · Jebakan Umum",
+        step: "3 / 4 · Jebakan Umum",
         title: "Ketuker 'Me' vs 'I' dan 'It's' vs 'Its'",
         paragraphs: [
-          "Banyak orang ragu saat ada dua orang di kalimat, misalnya: <em>'Raka and me went there'</em> atau <em>'Raka and I went there'</em>. Cara cek paling gampang: tutup nama 'Raka and'—kalimatnya jadi <em>'Me went there'</em> (salah) vs <em>'I went there'</em> (benar).",
-          "Jebakan lain: <strong>its</strong> (kepemilikan, tanpa apostrof) vs <strong>it's</strong> (singkatan dari <em>it is</em> atau <em>it has</em>)."
+          "Saat ada dua orang di subjek, misalnya <em>'Raka and I went there'</em> vs <em>'Raka and me went there'</em>, coba tutup 'Raka and'—<em>'I went there'</em> jelas lebih tepat.",
+          "Selain itu, bedakan <strong>its</strong> (kepemilikan, tanpa apostrof) dengan <strong>it's</strong> (singkatan dari <em>it is</em> atau <em>it has</em>)."
         ],
-        callout: {
-          warn: true,
-          text: "Jebakan: 'The cat hurt it's paw.' → Perbaikan: 'The cat hurt its paw' (karena milik kucing, bukan 'it is paw')."
+        note: {
+          caution: true,
+          text: "Jebakan: 'The cat hurt it's paw.' → Perbaikan: 'The cat hurt its paw' (kepemilikan milik kucing)."
         },
-        hand: "Trik cepat: coret nama temannya dulu untuk ngecek pakai 'I' atau 'me'."
+        quote: "Coret nama temannya dulu buat ngecek pakai 'I' atau 'me'."
       },
       {
         topic: "02 · Pronoun",
         part: "Pronoun (Kata Ganti)",
         pageNo: 8,
-        step: "Hal. 4 / 4 · Latihan Campuran",
+        step: "4 / 4 · Latihan Campuran",
         title: "Latihan Pronoun: Pilgan, Uraian & Essay",
         quiz: {
           pilgan: {
-            prompt: "1. [Pilgan] Pilih pronoun yang tepat: 'My brother and ___ finished the task.'",
+            prompt: "1. [Pilgan] 'My brother and ___ finished the task.'",
             options: [
               { label: "I", ok: true, fb: "Benar! Posisinya sebagai subjek bersama 'my brother'." },
               { label: "me", ok: false, fb: "Kurang tepat—'me' adalah object pronoun." },
@@ -855,41 +792,41 @@
             ]
           },
           uraian: {
-            prompt: "2. [Uraian] Perbaiki kalimat ini: 'That bag is her, not my.' Jelaskan perubahannya.",
-            sample: "That bag is hers, not mine. (Gunakan possessive pronoun 'hers' dan 'mine' karena berdiri sendiri tanpa kata benda di belakangnya)."
+            prompt: "2. [Uraian] Perbaiki: 'That bag is her, not my.' Jelaskan perubahannya.",
+            sample: "That bag is hers, not mine. (Pakai possessive pronoun 'hers' dan 'mine' karena tidak diikuti kata benda)."
           },
           essay: {
-            prompt: "3. [Essay Singkat] Tulis 2 kalimat pendek tentang belajar mandiri yang memakai 'myself' dan 'it'.",
-            sample: "Contoh: I review my vocabulary list by myself every evening. It helps me remember new words longer."
+            prompt: "3. [Essay] Tulis 2 kalimat pendek tentang belajar mandiri memakai 'myself' dan 'it'.",
+            sample: "Contoh: I review my notes by myself every evening. It helps me remember the material longer."
           }
         }
       },
 
-      // ================= 3. VERB (4 halaman) =================
+      // 3. VERB (4 halaman)
       {
         topic: "03 · Verb",
         part: "Verb (Kata Kerja)",
         pageNo: 9,
-        step: "Hal. 1 / 4 · Akar & Fungsi",
+        step: "1 / 4 · Akar & Fungsi",
         title: "Verb: Mesin Penggerak di Tengah Kalimat",
         paragraphs: [
           "Kalau noun adalah tokohnya, <strong>verb</strong> adalah mesin yang bikin adegan bergerak. Tanpa verb yang jelas, kumpulan kata cuma jadi frasa menggantung.",
-          "Verb tidak cuma berarti gerakan fisik seperti lari atau nulis—ia juga menunjukkan <strong>keadaan</strong> (<em>be, seem, exist</em>) atau <strong>pengalaman batin</strong> (<em>know, need, prefer</em>)."
+          "Verb tidak cuma aksi fisik (<em>write, walk</em>)—ia juga mencakup <strong>keadaan</strong> (<em>be, seem</em>) dan <strong>pengalaman batin</strong> (<em>know, need</em>)."
         ],
-        callout: "Setiap kalimat lengkap butuh minimal satu finite verb yang nyambung dengan subjeknya.",
-        hand: "Verb itu jantung kalimat—begitu verb-nya tepat, arah kalimat langsung hidup."
+        note: "Setiap kalimat lengkap butuh minimal satu finite verb yang sesuai dengan subjeknya.",
+        quote: "Begitu verb-nya pas, arah kalimat langsung hidup."
       },
       {
         topic: "03 · Verb",
         part: "Verb (Kata Kerja)",
         pageNo: 10,
-        step: "Hal. 2 / 4 · Jenis Utama",
+        step: "2 / 4 · Jenis Utama",
         title: "Action, Stative, Transitive & Intransitive",
         points: [
           {
             name: "Action vs. Stative Verb",
             tag: "Aksi vs keadaan",
-            desc: "Action: <em>write, run, build</em>. Stative: <em>know, believe, love, belong</em> (umumnya jarang dipakai di bentuk -ing untuk makna keadaan).",
+            desc: "Action: <em>write, run, build</em>. Stative: <em>know, believe, love, belong</em> (umumnya tidak dipakai di bentuk -ing untuk makna keadaan).",
             ex: "I know the answer now. (Bukan 'I am knowing')."
           },
           {
@@ -905,75 +842,75 @@
             ex: "The train arrived on time."
           }
         ],
-        hand: "Cek transitive/intransitive dengan nanya 'apa/siapa?' setelah verb: 'She sent apa?' → ada jawabannya."
+        quote: "Cek butuh objek atau nggak dengan nanya 'apa/siapa?' setelah verb."
       },
       {
         topic: "03 · Verb",
         part: "Verb (Kata Kerja)",
         pageNo: 11,
-        step: "Hal. 3 / 4 · Jebakan Umum",
-        title: "Bentuk Dasar, Past & Participle yang Sering Ketuker",
+        step: "3 / 4 · Jebakan Umum",
+        title: "Bentuk Dasar Setelah 'Did / Didn't / To'",
         paragraphs: [
-          "Banyak kalimat goyah karena bentuk verb tidak disesuaikan dengan pasangan katanya—misalnya setelah <em>did/didn't</em> masih pakai bentuk lampau, atau setelah <em>have/has</em> salah pilih participle.",
+          "Kesalahan yang sering muncul adalah tetap memakai bentuk lampau setelah <em>did</em> atau <em>didn't</em>.",
           "Setelah <strong>did / didn't / to</strong> (infinitive), verb kembali ke bentuk dasar (<em>go, write, see</em>), bukan <em>went, wrote, saw</em>."
         ],
-        callout: {
-          warn: true,
-          text: "Jebakan: 'I didn't went yesterday.' → Perbaikan: 'I didn't go yesterday' ('did' sudah menandai waktu lampau)."
+        note: {
+          caution: true,
+          text: "Jebakan: 'I didn't went yesterday.' → Perbaikan: 'I didn't go yesterday'."
         },
-        hand: "Begitu ada 'did' atau 'didn't', biarkan verb utamanya santai di bentuk dasar."
+        quote: "Begitu ada 'did' atau 'didn't', verb utamanya balik ke bentuk dasar."
       },
       {
         topic: "03 · Verb",
         part: "Verb (Kata Kerja)",
         pageNo: 12,
-        step: "Hal. 4 / 4 · Latihan Campuran",
+        step: "4 / 4 · Latihan Campuran",
         title: "Latihan Verb: Pilgan, Uraian & Essay",
         quiz: {
           pilgan: {
             prompt: "1. [Pilgan] Kalimat mana yang paling tepat?",
             options: [
-              { label: "I didn't finish the task on time.", ok: true, fb: "Benar! Setelah 'didn't' digunakan bentuk dasar 'finish'." },
+              { label: "I didn't finish the task on time.", ok: true, fb: "Benar! Setelah 'didn't' pakai bentuk dasar 'finish'." },
               { label: "I didn't finished the task on time.", ok: false, fb: "Kurang tepat—setelah 'didn't' tidak pakai '-ed'." },
               { label: "I am knowing what you mean.", ok: false, fb: "Kurang tepat—'know' adalah stative verb." }
             ]
           },
           uraian: {
-            prompt: "2. [Uraian] Bedakan secara singkat fungsi 'arrive' (intransitive) dan 'bring' (transitive) dalam kalimat.",
-            sample: "'Arrive' tidak butuh objek langsung ('We arrived early'), sedangkan 'bring' butuh objek ('We brought our notes')."
+            prompt: "2. [Uraian] Bedakan singkat fungsi 'arrive' dan 'bring' dalam kalimat.",
+            sample: "'Arrive' intransitive (tidak butuh objek langsung: 'We arrived early'), sedangkan 'bring' transitive ('We brought our notes')."
           },
           essay: {
-            prompt: "3. [Essay Singkat] Tulis 2 kalimat tentang rutinitas belajarmu menggunakan minimal 1 action verb dan 1 stative verb.",
+            prompt: "3. [Essay] Tulis 2 kalimat tentang rutinitas belajarmu memakai minimal 1 action verb dan 1 stative verb.",
             sample: "Contoh: I practice speaking out loud every morning. I believe steady habits beat cramming."
           }
         }
       },
 
-      // ================= 4. ADJECTIVE (4 halaman) =================
+      // 4. ADJECTIVE (4 halaman)
       {
         topic: "04 · Adjective",
         part: "Adjective (Kata Sifat)",
         pageNo: 13,
-        step: "Hal. 1 / 4 · Akar & Fungsi",
+        step: "1 / 4 · Akar & Fungsi",
         title: "Adjective: Memberi Warna pada Kata Benda",
         paragraphs: [
-          "Kalau noun itu 'kopi', <strong>adjective</strong> memberi tahu kopinya seperti apa: <em>warm coffee, bitter coffee, fresh coffee</em>. Peran utamanya menjelaskan atau membatasi <strong>noun / pronoun</strong>.",
-          "Letaknya bisa tepat di depan noun (<em>a clear explanation</em>) atau setelah linking verb seperti <em>be, seem, feel, look</em> (<em>the explanation is clear</em>)."
+          "Kalau noun itu 'kopi', <strong>adjective</strong> memberi tahu kopinya seperti apa: <em>warm coffee, bitter coffee, fresh coffee</em>. Fungsinya menjelaskan atau membatasi <strong>noun / pronoun</strong>.",
+          "Letaknya bisa di depan noun (<em>a clear explanation</em>) atau setelah linking verb seperti <em>be, seem, feel, look</em> (<em>the explanation is clear</em>)."
         ],
-        callout: "Adjective dalam bahasa Inggris tidak berubah bentuk karena jamak—tetap 'good ideas', bukan 'goods ideas'.",
-        hand: "Adjective itu penjelas noun—ia memperjelas rasa, ukuran, sifat, atau keadaan."
+        note: "Adjective dalam bahasa Inggris tidak berubah bentuk karena jamak—tetap 'good ideas', bukan 'goods ideas'.",
+        quote: "Adjective memperjelas sifat, keadaan, atau ciri kata benda."
       },
       {
         topic: "04 · Adjective",
         part: "Adjective (Kata Sifat)",
         pageNo: 14,
-        step: "Hal. 2 / 4 · Urutan & Bentuk -ed / -ing",
+        step: "2 / 4 · Urutan & '-ed' vs '-ing'",
         title: "Urutan Alami & Beda '-ed' vs '-ing'",
         points: [
           {
             name: "Urutan Wajar Sebelum Noun",
             tag: "Opinion → Size → Age → Color → Origin",
-            desc: "Penutur alami cenderung menyusun sifat dari opini/kesan, ukuran, usia, warna, lalu asal. Contoh: <em>a nice small old wooden desk</em>.",
+            desc: "Penutur alami cenderung menyusun sifat dari kesan/opini, ukuran, usia, warna, lalu asal. Contoh: <em>a nice small old wooden desk</em>.",
             ex: "She wore a neat black cotton shirt."
           },
           {
@@ -989,69 +926,69 @@
             ex: "The topic isn't boring; the pacing was too fast."
           }
         ],
-        hand: "-ed = perasaan di dalam diri; -ing = sifat dari benda/situasi yang bikin ngerasa begitu."
+        quote: "-ed = perasaan yang dirasakan; -ing = sifat dari benda/situasi yang memicunya."
       },
       {
         topic: "04 · Adjective",
         part: "Adjective (Kata Sifat)",
         pageNo: 15,
-        step: "Hal. 3 / 4 · Jebakan Umum",
+        step: "3 / 4 · Jebakan Umum",
         title: "Kenapa 'I Am Boring' Bisa Beda Arti?",
         paragraphs: [
-          "Kalau kamu bilang <em>'I'm bored'</em>, artinya kamu lagi ngerasa bosan. Tapi kalau kamu bilang <em>'I'm boring'</em>, artinya kamu lagi bilang dirimu sendiri ngebosenin buat orang lain.",
-          "Jebakan lain: menambahkan <strong>-ly</strong> pada kata yang sebenarnya sudah adjective seperti <em>friendly, lovely, lively</em>—kata-kata itu sudah adjective, bukan adverb."
+          "<em>'I'm bored'</em> artinya kamu yang merasa bosan; <em>'I'm boring'</em> artinya dirimu yang membosankan bagi orang lain.",
+          "Jebakan lain: kata seperti <em>friendly, lovely, lively</em> sudah berbentuk adjective meski berakhiran -ly."
         ],
-        callout: {
-          warn: true,
-          text: "Jebakan: 'I am so boring in this class.' → Perbaikan: 'I am so bored in this class' (kalau maksudnya kamu yang merasa bosan)."
+        note: {
+          caution: true,
+          text: "Jebakan: 'I am so boring in this class.' → Perbaikan: 'I am so bored in this class' (jika maksudnya kamu merasa bosan)."
         },
-        hand: "Hati-hati selip lidah antara 'bored' dan 'boring'—maknanya geser jauh."
+        quote: "Hati-hati selip antara 'bored' dan 'boring'—maknanya geser jauh."
       },
       {
         topic: "04 · Adjective",
         part: "Adjective (Kata Sifat)",
         pageNo: 16,
-        step: "Hal. 4 / 4 · Latihan Campuran",
+        step: "4 / 4 · Latihan Campuran",
         title: "Latihan Adjective: Pilgan, Uraian & Essay",
         quiz: {
           pilgan: {
-            prompt: "1. [Pilgan] Pilih kata yang tepat: 'The explanation was really ___, so I took notes.'",
+            prompt: "1. [Pilgan] 'The explanation was really ___, so I took notes.'",
             options: [
-              { label: "interesting", ok: true, fb: "Benar! Penjelasannya punya sifat yang menarik ('-ing')." },
-              { label: "interested", ok: false, fb: "Kurang tepat—'interested' dipakai untuk perasaan orangnya." },
-              { label: "interest", ok: false, fb: "Kurang tepat—'interest' di sini bukan adjective." }
+              { label: "interesting", ok: true, fb: "Benar! Penjelasannya punya sifat menarik ('-ing')." },
+              { label: "interested", ok: false, fb: "Kurang tepat—'interested' untuk perasaan orangnya." },
+              { label: "interest", ok: false, fb: "Kurang tepat—bukan bentuk adjective." }
             ]
           },
           uraian: {
-            prompt: "2. [Uraian] Jelaskan perbedaan makna 'The movie is tired' dan 'The movie is tiring'.",
-            sample: "'Tired' berarti lelah (tidak pas untuk film), sedangkan 'tiring' berarti melelahkan/menguras tenaga."
+            prompt: "2. [Uraian] Jelaskan beda makna 'The movie is tired' dan 'The movie is tiring'.",
+            sample: "'Tired' berarti lelah (tidak pas untuk film), sedangkan 'tiring' berarti melelahkan."
           },
           essay: {
-            prompt: "3. [Essay Singkat] Tulis 2 kalimat mendeskripsikan ruang belajarmu dengan minimal 2 adjective berbeda.",
+            prompt: "3. [Essay] Tulis 2 kalimat mendeskripsikan ruang belajarmu dengan minimal 2 adjective berbeda.",
             sample: "Contoh: My study corner is small and quiet. A warm lamp makes the desk feel comfortable."
           }
         }
       },
 
-      // ================= 5. ADVERB (4 halaman) =================
+      // 5. ADVERB (4 halaman)
       {
         topic: "05 · Adverb",
         part: "Adverb (Kata Keterangan)",
         pageNo: 17,
-        step: "Hal. 1 / 4 · Akar & Fungsi",
+        step: "1 / 4 · Akar & Fungsi",
         title: "Adverb: Pengatur Cara, Waktu & Takaran",
         paragraphs: [
-          "Kalau adjective menjelaskan <strong>noun</strong>, maka <strong>adverb</strong> bertugas menjelaskan <strong>verb</strong>, <strong>adjective</strong>, atau <strong>adverb lain</strong>.",
-          "Ia menjawab pertanyaan seperti: <em>bagaimana cara melakukannya? seberapa sering? seberapa kuat? kapan?</em> Contoh: <em>speak clearly, very quiet, often check</em>."
+          "Kalau adjective menjelaskan <strong>noun</strong>, maka <strong>adverb</strong> menjelaskan <strong>verb</strong>, <strong>adjective</strong>, atau <strong>adverb lain</strong>.",
+          "Ia menjawab pertanyaan: <em>bagaimana cara melakukannya? seberapa sering? seberapa kuat? kapan?</em> Contoh: <em>speak clearly, very quiet, often check</em>."
         ],
-        callout: "Tidak semua adverb berakhiran -ly—kata seperti 'fast, hard, well, often, never' juga adverb.",
-        hand: "Adverb itu pengatur nada gerak dan takaran—menggeser 'seberapa' dan 'bagaimana'."
+        note: "Tidak semua adverb berakhiran -ly—kata seperti 'fast, hard, well, often, never' juga adverb.",
+        quote: "Adverb mengatur 'bagaimana' dan 'seberapa' di dalam kalimat."
       },
       {
         topic: "05 · Adverb",
         part: "Adverb (Kata Keterangan)",
         pageNo: 18,
-        step: "Hal. 2 / 4 · Jenis & Posisi",
+        step: "2 / 4 · Jenis & Posisi",
         title: "Manner, Frequency, Degree & Letaknya",
         points: [
           {
@@ -1063,7 +1000,7 @@
           {
             name: "Adverb of Frequency (Frekuensi)",
             tag: "Seberapa sering",
-            desc: "<em>Always, usually, often, sometimes, rarely, never</em>. Umumnya diletakkan sebelum main verb atau setelah 'to be'.",
+            desc: "<em>Always, usually, often, sometimes, rarely, never</em>. Umumnya sebelum main verb atau setelah 'to be'.",
             ex: "I usually review my notes at night."
           },
           {
@@ -1073,185 +1010,185 @@
             ex: "The point is quite clear once you see the example."
           }
         ],
-        hand: "Posisi frekuensi yang aman: sebelum kata kerja utama ('usually write') atau sesudah 'am/is/are' ('am usually awake')."
+        quote: "Letakkan frekuensi di depan kata kerja utama atau setelah 'to be'."
       },
       {
         topic: "05 · Adverb",
         part: "Adverb (Kata Keterangan)",
         pageNo: 19,
-        step: "Hal. 3 / 4 · Jebakan Umum",
+        step: "3 / 4 · Jebakan Umum",
         title: "Good vs. Well dan Hard vs. Hardly",
         paragraphs: [
-          "<strong>Good</strong> adalah adjective (menjelaskan noun: <em>a good speaker</em>), sedangkan <strong>well</strong> adalah adverb (menjelaskan cara melakukan verb: <em>she speaks well</em>).",
-          "Sementara <strong>hard</strong> berarti keras/sungguh-sungguh (<em>work hard</em>), sedangkan <strong>hardly</strong> justru artinya <em>hampir tidak</em> (<em>hardly ever</em>)—maknanya beda jauh!"
+          "<strong>Good</strong> adalah adjective (<em>a good speaker</em>), sedangkan <strong>well</strong> adalah adverb (<em>she speaks well</em>).",
+          "Sementara <strong>hard</strong> berarti keras/sungguh-sungguh (<em>work hard</em>), sedangkan <strong>hardly</strong> berarti <em>hampir tidak</em> (<em>hardly ever</em>)."
         ],
-        callout: {
-          warn: true,
-          text: "Jebakan: 'He works hardly every day.' → Perbaikan: 'He works hard every day' ('hardly' artinya hampir tidak)."
+        note: {
+          caution: true,
+          text: "Jebakan: 'He works hardly every day.' → Perbaikan: 'He works hard every day'."
         },
-        hand: "Awas ketuker: 'work hard' = kerja keras; 'hardly work' = hampir nggak kerja."
+        quote: "'Work hard' = kerja keras; 'hardly work' = hampir nggak kerja."
       },
       {
         topic: "05 · Adverb",
         part: "Adverb (Kata Keterangan)",
         pageNo: 20,
-        step: "Hal. 4 / 4 · Latihan Campuran",
+        step: "4 / 4 · Latihan Campuran",
         title: "Latihan Adverb: Pilgan, Uraian & Essay",
         quiz: {
           pilgan: {
-            prompt: "1. [Pilgan] Pilih kata yang tepat: 'She explains difficult ideas ___.'",
+            prompt: "1. [Pilgan] 'She explains difficult ideas ___.'",
             options: [
               { label: "clearly", ok: true, fb: "Benar! 'Clearly' menerangkan cara kerja verb 'explains'." },
               { label: "clearness", ok: false, fb: "Kurang tepat—itu bentuk noun." },
-              { label: "hardly ever clearly", ok: false, fb: "Kurang tepat dan bertumpuk secara makna." }
+              { label: "hardly ever clearly", ok: false, fb: "Kurang tepat secara makna dan susunan." }
             ]
           },
           uraian: {
-            prompt: "2. [Uraian] Perbaiki kalimat ini: 'You did a well job.' Jelaskan kenapa salah.",
+            prompt: "2. [Uraian] Perbaiki: 'You did a well job.' Jelaskan alasannya.",
             sample: "You did a good job. ('Job' adalah noun, jadi butuh adjective 'good', bukan adverb 'well')."
           },
           essay: {
-            prompt: "3. [Essay Singkat] Tulis 2 kalimat tentang kebiasaan belajarmu memakai 1 adverb of frequency dan 1 adverb of manner.",
-            sample: "Contoh: I always read new articles slowly. I check unfamiliar words carefully before moving on."
+            prompt: "3. [Essay] Tulis 2 kalimat tentang kebiasaan belajarmu memakai 1 adverb of frequency dan 1 adverb of manner.",
+            sample: "Contoh: I always read new articles slowly. I check unfamiliar words carefully."
           }
         }
       },
 
-      // ================= 6. PREPOSITION & CONJUNCTION (4 halaman) =================
+      // 6. PREPOSITION & CONJUNCTION (4 halaman)
       {
         topic: "06 · Prep & Conj",
         part: "Preposition & Conjunction",
         pageNo: 21,
-        step: "Hal. 1 / 4 · Akar & Fungsi",
-        title: "Preposition & Conjunction: Penghubung Posisi & Alur",
+        step: "1 / 4 · Akar & Fungsi",
+        title: "Preposition & Conjunction: Posisi & Alur",
         paragraphs: [
           "<strong>Preposition</strong> (<em>in, on, at, to, from, with</em>) menunjukkan relasi ruang, waktu, arah, atau hubungan sebelum noun/pronoun.",
           "<strong>Conjunction</strong> (<em>and, but, so, because, although, when</em>) menghubungkan kata, frasa, atau klausa agar alur logika kalimat nyambung."
         ],
-        callout: "Preposition menghubungkan ke objek/waktu/tempat; conjunction menghubungkan antar-bagian atau antar-gagasan.",
-        hand: "Preposition = titik/arah/waktu; Conjunction = rel penyambung alur pikir."
+        note: "Preposition mengarah ke objek/waktu/tempat; conjunction menyambungkan bagian atau alur gagasan.",
+        quote: "Preposition menandai titik/arah; conjunction menyambungkan alur."
       },
       {
         topic: "06 · Prep & Conj",
         part: "Preposition & Conjunction",
         pageNo: 22,
-        step: "Hal. 2 / 4 · Pola Penting",
+        step: "2 / 4 · Pola Penting",
         title: "In / On / At dan Penghubung Alasan & Kontras",
         points: [
           {
             name: "At / On / In (Waktu)",
-            tag: "Dari spesifik ke luas",
-            desc: "<strong>At</strong> untuk jam/titik spesifik (<em>at 7 a.m.</em>), <strong>on</strong> untuk hari/tanggal (<em>on Monday</em>), <strong>in</strong> untuk bulan/tahun/periode lebih luas (<em>in December, in the morning</em>).",
+            tag: "Spesifik ke luas",
+            desc: "<strong>At</strong> untuk jam/titik spesifik (<em>at 7 a.m.</em>), <strong>on</strong> untuk hari/tanggal (<em>on Monday</em>), <strong>in</strong> untuk bulan/tahun/periode luas (<em>in December, in the morning</em>).",
             ex: "We meet on Friday in the morning at nine."
           },
           {
             name: "Because vs. Although",
             tag: "Sebab vs kontras",
-            desc: "<strong>Because</strong> memperkenalkan alasan/sebab; <strong>although / even though</strong> memperkenalkan fakta yang bertolak belakang dengan hasil utamanya.",
+            desc: "<strong>Because</strong> memperkenalkan alasan; <strong>although / even though</strong> memperkenalkan fakta kontras terhadap hasil utamanya.",
             ex: "I kept practicing although the topic felt tough at first."
           },
           {
             name: "So vs. But / And",
-            tag: "Hasil, lawan arah, tambahan",
+            tag: "Hasil, kontras, tambahan",
             desc: "<strong>And</strong> menambah, <strong>but</strong> mengontraskan, <strong>so</strong> menunjukkan akibat/hasil.",
             ex: "The notes were short, so I reviewed them quickly."
           }
         ],
-        hand: "Urutan waktu simpel: 'at' (jam) → 'on' (hari) → 'in' (bulan/tahun/bagian hari luas)."
+        quote: "Ingat urutannya: 'at' (jam) → 'on' (hari) → 'in' (bulan/tahun/periode luas)."
       },
       {
         topic: "06 · Prep & Conj",
         part: "Preposition & Conjunction",
         pageNo: 23,
-        step: "Hal. 3 / 4 · Jebakan Umum",
-        title: "Terjemahan Mentah Preposition & 'Although + But'",
+        step: "3 / 4 · Jebakan Umum",
+        title: "Terjemahan Mentah & 'Although + But'",
         paragraphs: [
-          "Preposition sering keliru kalau diterjemahkan langsung dari bahasa Indonesia—misalnya <em>'discuss about'</em> (seharusnya langsung <em>'discuss + topik'</em>) atau <em>'on Monday'</em> yang sering ketukar dengan <em>'in Monday'</em>.",
-          "Di bahasa Inggris, jangan memakai <strong>although</strong> dan <strong>but</strong> sekaligus dalam satu kalimat yang sama—pilih salah satu saja."
+          "Preposition sering keliru kalau diterjemahkan langsung dari bahasa Indonesia—misalnya <em>'discuss about'</em> (seharusnya langsung <em>'discuss + topik'</em>).",
+          "Jangan memakai <strong>although</strong> dan <strong>but</strong> sekaligus dalam satu kalimat yang sama."
         ],
-        callout: {
-          warn: true,
-          text: "Jebakan: 'Although it was late, but I still read.' → Perbaikan: 'Although it was late, I still read' (atau 'It was late, but I still read')."
+        note: {
+          caution: true,
+          text: "Jebakan: 'Although it was late, but I still read.' → Perbaikan: 'Although it was late, I still read'."
         },
-        hand: "Pilih satu penghubung kontras saja per kalimat—jangan ditumpuk 'although' dan 'but'."
+        quote: "Pilih satu penghubung kontras saja per kalimat."
       },
       {
         topic: "06 · Prep & Conj",
         part: "Preposition & Conjunction",
         pageNo: 24,
-        step: "Hal. 4 / 4 · Latihan Campuran",
+        step: "4 / 4 · Latihan Campuran",
         title: "Latihan Preposition & Conjunction",
         quiz: {
           pilgan: {
-            prompt: "1. [Pilgan] Pilih kombinasi yang tepat: 'Our study session starts ___ 8 a.m. ___ Tuesday.'",
+            prompt: "1. [Pilgan] 'Our study session starts ___ 8 a.m. ___ Tuesday.'",
             options: [
-              { label: "at / on", ok: true, fb: "Benar! 'At' untuk jam spesifik, 'on' untuk hari." },
+              { label: "at / on", ok: true, fb: "Benar! Jam pakai 'at', hari pakai 'on'." },
               { label: "in / at", ok: false, fb: "Kurang tepat—jam pakai 'at' dan hari pakai 'on'." },
               { label: "on / in", ok: false, fb: "Kurang tepat—urutan waktu 'at' lalu 'on'." }
             ]
           },
           uraian: {
-            prompt: "2. [Uraian] Perbaiki kalimat ini: 'We discussed about the plan.' Jelaskan alasannya.",
-            sample: "We discussed the plan. ('Discuss' sudah langsung diikuti objek tanpa 'about')."
+            prompt: "2. [Uraian] Perbaiki: 'We discussed about the plan.' Jelaskan alasannya.",
+            sample: "We discussed the plan. ('Discuss' langsung diikuti objek tanpa 'about')."
           },
           essay: {
-            prompt: "3. [Essay Singkat] Tulis 2 kalimat tentang jadwal belajarmu memakai 'on' atau 'at' serta 'because' atau 'although'.",
+            prompt: "3. [Essay] Tulis 2 kalimat tentang jadwal belajarmu memakai 'on' atau 'at' serta 'because' atau 'although'.",
             sample: "Contoh: I study on weekdays because I want steady progress. Although evenings get busy, I keep a short slot."
           }
         }
       },
 
-      // ================= 7. INTERJECTION & PENUTUP INTENSIF (4 halaman) =================
+      // 7. INTERJECTION & PENUTUP KELAS (4 halaman)
       {
         topic: "07 · Interjection & Kelas",
         part: "Interjection & Bedah Kalimat",
         pageNo: 25,
-        step: "Hal. 1 / 4 · Interjection",
+        step: "1 / 4 · Interjection",
         title: "Interjection: Seruan Spontan & Reaksi Singkat",
         paragraphs: [
-          "<strong>Interjection</strong> adalah kata atau seruan singkat untuk mengekspresikan reaksi spontan—seperti <em>oh, well, hey, oops, aha</em>.",
-          "Secara tata bahasa, interjection berdiri agak terpisah dari struktur inti kalimat, tapi sangat membantu mengatur suasana dan respons alami saat ngobrol."
+          "<strong>Interjection</strong> adalah kata atau seruan singkat untuk reaksi spontan—seperti <em>oh, well, hey, oops, aha</em>.",
+          "Secara struktur inti kalimat ia berdiri terpisah, tapi membantu mengatur nuansa dan respons alami saat berbicara."
         ],
-        callout: "Pakai interjection secukupnya agar obrolan terasa hidup tanpa mengubah kalimat jadi penuh seruan berlebihan.",
-        hand: "Interjection itu reaksi cepat—muncul pas kaget, ngeh, atau mau mulai merespons."
+        note: "Gunakan interjection secara wajar agar percakapan terasa hidup tanpa berlebihan.",
+        quote: "Interjection itu reaksi cepat yang muncul pas ngeh atau mulai merespons."
       },
       {
         topic: "07 · Interjection & Kelas",
         part: "Interjection & Bedah Kalimat",
         pageNo: 26,
-        step: "Hal. 2 / 4 · Bedah Kalimat Utuh",
+        step: "2 / 4 · Bedah Kalimat Utuh",
         title: "Cara Membedah Satu Kalimat dari Akarnya",
         points: [
           {
-            name: "Langkah 1 · Cari Verb & Noun Inti",
+            name: "1. Cari Verb & Noun Inti",
             tag: "Tulang punggung kalimat",
-            desc: "Pada kalimat <em>'Well, quiet students often write clear notes at home'</em>: <strong>write</strong> = verb, <strong>students</strong> & <strong>notes</strong> = noun.",
+            desc: "Pada <em>'Well, quiet students often write clear notes at home'</em>: <strong>write</strong> = verb, <strong>students</strong> & <strong>notes</strong> = noun.",
             ex: "students (noun) + write (verb) + notes (noun)"
           },
           {
-            name: "Langkah 2 · Cek Adjective & Adverb",
+            name: "2. Cek Adjective & Adverb",
             tag: "Pengubah makna",
-            desc: "<strong>quiet</strong> menerangkan 'students' (adjective); <strong>clear</strong> menerangkan 'notes' (adjective); <strong>often</strong> menerangkan frekuensi 'write' (adverb).",
+            desc: "<strong>quiet</strong> & <strong>clear</strong> = adjective; <strong>often</strong> = adverb frekuensi.",
             ex: "quiet (adj) · often (adv) · clear (adj)"
           },
           {
-            name: "Langkah 3 · Cek Preposition & Interjection",
+            name: "3. Cek Preposition & Interjection",
             tag: "Posisi & reaksi",
-            desc: "<strong>at home</strong> = prepositional phrase penunjuk tempat; <strong>Well</strong> = interjection pembuka.",
+            desc: "<strong>at home</strong> = penunjuk tempat; <strong>Well</strong> = interjection pembuka.",
             ex: "Well (interjection) · at home (preposition + noun)"
           }
         ],
-        hand: "Begitu kamu tahu peran tiap kata, kalimat panjang pun kelihatan susunannya."
+        quote: "Begitu peran tiap kata kelihatan, kalimat panjang pun lebih mudah dibaca."
       },
       {
         topic: "07 · Interjection & Kelas",
         part: "Interjection & Bedah Kalimat",
         pageNo: 27,
-        step: "Hal. 3 / 4 · Latihan Penutup",
+        step: "3 / 4 · Latihan Penutup",
         title: "Latihan Gabungan: Pilgan, Uraian & Essay",
         quiz: {
           pilgan: {
-            prompt: "1. [Pilgan] Pada kalimat 'Oh, she speaks English calmly', kata 'calmly' termasuk...",
+            prompt: "1. [Pilgan] Pada 'Oh, she speaks English calmly', kata 'calmly' termasuk...",
             options: [
               { label: "Adverb", ok: true, fb: "Benar! 'Calmly' menerangkan cara 'speaks'." },
               { label: "Adjective", ok: false, fb: "Kurang tepat—adjective menerangkan noun." },
@@ -1259,63 +1196,58 @@
             ]
           },
           uraian: {
-            prompt: "2. [Uraian] Identifikasi peran kata 'quick' dan 'quickly' pada: 'Take a quick look, and answer quickly.'",
+            prompt: "2. [Uraian] Identifikasi peran 'quick' dan 'quickly' pada: 'Take a quick look, and answer quickly.'",
             sample: "'Quick' adalah adjective (menerangkan noun 'look'), sedangkan 'quickly' adalah adverb (menerangkan verb 'answer')."
           },
           essay: {
-            prompt: "3. [Essay Singkat] Tulis 1 paragraf pendek (2–3 kalimat) tentang target belajarmu ke depan dengan kalimat yang rapi dan jelas.",
-            sample: "Contoh: I want to build stronger accuracy and confidence in English. Practicing step by step helps me understand how sentences work. Consistent effort makes every small lesson count."
+            prompt: "3. [Essay] Tulis 1 paragraf pendek (2–3 kalimat) tentang target belajarmu ke depan.",
+            sample: "Contoh: I want to build stronger accuracy and confidence in English. Practicing step by step helps me understand how sentences work."
           }
         }
       },
       {
         topic: "07 · Interjection & Kelas",
-        part: "Langkah Lanjut · Kelas Intensif",
+        part: "Kelas Intensif",
         pageNo: 28,
-        step: "Hal. 4 / 4 · Pilihan Kelas Intensif",
-        title: "Siap Melatihnya Lebih Dalam Bareng Kelas Intensif?",
+        step: "4 / 4 · Pilihan Kelas",
+        title: "Lanjut ke Halaman Penjelasan Kelas",
         paragraphs: [
-          "Memahami <strong>Parts of Speech</strong> dari akarnya memberi kamu peta dasar cara kerja kalimat. Kalau kamu ingin latihan yang lebih terstruktur, dikoreksi langsung, dan didampingi tahap demi tahap, pilih kelas yang sesuai kebutuhanmu di bawah ini:"
+          "Kalau kamu ingin pendampingan langsung, latihan terarah, dan umpan balik di tiap sesi, buka beranda penjelasan kelas di bawah ini:"
         ],
-        cta: true
+        doors: true
       }
     ];
 
-    const fieldEl = document.getElementById("dandelionField");
-    const creaseEl = document.getElementById("dragCrease");
-    const topicTabsEl = document.getElementById("topicTabs");
-    const pageCounterEl = document.getElementById("pageCounter");
-    const viewportEl = document.getElementById("spreadViewport");
-    const underLayerEl = document.getElementById("underLayer");
-    const activeSpreadEl = document.getElementById("activeSpread");
+    const breezeEl = document.getElementById("dandelionBreeze");
+    const foldLineEl = document.getElementById("dragFoldLine");
+    const viewportEl = document.getElementById("bookViewport");
+    const underSpreadEl = document.getElementById("underSpread");
+    const topSpreadEl = document.getElementById("topSpread");
 
-    // Current left page index (0-based). In desktop spread, shows PAGES[leftIdx] and PAGES[leftIdx+1].
-    // On mobile (<880px), shows single page PAGES[leftIdx].
     let leftIdx = 0;
 
-    // Seed floating ornaments
-    const seedCoords = [
-      { top: "10%", left: "4%", rot: -12 },
-      { top: "22%", left: "93%", rot: 18 },
-      { top: "66%", left: "3%", rot: 15 },
-      { top: "78%", left: "94%", rot: -20 }
+    const breezeCoords = [
+      { top: "9%", left: "4%", rot: -14 },
+      { top: "24%", left: "94%", rot: 18 },
+      { top: "72%", left: "3%", rot: 16 },
+      { top: "84%", left: "95%", rot: -22 }
     ];
 
-    function initSeeds() {
-      fieldEl.innerHTML = seedCoords
+    function initBreeze() {
+      breezeEl.innerHTML = breezeCoords
         .map(
           (c, i) =>
-            `<div class="floating-seed" id="fseed-${i}" style="top:${c.top};left:${c.left};transform:rotate(${c.rot}deg)">${SEED_SVG}</div>`
+            `<div class="breeze-seed" id="bseed-${i}" style="top:${c.top};left:${c.left};transform:rotate(${c.rot}deg)">${SEED_SVG}</div>`
         )
         .join("");
     }
 
-    function moveSeeds(idx) {
-      seedCoords.forEach((c, i) => {
-        const el = document.getElementById(`fseed-${i}`);
+    function driftBreeze(idx) {
+      breezeCoords.forEach((c, i) => {
+        const el = document.getElementById(`bseed-${i}`);
         if (!el) return;
-        const dx = ((idx + i) % 3 - 1) * 16;
-        const dy = ((idx + i * 2) % 3 - 1) * 12;
+        const dx = ((idx + i) % 3 - 1) * 18;
+        const dy = ((idx + i * 2) % 3 - 1) * 14;
         el.style.transform = `translate(${dx}px, ${dy}px) rotate(${c.rot + idx * 8}deg)`;
       });
     }
@@ -1324,64 +1256,45 @@
       return window.innerWidth <= 880;
     }
 
-    function getStepSize() {
+    function getStep() {
       return isMobile() ? 1 : 2;
     }
 
-    function renderTopicTabs() {
-      const uniqueTopics = [...new Set(PAGES.map((p) => p.topic))];
+    function nextTopicIndex() {
       const currentTopic = PAGES[leftIdx]?.topic;
-      topicTabsEl.innerHTML = "";
-
-      uniqueTopics.forEach((t) => {
-        const firstPageIndex = PAGES.findIndex((p) => p.topic === t);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "topic-tab";
-        btn.setAttribute("role", "tab");
-        btn.setAttribute("aria-selected", t === currentTopic ? "true" : "false");
-        btn.textContent = t;
-        btn.addEventListener("click", () => {
-          leftIdx = firstPageIndex;
-          renderBook();
-          moveSeeds(leftIdx);
-        });
-        topicTabsEl.appendChild(btn);
-      });
+      const idx = PAGES.findIndex((p, i) => i > leftIdx && p.topic !== currentTopic);
+      return idx !== -1 ? idx : 0;
     }
 
-    function renderSingleLeaf(page, sideClass, isRightLeaf) {
-      if (!page) {
-        return `<section class="leaf ${sideClass}"></section>`;
-      }
+    function renderLeaf(page, sideClass, isRight) {
+      if (!page) return `<section class="page-leaf ${sideClass}"></section>`;
 
-      let bodyContent = "";
-
+      let html = "";
       if (page.paragraphs) {
-        bodyContent += page.paragraphs.map((p) => `<p>${p}</p>`).join("");
+        html += page.paragraphs.map((p) => `<p>${p}</p>`).join("");
       }
 
-      if (page.callout) {
-        if (typeof page.callout === "string") {
-          bodyContent += `<div class="callout-strip">${page.callout}</div>`;
+      if (page.note) {
+        if (typeof page.note === "string") {
+          html += `<div class="note-box">${page.note}</div>`;
         } else {
-          bodyContent += `<div class="callout-strip ${page.callout.warn ? "warn" : ""}">${page.callout.text}</div>`;
+          html += `<div class="note-box ${page.note.caution ? "caution" : ""}">${page.note.text}</div>`;
         }
       }
 
       if (page.points) {
-        bodyContent += `
-          <div class="point-list">
+        html += `
+          <div class="anatomy-list">
             ${page.points
               .map(
                 (pt) => `
-              <div class="point-item">
-                <div class="point-top">
-                  <span class="point-name">${pt.name}</span>
-                  <span class="point-tag">${pt.tag}</span>
+              <div class="anatomy-row">
+                <div class="anatomy-top">
+                  <span class="anatomy-title">${pt.name}</span>
+                  <span class="anatomy-tag">${pt.tag}</span>
                 </div>
                 <p style="margin:0 0 4px;">${pt.desc}</p>
-                <div class="example-line">${pt.ex}</div>
+                <div class="sample-sentence">${pt.ex}</div>
               </div>
             `
               )
@@ -1392,90 +1305,98 @@
 
       if (page.quiz) {
         const q = page.quiz;
-        bodyContent += `
-          <div class="q-block">
-            <span class="q-type">Pilihan Ganda</span>
-            <p class="q-prompt">${q.pilgan.prompt}</p>
-            <div class="choice-row">
+        html += `
+          <div class="exercise-item">
+            <span class="exercise-tag">Pilihan Ganda</span>
+            <p class="exercise-q">${q.pilgan.prompt}</p>
+            <div class="option-group">
               ${q.pilgan.options
                 .map(
                   (opt, idx) =>
-                    `<button type="button" class="choice-btn" data-pg="${page.pageNo}-${idx}">${opt.label}</button>`
+                    `<button type="button" class="opt-btn" data-pg="${page.pageNo}-${idx}">${opt.label}</button>`
                 )
                 .join("")}
             </div>
-            <div class="q-feedback" id="fb-pg-${page.pageNo}">Pilih salah satu opsi di atas.</div>
+            <div class="reply-line" id="r-pg-${page.pageNo}">Pilih salah satu jawaban.</div>
           </div>
 
-          <div class="q-block">
-            <span class="q-type">Uraian</span>
-            <p class="q-prompt">${q.uraian.prompt}</p>
-            <input type="text" class="answer-box" id="in-ur-${page.pageNo}" placeholder="Tulis jawaban atau alasanmu di sini..." />
-            <div class="check-row">
-              <button type="button" class="mini-btn" data-ur="${page.pageNo}">Cek Pembahasan</button>
+          <div class="exercise-item">
+            <span class="exercise-tag">Uraian</span>
+            <p class="exercise-q">${q.uraian.prompt}</p>
+            <input type="text" class="field-uraian" id="f-ur-${page.pageNo}" placeholder="Tulis jawabanmu di sini..." />
+            <div class="action-line">
+              <button type="button" class="small-act" data-ur="${page.pageNo}">Cek Jawaban</button>
             </div>
-            <div class="q-feedback" id="fb-ur-${page.pageNo}"></div>
+            <div class="reply-line" id="r-ur-${page.pageNo}"></div>
           </div>
 
-          <div class="q-block">
-            <span class="q-type">Essay / Susun Kalimat</span>
-            <p class="q-prompt">${q.essay.prompt}</p>
-            <textarea class="essay-box" id="in-es-${page.pageNo}" placeholder="Tulis kalimat/paragraf versimu sendiri..."></textarea>
-            <div class="check-row">
-              <button type="button" class="mini-btn sec" data-es="${page.pageNo}">Lihat Contoh Kalimat</button>
+          <div class="exercise-item">
+            <span class="exercise-tag">Essay</span>
+            <p class="exercise-q">${q.essay.prompt}</p>
+            <textarea class="field-essay" id="f-es-${page.pageNo}" placeholder="Tulis kalimat/paragrafmu..."></textarea>
+            <div class="action-line">
+              <button type="button" class="small-act outline" data-es="${page.pageNo}">Contoh Jawaban</button>
             </div>
-            <div class="q-feedback" id="fb-es-${page.pageNo}"></div>
+            <div class="reply-line" id="r-es-${page.pageNo}"></div>
           </div>
         `;
       }
 
-      if (page.cta) {
-        bodyContent += `
-          <div class="cta-pair">
-            <div class="cta-box">
-              <span class="q-type" style="color:var(--sage);">Program Intensif</span>
+      if (page.doors) {
+        html += `
+          <div class="class-doors">
+            <div class="class-door">
+              <span class="exercise-tag" style="color:var(--sage);">Beranda Kelas</span>
               <h3>Grammar Intensif</h3>
-              <p>Untuk kamu yang ingin menguatkan struktur kalimat, akurasi bentuk kata, dan logika menulis secara sistematis.</p>
-              <a class="cta-go" href="#grammar-intensif">Masuk ke Grammar Intensif →</a>
+              <p>Halaman penjelasan program Grammar Intensive, alur 4 sesi, dan detail pendaftaran.</p>
+              <a class="door-link" href="grammar-intensive.html">Ke Beranda Grammar Intensif →</a>
             </div>
-            <div class="cta-box">
-              <span class="q-type">Program Intensif</span>
+            <div class="class-door">
+              <span class="exercise-tag">Beranda Kelas</span>
               <h3>Speaking Intensif</h3>
-              <p>Untuk kamu yang ingin melatih keberanian bicara, respons spontan, dan alur percakapan alami lewat praktik rutin.</p>
-              <a class="cta-go" href="#speaking-intensif">Masuk ke Speaking Intensif →</a>
+              <p>Halaman penjelasan program Speaking Intensif, alur praktik bicara, dan detail pendaftaran.</p>
+              <a class="door-link" href="kelas-speaking.html">Ke Beranda Speaking Intensif →</a>
             </div>
           </div>
         `;
       }
 
-      if (page.hand) {
-        bodyContent += `<div class="hand-note">${page.hand}</div>`;
+      if (page.quote) {
+        html += `<div class="marginal-quote">${page.quote}</div>`;
       }
 
-      const ornament = isRightLeaf
-        ? `<div class="dandelion-ornament tr">${SEED_SVG}</div>`
-        : `<div class="dandelion-ornament bl">${PLANT_SVG}</div>`;
+      const art = isRight
+        ? `<div class="dandelion-art top-r">${SEED_SVG}</div>`
+        : `<div class="dandelion-art bottom-l">${PLANT_SVG}</div>`;
+
+      const nextTopic = nextTopicIndex();
 
       return `
-        <section class="leaf ${sideClass}">
-          ${ornament}
+        <section class="page-leaf ${sideClass}">
+          ${art}
           <div>
-            <div class="leaf-head">
+            <div class="running-head">
               <span>${page.part}</span>
-              <span>Hal. ${String(page.pageNo).padStart(2, "0")} / ${PAGES.length}</span>
+              <span>${page.pageNo} / ${PAGES.length}</span>
             </div>
-            <h2 class="leaf-title">${page.title}</h2>
-            ${bodyContent}
+            <h2 class="leaf-heading">${page.title}</h2>
+            ${html}
           </div>
-          <div class="leaf-foot">
+          <div class="leaf-footer">
             <span>${page.step}</span>
-            <span>Geser kiri/kanan untuk balik kertas</span>
+            ${
+              !isRight || isMobile()
+                ? `<button type="button" class="chapter-pick" data-jump="${nextTopic}">${PAGES[nextTopic].topic} ▸</button>`
+                : `<button type="button" class="turn-control" id="nextTurnBtn" ${
+                    leftIdx + getStep() >= PAGES.length ? "disabled" : ""
+                  }>Balik →</button>`
+            }
           </div>
         </section>
       `;
     }
 
-    function bindInteractions(page) {
+    function bindPageEvents(page) {
       if (!page || !page.quiz) return;
       const q = page.quiz;
 
@@ -1483,174 +1404,178 @@
         btn.addEventListener("click", () => {
           const idx = Number(btn.getAttribute("data-pg").split("-")[1]);
           const opt = q.pilgan.options[idx];
-          document.querySelectorAll(`[data-pg^="${page.pageNo}-"]`).forEach((b) => b.classList.remove("ok", "no"));
-          btn.classList.add(opt.ok ? "ok" : "no");
-          document.getElementById(`fb-pg-${page.pageNo}`).textContent = opt.fb;
+          document.querySelectorAll(`[data-pg^="${page.pageNo}-"]`).forEach((b) => b.classList.remove("right", "wrong"));
+          btn.classList.add(opt.ok ? "right" : "wrong");
+          document.getElementById(`r-pg-${page.pageNo}`).textContent = opt.fb;
         });
       });
 
       const urBtn = document.querySelector(`[data-ur="${page.pageNo}"]`);
       if (urBtn) {
         urBtn.addEventListener("click", () => {
-          const val = document.getElementById(`in-ur-${page.pageNo}`).value.trim();
-          const fb = document.getElementById(`fb-ur-${page.pageNo}`);
-          fb.textContent = val
-            ? `Catatan pembahasan: ${q.uraian.sample}`
-            : `Tulis dulu jawabanmu di kolom uraian, lalu cek: ${q.uraian.sample}`;
+          document.getElementById(`r-ur-${page.pageNo}`).textContent = q.uraian.sample;
         });
       }
 
       const esBtn = document.querySelector(`[data-es="${page.pageNo}"]`);
       if (esBtn) {
         esBtn.addEventListener("click", () => {
-          document.getElementById(`fb-es-${page.pageNo}`).textContent = q.essay.sample;
+          document.getElementById(`r-es-${page.pageNo}`).textContent = q.essay.sample;
         });
       }
     }
 
-    function renderUnderLayer(targetIdx) {
+    function renderUnder(targetIdx) {
       if (targetIdx < 0 || targetIdx >= PAGES.length) {
-        underLayerEl.innerHTML = "";
+        underSpreadEl.innerHTML = "";
         return;
       }
       if (isMobile()) {
-        underLayerEl.innerHTML = renderSingleLeaf(PAGES[targetIdx], "leaf-left", false);
+        underSpreadEl.innerHTML = renderLeaf(PAGES[targetIdx], "leaf-l", false);
       } else {
-        underLayerEl.innerHTML =
-          renderSingleLeaf(PAGES[targetIdx], "leaf-left", false) +
-          renderSingleLeaf(PAGES[targetIdx + 1], "leaf-right", true);
+        underSpreadEl.innerHTML =
+          renderLeaf(PAGES[targetIdx], "leaf-l", false) +
+          renderLeaf(PAGES[targetIdx + 1], "leaf-r", true);
       }
+    }
+
+    function turnTo(targetIdx, dir = 1) {
+      if (targetIdx < 0 || targetIdx >= PAGES.length || targetIdx === leftIdx) return;
+      renderUnder(targetIdx);
+      topSpreadEl.classList.remove("instant");
+      topSpreadEl.style.transform = `translateX(${-dir * 95}px) rotateY(${dir * -14}deg)`;
+      topSpreadEl.style.opacity = "0.35";
+
+      setTimeout(() => {
+        leftIdx = targetIdx;
+        topSpreadEl.classList.add("instant");
+        topSpreadEl.style.transform = "none";
+        topSpreadEl.style.opacity = "1";
+        underSpreadEl.innerHTML = "";
+        renderBook();
+        driftBreeze(leftIdx);
+        requestAnimationFrame(() => topSpreadEl.classList.remove("instant"));
+      }, 210);
     }
 
     function renderBook() {
-      renderTopicTabs();
-
       if (isMobile()) {
         const p = PAGES[leftIdx];
-        activeSpreadEl.innerHTML = renderSingleLeaf(p, "leaf-left", false);
-        pageCounterEl.textContent = `Halaman ${p.pageNo} dari ${PAGES.length}`;
-        bindInteractions(p);
+        topSpreadEl.innerHTML = renderLeaf(p, "leaf-l", false);
+        bindPageEvents(p);
       } else {
-        const pLeft = PAGES[leftIdx];
-        const pRight = PAGES[leftIdx + 1];
-        activeSpreadEl.innerHTML =
-          renderSingleLeaf(pLeft, "leaf-left", false) +
-          renderSingleLeaf(pRight, "leaf-right", true);
-        pageCounterEl.textContent = pRight
-          ? `Halaman ${pLeft.pageNo}–${pRight.pageNo} dari ${PAGES.length}`
-          : `Halaman ${pLeft.pageNo} dari ${PAGES.length}`;
-        bindInteractions(pLeft);
-        bindInteractions(pRight);
+        const pL = PAGES[leftIdx];
+        const pR = PAGES[leftIdx + 1];
+        topSpreadEl.innerHTML = renderLeaf(pL, "leaf-l", false) + renderLeaf(pR, "leaf-r", true);
+        bindPageEvents(pL);
+        bindPageEvents(pR);
       }
+
+      const nextTurnBtn = document.getElementById("nextTurnBtn");
+      if (nextTurnBtn) {
+        nextTurnBtn.addEventListener("click", () => {
+          const nxt = Math.min(PAGES.length - (isMobile() ? 1 : 2), leftIdx + getStep());
+          turnTo(nxt, 1);
+        });
+      }
+
+      topSpreadEl.querySelectorAll("[data-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = Number(btn.getAttribute("data-jump"));
+          turnTo(target, target > leftIdx ? 1 : -1);
+        });
+      });
     }
 
-    // Real-time paper swipe / drag following finger or pointer
-    let dragging = false;
+    // Swipe / drag paper following finger or cursor
+    let isDragging = false;
     let startX = 0;
-    let deltaX = 0;
-    let intendedStep = 0;
+    let dx = 0;
+    let targetStep = 0;
 
-    function onDragStart(clientX) {
-      dragging = true;
-      startX = clientX;
-      deltaX = 0;
-      intendedStep = 0;
-      viewportEl.classList.add("dragging");
-      activeSpreadEl.classList.add("no-anim");
-    }
-
-    function onDragMove(clientX, clientY) {
-      if (!dragging) return;
-      deltaX = clientX - startX;
-      const step = getStepSize();
-
-      // Determine which underlying page shows as paper pulls
-      if (deltaX < -12 && leftIdx + step < PAGES.length) {
-        intendedStep = step;
-        renderUnderLayer(leftIdx + step);
-      } else if (deltaX > 12 && leftIdx - step >= 0) {
-        intendedStep = -step;
-        renderUnderLayer(leftIdx - step);
-      } else {
-        intendedStep = 0;
-        underLayerEl.innerHTML = "";
-      }
-
-      const clamped = Math.max(-260, Math.min(260, deltaX));
-      const rotateY = (clamped / 260) * -14; // tilts paper with finger direction
-      const skewY = (clamped / 260) * 1.6;
-
-      activeSpreadEl.style.transform = `translateX(${clamped * 0.42}px) rotateY(${rotateY}deg) skewY(${skewY}deg)`;
-      activeSpreadEl.style.boxShadow = `${-clamped * 0.08}px 14px 28px rgba(25, 21, 16, 0.2)`;
-
-      // Fold crease line following pointer
-      if (Math.abs(deltaX) > 10) {
-        creaseEl.style.opacity = "1";
-        creaseEl.style.left = `${clientX - 22}px`;
-      } else {
-        creaseEl.style.opacity = "0";
-      }
-    }
-
-    function onDragEnd() {
-      if (!dragging) return;
-      dragging = false;
-      viewportEl.classList.remove("dragging");
-      activeSpreadEl.classList.remove("no-anim");
-      creaseEl.style.opacity = "0";
-
-      const threshold = 75;
-      if (Math.abs(deltaX) > threshold && intendedStep !== 0) {
-        const nextIdx = leftIdx + intendedStep;
-        const exitDir = intendedStep > 0 ? -1 : 1;
-        activeSpreadEl.style.transform = `translateX(${exitDir * 120}px) rotateY(${exitDir * -18}deg)`;
-        activeSpreadEl.style.opacity = "0.25";
-
-        setTimeout(() => {
-          leftIdx = nextIdx;
-          activeSpreadEl.classList.add("no-anim");
-          activeSpreadEl.style.transform = "none";
-          activeSpreadEl.style.opacity = "1";
-          activeSpreadEl.style.boxShadow = "none";
-          underLayerEl.innerHTML = "";
-          renderBook();
-          moveSeeds(leftIdx);
-          requestAnimationFrame(() => activeSpreadEl.classList.remove("no-anim"));
-        }, 180);
-      } else {
-        // Snap back smoothly
-        activeSpreadEl.style.transform = "none";
-        activeSpreadEl.style.boxShadow = "none";
-        underLayerEl.innerHTML = "";
-      }
-
-      deltaX = 0;
-      intendedStep = 0;
-    }
-
-    // Ignore drag start when typing inside inputs/textareas or clicking buttons/links
-    function isInteractiveTarget(el) {
+    function ignoreControl(el) {
       return Boolean(el.closest("button, a, input, textarea"));
     }
 
     viewportEl.addEventListener("pointerdown", (e) => {
-      if (isInteractiveTarget(e.target)) return;
-      onDragStart(e.clientX);
+      if (ignoreControl(e.target)) return;
+      isDragging = true;
+      startX = e.clientX;
+      dx = 0;
+      targetStep = 0;
+      viewportEl.classList.add("dragging");
+      topSpreadEl.classList.add("instant");
     });
 
     window.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      onDragMove(e.clientX, e.clientY);
+      if (!isDragging) return;
+      dx = e.clientX - startX;
+      const step = getStep();
+
+      if (dx < -12 && leftIdx + step < PAGES.length) {
+        targetStep = Math.min(step, PAGES.length - 1 - leftIdx);
+        renderUnder(leftIdx + targetStep);
+      } else if (dx > 12 && leftIdx - step >= 0) {
+        targetStep = -step;
+        renderUnder(leftIdx + targetStep);
+      } else {
+        targetStep = 0;
+        underSpreadEl.innerHTML = "";
+      }
+
+      const clamped = Math.max(-260, Math.min(260, dx));
+      const rotY = (clamped / 260) * -15;
+      const skewY = (clamped / 260) * 1.6;
+      topSpreadEl.style.transform = `translateX(${clamped * 0.44}px) rotateY(${rotY}deg) skewY(${skewY}deg)`;
+      topSpreadEl.style.boxShadow = `${-clamped * 0.08}px 16px 32px rgba(28, 18, 12, 0.24)`;
+
+      if (Math.abs(dx) > 10) {
+        foldLineEl.style.opacity = "1";
+        foldLineEl.style.left = `${e.clientX - 21}px`;
+      } else {
+        foldLineEl.style.opacity = "0";
+      }
     });
 
-    window.addEventListener("pointerup", onDragEnd);
-    window.addEventListener("pointercancel", onDragEnd);
+    function finishDrag() {
+      if (!isDragging) return;
+      isDragging = false;
+      viewportEl.classList.remove("dragging");
+      topSpreadEl.classList.remove("instant");
+      foldLineEl.style.opacity = "0";
 
-    window.addEventListener("resize", () => {
-      renderBook();
-    });
+      if (Math.abs(dx) > 72 && targetStep !== 0) {
+        const nextIndex = leftIdx + targetStep;
+        const dir = targetStep > 0 ? 1 : -1;
+        topSpreadEl.style.transform = `translateX(${-dir * 125}px) rotateY(${dir * -18}deg)`;
+        topSpreadEl.style.opacity = "0.25";
 
-    initSeeds();
+        setTimeout(() => {
+          leftIdx = nextIndex;
+          topSpreadEl.classList.add("instant");
+          topSpreadEl.style.transform = "none";
+          topSpreadEl.style.opacity = "1";
+          topSpreadEl.style.boxShadow = "none";
+          underSpreadEl.innerHTML = "";
+          renderBook();
+          driftBreeze(leftIdx);
+          requestAnimationFrame(() => topSpreadEl.classList.remove("instant"));
+        }, 180);
+      } else {
+        topSpreadEl.style.transform = "none";
+        topSpreadEl.style.boxShadow = "none";
+        underSpreadEl.innerHTML = "";
+      }
+
+      dx = 0;
+      targetStep = 0;
+    }
+
+    window.addEventListener("pointerup", finishDrag);
+    window.addEventListener("pointercancel", finishDrag);
+    window.addEventListener("resize", renderBook);
+
+    initBreeze();
     renderBook();
   </script>
 </body>
