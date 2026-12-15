@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baca Catatan — Dyandra's Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --paper: #FAF9F6;
+      --sheet: #FFFDF9;
+      --ink: #171716;
+      --muted: #5F5D57;
+      --rule: #E4DFD5;
+      --accent: #3B5B78;
+      --warm: #F3EFE6;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 20px 104px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 38px;
+    }
+
+    .brand {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      transform: rotate(-2deg);
+    }
+
+    .back-link {
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+    }
+
+    .back-link:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .post-byline-top {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .post-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2.05rem, 4.6vw, 2.95rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .post-quote-lead {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .post-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 26px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .post-author-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .post-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--warm);
+      border: 1px solid var(--rule);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .post-cover-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background: var(--warm);
+      margin-bottom: 32px;
+    }
+
+    .post-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .post-cover-paper {
+      width: 100%;
+      height: 100%;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(155deg, #FBF9F4 0%, #ECE6D8 100%);
+      border-left: 4px solid var(--accent);
+    }
+
+    .post-cover-paper__top {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .post-cover-paper__mid {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+      line-height: 1.2;
+      color: var(--ink);
+      max-width: 540px;
+    }
+
+    .post-cover-paper__bot {
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      color: var(--accent);
+    }
+
+    .post-body {
+      font-family: 'Newsreader', serif;
+      font-size: 1.18rem;
+      line-height: 1.9;
+      color: var(--ink);
+      text-align: justify;
+    }
+
+    .post-body p {
+      margin-bottom: 20px;
+    }
+
+    .post-body blockquote {
+      border-left: 2.5px solid var(--accent);
+      padding-left: 16px;
+      margin: 22px 0;
+      font-style: italic;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .post-switch-bar {
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    .post-switch-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .post-switch-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Kolom Komentar */
+    .comments-section {
+      margin-top: 52px;
+      padding-top: 32px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .comments-heading {
+      font-family: 'Newsreader', serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .comments-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .comment-form {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 20px;
+      margin-bottom: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .comment-input,
+    .comment-textarea {
+      width: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .comment-input:focus,
+    .comment-textarea:focus {
+      border-color: var(--ink);
+    }
+
+    .comment-textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    .comment-submit {
+      align-self: flex-start;
+      background: var(--ink);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 18px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .comment-submit:hover {
+      background: var(--accent);
+    }
+
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .comment-item {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 16px 18px;
+    }
+
+    .comment-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .comment-author {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .comment-text {
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.7;
+      text-align: justify;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="index.html" class="brand">dyandra</a>
+      <a href="catatan.html" class="back-link">← Semua catatan</a>
+    </header>
+
+    <article>
+      <div class="post-byline-top" id="postBylineTop">— DYANDRA</div>
+      <h1 class="post-title" id="postTitle"></h1>
+      <p class="post-quote-lead" id="postQuoteLead"></p>
+
+      <div class="post-meta-row">
+        <div class="post-author-group">
+          <span class="post-avatar">d</span>
+          <span><strong id="postAuthorName">— DYANDRA</strong> · <span id="postDate"></span></span>
+        </div>
+        <span id="postCategoryMeta"></span>
+      </div>
+
+      <div class="post-cover-wrap" id="postCoverWrap"></div>
+      <div class="post-body" id="postBody"></div>
+
+      <nav class="post-switch-bar" id="postSwitchBar" aria-label="Catatan lain"></nav>
+    </article>
+
+    <section class="comments-section" id="komentar" aria-label="Komentar pembaca">
+      <h2 class="comments-heading">Obrolan &amp; komentar</h2>
+      <p class="comments-sub">Kalau ada bagian tulisan ini yang nyangkut di pikiranmu, tulis saja di sini.</p>
+
+      <form class="comment-form" id="commentForm">
+        <input
+          type="text"
+          class="comment-input"
+          id="commentNameInput"
+          placeholder="Namamu (atau panggilan saja)"
+          maxlength="60"
+          required
+        />
+        <textarea
+          class="comment-textarea"
+          id="commentTextInput"
+          placeholder="Tulis tanggapan atau ceritamu di sini..."
+          maxlength="800"
+          required
+        ></textarea>
+        <button type="submit" class="comment-submit">Kirim komentar</button>
+      </form>
+
+      <div class="comments-list" id="commentsList"></div>
+    </section>
+  </div>
+
+  <script>
+    const ARTICLES_KEY = 'dyandra_admin_articles_v1';
+    const COMMENTS_KEY = 'dyandra_note_comments_v1';
+    const SUPABASE_URL = 'https://qeqtadzwlscbfpworefp.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function stripMd(md) {
+      return String(md || '')
+        .replace(/[#>*_`~-]/g, ' ')
+        .replace(/\[(.*?)\]\(.*?\)/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function renderMd(md) {
+      const raw = String(md || '');
+      try {
+        if (window.marked && typeof window.marked.parse === 'function') {
+          return window.marked.parse(raw);
+        }
+      } catch (e) {}
+      return raw.split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+    }
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    const DEFAULT_POSTS = [
+      {
+        id: 'berhenti-menerjemahkan',
+        date: '12 Des 2026',
+        title: 'Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris',
+        category: 'English Corner',
+        read_time: '5 menit baca',
+        quote: 'Kelancaran sering macet bukan karena kurang kosakata, melainkan karena setiap kata disaring dulu lewat kamus di kepala.',
+        cover_url: '',
+        body: 'Mulailah dengan melatih **chunking**—mengingat frasa utuh seperti *"From my perspective..."* atau *"What I mean is..."* agar otak tidak perlu menyusun ulang struktur kalimat dari nol.\n\nSaat berlatih berbicara, utamakan alur gagasan yang jelas dulu sebelum mengoreksi detail tata bahasa di tengah kalimat.'
+      },
+      {
+        id: 'takut-gagal-mencoba',
+        date: '04 Des 2026',
+        title: 'Mengapa Kita Sering Takut Gagal Sebelum Benar-Benar Mencoba?',
+        category: 'Psychology Notes',
+        read_time: '6 menit baca',
+        quote: 'Ada jenis lelah yang muncul bukan karena langkahnya terlalu jauh, melainkan karena terlalu lama menimbang kemungkinan jatuh.',
+        cover_url: '',
+        body: 'Kegagalan bukanlah vonis atas nilai dirimu, melainkan data umpan balik untuk strategi berikutnya.\n\nKetika kita menunda mencoba demi terlihat siap, kita sering menyerahkan kendali kepada bayangan terburuk yang belum tentu terjadi.'
+      },
+      {
+        id: 'seni-berpikir-lambat',
+        date: '28 Nov 2026',
+        title: 'Seni Berpikir Lambat di Tengah Dunia yang Serba Terburu-buru',
+        category: 'Refleksi & Esai',
+        read_time: '5 menit baca',
+        quote: 'Tidak semua hal perlu dijawab secepat notifikasi muncul; sebagian pikiran justru butuh waktu mengendap.',
+        cover_url: '',
+        body: 'Keputusan paling jernih lahir ketika kita memberi jeda antara stimulus dan respons.\n\nMenulis catatan pelan-pelan membantu kita membedakan mana suara yang benar-benar datang dari diri sendiri dan mana yang sekadar ikut terbawa arus.'
+      }
+    ];
+
+    let allPosts = [...DEFAULT_POSTS];
+
+    function getRequestedSlug() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = params.get('id') || params.get('slug') || '';
+      const fromHash = (window.location.hash || '').replace(/^#/, '');
+      return decodeURIComponent(fromQuery || fromHash || '').trim().toLowerCase();
+    }
+
+    function renderComments(postId) {
+      const store = loadJson(COMMENTS_KEY, {});
+      const list = Array.isArray(store[postId]) ? store[postId] : [];
+      const container = document.getElementById('commentsList');
+
+      if (!list.length) {
+        container.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;">Belum ada komentar di catatan ini. Kamu bisa jadi yang pertama.</p>';
+        return;
+      }
+
+      container.innerHTML = list.map(c => `
+        <div class="comment-item">
+          <div class="comment-head">
+            <span class="comment-author">${esc(c.name)}</span>
+            <span>${esc(c.time)}</span>
+          </div>
+          <p class="comment-text">${esc(c.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderPost() {
+      const slug = getRequestedSlug();
+      const idx = Math.max(0, allPosts.findIndex(p =>
+        String(p.id).toLowerCase() === slug ||
+        String(p.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') === slug
+      ));
+      const post = allPosts[idx] || allPosts[0];
+
+      document.title = `${post.title} — Dyandra's Journey`;
+      document.getElementById('postBylineTop').textContent = '— DYANDRA';
+      document.getElementById('postTitle').textContent = post.title;
+      document.getElementById('postQuoteLead').textContent = post.quote;
+      document.getElementById('postDate').textContent = post.date;
+      document.getElementById('postCategoryMeta').textContent = `${post.category} · ${post.read_time}`;
+
+      const coverWrap = document.getElementById('postCoverWrap');
+      if (post.cover_url) {
+        coverWrap.innerHTML = `<img src="${esc(post.cover_url)}" alt="${esc(post.title)}" class="post-cover-img" />`;
+      } else {
+        coverWrap.innerHTML = `
+          <div class="post-cover-paper">
+            <span class="post-cover-paper__top">${esc(post.category)} · ${esc(post.date)}</span>
+            <div class="post-cover-paper__mid">${esc(post.title)}</div>
+            <span class="post-cover-paper__bot">dyandra</span>
+          </div>
+        `;
+      }
+
+      document.getElementById('postBody').innerHTML = renderMd(post.body);
+
+      const prevPost = allPosts[idx - 1];
+      const nextPost = allPosts[idx + 1];
+      document.getElementById('postSwitchBar').innerHTML = `
+        <div>${prevPost ? `<a href="baca-catatan.html?id=${encodeURIComponent(prevPost.id)}" class="post-switch-link">← ${esc(prevPost.title)}</a>` : ''}</div>
+        <div>${nextPost ? `<a href="baca-catatan.html?id=${encodeURIComponent(nextPost.id)}" class="post-switch-link">${esc(nextPost.title)} →</a>` : ''}</div>
+      `;
+
+      renderComments(post.id);
+
+      const form = document.getElementById('commentForm');
+      form.onsubmit = function (e) {
+        e.preventDefault();
+        const nameVal = document.getElementById('commentNameInput').value.trim();
+        const textVal = document.getElementById('commentTextInput').value.trim();
+        if (!nameVal || !textVal) return;
+
+        const store = loadJson(COMMENTS_KEY, {});
+        const existing = Array.isArray(store[post.id]) ? store[post.id] : [];
+        existing.unshift({
+          name: nameVal,
+          text: textVal,
+          time: 'Baru saja'
+        });
+        store[post.id] = existing;
+        try { localStorage.setItem(COMMENTS_KEY, JSON.stringify(store)); } catch (err) {}
+
+        document.getElementById('commentTextInput').value = '';
+        renderComments(post.id);
+      };
+    }
+
+    async function initPosts() {
+      const localArr = loadJson(ARTICLES_KEY, []);
+      let cloudArr = [];
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/articles?select=*&order=created_at.desc`, {
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          }
+        });
+        if (res.ok) {
+          const rows = await res.json();
+          if (Array.isArray(rows)) cloudArr = rows;
+        }
+      } catch (e) {}
+
+      const seen = new Set();
+      const merged = [];
+      for (const item of [...cloudArr, ...localArr, ...DEFAULT_POSTS]) {
+        const titleStr = String(item?.title || '').trim();
+        if (!titleStr) continue;
+        const slugId = String(item.id || titleStr.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
+        if (seen.has(slugId)) continue;
+        seen.add(slugId);
+        const plain = stripMd(item.body || '');
+        merged.push({
+          id: slugId,
+          date: item.date || 'Catatan',
+          title: titleStr,
+          category: item.category || 'Refleksi & Esai',
+          read_time: item.read_time || '5 menit baca',
+          quote: item.quote || item.summary || plain.slice(0, 140) + (plain.length > 140 ? '...' : ''),
+          cover_url: item.cover_url || '',
+          body: item.body || ''
+        });
+      }
+      allPosts = merged;
+      renderPost();
+    }
+
+    window.addEventListener('hashchange', renderPost);
+    renderPost();
+    initPosts();
+  </script>
+</body>
+</html>
