@@ -1004,7 +1004,74 @@
       margin-bottom: 0 !important;
     }
 
-    /* Departure Board */
+    /* Jalan yang jauh jangan lupa pulang & Departure Board */
+    .jjjlp-intro {
+      max-width: 700px;
+      margin-bottom: 26px;
+    }
+
+    .jjjlp-artwork-wrap {
+      margin-bottom: 14px;
+    }
+
+    .jjjlp-title-img {
+      max-width: 270px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .jjjlp-handwritten-fallback {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      font-size: clamp(2.15rem, 4.6vw, 2.95rem);
+      line-height: 0.94;
+      color: var(--text-ink);
+      transform: rotate(-1.5deg);
+      margin-bottom: 6px;
+    }
+
+    .jjjlp-handwritten-fallback .plane-doodle {
+      align-self: flex-end;
+      width: 58px;
+      height: 26px;
+      margin-bottom: -4px;
+      color: var(--accent-blue);
+    }
+
+    .jjjlp-handwritten-fallback span.sub-line {
+      color: var(--accent-blue);
+    }
+
+    .aurora-quote {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.16rem;
+      line-height: 1.62;
+      color: var(--text-ink);
+      padding-left: 14px;
+      border-left: 2.5px solid var(--accent-gold);
+      margin: 14px 0 16px;
+    }
+
+    .jjjlp-narrative p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.82;
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    .jjjlp-narrative .jjjlp-punchline {
+      color: var(--text-ink);
+      font-weight: 600;
+      margin-bottom: 0;
+      text-align: left;
+    }
+
     .departure-board {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -1090,6 +1157,15 @@
       gap: 9px;
       font-weight: 700;
       color: var(--text-ink);
+    }
+
+    .airline-logo-img {
+      height: 18px;
+      width: auto;
+      max-width: 66px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
     }
 
     .airline-mark {
@@ -2850,8 +2926,33 @@
     </section>
 
     <section class="section-block" id="departure-board">
-      <span class="section-label">02 — DEPARTURE BOARD & HORIZON</span>
-      <h2 class="section-title">Papan Keberangkatan Langkah & Arah.</h2>
+      <span class="section-label">02 — CATATAN PERJALANAN</span>
+
+      <div class="jjjlp-intro">
+        <div class="jjjlp-artwork-wrap">
+          <img
+            src="assets/jjjlp-title.png"
+            alt="Jalan yang jauh jangan lupa pulang"
+            class="jjjlp-title-img"
+            data-ref="https://share.google/DvqBDZdzOsgrnB73j"
+            onerror="this.outerHTML='<h2 class=\'jjjlp-handwritten-fallback\'><svg class=\'plane-doodle\' viewBox=\'0 0 80 36\' fill=\'none\'><path d=\'M4 26 L44 10 L32 28 L26 21 Z\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linejoin=\'round\'/><path d=\'M48 10 C58 5, 68 7, 76 3\' stroke=\'currentColor\' stroke-width=\'1.6\' stroke-dasharray=\'3 4\' stroke-linecap=\'round\'/></svg><span>Jalan yang Jauh</span><span class=\'sub-line\'>Jangan Lupa Pulang</span></h2>'"
+          />
+        </div>
+
+        <blockquote class="aurora-quote">
+          “Seiring tumbuh, kita akan bertemu dengan banyak hal untuk pertama kalinya, melihat dunia dengan cara yang tak pernah terbayangkan sebelumnya.”
+        </blockquote>
+
+        <div class="jjjlp-narrative">
+          <p>
+            Papan keberangkatan ini seperti catatan waktu di sela perjalanan—tempat aku menandai fase-fase yang sedang dan akan kujalani, saat langit yang dulu terasa dekat perlahan menjauh dan membuka ruang-ruang baru yang belum sempat kupahami. Ada yang singgah lalu berlalu, ada yang menetap sebagai ingatan, dan ada yang pelan-pelan mengubah cara mataku membaca dunia.
+          </p>
+          <p class="jjjlp-punchline">
+            Yang jauh sering kali mengajarkan kita cara melihat lebih luas; yang pulang menjaga agar hati tetap punya rumah.
+          </p>
+        </div>
+      </div>
+
       <div class="departure-board">
         <div class="board-head">
           <span class="board-title">DEPARTURE · TERMINAL DY</span>
@@ -3105,7 +3206,7 @@
 
           <div class="novel-action-row">
             <a href="novel.html" class="novel-read-link" id="novelReadBtn">
-              Baca ceritanya →
+              Lihat daftar bab →
             </a>
           </div>
         </div>
@@ -3281,10 +3382,10 @@
 
     function esc(s) {
       return String(s ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
     }
 
     function slugify(str) {
@@ -3713,19 +3814,104 @@
       requestAnimationFrame(render);
     })();
 
-    /* Departure Board */
+    /* Departure Board dengan Logo Maskapai Asli */
     const defaultFlights = [
-      { time: '06:10', mark: 'LNR', badge: 'mark-blue', airline: 'LNR · Sparkline', flight: 'DW 01', to: 'Benih mimpi di kepala', gate: 'G01', remark: 'DEPARTED' },
-      { time: '06:35', mark: 'QTC', badge: 'mark-muted', airline: 'Quiet Compass', flight: 'DW 02', to: 'Suara ragu & jarak pandang sempit', gate: 'G02', remark: 'DEPARTED' },
-      { time: '07:00', mark: 'EMB', badge: 'mark-gold', airline: 'Emberward', flight: 'DW 03', to: 'Retakan yang menguji daya tahan', gate: 'G03', remark: 'DEPARTED' },
-      { time: '07:25', mark: 'IRC', badge: 'mark-ink', airline: 'Iron Calm', flight: 'DW 04', to: 'Tekanan yang menempa keteguhan', gate: 'G04', remark: 'DEPARTED' },
-      { time: '07:50', mark: 'RCL', badge: 'mark-leaf', airline: 'Reclaim Air', flight: 'DW 05', to: 'Bangkit & mengambil alih kendali', gate: 'G05', remark: 'ARRIVED' },
-      { time: '08:15', mark: 'MTW', badge: 'mark-leaf', airline: 'Motion Wings', flight: 'DW 06', to: 'Langkah nyata, tulisan, & jejak karya', gate: 'G06', remark: 'ARRIVED' },
-      { time: '08:40', mark: 'MND', badge: 'mark-blue', airline: 'Mindward', flight: 'DW 07', to: 'Membaca pola pikir & jiwa manusia', gate: 'G07', remark: 'BOARDING' },
-      { time: '09:05', mark: 'BPL', badge: 'mark-blue', airline: 'Blueprint Line', flight: 'DW 08', to: 'Merangkai berkas & peta ke luar negeri', gate: 'G08', remark: 'BOARDING' },
-      { time: '09:30', mark: 'ALB', badge: 'mark-gold', airline: 'Albion Way', flight: 'DW 09', to: 'Cakrawala studi & ruang baru di UK', gate: 'G09', remark: 'SCHEDULED' },
-      { time: '10:00', mark: 'GLV', badge: 'mark-gold', airline: 'Global Voice', flight: 'DW 10', to: 'Berbicara & berdiplomasi di panggung UN', gate: 'G10', remark: 'SCHEDULED' },
-      { time: '10:30', mark: 'INH', badge: 'mark-ink', airline: 'Inner Harbor', flight: 'DW 11', to: 'Menjaga anak kecil yang dulu tertinggal', gate: 'G11', remark: 'FINAL DEST' }
+      {
+        time: '06:10',
+        mark: 'GA',
+        badge: 'mark-blue',
+        logo: 'assets/garuda-indonesia.png',
+        refUrl: 'https://share.google/j5xtumCpWeQJOMkQk',
+        airline: 'Garuda Indonesia',
+        flight: 'GAJT',
+        to: 'Benih mimpi di kepala',
+        gate: 'A1',
+        remark: 'DEPARTED'
+      },
+      {
+        time: '06:45',
+        mark: 'JT',
+        badge: 'mark-gold',
+        logo: 'assets/lion-air.png',
+        refUrl: 'https://share.google/u9Z5KOpnYReJPYPfT',
+        airline: 'Lion Air',
+        flight: 'JT 02',
+        to: 'Suara ragu & jarak pandang sempit',
+        gate: 'A2',
+        remark: 'DEPARTED'
+      },
+      {
+        time: '07:20',
+        mark: 'ID',
+        badge: 'mark-ink',
+        logo: 'assets/batik-air.png',
+        refUrl: 'https://share.google/oX4Vwvg3fMbPTpkeK',
+        airline: 'Batik Air',
+        flight: 'ID 03',
+        to: 'Tekanan yang menempa keteguhan',
+        gate: 'B1',
+        remark: 'DEPARTED'
+      },
+      {
+        time: '08:00',
+        mark: 'AK',
+        badge: 'mark-leaf',
+        logo: 'assets/airasia.png',
+        refUrl: 'https://share.google/LsOqXaHKpAbTdon6X',
+        airline: 'AirAsia',
+        flight: 'AK 04',
+        to: 'Bangkit & mengambil alih kendali',
+        gate: 'B4',
+        remark: 'ARRIVED'
+      },
+      {
+        time: '08:45',
+        mark: 'QG',
+        badge: 'mark-leaf',
+        logo: 'assets/citilink.png',
+        refUrl: 'https://share.google/DkK3as1y3XLLnbsTP',
+        airline: 'Citilink',
+        flight: 'QG 05',
+        to: 'Langkah nyata, tulisan, & jejak karya',
+        gate: 'C2',
+        remark: 'BOARDING'
+      },
+      {
+        time: '09:30',
+        mark: 'BA',
+        badge: 'mark-blue',
+        logo: 'assets/british-airways.png',
+        refUrl: 'https://share.google/6v3nYldVQlICQiyk3',
+        airline: 'British Airways',
+        flight: 'BA 06',
+        to: 'Cakrawala studi & ruang baru di UK',
+        gate: 'D1',
+        remark: 'SCHEDULED'
+      },
+      {
+        time: '10:15',
+        mark: 'GA',
+        badge: 'mark-gold',
+        logo: 'assets/garuda-indonesia.png',
+        refUrl: 'https://share.google/j5xtumCpWeQJOMkQk',
+        airline: 'Garuda Indonesia',
+        flight: 'GA 07',
+        to: 'Berbicara & berdiplomasi di panggung UN',
+        gate: 'D3',
+        remark: 'SCHEDULED'
+      },
+      {
+        time: '11:00',
+        mark: 'ID',
+        badge: 'mark-ink',
+        logo: 'assets/batik-air.png',
+        refUrl: 'https://share.google/oX4Vwvg3fMbPTpkeK',
+        airline: 'Batik Air',
+        flight: 'ID 08',
+        to: 'Menjaga anak kecil yang dulu tertinggal',
+        gate: 'E1',
+        remark: 'FINAL DEST'
+      }
     ];
 
     function getRemarkClass(remark) {
@@ -3751,19 +3937,26 @@
         };
       });
 
-      tbody.innerHTML = rows.map(r => `
-        <tr>
-          <td class="dep-time">${esc(r.time)}</td>
-          <td><span class="airline-cell"><span class="airline-mark ${esc(r.badge)}">${esc(r.mark)}</span><span>${esc(r.airline)}</span></span></td>
-          <td>${esc(r.flight)}</td>
-          <td>${esc(r.to)}</td>
-          <td>${esc(r.gate)}</td>
-          <td class="${getRemarkClass(r.remark)}">${esc(r.remark)}</td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = rows.map(r => {
+        const fallbackBadge = `<span class="airline-mark ${esc(r.badge)}">${esc(r.mark)}</span>`;
+        const logoVisual = r.logo
+          ? `<img src="${esc(r.logo)}" alt="${esc(r.airline)}" class="airline-logo-img" data-ref="${esc(r.refUrl || '')}" onerror="this.outerHTML='${fallbackBadge.replace(/'/g, "\\'")}'">`
+          : fallbackBadge;
+
+        return `
+          <tr>
+            <td class="dep-time">${esc(r.time)}</td>
+            <td><span class="airline-cell">${logoVisual}<span>${esc(r.airline)}</span></span></td>
+            <td>${esc(r.flight)}</td>
+            <td>${esc(r.to)}</td>
+            <td>${esc(r.gate)}</td>
+            <td class="${getRemarkClass(r.remark)}">${esc(r.remark)}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
-    /* Rak Cerita Dyandra (Editorial Humanize) */
+    /* Rak Cerita Dyandra (Mengarah ke Daftar Bab di novel.html) */
     (function initNovelRackSwipe() {
       const NOVELS = [
         {
@@ -3771,7 +3964,7 @@
           title: 'Am I Your Backburner',
           cover: '',
           genre: 'Fiksi Relasi · Drama Keseharian',
-          readUrl: 'novel.html#am-i-your-backburner/bab-1',
+          readUrl: 'novel.html#am-i-your-backburner',
           synopsis:
             'Cerita tentang orang yang selalu ada di jam-jam sisa—saat obrolan lain sudah selesai atau hari mulai larut—tapi tidak pernah benar-benar diajak duduk di kursi utama.'
         },
@@ -3780,7 +3973,7 @@
           title: 'Halaman di Balik Jendela',
           cover: '',
           genre: 'Prosa Reflektif · Catatan Pindah Ruang',
-          readUrl: 'novel.html#halaman-di-balik-jendela/bab-1',
+          readUrl: 'novel.html#halaman-di-balik-jendela',
           synopsis:
             'Potongan kisah tentang kardus yang belum sempat dibongkar semua, suara jalanan yang pelan-pelan jadi biasa, dan hari-hari saat harus menyesuaikan diri dengan tempat baru.'
         }
