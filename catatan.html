@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arsip Catatan — Dyandra's Journey</title>
+  <title>Catatan — Dyandra's Journey</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -16,24 +16,10 @@
       --paper: #FAF9F6;
       --sheet: #FFFDF9;
       --ink: #171716;
-      --muted: #615F5A;
+      --muted: #5F5D57;
       --rule: #E4DFD5;
       --accent: #3B5B78;
-      --warm-tint: #F4EFE6;
-      --active-bg: #171716;
-      --active-fg: #FFFFFF;
-    }
-
-    html.dark-mode {
-      --paper: #131518;
-      --sheet: #191C21;
-      --ink: #ECEAE4;
-      --muted: #A6A29A;
-      --rule: #2A2F37;
-      --accent: #8AB4DC;
-      --warm-tint: #20242B;
-      --active-bg: #ECEAE4;
-      --active-fg: #131518;
+      --warm: #F3EFE6;
     }
 
     *, *::before, *::after {
@@ -46,26 +32,23 @@
       background: var(--paper);
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.7;
+      line-height: 1.75;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
-    .page {
-      max-width: 780px;
+    .wrap {
+      max-width: 760px;
       margin: 0 auto;
-      padding: 28px 22px 96px;
+      padding: 28px 20px 96px;
     }
 
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--rule);
-      margin-bottom: 38px;
+      margin-bottom: 42px;
     }
 
     .brand {
@@ -77,29 +60,8 @@
       transform: rotate(-2deg);
     }
 
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .theme-toggle {
-      background: var(--sheet);
-      color: var(--ink);
-      border: 1px solid var(--rule);
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .theme-toggle:hover {
-      border-color: var(--ink);
-    }
-
     .back-link {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--muted);
       text-decoration: none;
       border-bottom: 1px solid transparent;
@@ -111,123 +73,108 @@
       border-bottom-color: var(--ink);
     }
 
-    /* Header Arsip Ala Substack */
-    .archive-head {
+    .head-block {
       padding-bottom: 28px;
       border-bottom: 1px solid var(--rule);
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
 
-    .archive-byline {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .archive-byline strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .archive-head h1 {
+    .head-kicker {
       font-family: 'Newsreader', serif;
-      font-size: clamp(2.15rem, 4.8vw, 3.05rem);
-      font-weight: 400;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 8px;
     }
 
-    .archive-head h1 em {
+    .head-block h1 {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2.1rem, 4.8vw, 3rem);
+      font-weight: 400;
+      line-height: 1.14;
+      margin-bottom: 16px;
+    }
+
+    .head-block h1 em {
       font-style: italic;
       color: var(--accent);
     }
 
-    .archive-lead {
-      max-width: 600px;
+    .head-intro {
       font-size: 0.96rem;
       color: var(--muted);
-      line-height: 1.78;
+      line-height: 1.85;
+      text-align: justify;
     }
 
-    /* Filter & Pencarian */
-    .archive-controls {
+    .head-intro p + p {
+      margin-top: 12px;
+    }
+
+    .toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
     }
 
-    .filter-pills {
+    .cat-list {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .filter-pill {
-      background: var(--sheet);
+    .cat-btn {
+      background: transparent;
       color: var(--muted);
       border: 1px solid var(--rule);
       padding: 6px 13px;
-      border-radius: 999px;
       font-size: 0.8rem;
       font-family: inherit;
       cursor: pointer;
-      transition: all 0.16s ease;
     }
 
-    .filter-pill:hover {
+    .cat-btn:hover {
       color: var(--ink);
       border-color: var(--ink);
     }
 
-    .filter-pill.is-active {
-      background: var(--active-bg);
-      color: var(--active-fg);
-      border-color: var(--active-bg);
+    .cat-btn.is-active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
     }
 
-    .search-input {
+    .search-box {
       background: var(--sheet);
       color: var(--ink);
       border: 1px solid var(--rule);
-      padding: 7px 14px;
-      border-radius: 999px;
+      padding: 7px 13px;
       font-size: 0.82rem;
       font-family: inherit;
       min-width: 210px;
       outline: none;
     }
 
-    .search-input:focus {
+    .search-box:focus {
       border-color: var(--ink);
     }
 
-    /* Alur Catatan Ala Substack */
-    .notes-feed {
+    .notes-stack {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 34px;
     }
 
-    .substack-note {
+    .note-entry {
       background: var(--sheet);
       border: 1px solid var(--rule);
-      border-radius: 6px;
-      padding: 24px 24px 20px;
-      transition: border-color 0.2s ease;
+      padding: 24px;
     }
 
-    .substack-note:hover {
-      border-color: var(--muted);
-    }
-
-    .note-top-meta {
+    .note-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -235,80 +182,86 @@
       flex-wrap: wrap;
       font-size: 0.8rem;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .note-author-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .note-author-mark {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--warm-tint);
-      border: 1px solid var(--rule);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 0.85rem;
-      color: var(--ink);
-    }
-
-    .note-cat-tag {
+    .note-topic {
       color: var(--accent);
       font-weight: 500;
     }
 
-    .note-card-title {
-      font-family: 'Newsreader', serif;
-      font-size: clamp(1.45rem, 3vw, 1.85rem);
-      font-weight: 400;
-      line-height: 1.2;
-      color: var(--ink);
-      margin-bottom: 10px;
+    .note-cover-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background: var(--warm);
+      margin-bottom: 18px;
       cursor: pointer;
     }
 
-    .note-card-title:hover {
+    .note-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .note-cover-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(155deg, #FBF9F4 0%, #ECE6D8 100%);
+      border-left: 4px solid var(--accent);
+    }
+
+    .note-cover-fallback__top {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+    }
+
+    .note-cover-fallback__title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      line-height: 1.2;
+      color: var(--ink);
+      max-width: 540px;
+    }
+
+    .note-cover-fallback__foot {
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
       color: var(--accent);
     }
 
-    .note-letter-quote {
-      background: var(--warm-tint);
-      border-left: 2.5px solid var(--accent);
-      padding: 12px 16px;
-      margin: 12px 0 14px;
+    .note-title {
       font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 1.02rem;
-      line-height: 1.65;
+      font-size: clamp(1.55rem, 3.2vw, 2rem);
+      font-weight: 400;
+      line-height: 1.2;
       color: var(--ink);
-    }
-
-    .note-excerpt {
-      font-size: 0.93rem;
-      color: var(--muted);
-      line-height: 1.75;
-      margin-bottom: 16px;
-    }
-
-    .note-cover-preview {
-      width: 100%;
-      max-height: 280px;
-      object-fit: cover;
-      border-radius: 4px;
-      border: 1px solid var(--rule);
-      margin-bottom: 16px;
-      display: block;
+      margin-bottom: 12px;
       cursor: pointer;
     }
 
-    .note-footer-bar {
+    .note-title:hover {
+      color: var(--accent);
+    }
+
+    .note-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.85;
+      text-align: justify;
+      margin-bottom: 18px;
+    }
+
+    .note-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -319,54 +272,50 @@
       font-size: 0.82rem;
     }
 
-    .note-actions-left {
+    .note-tools {
       display: flex;
-      align-items: center;
       gap: 14px;
+      align-items: center;
     }
 
-    .note-action-btn {
+    .tool-btn {
       background: none;
       border: none;
       color: var(--muted);
       font-family: inherit;
       font-size: 0.8rem;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 0;
+      padding: 0;
     }
 
-    .note-action-btn:hover,
-    .note-action-btn.is-saved {
+    .tool-btn:hover,
+    .tool-btn.is-saved {
       color: var(--ink);
       font-weight: 600;
     }
 
-    .note-read-btn {
+    .read-trigger {
       background: none;
       border: none;
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       border-bottom: 1px solid var(--ink);
       padding-bottom: 2px;
     }
 
-    .note-read-btn:hover {
+    .read-trigger:hover {
       color: var(--accent);
       border-bottom-color: var(--accent);
     }
 
-    /* Reader Modal */
     .reader-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 17, 20, 0.62);
+      background: rgba(20, 20, 20, 0.58);
       z-index: 999;
       padding: 24px 16px;
       overflow-y: auto;
@@ -378,149 +327,123 @@
       align-items: flex-start;
     }
 
-    .reader-paper {
+    .reader-sheet {
       background: var(--sheet);
       color: var(--ink);
       border: 1px solid var(--rule);
       max-width: 700px;
       width: 100%;
-      border-radius: 8px;
-      padding: 32px 28px;
+      padding: 32px 26px;
       margin: 24px auto;
     }
 
-    .reader-close {
+    .close-btn {
       background: var(--paper);
       color: var(--ink);
       border: 1px solid var(--rule);
-      padding: 7px 14px;
-      border-radius: 999px;
+      padding: 6px 14px;
       font-size: 0.82rem;
       font-family: inherit;
       cursor: pointer;
       margin-bottom: 20px;
     }
 
-    .reader-meta {
-      font-size: 0.78rem;
+    .modal-meta {
+      font-size: 0.8rem;
       color: var(--accent);
-      font-weight: 600;
       margin-bottom: 8px;
     }
 
-    .reader-title {
+    .modal-title {
       font-family: 'Newsreader', serif;
-      font-size: clamp(1.8rem, 4vw, 2.35rem);
+      font-size: clamp(1.8rem, 4vw, 2.3rem);
       font-weight: 400;
       line-height: 1.18;
       margin-bottom: 20px;
-      padding-bottom: 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--rule);
     }
 
-    .reader-body {
+    .modal-body {
       font-family: 'Newsreader', serif;
       font-size: 1.14rem;
       line-height: 1.88;
+      text-align: justify;
     }
 
-    .reader-body p {
+    .modal-body p {
       margin-bottom: 16px;
     }
 
-    .reader-body blockquote {
-      border-left: 2.5px solid var(--accent);
+    .modal-body blockquote {
+      border-left: 2px solid var(--accent);
       padding-left: 14px;
       color: var(--muted);
       font-style: italic;
       margin: 16px 0;
     }
   </style>
-  <script>
-    (function () {
-      try {
-        if (localStorage.getItem('dyandra_novel_theme') === 'dark') {
-          document.documentElement.classList.add('dark-mode');
-        }
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
-  <div class="page">
+  <div class="wrap">
     <header class="topbar">
       <a href="index.html" class="brand">dyandra</a>
-      <div class="topbar-right">
-        <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Ganti mode siang atau malam">Mode Malam</button>
-        <a href="index.html#corner-tulisan" class="back-link">← Kembali ke beranda</a>
-      </div>
+      <a href="index.html#corner-tulisan" class="back-link">← Kembali ke beranda</a>
     </header>
 
-    <section class="archive-head">
-      <div class="archive-byline">
-        <span>— <strong>dyandra</strong></span>
-        <span>·</span>
-        <span>Arsip Catatan &amp; Surat</span>
+    <section class="head-block">
+      <div class="head-kicker">Catatan pribadi & isi kepala</div>
+      <h1>Hal-hal yang lagi <em>kupikirkan</em> dan kutulis.</h1>
+      <div class="head-intro">
+        <p>
+          Di halaman ini aku nyimpen catatan yang biasanya nggak muat kalau cuma lewat di obrolan biasa. Kadang isinya soal cara belajar bahasa Inggris biar nggak gampang macet di kepala, kadang soal kebiasaan manusia yang sering bikin kita mikir ulang, dan kadang cuma hal-hal kecil yang lagi mampir di kepala pas lagi santai.
+        </p>
+        <p>
+          Nggak harus selalu rapi atau sok menggurui. Anggap aja ini kayak halaman catatan dan edisi Substack yang kutulis pelan-pelan, lalu kubuka pintunya kalau kamu juga lagi pengin baca hal yang sama.
+        </p>
       </div>
-      <h1>Catatan yang disusun seperti <em>surat</em>.</h1>
-      <p class="archive-lead">
-        Kumpulan tulisan panjang maupun potongan pikiran singkat tentang bahasa Inggris, dinamika manusia, dan hal-hal yang pelan-pelan kupahami di sepanjang jalan.
-      </p>
     </section>
 
-    <div class="archive-controls">
-      <div class="filter-pills" role="tablist" aria-label="Filter kategori catatan">
-        <button type="button" class="filter-pill is-active" data-cat="ALL">Semua</button>
-        <button type="button" class="filter-pill" data-cat="English Corner">English Corner</button>
-        <button type="button" class="filter-pill" data-cat="Psychology Notes">Psychology Notes</button>
-        <button type="button" class="filter-pill" data-cat="Refleksi & Esai">Refleksi &amp; Esai</button>
+    <div class="toolbar">
+      <div class="cat-list" role="tablist" aria-label="Kategori catatan">
+        <button type="button" class="cat-btn is-active" data-cat="ALL">Semua</button>
+        <button type="button" class="cat-btn" data-cat="English Corner">English Corner</button>
+        <button type="button" class="cat-btn" data-cat="Psychology Notes">Psychology Notes</button>
+        <button type="button" class="cat-btn" data-cat="Refleksi & Esai">Refleksi & Esai</button>
       </div>
       <input
         type="search"
-        class="search-input"
-        id="noteSearchInput"
-        placeholder="Cari judul atau kata kunci..."
+        class="search-box"
+        id="searchInput"
+        placeholder="Cari catatan..."
         aria-label="Cari catatan"
       />
     </div>
 
-    <main class="notes-feed" id="notesFeedContainer"></main>
+    <main class="notes-stack" id="notesStack"></main>
   </div>
 
   <div class="reader-modal" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="reader-paper">
-      <button type="button" class="reader-close" id="readerCloseBtn">← Kembali ke Arsip</button>
-      <div class="reader-meta" id="modalMeta"></div>
-      <h2 class="reader-title" id="modalTitle"></h2>
-      <div class="reader-body" id="modalBody"></div>
+    <div class="reader-sheet">
+      <button type="button" class="close-btn" id="closeModalBtn">← Tutup catatan</button>
+      <div class="modal-meta" id="modalMeta"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
 
   <script>
-    const THEME_KEY = 'dyandra_novel_theme';
-    const SAVED_NOTES_KEY = 'dyandra_saved_notes_v1';
+    const SAVED_KEY = 'dyandra_saved_notes_v1';
     const ARTICLES_KEY = 'dyandra_admin_articles_v1';
     const SUPABASE_URL = 'https://qeqtadzwlscbfpworefp.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
 
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-    function syncThemeLabel() {
-      const isDark = document.documentElement.classList.contains('dark-mode');
-      themeToggleBtn.textContent = isDark ? 'Mode Siang' : 'Mode Malam';
-    }
-    themeToggleBtn.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark-mode');
-      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
-      syncThemeLabel();
-    });
-    syncThemeLabel();
-
     function esc(s) {
       return String(s ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
     }
 
     function stripMd(md) {
@@ -557,8 +480,8 @@
         title: 'Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris',
         category: 'English Corner',
         read_time: '5 menit baca',
-        quote: 'Kelancaran sering macet bukan karena kurang kosakata, melainkan karena setiap kata disaring dulu lewat kamus di kepala.',
         cover_url: '',
+        summary: 'Sering nggak sih pas mau ngomong bahasa Inggris, otak kita malah sibuk menerjemahkan kata demi kata dari bahasa Indonesia dulu? Di catatan ini aku ngebahas kebiasaan kecil yang bikin kalimat jadi lebih nyambung tanpa harus menerjemahkan semuanya di kepala, supaya pas ngobrol rasanya lebih lepas dan nggak keburu kehabisan napas mikir.',
         body: 'Mulailah dengan melatih **chunking**—mengingat frasa utuh seperti *"From my perspective..."* atau *"What I mean is..."* agar otak tidak perlu menyusun ulang struktur kalimat dari nol.\n\nSaat berlatih berbicara, utamakan alur gagasan yang jelas dulu sebelum mengoreksi detail tata bahasa di tengah kalimat.'
       },
       {
@@ -567,8 +490,8 @@
         title: 'Mengapa Kita Sering Takut Gagal Sebelum Benar-Benar Mencoba?',
         category: 'Psychology Notes',
         read_time: '6 menit baca',
-        quote: 'Ada jenis lelah yang muncul bukan karena langkahnya terlalu jauh, melainkan karena terlalu lama menimbang kemungkinan jatuh.',
         cover_url: '',
+        summary: 'Kadang bukan langkahnya yang terlalu berat, tapi bayangan tentang kemungkinan gagal duluan yang bikin kita berhenti sebelum mulai. Aku nulis ini dari pengamatan sehari-hari soal gimana rasa takut salah sering nyamar jadi alasan untuk menunda, padahal nyoba dan lihat hasilnya jauh lebih jujur daripada cuma nebak-nebak di kepala.',
         body: 'Kegagalan bukanlah vonis atas nilai dirimu, melainkan data umpan balik untuk strategi berikutnya.\n\nKetika kita menunda mencoba demi terlihat siap, kita sering menyerahkan kendali kepada bayangan terburuk yang belum tentu terjadi.'
       },
       {
@@ -577,18 +500,18 @@
         title: 'Seni Berpikir Lambat di Tengah Dunia yang Serba Terburu-buru',
         category: 'Refleksi & Esai',
         read_time: '5 menit baca',
-        quote: 'Tidak semua hal perlu dijawab secepat notifikasi muncul; sebagian pikiran justru butuh waktu mengendap.',
         cover_url: '',
+        summary: 'Semua orang kelihatannya buru-buru—buru-buru bales pesan, buru-buru nentuin arah, buru-buru pengin kelihatan udah sampai. Catatan ini isinya obrolan jujur soal pentingnya ngasih jeda sebentar biar kepala nggak penuh sama suara orang lain, dan kita bisa denger suara sendiri dengan lebih tenang.',
         body: 'Keputusan paling jernih lahir ketika kita memberi jeda antara stimulus dan respons.\n\nMenulis catatan pelan-pelan membantu kita membedakan mana suara yang benar-benar datang dari diri sendiri dan mana yang sekadar ikut terbawa arus.'
       }
     ];
 
-    let allNotes = [...DEFAULT_NOTES];
+    let notes = [...DEFAULT_NOTES];
     let activeCat = 'ALL';
-    let searchQuery = '';
-    let savedIds = new Set(loadJson(SAVED_NOTES_KEY, []));
+    let keyword = '';
+    let savedSet = new Set(loadJson(SAVED_KEY, []));
 
-    async function fetchMergedNotes() {
+    async function loadNotes() {
       const localArr = loadJson(ARTICLES_KEY, []);
       let cloudArr = [];
       try {
@@ -607,146 +530,145 @@
       const seen = new Set();
       const merged = [];
       for (const item of [...cloudArr, ...localArr, ...DEFAULT_NOTES]) {
-        const titleKey = String(item?.title || '').trim().toLowerCase();
-        if (!titleKey || seen.has(titleKey)) continue;
-        seen.add(titleKey);
+        const k = String(item?.title || '').trim().toLowerCase();
+        if (!k || seen.has(k)) continue;
+        seen.add(k);
+        const plain = stripMd(item.body || '');
         merged.push({
-          id: item.id || titleKey.replace(/\s+/g, '-'),
+          id: item.id || k.replace(/\s+/g, '-'),
           date: item.date || 'Catatan',
           title: item.title,
           category: item.category || 'Refleksi & Esai',
           read_time: item.read_time || '5 menit baca',
-          quote: item.quote || stripMd(item.body || '').slice(0, 130) + '...',
           cover_url: item.cover_url || '',
+          summary: item.summary || plain.slice(0, 220) + (plain.length > 220 ? '...' : ''),
           body: item.body || ''
         });
       }
-      allNotes = merged;
-      renderFeed();
+      notes = merged;
+      renderList();
     }
 
-    function openNoteModal(note) {
-      document.getElementById('modalMeta').textContent = `${note.category} · ${note.date} · ${note.read_time}`;
-      document.getElementById('modalTitle').textContent = note.title;
-      const coverHtml = note.cover_url
-        ? `<img src="${esc(note.cover_url)}" alt="${esc(note.title)}" style="width:100%;max-height:300px;object-fit:cover;border-radius:6px;margin-bottom:18px;border:1px solid var(--rule);" />`
+    function openModal(item) {
+      document.getElementById('modalMeta').textContent = `${item.category} · ${item.date} · ${item.read_time}`;
+      document.getElementById('modalTitle').textContent = item.title;
+      const coverHtml = item.cover_url
+        ? `<img src="${esc(item.cover_url)}" alt="${esc(item.title)}" style="width:100%;max-height:320px;object-fit:cover;border:1px solid var(--rule);margin-bottom:18px;" />`
         : '';
-      document.getElementById('modalBody').innerHTML = coverHtml + renderMd(note.body);
+      document.getElementById('modalBody').innerHTML = coverHtml + renderMd(item.body);
       document.getElementById('readerModal').classList.add('is-open');
     }
 
-    function renderFeed() {
-      const feed = document.getElementById('notesFeedContainer');
-      const filtered = allNotes.filter(n => {
-        const matchCat = activeCat === 'ALL' || n.category === activeCat;
-        const q = searchQuery.trim().toLowerCase();
-        const matchQ = !q ||
+    function renderList() {
+      const box = document.getElementById('notesStack');
+      const list = notes.filter(n => {
+        const okCat = activeCat === 'ALL' || n.category === activeCat;
+        const q = keyword.trim().toLowerCase();
+        const okQ = !q ||
           n.title.toLowerCase().includes(q) ||
           n.category.toLowerCase().includes(q) ||
+          n.summary.toLowerCase().includes(q) ||
           stripMd(n.body).toLowerCase().includes(q);
-        return matchCat && matchQ;
+        return okCat && okQ;
       });
 
-      if (!filtered.length) {
-        feed.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Belum ada catatan yang cocok dengan filter atau kata kunci tersebut.</p>';
+      if (!list.length) {
+        box.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Belum ada catatan yang pas sama pencarianmu.</p>';
         return;
       }
 
-      feed.innerHTML = filtered.map((n, idx) => {
-        const isSaved = savedIds.has(n.id);
-        const excerpt = stripMd(n.body).slice(0, 175) + (stripMd(n.body).length > 175 ? '...' : '');
-        const coverEl = n.cover_url
-          ? `<img src="${esc(n.cover_url)}" alt="${esc(n.title)}" class="note-cover-preview" data-open-idx="${idx}" loading="lazy" />`
-          : '';
+      box.innerHTML = list.map((n, idx) => {
+        const isSaved = savedSet.has(n.id);
+        const coverMarkup = n.cover_url
+          ? `<img src="${esc(n.cover_url)}" alt="Cover ${esc(n.title)}" class="note-cover-img" loading="lazy" />`
+          : `<div class="note-cover-fallback">
+               <span class="note-cover-fallback__top">substack · ${esc(n.date)}</span>
+               <div class="note-cover-fallback__title">${esc(n.title)}</div>
+               <span class="note-cover-fallback__foot">dyandra</span>
+             </div>`;
 
         return `
-          <article class="substack-note">
-            <div class="note-top-meta">
-              <div class="note-author-row">
-                <span class="note-author-mark">d</span>
-                <span><strong>dyandra</strong> · ${esc(n.date)}</span>
-              </div>
-              <span class="note-cat-tag">${esc(n.category)} · ${esc(n.read_time)}</span>
+          <article class="note-entry">
+            <div class="note-top">
+              <span>${esc(n.date)}</span>
+              <span class="note-topic">${esc(n.category)} · ${esc(n.read_time)}</span>
             </div>
 
-            <h2 class="note-card-title" data-open-idx="${idx}">${esc(n.title)}</h2>
+            <div class="note-cover-box" data-open="${idx}">
+              ${coverMarkup}
+            </div>
 
-            ${n.quote ? `<blockquote class="note-letter-quote">${esc(n.quote)}</blockquote>` : ''}
+            <h2 class="note-title" data-open="${idx}">${esc(n.title)}</h2>
+            <p class="note-desc">${esc(n.summary)}</p>
 
-            ${coverEl}
-
-            <p class="note-excerpt">${esc(excerpt)}</p>
-
-            <div class="note-footer-bar">
-              <div class="note-actions-left">
-                <button type="button" class="note-action-btn ${isSaved ? 'is-saved' : ''}" data-save-id="${esc(n.id)}">
+            <div class="note-bottom">
+              <div class="note-tools">
+                <button type="button" class="tool-btn ${isSaved ? 'is-saved' : ''}" data-save="${esc(n.id)}">
                   ${isSaved ? '★ Tersimpan' : '☆ Simpan'}
                 </button>
-                <button type="button" class="note-action-btn" data-copy-title="${esc(n.title)}">
+                <button type="button" class="tool-btn" data-copy="${esc(n.title)}">
                   ↗ Salin judul
                 </button>
               </div>
-              <button type="button" class="note-read-btn" data-open-idx="${idx}">Baca catatan →</button>
+              <button type="button" class="read-trigger" data-open="${idx}">Baca catatan →</button>
             </div>
           </article>
         `;
       }).join('');
 
-      feed.querySelectorAll('[data-open-idx]').forEach(el => {
+      box.querySelectorAll('[data-open]').forEach(el => {
         el.addEventListener('click', () => {
-          const item = filtered[Number(el.getAttribute('data-open-idx'))];
-          if (item) openNoteModal(item);
+          const target = list[Number(el.getAttribute('data-open'))];
+          if (target) openModal(target);
         });
       });
 
-      feed.querySelectorAll('[data-save-id]').forEach(btn => {
+      box.querySelectorAll('[data-save]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-save-id');
-          if (savedIds.has(id)) savedIds.delete(id);
-          else savedIds.add(id);
-          try { localStorage.setItem(SAVED_NOTES_KEY, JSON.stringify([...savedIds])); } catch (e) {}
-          renderFeed();
+          const id = btn.getAttribute('data-save');
+          if (savedSet.has(id)) savedSet.delete(id);
+          else savedSet.add(id);
+          try { localStorage.setItem(SAVED_KEY, JSON.stringify([...savedSet])); } catch (e) {}
+          renderList();
         });
       });
 
-      feed.querySelectorAll('[data-copy-title]').forEach(btn => {
+      box.querySelectorAll('[data-copy]').forEach(btn => {
         btn.addEventListener('click', async () => {
-          const t = btn.getAttribute('data-copy-title') || '';
+          const text = btn.getAttribute('data-copy') || '';
           try {
-            await navigator.clipboard.writeText(t);
-            const old = btn.textContent;
+            await navigator.clipboard.writeText(text);
+            const prev = btn.textContent;
             btn.textContent = '✓ Tersalin';
-            setTimeout(() => { btn.textContent = old; }, 1400);
+            setTimeout(() => { btn.textContent = prev; }, 1400);
           } catch (e) {}
         });
       });
     }
 
-    document.querySelectorAll('.filter-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        activeCat = pill.dataset.cat;
-        document.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('is-active', p === pill));
-        renderFeed();
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+        renderList();
       });
     });
 
-    document.getElementById('noteSearchInput').addEventListener('input', (e) => {
-      searchQuery = e.target.value || '';
-      renderFeed();
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      keyword = e.target.value || '';
+      renderList();
     });
 
-    document.getElementById('readerCloseBtn').addEventListener('click', () => {
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
       document.getElementById('readerModal').classList.remove('is-open');
     });
 
     document.getElementById('readerModal').addEventListener('click', (e) => {
-      if (e.target.id === 'readerModal') {
-        e.currentTarget.classList.remove('is-open');
-      }
+      if (e.target.id === 'readerModal') e.currentTarget.classList.remove('is-open');
     });
 
-    renderFeed();
-    fetchMergedNotes();
+    renderList();
+    loadNotes();
   </script>
 </body>
 </html>
