@@ -1436,7 +1436,6 @@
     }
 
     .flight-ticket {
-      --notch-bg: var(--bg-page);
       position: relative;
       display: grid;
       grid-template-columns: 1.42fr 18px 0.68fr;
@@ -1950,53 +1949,49 @@
       line-height: 1.65;
     }
 
-    /* Rak Cerita Dyandra */
+    /* Rak Cerita Dyandra (Editorial Humanize) */
     .novel-rack-section {
-      margin: 56px 0;
-    }
-
-    .novel-rack-kicker {
-      font-family: monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #3B5B78;
-      display: block;
-      margin-bottom: 6px;
+      margin: 64px 0;
     }
 
     .novel-rack-heading {
       font-family: 'Newsreader', serif;
-      font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+      font-size: clamp(1.9rem, 3.6vw, 2.45rem);
       font-weight: 400;
       line-height: 1.15;
-      color: #141414;
-      margin-bottom: 8px;
+      color: var(--text-ink);
+      margin-bottom: 10px;
+    }
+
+    .novel-rack-heading em {
+      font-style: italic;
+      color: var(--accent-blue);
     }
 
     .novel-rack-sub {
-      font-size: 0.95rem;
-      color: #5C5B57;
-      max-width: 620px;
-      margin-bottom: 22px;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 590px;
+      line-height: 1.78;
+      margin-bottom: 26px;
     }
 
-    .novel-rack-card {
-      background: #FFFDF8;
-      border: 1px solid #E5DFD3;
-      border-radius: 22px;
-      padding: 26px 24px;
-      box-shadow: 0 12px 28px rgba(20, 20, 20, 0.04);
+    .novel-rack-sheet {
+      background: #FFFDF9;
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      padding: 28px 26px;
       display: grid;
-      grid-template-columns: 230px 1fr;
-      gap: 26px;
+      grid-template-columns: 205px 1fr;
+      gap: 28px;
       align-items: start;
     }
 
     @media (max-width: 720px) {
-      .novel-rack-card {
+      .novel-rack-sheet {
         grid-template-columns: 1fr;
-        padding: 20px 18px;
+        padding: 22px 18px;
+        gap: 22px;
       }
     }
 
@@ -2009,16 +2004,22 @@
 
     .novel-cover-stage {
       width: 100%;
-      max-width: 220px;
+      max-width: 196px;
       aspect-ratio: 2 / 3;
-      border-radius: 14px;
+      border-radius: 3px;
       overflow: hidden;
-      border: 1px solid #DDD4C3;
-      background: #141820;
+      border: 1px solid #DDD5C5;
+      background: #F4F1EA;
+      transform: rotate(-1.2deg);
+      transition: transform 0.25s ease;
       touch-action: pan-y;
       user-select: none;
       cursor: grab;
       position: relative;
+    }
+
+    .novel-cover-stage:hover {
+      transform: rotate(0deg);
     }
 
     .novel-cover-stage:active {
@@ -2032,41 +2033,42 @@
       display: block;
     }
 
-    .novel-cover-fallback {
+    .novel-cover-paper {
       width: 100%;
       height: 100%;
-      padding: 20px 16px;
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: linear-gradient(160deg, #161C28 0%, #0D1118 100%);
-      color: #F8FAFC;
+      background: linear-gradient(170deg, #FBF9F4 0%, #EFEAE0 100%);
+      color: #171716;
+      border-left: 3px solid rgba(59, 91, 120, 0.35);
     }
 
-    .novel-cover-fallback__kicker {
-      font-family: monospace;
-      font-size: 0.64rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #93C5FD;
+    .novel-cover-paper__top {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: #615F5A;
     }
 
-    .novel-cover-fallback__title {
+    .novel-cover-paper__title {
       font-family: 'Newsreader', serif;
       font-size: 1.38rem;
       line-height: 1.18;
-      color: #FFFFFF;
+      font-weight: 400;
+      color: #171716;
     }
 
-    .novel-cover-fallback__foot {
-      font-family: monospace;
-      font-size: 0.66rem;
-      color: #94A3B8;
+    .novel-cover-paper__foot {
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      color: #3B5B78;
     }
 
     .novel-swipe-controls {
       width: 100%;
-      max-width: 220px;
+      max-width: 196px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -2074,13 +2076,13 @@
     }
 
     .novel-arrow-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      border: 1px solid #E5DFD3;
-      background: #FAF9F6;
-      color: #141414;
-      font-size: 0.85rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: transparent;
+      color: var(--text-ink);
+      font-size: 0.82rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -2088,8 +2090,7 @@
     }
 
     .novel-arrow-btn:hover {
-      border-color: #3B5B78;
-      background: #EBF1F6;
+      border-color: var(--text-ink);
     }
 
     .novel-dots {
@@ -2099,115 +2100,77 @@
     }
 
     .novel-dot-btn {
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       border: none;
-      background: #D6CFC0;
+      background: #CFC9BC;
       cursor: pointer;
       padding: 0;
     }
 
     .novel-dot-btn.is-active {
-      background: #141414;
-      transform: scale(1.2);
+      background: var(--text-ink);
+      transform: scale(1.25);
     }
 
     .novel-swipe-hint {
-      font-family: monospace;
-      font-size: 0.66rem;
-      letter-spacing: 0.08em;
-      color: #7C786F;
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.86rem;
+      color: var(--text-muted);
       text-align: center;
     }
 
     .novel-info-column {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .novel-book-title {
       font-family: 'Newsreader', serif;
-      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      font-size: clamp(1.6rem, 3.1vw, 2.1rem);
       font-weight: 400;
-      line-height: 1.16;
-      color: #141414;
+      line-height: 1.15;
+      color: var(--text-ink);
     }
 
-    .novel-meta-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.84rem;
-      color: #5C5B57;
-    }
-
-    .novel-status-chip {
-      font-family: monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #F7EFE0;
-      color: #8A5E1B;
-    }
-
-    .novel-status-chip.is-selesai {
-      background: #E7F0EA;
-      color: #396247;
-    }
-
-    .novel-release-date {
-      font-family: monospace;
-      font-size: 0.76rem;
-      color: #7C786F;
-    }
-
-    .novel-action-row {
-      margin-top: 4px;
-      margin-bottom: 4px;
-    }
-
-    .novel-read-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #141414;
-      color: #FFFFFF;
-      text-decoration: none;
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    .novel-read-btn:hover {
-      opacity: 0.92;
-    }
-
-    .novel-synopsis-wrap {
-      padding-top: 10px;
-      border-top: 1px solid #ECE6DA;
-    }
-
-    .novel-synopsis-label {
-      font-family: monospace;
-      font-size: 0.66rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #7C786F;
-      display: block;
-      margin-bottom: 5px;
+    .novel-genre-line {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
     }
 
     .novel-synopsis-text {
-      font-size: 0.93rem;
-      line-height: 1.72;
-      color: #4A4843;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      max-width: 520px;
+    }
+
+    .novel-action-row {
+      margin-top: 10px;
+    }
+
+    .novel-read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-ink);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid var(--text-ink);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .novel-read-link:hover {
+      color: var(--accent-blue);
+      border-bottom-color: var(--accent-blue);
     }
 
     /* Wall Dreams & Pohon Harapan */
@@ -2728,7 +2691,7 @@
         Seorang pemimpi yang merancang masa depan lewat <strong>strategi</strong>, <strong>kata-kata</strong>, dan pemahaman akan <strong>jiwa manusia</strong>. Di ruang ini kamu bisa belajar <strong>bahasa Inggris</strong>, membaca <strong>catatan psikologi</strong>, menumbuhkan target mingguan, merancang mimpi setahun, dan menitipkan ceritamu di <strong>ruang aman</strong> tanpa takut dihakimi.
       </p>
       <div class="cta-group">
-        <a href="#corner-tulisan" class="btn-primary">Baca catatan &amp; esai →</a>
+        <a href="#corner-tulisan" class="btn-primary">Baca catatan & esai →</a>
         <a href="#departure-board" class="btn-secondary">Lihat rute perjalanan</a>
       </div>
 
@@ -2829,7 +2792,7 @@
 
     <section class="polaroid-section" id="jejak">
       <div class="strip-header">
-        <span class="strip-caption">arsip langkah &amp; jejak pertumbuhan ↗</span>
+        <span class="strip-caption">arsip langkah & jejak pertumbuhan ↗</span>
         <span class="scroll-hint">Geser ke samping (11 arsip) →</span>
       </div>
       <div class="polaroid-track">
@@ -2837,11 +2800,11 @@
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto2.jpg" alt="SejutaCita International" onerror="this.outerHTML='<span>foto2.jpg</span>'"></div><div class="polaroid-tag">INT'L WRITING</div><div class="polaroid-place">SejutaCita International Future Leaders</div><span class="archive-stamp">ARC-02</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto3.jpg" alt="Inspirasi Muda Nusantara" onerror="this.outerHTML='<span>foto3.jpg</span>'"></div><div class="polaroid-tag">DELEGATE</div><div class="polaroid-place">Inspirasi Muda Nusantara</div><span class="archive-stamp">ARC-03</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto4.jpg" alt="Olimpiade Sosiologi" onerror="this.outerHTML='<span>foto4.jpg</span>'"></div><div class="polaroid-tag">RUNNER-UP</div><div class="polaroid-place">Olimpiade Nasional Sosiologi (INASO)</div><span class="archive-stamp">ARC-04</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto5.jpg" alt="OSIS MAN 1 Deli Serdang" onerror="this.outerHTML='<span>foto5.jpg</span>'"></div><div class="polaroid-tag">OSIS · 2024/2025</div><div class="polaroid-place">Koord. Pendidikan, Riset &amp; Teknologi</div><span class="archive-stamp">ARC-05</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto5.jpg" alt="OSIS MAN 1 Deli Serdang" onerror="this.outerHTML='<span>foto5.jpg</span>'"></div><div class="polaroid-tag">OSIS · 2024/2025</div><div class="polaroid-place">Koord. Pendidikan, Riset & Teknologi</div><span class="archive-stamp">ARC-05</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto6.jpg" alt="English Club" onerror="this.outerHTML='<span>foto6.jpg</span>'"></div><div class="polaroid-tag">LEADERSHIP</div><div class="polaroid-place">Leader of English Club MAN 1 DS</div><span class="archive-stamp">ARC-06</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto7.jpg" alt="Ketua Panitia" onerror="this.outerHTML='<span>foto7.jpg</span>'"></div><div class="polaroid-tag">2023–2024</div><div class="polaroid-place">Ketua Panitia Acara Sekolah</div><span class="archive-stamp">ARC-07</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto8.jpg" alt="Founder Komunitas" onerror="this.outerHTML='<span>foto8.jpg</span>'"></div><div class="polaroid-tag">FOUNDER</div><div class="polaroid-place">Phoenix Aurora &amp; EduCreators</div><span class="archive-stamp">ARC-08</span></div>
-        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto9.jpg" alt="Social Connect" onerror="this.outerHTML='<span>foto9.jpg</span>'"></div><div class="polaroid-tag">MENTAL HEALTH</div><div class="polaroid-place">Social Connect &amp; Youth Int'l Connect</div><span class="archive-stamp">ARC-09</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto8.jpg" alt="Founder Komunitas" onerror="this.outerHTML='<span>foto8.jpg</span>'"></div><div class="polaroid-tag">FOUNDER</div><div class="polaroid-place">Phoenix Aurora & EduCreators</div><span class="archive-stamp">ARC-08</span></div>
+        <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto9.jpg" alt="Social Connect" onerror="this.outerHTML='<span>foto9.jpg</span>'"></div><div class="polaroid-tag">MENTAL HEALTH</div><div class="polaroid-place">Social Connect & Youth Int'l Connect</div><span class="archive-stamp">ARC-09</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto10.jpg" alt="AIESEC in USU" onerror="this.outerHTML='<span>foto10.jpg</span>'"></div><div class="polaroid-tag">BMKT DEPT</div><div class="polaroid-place">AIESEC in Universitas Sumatera Utara</div><span class="archive-stamp">ARC-10</span></div>
         <div class="polaroid-card"><div class="tape"></div><div class="polaroid-photo"><img src="foto11.jpg" alt="USU" onerror="this.outerHTML='<span>foto11.jpg</span>'"></div><div class="polaroid-tag">D3 ENGLISH</div><div class="polaroid-place">Universitas Sumatera Utara (USU)</div><span class="archive-stamp">ARC-11</span></div>
       </div>
@@ -2938,7 +2901,7 @@
     </section>
 
     <section class="section-block" id="tentang">
-      <span class="section-label">01 — TENTANG &amp; BENANG MERAH</span>
+      <span class="section-label">01 — TENTANG & BENANG MERAH</span>
       <h2 class="section-title">Tentang Dyandra.</h2>
       <div class="bio-box">
         <p>
@@ -2957,8 +2920,8 @@
     </section>
 
     <section class="section-block" id="departure-board">
-      <span class="section-label">02 — DEPARTURE BOARD &amp; HORIZON</span>
-      <h2 class="section-title">Papan Keberangkatan Langkah &amp; Arah.</h2>
+      <span class="section-label">02 — DEPARTURE BOARD & HORIZON</span>
+      <h2 class="section-title">Papan Keberangkatan Langkah & Arah.</h2>
       <div class="departure-board">
         <div class="board-head">
           <span class="board-title">DEPARTURE · TERMINAL DY</span>
@@ -2984,7 +2947,7 @@
 
     <section class="section-block" id="field-notes">
       <span class="section-label">03 — FIELD NOTES ON HUMAN BEHAVIOR</span>
-      <h2 class="section-title">Catatan Pola Pikiran &amp; Perilaku.</h2>
+      <h2 class="section-title">Catatan Pola Pikiran & Perilaku.</h2>
       <div class="cafe-twine-stage">
         <div class="twine-line" aria-hidden="true"></div>
         <div class="twine-cards-grid">
@@ -3003,7 +2966,7 @@
           <article class="cafe-slip-card">
             <div class="wooden-clip" aria-hidden="true"></div>
             <div class="slip-ticket-row"><span>MEMO #03</span><span>CAFE ORDER</span></div>
-            <h3 class="note-heading">Bahasa &amp; Ruang Aman</h3>
+            <h3 class="note-heading">Bahasa & Ruang Aman</h3>
             <p class="note-copy">Kata-kata yang tepat mampu menenangkan pikiran yang kalut sekaligus membuka pintu kesempatan yang lebih luas.</p>
           </article>
         </div>
@@ -3035,7 +2998,7 @@
     </section>
 
     <section class="section-block" id="letter-self">
-      <span class="section-label">05 — LETTER TO YOUNGER &amp; FUTURE SELF</span>
+      <span class="section-label">05 — LETTER TO YOUNGER & FUTURE SELF</span>
       <h2 class="section-title">Surat Kapsul Waktu untuk Diri Sendiri.</h2>
       <div class="letter-card">
         <p>
@@ -3053,16 +3016,16 @@
       <h2 class="section-title">Fokus yang Sedang Berjalan.</h2>
       <div class="three-grid">
         <div class="desk-card">
-          <span class="desk-tag">LANGUAGE &amp; STUDY</span>
-          <div class="desk-title">Bahasa Inggris, IELTS &amp; Fondasi Psikologi</div>
+          <span class="desk-tag">LANGUAGE & STUDY</span>
+          <div class="desk-title">Bahasa Inggris, IELTS & Fondasi Psikologi</div>
         </div>
         <div class="desk-card">
-          <span class="desk-tag">WRITING &amp; MENTORING</span>
-          <div class="desk-title">Esai Reflektif, Mengajar &amp; Ruang Literasi</div>
+          <span class="desk-tag">WRITING & MENTORING</span>
+          <div class="desk-title">Esai Reflektif, Mengajar & Ruang Literasi</div>
         </div>
         <div class="desk-card">
           <span class="desk-tag">NEXT HORIZON</span>
-          <div class="desk-title">Persiapan Study Abroad · UK &amp; Global Voice</div>
+          <div class="desk-title">Persiapan Study Abroad · UK & Global Voice</div>
         </div>
       </div>
     </section>
@@ -3117,14 +3080,14 @@
           <div class="ticket-main">
             <div>
               <div class="ticket-eyebrow">✦ FLUENCY STUDIO · 6–10 PESERTA</div>
-              <h3 class="ticket-title">Conversational &amp; <em>Spoken Fluency</em></h3>
+              <h3 class="ticket-title">Conversational & <em>Spoken Fluency</em></h3>
               <p class="ticket-desc">
                 Ruang praktik berbicara aktif setiap pekan dengan durasi 90 menit per pertemuan untuk melatih kelancaran, pelafalan, dan spontanitas.
               </p>
               <ul class="ticket-perks">
                 <li>4x pertemuan per bulan (90 menit / sesi)</li>
                 <li>Kelompok kecil 6–10 orang agar giliran bicara lega</li>
-                <li>Feedback pengucapan, kosakata &amp; alur kalimat</li>
+                <li>Feedback pengucapan, kosakata & alur kalimat</li>
               </ul>
             </div>
             <div class="ticket-cta-row">
@@ -3148,7 +3111,7 @@
     </section>
 
     <section class="section-block" id="corner-tulisan">
-      <span class="section-label">08 — CATATAN &amp; SUBSTACK</span>
+      <span class="section-label">08 — CATATAN & SUBSTACK</span>
       <h2 class="notes-hero-heading">Catatan<span>.</span></h2>
       <p class="notes-subcopy">
         Isi hati dan kepala Dyandra. Refleksi, cerita perjalanan, serta catatan dan esai Substack yang sedang kupelajari sepanjang proses.
@@ -3158,12 +3121,12 @@
         <button type="button" class="filter-pill active" data-cat="ALL">Semua Tulisan</button>
         <button type="button" class="filter-pill" data-cat="English Corner">English Corner</button>
         <button type="button" class="filter-pill" data-cat="Psychology Notes">Psychology Notes</button>
-        <button type="button" class="filter-pill" data-cat="Refleksi & Esai">Refleksi &amp; Esai</button>
+        <button type="button" class="filter-pill" data-cat="Refleksi & Esai">Refleksi & Esai</button>
       </div>
       <div class="editorial-grid" id="editorialList"></div>
 
       <div class="notes-more-row">
-        <span style="font-size: 0.82rem; color: var(--text-muted);">Ingin melihat seluruh catatan &amp; arsip Substack?</span>
+        <span style="font-size: 0.82rem; color: var(--text-muted);">Ingin melihat seluruh catatan & arsip Substack?</span>
         <a href="catatan.html" class="btn-primary">Lihat selengkapnya · Semua catatan →</a>
       </div>
 
@@ -3180,56 +3143,47 @@
     </section>
 
     <section class="novel-rack-section" id="rak-cerita-dyandra" aria-label="Rak Cerita Dyandra">
-      <span class="novel-rack-kicker">RAK CERITA DYANDRA · FIKSI &amp; PROSA PANJANG</span>
-      <h2 class="novel-rack-heading">Ketika Kata Menjadi Cerita.</h2>
+      <h2 class="novel-rack-heading">Cerita yang pelan-pelan <em>kutulis</em>.</h2>
       <p class="novel-rack-sub">
-        Geser cover buku untuk melihat judul cerita lainnya, cek status dan jadwal rilisnya, lalu masuk ke ruang baca.
+        Ada bagian dari isi kepala yang lebih pas diceritakan lewat tokoh dan adegan daripada esai langsung. Geser sampulnya kalau mau intip judul yang lain.
       </p>
 
-      <div class="novel-rack-card">
+      <div class="novel-rack-sheet">
         <div class="novel-swipe-column">
           <div
             class="novel-cover-stage"
             id="novelCoverStage"
             role="region"
-            aria-label="Cover buku novel yang dapat digeser"
+            aria-label="Sampul cerita yang bisa digeser"
             tabindex="0"
           >
             <div id="novelCoverContainer" style="width: 100%; height: 100%;"></div>
           </div>
 
           <div class="novel-swipe-controls">
-            <button type="button" class="novel-arrow-btn" id="novelPrevBtn" aria-label="Novel sebelumnya">←</button>
-            <div class="novel-dots" id="novelDots" aria-label="Indikator daftar novel"></div>
-            <button type="button" class="novel-arrow-btn" id="novelNextBtn" aria-label="Novel berikutnya">→</button>
+            <button type="button" class="novel-arrow-btn" id="novelPrevBtn" aria-label="Cerita sebelumnya">←</button>
+            <div class="novel-dots" id="novelDots" aria-label="Pilihan cerita"></div>
+            <button type="button" class="novel-arrow-btn" id="novelNextBtn" aria-label="Cerita berikutnya">→</button>
           </div>
-          <div class="novel-swipe-hint">Geser cover atau klik panah</div>
+          <div class="novel-swipe-hint">geser sampul atau klik panah</div>
         </div>
 
         <div class="novel-info-column">
           <h3 class="novel-book-title" id="novelTitleEl"></h3>
-
-          <div class="novel-meta-row">
-            <span class="novel-status-chip" id="novelStatusEl"></span>
-            <span class="novel-release-date" id="novelReleaseEl"></span>
-          </div>
+          <div class="novel-genre-line" id="novelGenreEl"></div>
+          <p class="novel-synopsis-text" id="novelSynopsisEl"></p>
 
           <div class="novel-action-row">
-            <a href="novel.html#bab-1" class="novel-read-btn" id="novelReadBtn">
-              Mulai Baca →
+            <a href="novel.html" class="novel-read-link" id="novelReadBtn">
+              Baca ceritanya →
             </a>
-          </div>
-
-          <div class="novel-synopsis-wrap">
-            <span class="novel-synopsis-label">SINOPSIS</span>
-            <p class="novel-synopsis-text" id="novelSynopsisEl"></p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="section-block" id="pohon-harapan">
-      <span class="section-label">09 — MIMPI DI DINDING KAMAR &amp; POHON HARAPAN</span>
+      <span class="section-label">09 — MIMPI DI DINDING KAMAR & POHON HARAPAN</span>
       <h2 class="section-title">Dari Kertas Mimpi ke Pohon Harapan.</h2>
 
       <div class="dream-paper-intro">
@@ -3239,8 +3193,8 @@
           <div class="wall-dreams-heading">mimpi-mimpi di dinding kamarku:</div>
           <ul class="wall-dreams-list">
             <li><span class="dream-check-done">✓</span> <span class="dream-crossed">menemukan diriku</span></li>
-            <li><span class="dream-check-done">✓</span> <span class="dream-crossed">berprestasi &amp; berkarya lewat tulisan</span></li>
-            <li><span class="dream-box-pending">□</span> <span>fasih berbahasa Inggris &amp; menembus standar global</span></li>
+            <li><span class="dream-check-done">✓</span> <span class="dream-crossed">berprestasi & berkarya lewat tulisan</span></li>
+            <li><span class="dream-box-pending">□</span> <span>fasih berbahasa Inggris & menembus standar global</span></li>
             <li><span class="dream-box-pending">□</span> <span>menekuni jalur psikologi</span></li>
             <li><span class="dream-box-pending">□</span> <span>menjejakkan langkah studi ke luar negeri / UK</span></li>
             <li class="dream-next-item"><span class="dream-box-pending">□</span> <span>mimpimu selanjutnya...</span></li>
@@ -3301,7 +3255,7 @@
           </div>
           <div class="safe-phase-item">
             <span class="safe-phase-step">FASE 03 · MELANGKAH</span>
-            <h4 class="safe-phase-name">Menyimpan &amp; Meneruskan</h4>
+            <h4 class="safe-phase-name">Menyimpan & Meneruskan</h4>
             <p class="safe-phase-copy">Meletakkan cerita di tempatnya agar langkah berikutnya bisa diambil dengan kepala yang lebih ringan.</p>
           </div>
         </div>
@@ -3345,9 +3299,9 @@
         </div>
 
         <div>
-          <div class="footer-col-title">TULISAN &amp; KELAS</div>
+          <div class="footer-col-title">TULISAN & KELAS</div>
           <ul class="footer-links">
-            <li><a href="catatan.html">Semua Catatan &amp; Substack</a></li>
+            <li><a href="catatan.html">Semua Catatan & Substack</a></li>
             <li><a href="materi-bahasa-inggris.html">Materi Bahasa Inggris</a></li>
             <li><a href="grammar-intensive.html">Kelas Grammar</a></li>
             <li><a href="kelas-speaking.html">Kelas Speaking</a></li>
@@ -3406,10 +3360,10 @@
 
     function esc(s) {
       return String(s ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
     }
 
     function renderMarkdownSafe(md) {
@@ -3896,30 +3850,26 @@
       `).join('');
     }
 
-    /* Rak Cerita Dyandra */
+    /* Rak Cerita Dyandra (Editorial Humanize) */
     (function initNovelRackSwipe() {
       const NOVELS = [
         {
-          id: "am-i-your-backburner",
-          title: "Am I Your Backburner",
-          cover: "",
-          status: "Ongoing",
-          statusType: "ongoing",
-          release: "Rilis · Desember 2026",
-          readUrl: "novel.html#bab-1",
+          id: 'am-i-your-backburner',
+          title: 'Am I Your Backburner',
+          cover: '',
+          genre: 'Fiksi Relasi · Drama Keseharian',
+          readUrl: 'novel.html#am-i-your-backburner/bab-1',
           synopsis:
-            "Tentang ruang tunggu emosional yang tidak pernah diberi nama jelas—ketika seseorang selalu hadir saat dibutuhkan, namun belum pernah benar-benar dipilih sebagai prioritas pertama."
+            'Cerita tentang orang yang selalu ada di jam-jam sisa—saat obrolan lain sudah selesai atau hari mulai larut—tapi tidak pernah benar-benar diajak duduk di kursi utama.'
         },
         {
-          id: "halaman-di-balik-jendela",
-          title: "Halaman di Balik Jendela",
-          cover: "",
-          status: "Selesai",
-          statusType: "selesai",
-          release: "Rilis · November 2026",
-          readUrl: "novel.html#bab-2",
+          id: 'halaman-di-balik-jendela',
+          title: 'Halaman di Balik Jendela',
+          cover: '',
+          genre: 'Prosa Reflektif · Catatan Pindah Ruang',
+          readUrl: 'novel.html#halaman-di-balik-jendela/bab-1',
           synopsis:
-            "Kumpulan bab reflektif tentang percakapan yang tertahan, pagi yang berjalan lambat, dan cara berdamai dengan pikiran sendiri tanpa harus terburu-buru menemukan jawaban."
+            'Potongan kisah tentang kardus yang belum sempat dibongkar semua, suara jalanan yang pelan-pelan jadi biasa, dan hari-hari saat harus menyesuaikan diri dengan tempat baru.'
         }
       ];
 
@@ -3929,27 +3879,26 @@
       let pointerStartX = 0;
       let isDragging = false;
 
-      const coverContainer = document.getElementById("novelCoverContainer");
-      const coverStage = document.getElementById("novelCoverStage");
-      const prevBtn = document.getElementById("novelPrevBtn");
-      const nextBtn = document.getElementById("novelNextBtn");
-      const dotsEl = document.getElementById("novelDots");
-      const titleEl = document.getElementById("novelTitleEl");
-      const statusEl = document.getElementById("novelStatusEl");
-      const releaseEl = document.getElementById("novelReleaseEl");
-      const readBtn = document.getElementById("novelReadBtn");
-      const synopsisEl = document.getElementById("novelSynopsisEl");
+      const coverContainer = document.getElementById('novelCoverContainer');
+      const coverStage = document.getElementById('novelCoverStage');
+      const prevBtn = document.getElementById('novelPrevBtn');
+      const nextBtn = document.getElementById('novelNextBtn');
+      const dotsEl = document.getElementById('novelDots');
+      const titleEl = document.getElementById('novelTitleEl');
+      const genreEl = document.getElementById('novelGenreEl');
+      const readBtn = document.getElementById('novelReadBtn');
+      const synopsisEl = document.getElementById('novelSynopsisEl');
 
       function renderDots() {
         if (!dotsEl) return;
         dotsEl.innerHTML = NOVELS.map((item, idx) => {
-          const cls = idx === activeIndex ? "novel-dot-btn is-active" : "novel-dot-btn";
-          return `<button type="button" class="${cls}" data-dot-idx="${idx}" aria-label="Pilih novel ${esc(item.title)}"></button>`;
-        }).join("");
+          const cls = idx === activeIndex ? 'novel-dot-btn is-active' : 'novel-dot-btn';
+          return `<button type="button" class="${cls}" data-dot-idx="${idx}" aria-label="Pilih cerita ${esc(item.title)}"></button>`;
+        }).join('');
 
-        dotsEl.querySelectorAll(".novel-dot-btn").forEach((dot) => {
-          dot.addEventListener("click", () => {
-            const idx = Number(dot.getAttribute("data-dot-idx"));
+        dotsEl.querySelectorAll('.novel-dot-btn').forEach((dot) => {
+          dot.addEventListener('click', () => {
+            const idx = Number(dot.getAttribute('data-dot-idx'));
             if (!Number.isNaN(idx)) goToNovel(idx);
           });
         });
@@ -3961,28 +3910,21 @@
 
         if (coverContainer) {
           if (book.cover) {
-            coverContainer.innerHTML = `<img src="${esc(book.cover)}" alt="Cover novel ${esc(book.title)}" class="novel-cover-img" draggable="false" />`;
+            coverContainer.innerHTML = `<img src="${esc(book.cover)}" alt="Sampul ${esc(book.title)}" class="novel-cover-img" draggable="false" />`;
           } else {
             coverContainer.innerHTML = `
-              <div class="novel-cover-fallback">
-                <span class="novel-cover-fallback__kicker">DYANDRA'S NOVEL · 0${activeIndex + 1}</span>
-                <div class="novel-cover-fallback__title">${esc(book.title)}</div>
-                <span class="novel-cover-fallback__foot">${esc(book.status)}</span>
+              <div class="novel-cover-paper">
+                <span class="novel-cover-paper__top">naskah #0${activeIndex + 1}</span>
+                <div class="novel-cover-paper__title">${esc(book.title)}</div>
+                <span class="novel-cover-paper__foot">dyandra</span>
               </div>
             `;
           }
         }
 
         if (titleEl) titleEl.textContent = book.title;
-
-        if (statusEl) {
-          statusEl.textContent = book.status;
-          statusEl.className =
-            book.statusType === "selesai" ? "novel-status-chip is-selesai" : "novel-status-chip";
-        }
-
-        if (releaseEl) releaseEl.textContent = book.release;
-        if (readBtn) readBtn.setAttribute("href", book.readUrl || "novel.html");
+        if (genreEl) genreEl.textContent = book.genre;
+        if (readBtn) readBtn.setAttribute('href', book.readUrl || 'novel.html');
         if (synopsisEl) synopsisEl.textContent = book.synopsis;
 
         renderDots();
@@ -3994,15 +3936,15 @@
         renderNovel();
       }
 
-      prevBtn?.addEventListener("click", () => goToNovel(activeIndex - 1));
-      nextBtn?.addEventListener("click", () => goToNovel(activeIndex + 1));
+      prevBtn?.addEventListener('click', () => goToNovel(activeIndex - 1));
+      nextBtn?.addEventListener('click', () => goToNovel(activeIndex + 1));
 
-      coverStage?.addEventListener("pointerdown", (e) => {
+      coverStage?.addEventListener('pointerdown', (e) => {
         pointerStartX = e.clientX;
         isDragging = true;
       });
 
-      window.addEventListener("pointerup", (e) => {
+      window.addEventListener('pointerup', (e) => {
         if (!isDragging) return;
         isDragging = false;
         const diffX = e.clientX - pointerStartX;
@@ -4012,9 +3954,9 @@
         }
       });
 
-      coverStage?.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight") goToNovel(activeIndex + 1);
-        if (e.key === "ArrowLeft") goToNovel(activeIndex - 1);
+      coverStage?.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') goToNovel(activeIndex + 1);
+        if (e.key === 'ArrowLeft') goToNovel(activeIndex - 1);
       });
 
       renderNovel();
