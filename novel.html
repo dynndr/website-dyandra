@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Baca Bab — Dyandra's Journey</title>
+  <title>Ruang Novel — Dyandra's Journey</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -18,6 +18,9 @@
       --muted: #615F5A;
       --rule: #E4DFD5;
       --accent: #3B5B78;
+      --active-bg: #171716;
+      --active-fg: #FFFFFF;
+      --hover-tint: rgba(59, 91, 120, 0.035);
     }
 
     html.dark-mode {
@@ -27,6 +30,9 @@
       --muted: #A6A29A;
       --rule: #2A2F37;
       --accent: #8AB4DC;
+      --active-bg: #ECEAE4;
+      --active-fg: #131518;
+      --hover-tint: rgba(138, 180, 220, 0.05);
     }
 
     *, *::before, *::after {
@@ -44,58 +50,357 @@
       transition: background-color 0.22s ease, color 0.22s ease;
     }
 
-    .reader-wrap {
-      max-width: 680px;
+    .page {
+      max-width: 820px;
       margin: 0 auto;
-      padding: 28px 22px 90px;
+      padding: 28px 22px 92px;
     }
 
-    .reader-nav {
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--rule);
-      margin-bottom: 44px;
-      font-size: 0.85rem;
+      margin-bottom: 40px;
     }
 
-    .reader-nav a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    .reader-nav a:hover {
+    .brand {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      font-weight: 700;
       color: var(--ink);
+      text-decoration: none;
+      transform: rotate(-2deg);
     }
 
-    .nav-actions {
+    .topbar-right {
       display: flex;
       align-items: center;
       gap: 14px;
+      flex-wrap: wrap;
     }
 
     .theme-toggle {
       background: var(--sheet);
       color: var(--ink);
       border: 1px solid var(--rule);
-      padding: 5px 11px;
+      padding: 6px 12px;
       font-size: 0.78rem;
       font-family: inherit;
       cursor: pointer;
+      transition: border-color 0.2s ease;
     }
 
     .theme-toggle:hover {
       border-color: var(--ink);
     }
 
-    .brand {
-      font-family: 'Caveat', cursive;
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: var(--ink) !important;
-      transform: rotate(-2deg);
+    .back-link {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+    }
+
+    .back-link:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    /* Halaman Rak & Daftar Bab */
+    .masthead {
+      margin-bottom: 36px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .masthead-note {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .masthead h1 {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .masthead h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .masthead p {
+      max-width: 600px;
+      font-size: 0.96rem;
+      color: var(--muted);
+      line-height: 1.78;
+    }
+
+    .book-selector {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 12px;
+    }
+
+    .book-tab {
+      background: none;
+      border: none;
+      font-family: 'Newsreader', serif;
+      font-size: 1.2rem;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 0;
+      position: relative;
+    }
+
+    .book-tab.is-active {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .book-tab.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -13px;
+      height: 1.5px;
+      background: var(--ink);
+    }
+
+    .book-summary {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 22px 24px;
+      margin-bottom: 36px;
+    }
+
+    .book-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .book-summary h2 {
+      font-family: 'Newsreader', serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .book-summary p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .chapters-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .chapters-header h3 {
+      font-family: 'Newsreader', serif;
+      font-size: 1.45rem;
+      font-weight: 400;
+    }
+
+    .view-switch {
+      display: inline-flex;
+      border: 1px solid var(--rule);
+      background: var(--sheet);
+    }
+
+    .view-btn {
+      background: transparent;
+      border: none;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-family: inherit;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .view-btn + .view-btn {
+      border-left: 1px solid var(--rule);
+    }
+
+    .view-btn.is-active {
+      background: var(--active-bg);
+      color: var(--active-fg);
+    }
+
+    /* Mode 1: Bentuk Daftar */
+    .chapter-list-view {
+      border-top: 1px solid var(--rule);
+    }
+
+    .chapter-row {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 14px;
+      align-items: baseline;
+      padding: 16px 6px;
+      border-bottom: 1px solid var(--rule);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s ease;
+    }
+
+    .chapter-row:hover {
+      background: var(--hover-tint);
+    }
+
+    .chapter-num {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .chapter-row-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.22rem;
+      color: var(--ink);
+      display: block;
+    }
+
+    .chapter-row-excerpt {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 3px;
+      display: block;
+    }
+
+    .chapter-row-cta {
+      font-size: 0.82rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Mode 2: Bentuk Kartu */
+    .chapter-cards-view {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .chapter-card {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .chapter-card:hover {
+      border-color: var(--ink);
+    }
+
+    .chapter-card-num {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .chapter-card-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .chapter-card-excerpt {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.62;
+    }
+
+    .chapter-card-foot {
+      font-size: 0.82rem;
+      color: var(--accent);
+      padding-top: 10px;
+      border-top: 1px dashed var(--rule);
+    }
+
+    /* Tampilan Khusus Baca Per Bab */
+    .reader-view {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .reader-top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      font-size: 0.85rem;
+    }
+
+    .reader-back-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .reader-back-btn:hover {
+      color: var(--ink);
+    }
+
+    .font-size-controls {
+      display: inline-flex;
+      border: 1px solid var(--rule);
+      background: var(--sheet);
+    }
+
+    .font-btn {
+      background: transparent;
+      border: none;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-family: inherit;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .font-btn + .font-btn {
+      border-left: 1px solid var(--rule);
+    }
+
+    .font-btn.is-active {
+      background: var(--active-bg);
+      color: var(--active-fg);
     }
 
     .chapter-head {
@@ -127,7 +432,7 @@
 
     .story-prose {
       font-family: 'Newsreader', serif;
-      font-size: 1.18rem;
+      font-size: var(--prose-size, 1.18rem);
       line-height: 1.92;
       color: var(--ink);
     }
@@ -147,18 +452,35 @@
       border-top: 1px solid var(--rule);
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 16px;
       flex-wrap: wrap;
       font-size: 0.88rem;
     }
 
-    .chapter-pager a {
+    .pager-link {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.88rem;
       color: var(--accent);
-      text-decoration: none;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
     }
 
-    .chapter-pager a:hover {
+    .pager-link:hover {
       text-decoration: underline;
+    }
+
+    @media (max-width: 560px) {
+      .chapter-row {
+        grid-template-columns: 48px 1fr;
+      }
+
+      .chapter-row-cta {
+        grid-column: 2;
+      }
     }
   </style>
   <script>
@@ -172,25 +494,59 @@
   </script>
 </head>
 <body>
-  <div class="reader-wrap">
-    <nav class="reader-nav" aria-label="Navigasi baca">
-      <a href="novel.html">← Daftar Bab</a>
-      <div class="nav-actions">
+  <div class="page">
+    <header class="topbar">
+      <a href="index.html" class="brand">dyandra</a>
+      <div class="topbar-right">
         <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Ganti mode siang atau malam">Mode Malam</button>
-        <a href="index.html" class="brand">dyandra</a>
+        <a href="index.html" class="back-link">← Kembali ke beranda</a>
       </div>
-    </nav>
+    </header>
 
-    <article>
+    <main id="shelfView">
+      <section class="masthead">
+        <div class="masthead-note">Catatan fiksi &amp; potongan cerita</div>
+        <h1>Halaman yang ditulis <em>pelan-pelan</em>.</h1>
+        <p>
+          Cerita-cerita yang lahir dari hal kecil di sekitar—percakapan yang tertahan, kopi yang keburu dingin, dan kebiasaan memperhatikan detail yang sering terlewat.
+        </p>
+      </section>
+
+      <div class="book-selector" id="bookSelector" role="tablist" aria-label="Pilih novel"></div>
+
+      <section class="book-summary" id="bookSummary"></section>
+
+      <section aria-label="Daftar Bab">
+        <div class="chapters-header">
+          <h3>Daftar Bab</h3>
+          <div class="view-switch" role="group" aria-label="Bentuk tampilan daftar bab">
+            <button type="button" class="view-btn is-active" data-view="list">Bentuk Daftar</button>
+            <button type="button" class="view-btn" data-view="cards">Bentuk Kartu</button>
+          </div>
+        </div>
+        <div id="chaptersContainer"></div>
+      </section>
+    </main>
+
+    <article class="reader-view" id="readerView" style="display: none;">
+      <div class="reader-top-actions">
+        <button type="button" class="reader-back-btn" id="backToChaptersBtn">← Kembali ke Daftar Bab</button>
+        <div class="font-size-controls" role="group" aria-label="Ukuran huruf cerita">
+          <button type="button" class="font-btn" data-size="1.06rem">A-</button>
+          <button type="button" class="font-btn is-active" data-size="1.18rem">A</button>
+          <button type="button" class="font-btn" data-size="1.32rem">A+</button>
+        </div>
+      </div>
+
       <header class="chapter-head" id="chapterHead"></header>
       <div class="story-prose" id="storyProse"></div>
+      <nav class="chapter-pager" id="chapterPager" aria-label="Navigasi antar bab"></nav>
     </article>
-
-    <div class="chapter-pager" id="chapterPager"></div>
   </div>
 
   <script>
     const THEME_KEY = 'dyandra_novel_theme';
+    const VIEW_KEY = 'dyandra_novel_view_mode';
     const themeToggleBtn = document.getElementById('themeToggleBtn');
 
     function syncThemeLabel() {
@@ -208,15 +564,20 @@
 
     syncThemeLabel();
 
-    const BOOKS = {
-      'am-i-your-backburner': {
+    const NOVEL_DATA = [
+      {
+        id: 'am-i-your-backburner',
         title: 'Am I Your Backburner',
+        status: 'Masih ditulis',
+        note: 'Dimulai Desember 2026',
+        synopsis: 'Raka selalu punya waktu di jam-jam sisa—saat pesan orang lain belum dibalas atau hujan baru reda. Cerita ini tentang batas tipis antara mau membantu dan terus menunggu giliran.',
         chapters: [
           {
-            slug: 'bab-1-kopi-yang-dingin',
+            slug: 'bab-1',
             number: 'Bab 01',
             title: 'Kopi yang Terlanjur Dingin di Meja Pojok',
             date: '12 Desember 2026',
+            excerpt: 'Gelas kaca itu sudah setengah kosong ketika notifikasi masuk: "Sorry ya, baru kelar rapat."',
             paragraphs: [
               'Kipas angin di sudut kafe berderit pelan setiap kali putarannya melambat. Raka menatap permukaan kopi susu yang sudah kehilangan uapnya sejak dua puluh menit lalu—bukan karena ia tidak haus, melainkan karena ia terbiasa menunggu kalimat balasan sebelum menyentuh gelas.',
               'Layar ponselnya menyala sebentar. Nama yang muncul bukan orang yang sedang ia tunggu, hanya pengingat jadwal kuliah besok pagi. Ia mengunci layar lagi, lalu mengaduk es batu yang mulai mencair dengan sedotan plastik.',
@@ -225,10 +586,11 @@
             ]
           },
           {
-            slug: 'bab-2-pesan-jam-sebelas',
+            slug: 'bab-2',
             number: 'Bab 02',
             title: 'Pesan Jam Sebelas Malam',
             date: '14 Desember 2026',
+            excerpt: 'Ia selalu mengetik paling panjang justru saat hari sudah hampir habis.',
             paragraphs: [
               'Lampu meja belajar sudah dimatikan, hanya tersisa cahaya biru redup dari layar laptop yang belum sempat ditutup. Di luar, suara motor di jalan raya mulai jarang.',
               'Pesan itu datang tepat ketika Raka baru menarik selimut. Kalimatnya panjang, penuh cerita tentang hari yang melelahkan dan kepala yang terasa penuh. Raka membacanya dua kali sebelum mulai membalas.',
@@ -237,14 +599,19 @@
           }
         ]
       },
-      'halaman-di-balik-jendela': {
+      {
+        id: 'halaman-di-balik-jendela',
         title: 'Halaman di Balik Jendela',
+        status: 'Selesai',
+        note: 'November 2026',
+        synopsis: 'Potongan prosa tentang kepindahan, kamar yang belum semua kardusnya terbongkar, dan suara bising jalan raya yang pelan-pelan jadi latar biasa.',
         chapters: [
           {
-            slug: 'bab-1-kardus-belum-dibuka',
+            slug: 'bab-1',
             number: 'Bab 01',
             title: 'Tiga Kardus yang Belum Dibuka',
             date: '18 November 2026',
+            excerpt: 'Buku catatan tebal dan charger lama diletakkan paling atas, seolah paling sering dicari.',
             paragraphs: [
               'Bau lakban cokelat masih tercium samar di dekat pintu kamar. Tiga kardus berjajar rapi di samping lemari, semuanya diberi label tulisan tangan yang buru-buru.',
               'Raka membuka kardus paling kecil lebih dulu. Di dalamnya ada tumpukan kertas catatan lama, pulpen yang tintanya tinggal separuh, dan sebuah amplop yang sudah agak lecek di sudutnya.',
@@ -253,35 +620,180 @@
           }
         ]
       }
-    };
+    ];
 
-    const params = new URLSearchParams(window.location.search);
-    const novelId = params.get('novel') || 'am-i-your-backburner';
-    const babSlug = params.get('bab');
+    let activeBookId = NOVEL_DATA[0].id;
+    let activeView = (function () {
+      try {
+        return localStorage.getItem(VIEW_KEY) === 'cards' ? 'cards' : 'list';
+      } catch (e) {
+        return 'list';
+      }
+    })();
 
-    const book = BOOKS[novelId] || BOOKS['am-i-your-backburner'];
-    const idx = Math.max(0, book.chapters.findIndex(c => c.slug === babSlug));
-    const chapter = book.chapters[idx];
+    const shelfView = document.getElementById('shelfView');
+    const readerView = document.getElementById('readerView');
 
-    document.title = `${chapter.title} — ${book.title}`;
+    function syncViewButtons() {
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.view === activeView);
+      });
+    }
 
-    document.getElementById('chapterHead').innerHTML = `
-      <div class="chapter-kicker">${book.title} · ${chapter.number}</div>
-      <h1>${chapter.title}</h1>
-      <div class="chapter-date">${chapter.date}</div>
-    `;
+    function renderShelf() {
+      const book = NOVEL_DATA.find(b => b.id === activeBookId) || NOVEL_DATA[0];
+      syncViewButtons();
 
-    document.getElementById('storyProse').innerHTML = chapter.paragraphs
-      .map(p => `<p>${p}</p>`)
-      .join('');
+      const selectorEl = document.getElementById('bookSelector');
+      selectorEl.innerHTML = NOVEL_DATA.map(b => `
+        <button
+          type="button"
+          class="book-tab ${b.id === book.id ? 'is-active' : ''}"
+          data-book-id="${b.id}"
+        >
+          ${b.title}
+        </button>
+      `).join('');
 
-    const prevCh = book.chapters[idx - 1];
-    const nextCh = book.chapters[idx + 1];
+      selectorEl.querySelectorAll('.book-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeBookId = btn.dataset.bookId;
+          renderShelf();
+        });
+      });
 
-    document.getElementById('chapterPager').innerHTML = `
-      <div>${prevCh ? `<a href="baca-bab.html?novel=${encodeURIComponent(novelId)}&bab=${encodeURIComponent(prevCh.slug)}">← ${prevCh.number}: ${prevCh.title}</a>` : ''}</div>
-      <div>${nextCh ? `<a href="baca-bab.html?novel=${encodeURIComponent(novelId)}&bab=${encodeURIComponent(nextCh.slug)}">${nextCh.number}: ${nextCh.title} →</a>` : ''}</div>
-    `;
+      document.getElementById('bookSummary').innerHTML = `
+        <div class="book-meta">${book.status} · ${book.note}</div>
+        <h2>${book.title}</h2>
+        <p>${book.synopsis}</p>
+      `;
+
+      const container = document.getElementById('chaptersContainer');
+      if (activeView === 'list') {
+        container.className = 'chapter-list-view';
+        container.innerHTML = book.chapters.map(ch => `
+          <a href="#${encodeURIComponent(book.id)}/${encodeURIComponent(ch.slug)}" class="chapter-row" data-open-chapter="${encodeURIComponent(book.id)}:${encodeURIComponent(ch.slug)}">
+            <span class="chapter-num">${ch.number}</span>
+            <span>
+              <span class="chapter-row-title">${ch.title}</span>
+              <span class="chapter-row-excerpt">${ch.excerpt}</span>
+            </span>
+            <span class="chapter-row-cta">Baca bab →</span>
+          </a>
+        `).join('');
+      } else {
+        container.className = 'chapter-cards-view';
+        container.innerHTML = book.chapters.map(ch => `
+          <a href="#${encodeURIComponent(book.id)}/${encodeURIComponent(ch.slug)}" class="chapter-card" data-open-chapter="${encodeURIComponent(book.id)}:${encodeURIComponent(ch.slug)}">
+            <div>
+              <span class="chapter-card-num">${ch.number} · ${ch.date}</span>
+              <h4 class="chapter-card-title">${ch.title}</h4>
+              <p class="chapter-card-excerpt">${ch.excerpt}</p>
+            </div>
+            <div class="chapter-card-foot">Buka halaman cerita →</div>
+          </a>
+        `).join('');
+      }
+
+      container.querySelectorAll('[data-open-chapter]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const [bId, chSlug] = el.getAttribute('data-open-chapter').split(':');
+          openReader(decodeURIComponent(bId), decodeURIComponent(chSlug));
+        });
+      });
+    }
+
+    function openReader(bookId, chapterSlug) {
+      const book = NOVEL_DATA.find(b => b.id === bookId) || NOVEL_DATA[0];
+      activeBookId = book.id;
+
+      let idx = book.chapters.findIndex(c => c.slug === chapterSlug);
+      if (idx < 0 && chapterSlug === 'bab-1') idx = 0;
+      if (idx < 0) idx = 0;
+
+      const chapter = book.chapters[idx];
+      document.title = `${chapter.title} — ${book.title}`;
+
+      document.getElementById('chapterHead').innerHTML = `
+        <div class="chapter-kicker">${book.title} · ${chapter.number}</div>
+        <h1>${chapter.title}</h1>
+        <div class="chapter-date">${chapter.date}</div>
+      `;
+
+      document.getElementById('storyProse').innerHTML = chapter.paragraphs
+        .map(p => `<p>${p}</p>`)
+        .join('');
+
+      const prevCh = book.chapters[idx - 1];
+      const nextCh = book.chapters[idx + 1];
+
+      document.getElementById('chapterPager').innerHTML = `
+        <div>${prevCh ? `<button type="button" class="pager-link" data-go-slug="${prevCh.slug}">← ${prevCh.number}: ${prevCh.title}</button>` : ''}</div>
+        <div>${nextCh ? `<button type="button" class="pager-link" data-go-slug="${nextCh.slug}">${nextCh.number}: ${nextCh.title} →</button>` : ''}</div>
+      `;
+
+      document.getElementById('chapterPager').querySelectorAll('[data-go-slug]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openReader(book.id, btn.getAttribute('data-go-slug'));
+        });
+      });
+
+      shelfView.style.display = 'none';
+      readerView.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      try {
+        history.replaceState(null, '', `#${encodeURIComponent(book.id)}/${encodeURIComponent(chapter.slug)}`);
+      } catch (e) {}
+    }
+
+    function showShelf() {
+      document.title = "Ruang Novel — Dyandra's Journey";
+      readerView.style.display = 'none';
+      shelfView.style.display = 'block';
+      renderShelf();
+      try {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch (e) {}
+    }
+
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeView = btn.dataset.view;
+        try {
+          localStorage.setItem(VIEW_KEY, activeView);
+        } catch (e) {}
+        renderShelf();
+      });
+    });
+
+    document.getElementById('backToChaptersBtn').addEventListener('click', showShelf);
+
+    document.querySelectorAll('.font-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const size = btn.dataset.size;
+        document.getElementById('storyProse').style.setProperty('--prose-size', size);
+        document.querySelectorAll('.font-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+      });
+    });
+
+    function routeFromHash() {
+      const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+      if (!rawHash) {
+        showShelf();
+        return;
+      }
+      if (rawHash.includes('/')) {
+        const [bId, chSlug] = rawHash.split('/');
+        openReader(decodeURIComponent(bId), decodeURIComponent(chSlug));
+      } else {
+        openReader(NOVEL_DATA[0].id, decodeURIComponent(rawHash));
+      }
+    }
+
+    window.addEventListener('hashchange', routeFromHash);
+    routeFromHash();
   </script>
 </body>
 </html>
