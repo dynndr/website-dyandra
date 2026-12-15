@@ -1014,12 +1014,6 @@
       display: block;
     }
 
-    .diary-photo-fallback {
-      padding: 16px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
     .diary-photo-cap {
       font-family: 'Space Mono', monospace;
       font-size: 0.66rem;
@@ -1298,6 +1292,7 @@
       border-radius: 999px;
     }
 
+    /* Tabel Departure Board — Font Sans-Serif Jelas & Logo Maskapai Beragam */
     .board-table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -2992,7 +2987,7 @@
       <nav aria-label="Utama">
         <div class="header-account-group" id="headerAccountGroup">
           <div class="profile-menu-wrap" id="profileMenuWrap">
-            <a href="member-login.html" id="headerProfileBtn" class="profile-pill" title="Masuk / Menu Member" aria-haspopup="menu" aria-expanded="false">
+            <a href="member-login.html" id="headerProfileBtn" class="profile-pill" title="Menu Member" aria-haspopup="menu" aria-expanded="false">
               <span class="profile-avatar" id="headerProfileAvatar">M</span>
               <span id="headerProfileName">Masuk</span>
               <span class="profile-caret" id="headerProfileCaret" aria-hidden="true">▾</span>
@@ -3023,10 +3018,10 @@
                 <span class="menu-arrow">→</span>
               </a>
               <div class="profile-menu-divider"></div>
-              <a href="member-login.html" class="profile-menu-item is-danger" id="switchMemberAccountBtn" role="menuitem">
+              <button type="button" class="profile-menu-item is-danger" id="switchMemberAccountBtn" role="menuitem">
                 <span>Ganti / Keluar Akun</span>
                 <span class="menu-arrow">↺</span>
-              </a>
+              </button>
             </div>
           </div>
 
@@ -3298,14 +3293,14 @@
                   <span>PASSPORT · IDN</span>
                   <span>NO. DY-030108</span>
                 </div>
-                <div class="diary-photo-frame" id="passportPhotoFrame">
-                  <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta" id="passportPhotoImg" />
+                <div class="diary-photo-frame">
+                  <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta" onerror="this.outerHTML='<div style='padding:16px;font-size:0.78rem;color:#5C5B57'>Unggah fotomu ke folder situs sebagai <strong>Dyandra Image.jpeg</strong></div>'">
                 </div>
                 <div class="diary-photo-cap">STAMPED IN TRANSIT · STILL BECOMING</div>
               </div>
               <div class="passport-mrz-footer" aria-hidden="true">
-                P<IDNWYDETA<<DYANDRA<<<<<<<<<<<<<<<<<<<<br>
-                DY0301089IDN0801036M3012314<<<<<<<<<<<<08
+                P&lt;IDNWYDETA&lt;&lt;DYANDRA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+                DY0301089IDN0801036M3012314&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;08
               </div>
             </div>
 
@@ -3876,11 +3871,11 @@
 
     function esc(s) {
       return String(s ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function slugify(str) {
@@ -4210,7 +4205,7 @@
       requestAnimationFrame(render);
     })();
 
-    /* 2. Departure Board */
+    /* 2. Departure Board — Font Sans-Serif Jelas & Variasi Logo Maskapai Seimbang (Tanpa Ketergantungan File Gambar Luar) */
     (function initDepartureBoard() {
       const tbody = document.getElementById('departureBoardBody');
       const clockEl = document.getElementById('departureBoardClock');
@@ -4345,15 +4340,6 @@
       const coverBtn = document.getElementById('diaryCoverBtn');
       const openBook = document.getElementById('diaryOpenBook');
       const closeBtn = document.getElementById('diaryCloseBtn');
-      const passportImg = document.getElementById('passportPhotoImg');
-      const passportFrame = document.getElementById('passportPhotoFrame');
-
-      if (passportImg && passportFrame) {
-        passportImg.addEventListener('error', () => {
-          passportFrame.innerHTML = '<div class="diary-photo-fallback">Unggah fotomu ke folder situs sebagai <strong>Dyandra Image.jpeg</strong></div>';
-        }, { once: true });
-      }
-
       if (!coverBtn || !openBook || !closedWrap) return;
 
       let hideTimer = null;
@@ -4665,10 +4651,8 @@
       renderArticles('ALL');
     })();
 
-    /* 6. Menu Profil, Drawer & Arah Halaman Login Member Khusus */
+    /* 6. Menu Profil, Drawer & Sinkronisasi Member */
     (function initProfileMenuAndSync() {
-      const MEMBER_LOGIN_URL = 'member-login.html';
-
       function getMemberId(visitor) {
         if (!visitor) return '';
         return String(visitor.email || visitor.name || '').trim().toLowerCase();
@@ -4871,7 +4855,7 @@
       } else {
         if (nameEl) nameEl.textContent = 'Masuk';
         if (caretEl) caretEl.style.display = 'none';
-        if (pill) pill.href = MEMBER_LOGIN_URL;
+        if (pill) pill.href = 'member-login.html';
       }
 
       document.addEventListener('click', (e) => {
@@ -4890,14 +4874,13 @@
         }
       });
 
-      switchBtn?.addEventListener('click', (e) => {
-        e.preventDefault();
+      switchBtn?.addEventListener('click', () => {
         try {
           localStorage.removeItem(VISITOR_KEY);
         } catch {
           // Abaikan error storage
         }
-        window.location.href = MEMBER_LOGIN_URL;
+        window.location.href = 'member-login.html';
       });
     })();
   </script>
