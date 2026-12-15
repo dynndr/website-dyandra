@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Session Showtime — Public Speaking Board | Dyandra's Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-page: #faf9f6;
+      --bg-warm: #f5f1e8;
+      --bg-card: #ffffff;
+      --ink: #141414;
+      --ink-muted: #5c5b57;
+      --ink-subtle: #82807a;
+      --board-dark: #1d2128;
+      --board-sub: #2a2f38;
+      --accent-blue: #3b5b78;
+      --accent-blue-soft: #e8eff5;
+      --accent-gold: #8c6d3f;
+      --accent-leaf: #3d634b;
+      --accent-leaf-soft: #e5f0e9;
+      --accent-sold: #8b3a2b;
+      --accent-sold-soft: #f7e9e6;
+      --border: #e6e3dc;
+      --border-strong: #cfc9bc;
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 82% 8%, rgba(59, 91, 120, 0.06), transparent 42%),
+        radial-gradient(circle at 12% 90%, rgba(140, 109, 63, 0.06), transparent 45%),
+        var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 22px 84px;
+    }
+
+    /* Top bar matching departure board aesthetic */
+    .top-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .top-strip a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .top-strip a:hover {
+      border-bottom-color: var(--ink);
+    }
+
+    /* Editorial Headline */
+    .board-hero {
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 10px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+    }
+
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 4.8vw, 3.35rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .page-title em {
+      font-style: italic;
+      color: var(--accent-blue);
+    }
+
+    .page-subtitle {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      max-width: 660px;
+    }
+
+    /* Cinema Showtime Board (Departure Board Inspired) */
+    .cinema-board {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(20, 20, 20, 0.045);
+      margin-bottom: 36px;
+    }
+
+    .board-header {
+      background: var(--board-dark);
+      color: #f6f3ec;
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .board-header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .board-badge {
+      background: var(--board-sub);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 11px;
+      border-radius: 999px;
+      color: #e6dfd1;
+    }
+
+    .board-col-head {
+      display: grid;
+      grid-template-columns: 112px 1.6fr 125px 115px 128px;
+      gap: 12px;
+      padding: 12px 22px;
+      background: var(--bg-warm);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .show-row {
+      display: grid;
+      grid-template-columns: 112px 1.6fr 125px 115px 128px;
+      gap: 12px;
+      align-items: center;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: background-color 0.16s ease;
+    }
+
+    .show-row:last-child {
+      border-bottom: none;
+    }
+
+    .show-row:hover {
+      background: #fcfaf5;
+    }
+
+    .show-row.is-selected {
+      background: var(--accent-blue-soft);
+    }
+
+    .show-time {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .show-date {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .show-title {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .show-topic {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+    }
+
+    .show-code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .show-seats {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink);
+    }
+
+    .show-seats span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+
+    .status-pill {
+      display: inline-block;
+      text-align: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .status-open {
+      background: var(--accent-leaf-soft);
+      color: var(--accent-leaf);
+      border: 1px solid rgba(61, 99, 75, 0.25);
+    }
+
+    .status-full {
+      background: var(--accent-sold-soft);
+      color: var(--accent-sold);
+      border: 1px solid rgba(139, 58, 43, 0.25);
+    }
+
+    /* Seat Selection & Ticket Booth Layout */
+    .booth-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 28px rgba(20, 20, 20, 0.03);
+    }
+
+    .panel-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .panel-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Cinema Zoom Screen & Seat Map */
+    .zoom-screen {
+      background: var(--board-dark);
+      color: #f4efe4;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 8px 14px;
+      border-radius: 8px 8px 24px 24px;
+      margin-bottom: 18px;
+      border-bottom: 3px solid var(--accent-gold);
+    }
+
+    .seat-map {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .seat-btn {
+      appearance: none;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px 8px 4px 4px;
+      padding: 9px 4px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seat-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      transform: translateY(-1px);
+    }
+
+    .seat-btn.is-picked {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .seat-btn.is-taken,
+    .seat-btn:disabled {
+      background: #ece9e2;
+      border-color: #dcd8ce;
+      color: #a39e93;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .seat-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .swatch-open {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-strong);
+    }
+
+    .swatch-picked {
+      background: var(--ink);
+    }
+
+    .swatch-taken {
+      background: #e5e1d8;
+      border: 1px solid #d5d0c5;
+    }
+
+    .soldout-banner {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--accent-sold-soft);
+      border: 1px solid rgba(139, 58, 43, 0.25);
+      color: var(--accent-sold);
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    /* Ticket Form & Issued Ticket */
+    .form-field {
+      margin-bottom: 12px;
+    }
+
+    .form-field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .form-field input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      background: #ffffff;
+    }
+
+    .selected-summary {
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .btn-dark {
+      width: 100%;
+      appearance: none;
+      background: var(--ink);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-dark:hover:not(:disabled) {
+      opacity: 0.93;
+      transform: translateY(-1px);
+    }
+
+    .btn-dark:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .form-note {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--accent-sold);
+      min-height: 18px;
+    }
+
+    /* Stub Ticket Card */
+    .ticket-stub {
+      margin-top: 18px;
+      border: 1.5px dashed var(--ink);
+      border-radius: 16px;
+      padding: 18px;
+      background: #fffdf8;
+      display: none;
+    }
+
+    .ticket-stub.is-visible {
+      display: block;
+    }
+
+    .stub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-leaf);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stub-title {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .stub-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      display: grid;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .zoom-box {
+      background: var(--accent-blue-soft);
+      border: 1px solid rgba(59, 91, 120, 0.22);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .zoom-box a {
+      color: var(--accent-blue);
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .stub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-blue);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .cal-link:hover {
+      opacity: 0.92;
+    }
+
+    @media (max-width: 840px) {
+      .booth-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .board-col-head {
+        display: none;
+      }
+
+      .show-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 16px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-strip">
+      <a href="index.html">← Beranda Dyandra's Journey</a>
+      <span>LIVE SESSION SHOWTIME · ZOOM PUBLIC SPEAKING</span>
+    </div>
+
+    <header class="board-hero">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        CINEMA SCHEDULE BOARD · LIVE VIA ZOOM
+      </div>
+      <h1 class="page-title">
+        Jadwal Tayang <em>Public Speaking</em>
+      </h1>
+      <p class="page-subtitle">
+        Pilih jadwal sesi yang tersedia, tentukan nomor kursimu di denah, lalu isi nama dan email singkat untuk menerima tiket beserta akses Zoom dan pengingat Google Calendar.
+      </p>
+    </header>
+
+    <!-- Cinema Showtime Board -->
+    <section class="cinema-board" aria-label="Papan Jadwal Sesi Public Speaking">
+      <div class="board-header">
+        <span>SHOWTIME · PUBLIC SPEAKING ROOM</span>
+        <div class="board-header-right">
+          <span class="board-badge" id="boardSessionCount">0 SESI TERJADWAL</span>
+          <span class="board-badge">WIB (UTC+7)</span>
+        </div>
+      </div>
+
+      <div class="board-col-head" aria-hidden="true">
+        <span>JADWAL</span>
+        <span>SESI &amp; TOPIK</span>
+        <span>KODE</span>
+        <span>KURSI</span>
+        <span>STATUS</span>
+      </div>
+
+      <div id="scheduleRows"></div>
+    </section>
+
+    <!-- Seat Selection & Ticket Issuance -->
+    <section class="booth-grid" aria-label="Pemilihan Kursi dan Pengambilan Tiket">
+      <div class="panel">
+        <span class="panel-kicker">LANGKAH 01 · PILIH KURSI</span>
+        <h2 class="panel-title" id="seatPanelTitle">Denah Kursi Sesi</h2>
+        <p class="panel-desc" id="seatPanelDesc">
+          Klik salah satu kursi yang kosong sesuai batas kuota sesi yang dipilih.
+        </p>
+
+        <div class="zoom-screen">ZOOM STAGE · SPEAKER &amp; OPEN FLOOR</div>
+        <div id="seatMapContainer"></div>
+
+        <div class="seat-legend">
+          <span class="legend-item"><span class="swatch swatch-open"></span> Kosong</span>
+          <span class="legend-item"><span class="swatch swatch-picked"></span> Kursi Pilihanmu</span>
+          <span class="legend-item"><span class="swatch swatch-taken"></span> Terisi / Penuh</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <span class="panel-kicker">LANGKAH 02 · AMBIL TIKET</span>
+        <h2 class="panel-title">Isi Data &amp; Terbitkan Tiket</h2>
+        <p class="panel-desc">
+          Setelah memilih kursi, masukkan nama dan email aktif untuk membuka detail akses Zoom dan simpan jadwal ke Google Calendar.
+        </p>
+
+        <div class="selected-summary" id="selectedSummary">
+          Sesi: - · Kursi terpilih: belum ada
+        </div>
+
+        <form id="ticketForm">
+          <div class="form-field">
+            <label for="guestName">Nama Lengkap / Panggilan</label>
+            <input type="text" id="guestName" name="guestName" placeholder="Contoh: Dyandra" required />
+          </div>
+          <div class="form-field">
+            <label for="guestEmail">Email Aktif</label>
+            <input type="email" id="guestEmail" name="guestEmail" placeholder="nama@email.com" required />
+          </div>
+          <button type="submit" class="btn-dark" id="issueTicketBtn" disabled>
+            Ambil Tiket Sesi Ini
+          </button>
+          <div class="form-note" id="formNote" aria-live="polite"></div>
+        </form>
+
+        <div class="ticket-stub" id="ticketStub" aria-live="polite">
+          <div class="stub-top">
+            <span>TIKET TERBIT</span>
+            <span id="stubCode">TIX-000</span>
+          </div>
+          <div class="stub-title" id="stubTitle"></div>
+          <div class="stub-meta" id="stubMeta"></div>
+          <div class="zoom-box" id="stubZoomBox"></div>
+          <div class="stub-actions">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="cal-link" id="gcalLink">
+              + Ingatkan di Google Calendar
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /**
+     * Struktur data jadwal sesi ini dirancang agar mudah disinkronkan
+     * dengan jadwal yang nantinya diatur dari ruang admin (Archive Desk).
+     * `capacity`: batas maksimal peserta Zoom yang kamu atur untuk sesi tersebut.
+     * `takenSeats`: daftar nomor kursi yang sudah terambil.
+     */
+    const SESSIONS = [
+      {
+        id: "ps-01",
+        code: "PS-101",
+        title: "Berbicara Spontan Tanpa Kehabisan Napas Ide",
+        topic: "Struktur respons 30 detik & menenangkan jeda gugup",
+        dateLabel: "Sab, 19 Des 2026",
+        timeLabel: "19:30 WIB",
+        startIsoUtc: "20261219T123000Z",
+        endIsoUtc: "20261219T140000Z",
+        capacity: 15,
+        takenSeats: ["A01", "A02", "A04", "B02", "C01"],
+        zoomUrl: "https://zoom.us/j/8492017461",
+        zoomPasscode: "SPEAK101"
+      },
+      {
+        id: "ps-02",
+        code: "PS-102",
+        title: "Menjaga Alur & Intonasi Saat Presentasi",
+        topic: "Penekanan kata kunci, jeda kalimat, dan kontak mata",
+        dateLabel: "Rab, 23 Des 2026",
+        timeLabel: "20:00 WIB",
+        startIsoUtc: "20261223T130000Z",
+        endIsoUtc: "20261223T143000Z",
+        capacity: 10,
+        takenSeats: ["A01", "A02", "A03", "A04", "A05", "B01", "B02", "B03", "B04", "B05"],
+        zoomUrl: "https://zoom.us/j/8921145032",
+        zoomPasscode: "VOICE102"
+      },
+      {
+        id: "ps-03",
+        code: "PS-103",
+        title: "Tanya-Jawab Tenang & Berani Menyampaikan Opini",
+        topic: "Merangkai sudut pandang jelas tanpa bertele-tele",
+        dateLabel: "Sab, 26 Des 2026",
+        timeLabel: "19:30 WIB",
+        startIsoUtc: "20261226T123000Z",
+        endIsoUtc: "20261226T140000Z",
+        capacity: 12,
+        takenSeats: ["A03", "B01"],
+        zoomUrl: "https://zoom.us/j/8657739104",
+        zoomPasscode: "CALM103"
+      }
+    ];
+
+    const scheduleRowsEl = document.getElementById("scheduleRows");
+    const boardSessionCountEl = document.getElementById("boardSessionCount");
+    const seatPanelTitleEl = document.getElementById("seatPanelTitle");
+    const seatPanelDescEl = document.getElementById("seatPanelDesc");
+    const seatMapContainerEl = document.getElementById("seatMapContainer");
+    const selectedSummaryEl = document.getElementById("selectedSummary");
+    const issueTicketBtnEl = document.getElementById("issueTicketBtn");
+    const formNoteEl = document.getElementById("formNote");
+    const ticketFormEl = document.getElementById("ticketForm");
+    const ticketStubEl = document.getElementById("ticketStub");
+
+    let activeSessionId = SESSIONS[0]?.id || null;
+    let pickedSeat = null;
+
+    function generateSeatCodes(capacity) {
+      const codes = [];
+      const cols = 5;
+      for (let i = 0; i < capacity; i++) {
+        const rowLetter = String.fromCharCode(65 + Math.floor(i / cols));
+        const seatNum = String((i % cols) + 1).padStart(2, "0");
+        codes.push(`${rowLetter}${seatNum}`);
+      }
+      return codes;
+    }
+
+    function getActiveSession() {
+      return SESSIONS.find((s) => s.id === activeSessionId) || null;
+    }
+
+    function isSessionFull(session) {
+      return session.takenSeats.length >= session.capacity;
+    }
+
+    function renderScheduleBoard() {
+      boardSessionCountEl.textContent = `${SESSIONS.length} SESI TERJADWAL`;
+      scheduleRowsEl.innerHTML = "";
+
+      SESSIONS.forEach((session) => {
+        const full = isSessionFull(session);
+        const remaining = Math.max(0, session.capacity - session.takenSeats.length);
+        const isSelected = session.id === activeSessionId;
+
+        const row = document.createElement("div");
+        row.className = `show-row ${isSelected ? "is-selected" : ""}`;
+        row.setAttribute("role", "button");
+        row.setAttribute("tabindex", "0");
+
+        row.innerHTML = `
+          <div class="show-time">
+            ${session.timeLabel}
+            <span class="show-date">${session.dateLabel}</span>
+          </div>
+          <div>
+            <div class="show-title">${session.title}</div>
+            <div class="show-topic">${session.topic}</div>
+          </div>
+          <div class="show-code">${session.code}</div>
+          <div class="show-seats">
+            ${remaining} / ${session.capacity} kursi
+            <span>${full ? "kuota penuh" : "tersedia"}</span>
+          </div>
+          <div>
+            <span class="status-pill ${full ? "status-full" : "status-open"}">
+              ${full ? "FULL · TUNGGU" : "OPEN SEAT"}
+            </span>
+          </div>
+        `;
+
+        const selectHandler = () => {
+          activeSessionId = session.id;
+          pickedSeat = null;
+          formNoteEl.textContent = "";
+          ticketStubEl.classList.remove("is-visible");
+          renderScheduleBoard();
+          renderSeatBooth();
+        };
+
+        row.addEventListener("click", selectHandler);
+        row.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectHandler();
+          }
+        });
+
+        scheduleRowsEl.appendChild(row);
+      });
+    }
+
+    function renderSeatBooth() {
+      const session = getActiveSession();
+      if (!session) return;
+
+      const full = isSessionFull(session);
+      const seatCodes = generateSeatCodes(session.capacity);
+
+      seatPanelTitleEl.textContent = `${session.code} · ${session.title}`;
+
+      if (full) {
+        seatPanelDescEl.textContent = "Batas peserta Zoom untuk sesi ini sudah terpenuhi.";
+        seatMapContainerEl.innerHTML = `
+          <div class="soldout-banner">
+            <strong>Kuota kursi penuh (${session.capacity}/${session.capacity}).</strong> Kursi tidak bisa dipilih lagi. Silakan pantau dan tunggu jadwal sesi berikutnya di papan jadwal.
+          </div>
+        `;
+        issueTicketBtnEl.disabled = true;
+        selectedSummaryEl.textContent = `Sesi ${session.code}: Kuota penuh — tunggu jadwal selanjutnya`;
+        return;
+      }
+
+      seatPanelDescEl.textContent = `Batas peserta Zoom: ${session.capacity} kursi (${session.takenSeats.length} sudah terambil). Pilih satu kursi yang masih kosong.`;
+
+      const mapGrid = document.createElement("div");
+      mapGrid.className = "seat-map";
+
+      seatCodes.forEach((code) => {
+        const taken = session.takenSeats.includes(code);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = code;
+        btn.className = "seat-btn";
+        if (taken) {
+          btn.disabled = true;
+          btn.classList.add("is-taken");
+          btn.title = `Kursi ${code} sudah terisi`;
+        } else {
+          if (pickedSeat === code) btn.classList.add("is-picked");
+          btn.addEventListener("click", () => {
+            pickedSeat = code;
+            formNoteEl.textContent = "";
+            renderSeatBooth();
+          });
+        }
+        mapGrid.appendChild(btn);
+      });
+
+      seatMapContainerEl.innerHTML = "";
+      seatMapContainerEl.appendChild(mapGrid);
+
+      selectedSummaryEl.textContent = pickedSeat
+        ? `Sesi: ${session.code} (${session.dateLabel} · ${session.timeLabel}) · Kursi: ${pickedSeat}`
+        : `Sesi: ${session.code} (${session.dateLabel} · ${session.timeLabel}) · Pilih kursi dulu`;
+
+      issueTicketBtnEl.disabled = !pickedSeat;
+    }
+
+    function buildGoogleCalendarUrl(session, seatCode, guestName) {
+      const title = encodeURIComponent(`Live Public Speaking: ${session.title} (Kursi ${seatCode})`);
+      const details = encodeURIComponent(
+        `Peserta: ${guestName}\nKode Sesi: ${session.code}\nNomor Kursi: ${seatCode}\nLink Zoom: ${session.zoomUrl}\nPasscode: ${session.zoomPasscode}`
+      );
+      const location = encodeURIComponent("Zoom Meeting (Link ada di detail tiket)");
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${session.startIsoUtc}/${session.endIsoUtc}&details=${details}&location=${location}`;
+    }
+
+    ticketFormEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const session = getActiveSession();
+      if (!session) return;
+
+      if (isSessionFull(session)) {
+        formNoteEl.textContent = "Kuota sesi ini sudah penuh. Silakan tunggu jadwal berikutnya.";
+        renderSeatBooth();
+        return;
+      }
+
+      if (!pickedSeat) {
+        formNoteEl.textContent = "Silakan pilih nomor kursi terlebih dahulu.";
+        return;
+      }
+
+      if (session.takenSeats.includes(pickedSeat)) {
+        formNoteEl.textContent = "Kursi tersebut baru saja terambil. Pilih kursi lain yang tersedia.";
+        pickedSeat = null;
+        renderSeatBooth();
+        return;
+      }
+
+      const nameVal = document.getElementById("guestName").value.trim();
+      const emailVal = document.getElementById("guestEmail").value.trim();
+      if (!nameVal || !emailVal) return;
+
+      // Mark seat as taken so quota updates immediately
+      session.takenSeats.push(pickedSeat);
+      const issuedSeat = pickedSeat;
+      pickedSeat = null;
+
+      const ticketId = `${session.code}-${issuedSeat}`;
+      document.getElementById("stubCode").textContent = ticketId;
+      document.getElementById("stubTitle").textContent = session.title;
+      document.getElementById("stubMeta").innerHTML = `
+        <span>Nama: ${nameVal} (${emailVal})</span>
+        <span>Jadwal: ${session.dateLabel} · ${session.timeLabel}</span>
+        <span>Nomor Kursi: ${issuedSeat}</span>
+      `;
+      document.getElementById("stubZoomBox").innerHTML = `
+        <strong>Akses Zoom Meeting:</strong><br />
+        Link: <a href="${session.zoomUrl}" target="_blank" rel="noopener noreferrer">${session.zoomUrl}</a><br />
+        Passcode: <strong>${session.zoomPasscode}</strong>
+      `;
+      document.getElementById("gcalLink").href = buildGoogleCalendarUrl(session, issuedSeat, nameVal);
+
+      ticketStubEl.classList.add("is-visible");
+      formNoteEl.textContent = "";
+
+      renderScheduleBoard();
+      renderSeatBooth();
+    });
+
+    renderScheduleBoard();
+    renderSeatBooth();
+  </script>
+</body>
+</html>
