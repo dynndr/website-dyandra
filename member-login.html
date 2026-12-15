@@ -10,6 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet"
   />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
       --bg-page: #FAF9F6;
@@ -193,7 +194,15 @@
       color: #FFFFFF;
     }
 
-    .google-btn {
+    .google-slot-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+    }
+
+    .google-fallback-btn {
       width: 100%;
       display: inline-flex;
       align-items: center;
@@ -211,7 +220,7 @@
       transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
     }
 
-    .google-btn:hover {
+    .google-fallback-btn:hover {
       border-color: var(--accent-blue);
       background: var(--safe-bg);
       transform: translateY(-1px);
@@ -384,15 +393,18 @@
           </button>
         </div>
 
-        <button type="button" class="google-btn" id="googleSignInBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.1C3.23 21.31 7.31 24 12 24z"/>
-            <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.62H1.26A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.26 5.38l4.02-3.1z"/>
-            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.23 2.69 1.26 6.62l4.02 3.1c.95-2.85 3.6-4.97 6.72-4.97z"/>
-          </svg>
-          <span>Lanjutkan dengan Google</span>
-        </button>
+        <div class="google-slot-wrap">
+          <div id="googleBtnContainer"></div>
+          <button type="button" class="google-fallback-btn" id="googleFallbackBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.1C3.23 21.31 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.62H1.26A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.26 5.38l4.02-3.1z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.23 2.69 1.26 6.62l4.02 3.1c.95-2.85 3.6-4.97 6.72-4.97z"/>
+            </svg>
+            <span>Lanjutkan dengan Google</span>
+          </button>
+        </div>
 
         <div class="divider-or">atau pakai email &amp; kata sandi</div>
 
@@ -574,13 +586,14 @@
       banner.className = `status-banner is-visible is-${type}`;
     }
 
-    async function commitVisitorSession({ name, email, provider }) {
+    async function commitVisitorSession({ name, email, provider, picture = '' }) {
       const cleanName = String(name || '').trim() || inferNameFromEmail(email);
       const cleanEmail = String(email || '').trim().toLowerCase();
 
       const profile = {
         name: cleanName,
         email: cleanEmail,
+        picture: picture || '',
         provider: provider || 'member_form',
         logged_at: new Date().toISOString()
       };
@@ -591,6 +604,92 @@
 
       window.location.href = getSafeNextUrl();
     }
+
+    function decodeJwtPayload(token) {
+      try {
+        const base64Url = String(token || '').split('.')[1] || '';
+        if (!base64Url) return null;
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(
+          atob(base64)
+            .split('')
+            .map((ch) => '%' + ('00' + ch.charCodeAt(0).toString(16)).slice(-2))
+            .join('')
+        );
+        return JSON.parse(jsonPayload);
+      } catch {
+        return null;
+      }
+    }
+
+    async function handleGoogleCredentialResponse(response) {
+      if (!response || !response.credential) {
+        showBanner('Autentikasi Google belum selesai. Silakan coba lagi.', 'error');
+        return;
+      }
+
+      const payload = decodeJwtPayload(response.credential);
+      if (!payload || !payload.email) {
+        showBanner('Data akun Google tidak dapat dibaca. Coba ulangi beberapa saat lagi.', 'error');
+        return;
+      }
+
+      const fullName = payload.name || payload.given_name || inferNameFromEmail(payload.email);
+      showBanner(`Masuk sebagai ${fullName}...`, 'info');
+
+      await commitVisitorSession({
+        name: fullName,
+        email: payload.email,
+        provider: 'google_gis',
+        picture: payload.picture || ''
+      });
+    }
+
+    (function initGoogleIdentityButton() {
+      const container = document.getElementById('googleBtnContainer');
+      const fallbackBtn = document.getElementById('googleFallbackBtn');
+      let attempts = 0;
+
+      function tryRender() {
+        const gis = window.google && window.google.accounts && window.google.accounts.id;
+        if (gis && container && GOOGLE_CLIENT_ID) {
+          gis.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: handleGoogleCredentialResponse
+          });
+          gis.renderButton(container, {
+            theme: 'outline',
+            size: 'large',
+            text: 'continue_with',
+            shape: 'pill',
+            width: Math.min(340, container.parentElement?.clientWidth || 320)
+          });
+          if (fallbackBtn) {
+            fallbackBtn.style.display = 'none';
+          }
+          return true;
+        }
+        return false;
+      }
+
+      if (!tryRender()) {
+        const timer = setInterval(() => {
+          attempts += 1;
+          if (tryRender() || attempts >= 25) {
+            clearInterval(timer);
+          }
+        }, 200);
+      }
+
+      fallbackBtn?.addEventListener('click', () => {
+        const gis = window.google && window.google.accounts && window.google.accounts.id;
+        if (gis) {
+          gis.prompt();
+        } else {
+          showBanner('Layanan tombol Google sedang dimuat. Pastikan origin situs terdaftar di Google Cloud Console lalu muat ulang halaman.', 'error');
+        }
+      });
+    })();
 
     let currentMode = 'login';
     const tabLogin = document.getElementById('tabLogin');
@@ -655,58 +754,6 @@
         provider: currentMode === 'register' ? 'register_form' : 'login_form'
       });
     });
-
-    document.getElementById('googleSignInBtn')?.addEventListener('click', async () => {
-      const redirectTo = `${window.location.origin}/member-login.html?google_callback=1&next=${encodeURIComponent(getSafeNextUrl())}`;
-
-      if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY && GOOGLE_CLIENT_ID) {
-        const oauthUrl = `${SUPABASE_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
-        window.location.href = oauthUrl;
-        return;
-      }
-
-      const typedName = String(nameInput?.value || '').trim();
-      const typedEmail = String(document.getElementById('memberEmailInput')?.value || '').trim();
-
-      showBanner('Menghubungkan akunmu dan menyiapkan ruang target...', 'info');
-      await commitVisitorSession({
-        name: typedName || (typedEmail ? inferNameFromEmail(typedEmail) : 'Teman Belajar'),
-        email: typedEmail || 'member@dyandrasjourney.local',
-        provider: 'google'
-      });
-    });
-
-    (async function handleOAuthReturn() {
-      const hash = window.location.hash || '';
-      if (!hash.includes('access_token=')) return;
-
-      const params = new URLSearchParams(hash.replace(/^#/, ''));
-      const accessToken = params.get('access_token');
-      if (!accessToken || !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return;
-
-      try {
-        const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
-          headers: {
-            apikey: SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${accessToken}`
-          }
-        });
-        if (res.ok) {
-          const user = await res.json();
-          const fullName =
-            user?.user_metadata?.full_name ||
-            user?.user_metadata?.name ||
-            inferNameFromEmail(user?.email);
-          await commitVisitorSession({
-            name: fullName,
-            email: user?.email || '',
-            provider: 'google_oauth'
-          });
-        }
-      } catch {
-        // Biarkan form tetap bisa dipakai manual
-      }
-    })();
 
     (function renderExistingSession() {
       const existing = loadJson(VISITOR_KEY, null);
