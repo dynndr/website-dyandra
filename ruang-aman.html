@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Aman — Dyandra's Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-page: #FAF9F6;
+      --bg-safe: #F3F1EC;
+      --bg-card: #FFFFFF;
+      --text-ink: #141414;
+      --text-muted: #5C5B57;
+      --accent-blue: #3B5B78;
+      --accent-leaf: #4A6B53;
+      --border-soft: #E6E3DC;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+    }
+
+    .wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 44px;
+      gap: 16px;
+    }
+
+    .signature-logo {
+      font-family: 'Caveat', cursive;
+      font-size: 2.05rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--text-ink);
+      font-family: 'Newsreader', serif;
+      font-size: 1rem;
+      border-bottom: 1px solid var(--text-ink);
+      padding-bottom: 1px;
+    }
+
+    .page-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    h1 {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2.1rem, 4.5vw, 3rem);
+      font-weight: 400;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent-blue);
+    }
+
+    .lead-copy {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 28px;
+      max-width: 640px;
+    }
+
+    .safe-journal-box {
+      background: var(--bg-safe);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 28px 26px;
+      margin-bottom: 36px;
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-ink);
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-ink);
+      line-height: 1.65;
+    }
+
+    textarea {
+      min-height: 148px;
+      resize: vertical;
+    }
+
+    .btn-save-private {
+      background: var(--text-ink);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--accent-leaf);
+      min-height: 20px;
+    }
+
+    .saved-entries-wrap {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .saved-entries-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .entry-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+
+    .entry-time {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .entry-body {
+      font-size: 0.92rem;
+      color: var(--text-ink);
+      white-space: pre-line;
+      margin-bottom: 8px;
+    }
+
+    .entry-step {
+      font-size: 0.82rem;
+      color: var(--accent-blue);
+    }
+
+    .support-note {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <a href="index.html" class="signature-logo">dyandra</a>
+      <a href="index.html" class="back-link">← Kembali ke beranda</a>
+    </header>
+
+    <span class="page-kicker">RUANG AMAN · TANPA PENGHAKIMAN</span>
+    <h1>Tempat meletakkan cerita tanpa <em>takut dihakimi</em>.</h1>
+    <p class="lead-copy">
+      Catatan di halaman ini disimpan secara privat di browser perangkat yang sedang kamu gunakan saat ini agar kamu punya jeda bernapas sebelum melangkah lagi.
+    </p>
+
+    <section class="safe-journal-box">
+      <form id="safeForm">
+        <div class="field-group">
+          <label for="layDownInput" class="field-label">01 · Meletakkan — Apa yang sedang memenuhi kepala atau hatimu?</label>
+          <span class="field-hint">Tulis apa adanya tanpa perlu rapi atau sempurna.</span>
+          <textarea id="layDownInput" placeholder="Letakkan ceritamu di sini..." required></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="unravelInput" class="field-label">02 · Mengurai — Bagian mana yang paling terasa berat atau perlu dipilah?</label>
+          <input type="text" id="unravelInput" placeholder="Misalnya: lelah mengejar ekspektasi atau bingung menentukan prioritas" />
+        </div>
+
+        <div class="field-group">
+          <label for="nextStepInput" class="field-label">03 · Melangkah — Satu hal kecil apa yang bisa kamu jaga hari ini?</label>
+          <input type="text" id="nextStepInput" placeholder="Misalnya: istirahat cukup malam ini dan selesaikan satu tugas kecil saja" />
+        </div>
+
+        <button type="submit" class="btn-save-private">Simpan privat di perangkat ini</button>
+        <div class="status-msg" id="safeStatus" role="status"></div>
+      </form>
+
+      <div class="saved-entries-wrap" id="savedEntriesWrap">
+        <h2 class="saved-entries-title">Catatan privat tersimpan di perangkat ini</h2>
+        <div id="entriesList"></div>
+      </div>
+    </section>
+
+    <aside class="support-note">
+      Jika kamu sedang menghadapi tekanan emosional yang terasa terlalu berat untuk ditanggung sendiri, pertimbangkan untuk berbicara dengan konselor, psikolog, atau layanan dukungan profesional terdekat.
+    </aside>
+  </div>
+
+  <script>
+    (function initRuangAman() {
+      const STORAGE_KEY = 'dyandra_ruang_aman_private_v1';
+      const form = document.getElementById('safeForm');
+      const layDownInput = document.getElementById('layDownInput');
+      const unravelInput = document.getElementById('unravelInput');
+      const nextStepInput = document.getElementById('nextStepInput');
+      const statusEl = document.getElementById('safeStatus');
+      const listEl = document.getElementById('entriesList');
+
+      function readEntries() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function writeEntries(items) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch {
+          // Abaikan jika storage dibatasi
+        }
+      }
+
+      function renderEntries() {
+        if (!listEl) return;
+        const items = readEntries();
+        if (!items.length) {
+          listEl.innerHTML = '<p style="font-size:0.86rem;color:var(--text-muted);">Belum ada catatan privat yang tersimpan di perangkat ini.</p>';
+          return;
+        }
+
+        listEl.innerHTML = items.map((item) => {
+          const safeBody = String(item.body || '').replace(/</g, '<').replace(/>/g, '>');
+          const safeUnravel = String(item.unravel || '').replace(/</g, '<').replace(/>/g, '>');
+          const safeStep = String(item.step || '').replace(/</g, '<').replace(/>/g, '>');
+          const safeTime = String(item.timeLabel || '').replace(/</g, '<').replace(/>/g, '>');
+
+          return `
+            <article class="entry-card">
+              <div class="entry-time">${safeTime}</div>
+              <p class="entry-body">${safeBody}</p>
+              ${safeUnravel ? `<div class="entry-step">Diurai: ${safeUnravel}</div>` : ''}
+              ${safeStep ? `<div class="entry-step">Langkah kecil: ${safeStep}</div>` : ''}
+            </article>
+          `;
+        }).join('');
+      }
+
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const body = (layDownInput?.value || '').trim();
+        if (!body) return;
+
+        const now = new Date();
+        const timeLabel = now.toLocaleString('id-ID', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+
+        const current = readEntries();
+        current.unshift({
+          id: `safe-${Date.now()}`,
+          body,
+          unravel: (unravelInput?.value || '').trim(),
+          step: (nextStepInput?.value || '').trim(),
+          timeLabel
+        });
+
+        writeEntries(current);
+        form.reset();
+        if (statusEl) statusEl.textContent = 'Catatan tersimpan secara privat di perangkat ini.';
+        renderEntries();
+      });
+
+      renderEntries();
+    })();
+  </script>
+</body>
+</html>
