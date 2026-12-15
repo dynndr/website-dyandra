@@ -10,7 +10,6 @@
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
     :root {
       --paper: #FAF9F6;
@@ -190,14 +189,16 @@
       font-weight: 500;
     }
 
-    .note-cover-box {
+    .note-cover-link {
+      display: block;
       width: 100%;
       aspect-ratio: 16 / 9;
       overflow: hidden;
       border: 1px solid var(--rule);
       background: var(--warm);
       margin-bottom: 18px;
-      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
     }
 
     .note-cover-img {
@@ -246,10 +247,14 @@
       line-height: 1.2;
       color: var(--ink);
       margin-bottom: 12px;
-      cursor: pointer;
     }
 
-    .note-title:hover {
+    .note-title-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .note-title-link:hover {
       color: var(--accent);
     }
 
@@ -294,93 +299,18 @@
       font-weight: 600;
     }
 
-    .read-trigger {
-      background: none;
-      border: none;
+    .read-link {
       color: var(--ink);
-      font-family: inherit;
+      text-decoration: none;
       font-size: 0.86rem;
       font-weight: 600;
-      cursor: pointer;
       border-bottom: 1px solid var(--ink);
       padding-bottom: 2px;
     }
 
-    .read-trigger:hover {
+    .read-link:hover {
       color: var(--accent);
       border-bottom-color: var(--accent);
-    }
-
-    .reader-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 20, 20, 0.58);
-      z-index: 999;
-      padding: 24px 16px;
-      overflow-y: auto;
-    }
-
-    .reader-modal.is-open {
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    .reader-sheet {
-      background: var(--sheet);
-      color: var(--ink);
-      border: 1px solid var(--rule);
-      max-width: 700px;
-      width: 100%;
-      padding: 32px 26px;
-      margin: 24px auto;
-    }
-
-    .close-btn {
-      background: var(--paper);
-      color: var(--ink);
-      border: 1px solid var(--rule);
-      padding: 6px 14px;
-      font-size: 0.82rem;
-      font-family: inherit;
-      cursor: pointer;
-      margin-bottom: 20px;
-    }
-
-    .modal-meta {
-      font-size: 0.8rem;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .modal-title {
-      font-family: 'Newsreader', serif;
-      font-size: clamp(1.8rem, 4vw, 2.3rem);
-      font-weight: 400;
-      line-height: 1.18;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .modal-body {
-      font-family: 'Newsreader', serif;
-      font-size: 1.14rem;
-      line-height: 1.88;
-      text-align: justify;
-    }
-
-    .modal-body p {
-      margin-bottom: 16px;
-    }
-
-    .modal-body blockquote {
-      border-left: 2px solid var(--accent);
-      padding-left: 14px;
-      color: var(--muted);
-      font-style: italic;
-      margin: 16px 0;
     }
   </style>
 </head>
@@ -392,7 +322,7 @@
     </header>
 
     <section class="head-block">
-      <div class="head-kicker">Catatan pribadi & isi kepala</div>
+      <div class="head-kicker">Catatan pribadi &amp; isi kepala</div>
       <h1>Hal-hal yang lagi <em>kupikirkan</em> dan kutulis.</h1>
       <div class="head-intro">
         <p>
@@ -409,7 +339,7 @@
         <button type="button" class="cat-btn is-active" data-cat="ALL">Semua</button>
         <button type="button" class="cat-btn" data-cat="English Corner">English Corner</button>
         <button type="button" class="cat-btn" data-cat="Psychology Notes">Psychology Notes</button>
-        <button type="button" class="cat-btn" data-cat="Refleksi & Esai">Refleksi & Esai</button>
+        <button type="button" class="cat-btn" data-cat="Refleksi & Esai">Refleksi &amp; Esai</button>
       </div>
       <input
         type="search"
@@ -423,15 +353,6 @@
     <main class="notes-stack" id="notesStack"></main>
   </div>
 
-  <div class="reader-modal" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="reader-sheet">
-      <button type="button" class="close-btn" id="closeModalBtn">← Tutup catatan</button>
-      <div class="modal-meta" id="modalMeta"></div>
-      <h2 class="modal-title" id="modalTitle"></h2>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
-  </div>
-
   <script>
     const SAVED_KEY = 'dyandra_saved_notes_v1';
     const ARTICLES_KEY = 'dyandra_admin_articles_v1';
@@ -440,10 +361,17 @@
 
     function esc(s) {
       return String(s ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function slugify(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
     }
 
     function stripMd(md) {
@@ -452,16 +380,6 @@
         .replace(/\[(.*?)\]\(.*?\)/g, '$1')
         .replace(/\s+/g, ' ')
         .trim();
-    }
-
-    function renderMd(md) {
-      const raw = String(md || '');
-      try {
-        if (window.marked && typeof window.marked.parse === 'function') {
-          return window.marked.parse(raw);
-        }
-      } catch (e) {}
-      return raw.split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
     }
 
     function loadJson(key, fallback) {
@@ -530,14 +448,18 @@
       const seen = new Set();
       const merged = [];
       for (const item of [...cloudArr, ...localArr, ...DEFAULT_NOTES]) {
-        const k = String(item?.title || '').trim().toLowerCase();
-        if (!k || seen.has(k)) continue;
-        seen.add(k);
+        const titleStr = String(item?.title || '').trim();
+        if (!titleStr) continue;
+        const noteId = String(item.id || slugify(titleStr)).trim();
+        const dedupKey = noteId.toLowerCase();
+        if (!dedupKey || seen.has(dedupKey)) continue;
+        seen.add(dedupKey);
+
         const plain = stripMd(item.body || '');
         merged.push({
-          id: item.id || k.replace(/\s+/g, '-'),
+          id: noteId,
           date: item.date || 'Catatan',
-          title: item.title,
+          title: titleStr,
           category: item.category || 'Refleksi & Esai',
           read_time: item.read_time || '5 menit baca',
           cover_url: item.cover_url || '',
@@ -547,16 +469,6 @@
       }
       notes = merged;
       renderList();
-    }
-
-    function openModal(item) {
-      document.getElementById('modalMeta').textContent = `${item.category} · ${item.date} · ${item.read_time}`;
-      document.getElementById('modalTitle').textContent = item.title;
-      const coverHtml = item.cover_url
-        ? `<img src="${esc(item.cover_url)}" alt="${esc(item.title)}" style="width:100%;max-height:320px;object-fit:cover;border:1px solid var(--rule);margin-bottom:18px;" />`
-        : '';
-      document.getElementById('modalBody').innerHTML = coverHtml + renderMd(item.body);
-      document.getElementById('readerModal').classList.add('is-open');
     }
 
     function renderList() {
@@ -577,8 +489,9 @@
         return;
       }
 
-      box.innerHTML = list.map((n, idx) => {
+      box.innerHTML = list.map(n => {
         const isSaved = savedSet.has(n.id);
+        const detailUrl = `baca-catatan.html?id=${encodeURIComponent(n.id)}`;
         const coverMarkup = n.cover_url
           ? `<img src="${esc(n.cover_url)}" alt="Cover ${esc(n.title)}" class="note-cover-img" loading="lazy" />`
           : `<div class="note-cover-fallback">
@@ -594,11 +507,14 @@
               <span class="note-topic">${esc(n.category)} · ${esc(n.read_time)}</span>
             </div>
 
-            <div class="note-cover-box" data-open="${idx}">
+            <a href="${esc(detailUrl)}" class="note-cover-link" aria-label="Buka catatan ${esc(n.title)}">
               ${coverMarkup}
-            </div>
+            </a>
 
-            <h2 class="note-title" data-open="${idx}">${esc(n.title)}</h2>
+            <h2 class="note-title">
+              <a href="${esc(detailUrl)}" class="note-title-link">${esc(n.title)}</a>
+            </h2>
+
             <p class="note-desc">${esc(n.summary)}</p>
 
             <div class="note-bottom">
@@ -610,18 +526,11 @@
                   ↗ Salin judul
                 </button>
               </div>
-              <button type="button" class="read-trigger" data-open="${idx}">Baca catatan →</button>
+              <a href="${esc(detailUrl)}" class="read-link">Baca catatan →</a>
             </div>
           </article>
         `;
       }).join('');
-
-      box.querySelectorAll('[data-open]').forEach(el => {
-        el.addEventListener('click', () => {
-          const target = list[Number(el.getAttribute('data-open'))];
-          if (target) openModal(target);
-        });
-      });
 
       box.querySelectorAll('[data-save]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -657,14 +566,6 @@
     document.getElementById('searchInput').addEventListener('input', (e) => {
       keyword = e.target.value || '';
       renderList();
-    });
-
-    document.getElementById('closeModalBtn').addEventListener('click', () => {
-      document.getElementById('readerModal').classList.remove('is-open');
-    });
-
-    document.getElementById('readerModal').addEventListener('click', (e) => {
-      if (e.target.id === 'readerModal') e.currentTarget.classList.remove('is-open');
     });
 
     renderList();
