@@ -259,7 +259,6 @@
         opacity 0.65s ease;
     }
 
-    /* Lipatan pojok kertas ala kertas ketikan */
     .typewriter-page::after {
       content: "";
       position: absolute;
@@ -426,7 +425,7 @@
       margin-bottom: 16px;
     }
 
-    /* 7. TALI HARAPAN — Deskripsi Menginspirasi + Tali Tambang Tipis Bertekstur + Notes Beige */
+    /* 7. TALI HARAPAN */
     .rope-panel-card {
       background: var(--bg-paper);
       border: 1px solid var(--border-hairline);
@@ -462,7 +461,6 @@
       margin-bottom: 6px;
     }
 
-    /* Tali tambang tipis kuning kecokelatan berserat & bertekstur (bukan garis putus-putus) */
     .rope-line {
       height: 5.5px;
       width: 0%;
@@ -519,7 +517,6 @@
       flex-direction: row-reverse;
     }
 
-    /* Lembaran notes warna cokelat beige hangat */
     .taped-note {
       flex: 1 1 200px;
       max-width: 245px;
@@ -630,7 +627,10 @@
         <p class="embrace-line">
           Kamu masih berharga, ceritamu masih berarti, dan kamu masih sangat layak untuk hidup serta melangkah lagi—pelan-pelan, dengan ritmemu sendiri.
         </p>
-        <button type="button" class="btn-editorial" id="btnOpenSheet1">Tulis Suratmu</button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn-editorial" id="btnOpenSheet1">Tulis Suratmu</button>
+          <button type="button" class="btn-outline" id="btnFindLightOpening">Temukan cahayamu hari ini</button>
+        </div>
       </div>
     </section>
 
@@ -712,10 +712,10 @@
         <div class="typewriter-page" id="cardSheet3">
           <div class="typewriter-top-strip">
             <span>dyandra.sheet · 03</span>
-            <span>pulang &amp; bertahan</span>
+            <span>pulang & bertahan</span>
           </div>
           <span class="eyebrow-tag">LEMBAR III</span>
-          <h2>Lembar Pulang &amp; <em>Bertahan</em></h2>
+          <h2>Lembar Pulang & <em>Bertahan</em></h2>
           <p class="sheet-guide-copy">
             Kamu tidak harus membereskan seluruh hidup sekaligus. Tuliskan satu hal kecil yang lembut dan realistis untuk kamu jaga hari ini.
           </p>
@@ -747,11 +747,12 @@
         <p class="worth-again-line">
           Nilai hidupmu tidak pernah hilang hanya karena hari ini terasa berat. Kamu masih punya ruang untuk bertumbuh, masih layak untuk dirangkul dan didengarkan, dan hidupmu masih menyimpan banyak hari hangat yang layak untuk kamu jalani lagi.
         </p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
           <button type="button" class="btn-outline" id="btnBackToSheet3">← Kembali ke Lembar III</button>
           <button type="button" class="btn-editorial" id="btnOpenNoteBox">
             Titip Secarik Pesan untuk Pejuang Lainnya
           </button>
+          <button type="button" class="btn-outline" id="btnFindLightClosing">Temukan cahayamu hari ini</button>
         </div>
       </div>
     </section>
@@ -879,11 +880,11 @@
 
       function escapeHtml(val) {
         return String(val ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+          .replace(/&/g, '&')
+          .replace(/</g, '<')
+          .replace(/>/g, '>')
+          .replace(/"/g, '"')
+          .replace(/'/g, ''');
       }
 
       function countWords(str) {
@@ -944,7 +945,16 @@
         }, 520);
       }
 
+      function openRopeDirectly() {
+        showPanel('rope');
+        setTimeout(() => {
+          playTieredRopeAnimation();
+        }, 200);
+      }
+
       document.getElementById('btnOpenSheet1')?.addEventListener('click', () => showPanel('sheet1'));
+      document.getElementById('btnFindLightOpening')?.addEventListener('click', openRopeDirectly);
+      document.getElementById('btnFindLightClosing')?.addEventListener('click', openRopeDirectly);
       document.getElementById('btnBackOpening')?.addEventListener('click', () => showPanel('opening'));
       document.getElementById('btnNextSheet2')?.addEventListener('click', () => {
         foldAndTurnSheet(document.getElementById('cardSheet1'), 'sheet2', 'is-folding-forward');
