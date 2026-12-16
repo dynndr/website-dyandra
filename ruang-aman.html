@@ -12,17 +12,16 @@
   />
   <style>
     :root {
-      --bg-page: #FAF9F6;
-      --bg-safe: #F3F1EC;
-      --bg-card: #FFFFFF;
-      --bg-vintage: #FBF7EE;
-      --text-ink: #141414;
-      --text-muted: #5C5B57;
+      --bg-page: #F6F2EA;
+      --bg-card: #FFFDF8;
+      --bg-vintage: #F9F2E4;
+      --text-ink: #1C1917;
+      --text-muted: #5C554E;
       --accent-blue: #3B5B78;
       --accent-leaf: #4A6B53;
-      --border-soft: #E6E3DC;
-      --vintage-border: #DFD5C2;
-      --tape-color: rgba(226, 206, 166, 0.92);
+      --border-soft: #E3DACB;
+      --vintage-edge: #D4C3A5;
+      --tape-tone: rgba(224, 200, 152, 0.92);
     }
 
     *, *::before, *::after {
@@ -33,29 +32,32 @@
 
     body {
       background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(164, 132, 82, 0.08), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(59, 91, 120, 0.05), transparent 45%);
       color: var(--text-ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.75;
+      line-height: 1.78;
       min-height: 100vh;
     }
 
     .wrapper {
-      max-width: 780px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 28px 24px 80px;
+      padding: 28px 22px 88px;
     }
 
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 44px;
+      margin-bottom: 42px;
       gap: 16px;
     }
 
     .signature-logo {
       font-family: 'Caveat', cursive;
-      font-size: 2.05rem;
+      font-size: 2.1rem;
       font-weight: 700;
       color: var(--text-ink);
       text-decoration: none;
@@ -70,14 +72,14 @@
       padding-bottom: 1px;
     }
 
-    .stage-screen {
+    .section-view {
       display: none;
       opacity: 0;
       transform: translateY(10px);
       transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
-    .stage-screen.is-active {
+    .section-view.is-active {
       display: block;
       opacity: 1;
       transform: translateY(0);
@@ -101,8 +103,8 @@
     }
 
     h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3rem);
-      margin-bottom: 16px;
+      font-size: clamp(2.05rem, 4.5vw, 2.95rem);
+      margin-bottom: 18px;
     }
 
     h1 em, h2 em {
@@ -111,30 +113,8 @@
     }
 
     h2 {
-      font-size: clamp(1.65rem, 3.5vw, 2.2rem);
+      font-size: clamp(1.65rem, 3.6vw, 2.2rem);
       margin-bottom: 8px;
-    }
-
-    /* Layar 1: Opening */
-    .opening-card {
-      background: var(--bg-safe);
-      border: 1px solid var(--border-soft);
-      border-radius: 22px;
-      padding: 32px 28px;
-    }
-
-    .opening-card p {
-      font-size: 0.98rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .opening-warm {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 1.12rem;
-      color: var(--text-ink) !important;
-      margin-bottom: 24px !important;
     }
 
     .btn-primary {
@@ -167,8 +147,31 @@
       cursor: pointer;
     }
 
-    /* Layar 2-4: Lembar Surat Vintage */
-    .sheet-top-meta {
+    /* Section 1: Opening */
+    .opening-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: 0 14px 32px rgba(28, 25, 23, 0.04);
+    }
+
+    .opening-panel p {
+      font-family: 'Newsreader', serif;
+      font-size: 1.08rem;
+      line-height: 1.88;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .opening-panel p.warm-closing-line {
+      font-style: italic;
+      color: var(--text-ink);
+      margin-bottom: 24px;
+    }
+
+    /* Section 2-4: Kertas Surat Vintage + Animasi Flip Saat Swipe */
+    .sheet-meta-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -179,32 +182,59 @@
       color: var(--text-muted);
     }
 
-    .vintage-paper {
+    .letter-flip-scene {
+      perspective: 1400px;
+    }
+
+    .vintage-letter-sheet {
+      position: relative;
       background-color: var(--bg-vintage);
       background-image:
-        radial-gradient(circle at 18% 15%, rgba(166, 134, 84, 0.08), transparent 42%),
+        radial-gradient(circle at 12% 14%, rgba(168, 128, 72, 0.14), transparent 38%),
+        radial-gradient(circle at 90% 85%, rgba(145, 112, 65, 0.11), transparent 42%),
         repeating-linear-gradient(
           to bottom,
           transparent 0px,
           transparent 37px,
-          rgba(150, 126, 92, 0.09) 38px
+          rgba(145, 118, 82, 0.12) 38px
         );
-      border: 1px solid var(--vintage-border);
-      border-radius: 6px 20px 20px 6px;
+      border: 1px solid var(--vintage-edge);
       box-shadow:
-        0 14px 32px rgba(20, 20, 20, 0.06),
-        inset 0 0 42px rgba(176, 148, 102, 0.08);
+        0 18px 36px rgba(28, 25, 23, 0.08),
+        inset 0 0 54px rgba(166, 134, 86, 0.16);
+      border-radius: 4px 18px 18px 4px;
       padding: 32px 28px 28px;
+      transform-style: preserve-3d;
       touch-action: pan-y;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .vintage-letter-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(154, 126, 86, 0.24);
+      border-radius: 2px 14px 14px 2px;
+      pointer-events: none;
+    }
+
+    .vintage-letter-sheet.is-flip-forward {
+      transform: rotateY(-18deg) translateX(-16px);
+      opacity: 0.35;
+    }
+
+    .vintage-letter-sheet.is-flip-backward {
+      transform: rotateY(18deg) translateX(16px);
+      opacity: 0.35;
     }
 
     @media (max-width: 640px) {
-      .vintage-paper {
+      .vintage-letter-sheet {
         padding: 24px 18px 22px;
       }
     }
 
-    .sheet-guide {
+    .sheet-prompt {
       font-family: 'Newsreader', serif;
       font-style: italic;
       font-size: 1.05rem;
@@ -212,54 +242,35 @@
       margin-bottom: 18px;
     }
 
-    .vintage-textarea {
+    .vintage-letter-textarea {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      min-height: 270px;
-      background: rgba(255, 252, 244, 0.75);
-      border: 1px solid #E2D7C3;
-      border-radius: 12px;
+      min-height: 280px;
+      background: rgba(255, 251, 240, 0.68);
+      border: 1px solid #D9CBB2;
+      border-radius: 10px;
       padding: 18px 20px;
       font-family: 'Newsreader', Georgia, serif;
       font-size: 1.15rem;
-      line-height: 1.9;
+      line-height: 1.92;
       letter-spacing: 0.01em;
-      color: #1D1B18;
+      color: #1D1A17;
       resize: vertical;
     }
 
-    .vintage-textarea:focus {
+    .vintage-letter-textarea:focus {
       outline: none;
       border-color: var(--accent-blue);
-      background: rgba(255, 254, 250, 0.98);
+      background: rgba(255, 253, 248, 0.95);
     }
 
-    .closing-block {
-      margin-top: 26px;
-      padding-top: 22px;
-      border-top: 1px dashed #D8CCB6;
-    }
-
-    .closing-block h3 {
-      font-family: 'Newsreader', serif;
-      font-size: 1.42rem;
-      font-weight: 400;
-      margin-bottom: 10px;
-    }
-
-    .closing-block p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-
-    .closing-block p:last-of-type {
-      margin-bottom: 18px;
-    }
-
-    .sheet-footer-nav {
+    .sheet-actions {
+      position: relative;
+      z-index: 1;
       margin-top: 22px;
       padding-top: 16px;
-      border-top: 1px solid rgba(180, 162, 132, 0.25);
+      border-top: 1px dashed rgba(154, 126, 86, 0.35);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -267,23 +278,46 @@
       gap: 10px;
     }
 
-    .status-line {
+    .status-note {
       margin-top: 10px;
       font-size: 0.82rem;
       color: var(--accent-leaf);
       min-height: 20px;
     }
 
-    /* Layar 5: Kotak Secarik Notes Saja */
-    .notes-only-card {
-      background: #FFFDF7;
-      border: 1px solid var(--vintage-border);
-      border-radius: 10px 10px 20px 20px;
-      box-shadow: 0 14px 32px rgba(20, 20, 20, 0.05);
-      padding: 28px 24px;
+    /* Section 5: Closing Terpisah Setelah Lembar III */
+    .closing-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: 0 14px 32px rgba(28, 25, 23, 0.04);
     }
 
-    .notes-only-card input[type="text"] {
+    .closing-panel p {
+      font-family: 'Newsreader', serif;
+      font-size: 1.08rem;
+      line-height: 1.88;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .closing-panel p.closing-worth-line {
+      font-style: italic;
+      color: var(--text-ink);
+      margin-bottom: 24px;
+    }
+
+    /* Section 6: Kotak Secarik Notes Terpisah */
+    .note-box-panel {
+      background: var(--bg-vintage);
+      border: 1px solid var(--vintage-edge);
+      border-radius: 6px 18px 18px 6px;
+      padding: 28px 24px;
+      box-shadow: 0 14px 30px rgba(28, 25, 23, 0.06);
+    }
+
+    .note-box-panel input[type="text"] {
       width: 100%;
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -295,11 +329,11 @@
       margin-bottom: 12px;
     }
 
-    .notes-only-card textarea {
+    .note-box-panel textarea {
       width: 100%;
-      min-height: 150px;
-      background: #FFFDF9;
-      border: 1px solid var(--vintage-border);
+      min-height: 145px;
+      background: rgba(255, 252, 244, 0.85);
+      border: 1px solid #D9CBB2;
       border-radius: 12px;
       padding: 14px 16px;
       font-family: 'Newsreader', serif;
@@ -310,145 +344,149 @@
       margin-bottom: 16px;
     }
 
-    /* Layar 6: Tali Muncul Kanan ke Kiri + Notes Satu per Satu */
-    .rope-only-card {
+    /* Section 7: Tali Bertingkat (Kiri -> Kanan -> Bawah -> Kanan -> Kiri) & Notes Menempel */
+    .rope-stage-panel {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: 22px;
       padding: 28px 24px;
-      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(28, 25, 23, 0.04);
     }
 
-    .rope-bar-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
+    .tiered-rope-board {
+      position: relative;
+      margin: 20px 0 24px;
+      padding: 12px 6px 16px;
     }
 
-    .rope-arrows {
-      display: flex;
-      gap: 6px;
+    .rope-tier {
+      position: relative;
+      padding-top: 14px;
+      margin-bottom: 28px;
     }
 
-    .rope-arrow-btn {
-      border: 1px solid var(--border-soft);
-      background: var(--bg-safe);
-      color: var(--text-ink);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 0.84rem;
-      cursor: pointer;
+    .rope-tier:last-child {
+      margin-bottom: 8px;
     }
 
-    .twine-strand {
+    .rope-cord-bar {
       height: 2.5px;
       width: 0%;
-      margin-left: auto;
       background: repeating-linear-gradient(
         90deg,
-        #9B8260 0px,
-        #9B8260 11px,
-        transparent 11px,
-        transparent 15px
+        #9B805B 0px,
+        #9B805B 10px,
+        transparent 10px,
+        transparent 14px
       );
-      transition: width 1.35s cubic-bezier(0.22, 1, 0.36, 1);
-      margin-bottom: -8px;
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      margin-bottom: -6px;
     }
 
-    .twine-strand.is-drawn {
+    .rope-tier--ltr .rope-cord-bar {
+      margin-left: 0;
+      margin-right: auto;
+    }
+
+    .rope-tier--rtl .rope-cord-bar {
+      margin-left: auto;
+      margin-right: 0;
+    }
+
+    .rope-cord-bar.is-grown {
       width: 100%;
     }
 
-    .rope-cards-row {
+    .rope-tier-notes {
       display: flex;
+      flex-wrap: wrap;
       gap: 16px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding: 16px 6px 20px;
+      padding-top: 12px;
     }
 
-    .taped-slip {
-      flex: 0 0 230px;
-      scroll-snap-align: start;
+    .rope-tier--rtl .rope-tier-notes {
+      flex-direction: row-reverse;
+    }
+
+    .hanging-note-slip {
+      flex: 1 1 200px;
+      max-width: 245px;
       position: relative;
-      background: #FFFDF7;
-      border: 1px solid var(--vintage-border);
+      background: var(--bg-vintage);
+      border: 1px solid var(--vintage-edge);
       border-radius: 4px 4px 14px 14px;
-      padding: 24px 16px 16px;
-      box-shadow: 0 10px 22px rgba(20, 20, 20, 0.06);
-      transform: rotate(var(--slip-angle, -1.2deg)) translateY(14px);
+      padding: 22px 15px 14px;
+      box-shadow: 0 10px 22px rgba(28, 25, 23, 0.06);
+      transform: rotate(var(--slip-tilt, -1.2deg)) translateY(14px);
       opacity: 0;
       transition:
-        opacity 0.75s ease,
-        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.7s ease,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .taped-slip.is-shown {
+    .hanging-note-slip.is-attached {
       opacity: 1;
-      transform: rotate(var(--slip-angle, -1.2deg)) translateY(0);
+      transform: rotate(var(--slip-tilt, -1.2deg)) translateY(0);
     }
 
-    .paper-tape {
+    .tape-strip {
       position: absolute;
       top: -8px;
       left: 50%;
       transform: translateX(-50%) rotate(-1.5deg);
-      width: 54px;
-      height: 15px;
-      background: var(--tape-color);
-      border-left: 1px dashed rgba(118, 95, 58, 0.35);
-      border-right: 1px dashed rgba(118, 95, 58, 0.35);
+      width: 52px;
+      height: 14px;
+      background: var(--tape-tone);
+      border-left: 1px dashed rgba(120, 96, 56, 0.35);
+      border-right: 1px dashed rgba(120, 96, 56, 0.35);
     }
 
-    .taped-slip-msg {
+    .hanging-note-body {
       font-family: 'Newsreader', serif;
       font-style: italic;
-      font-size: 1rem;
-      line-height: 1.7;
+      font-size: 0.98rem;
+      line-height: 1.68;
       color: var(--text-ink);
       margin-bottom: 10px;
     }
 
-    .taped-slip-author {
+    .hanging-note-from {
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--accent-blue);
     }
 
-    .flying-slip-anim {
+    .flying-paper-slip {
       position: fixed;
       z-index: 999;
-      width: 225px;
-      padding: 18px 15px 14px;
-      background: #FFFDF7;
-      border: 1px solid var(--vintage-border);
+      width: 220px;
+      padding: 16px 14px 12px;
+      background: var(--bg-vintage);
+      border: 1px solid var(--vintage-edge);
       border-radius: 4px 4px 14px 14px;
-      box-shadow: 0 22px 44px rgba(20, 20, 20, 0.2);
+      box-shadow: 0 22px 44px rgba(28, 25, 23, 0.2);
       font-family: 'Newsreader', serif;
       font-style: italic;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       line-height: 1.65;
       color: var(--text-ink);
       pointer-events: none;
       transition:
-        left 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-        top 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 1.4s ease;
+        left 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+        top 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 1.3s ease;
     }
 
-    .flying-slip-anim::before {
+    .flying-paper-slip::before {
       content: "";
       position: absolute;
       top: -7px;
       left: 50%;
       transform: translateX(-50%);
-      width: 48px;
-      height: 14px;
-      background: var(--tape-color);
+      width: 46px;
+      height: 13px;
+      background: var(--tape-tone);
     }
   </style>
 </head>
@@ -459,171 +497,187 @@
       <a href="index.html" class="back-link">← Kembali ke beranda</a>
     </header>
 
-    <!-- LAYAR 1: OPENING -->
-    <section class="stage-screen is-active" id="screen-opening">
-      <div class="opening-card">
+    <!-- 1. OPENING -->
+    <section class="section-view is-active" id="view-opening">
+      <div class="opening-panel">
         <span class="page-kicker">RUANG AMAN · PULANG SEJENAK</span>
         <h1>Tempat meletakkan cerita tanpa <em>takut dihakimi</em>.</h1>
         <p>
-          Selamat datang. Kalau hari ini dadamu terasa penuh oleh hal-hal yang tidak sempat kamu ceritakan ke siapa pun, kalau kepalamu berisik oleh lelah dan kecewa yang menumpuk, atau kalau kamu baru saja pulang dengan rasa kosong yang sulit dijelaskan—silakan duduk dulu. Di ruang ini kamu tidak perlu pura-pura kuat, tidak perlu merapikan kata-kata, dan tidak ada yang akan menghakimi caramu bertahan.
+          Kalau hari ini dadamu penuh oleh hal-hal yang tidak sempat kamu ceritakan ke siapa pun, kalau kepalamu berisik oleh lelah dan kecewa yang menumpuk, atau kalau kamu baru saja pulang dengan rasa kosong yang sulit dijelaskan—silakan duduk dulu. Di sini kamu tidak perlu pura-pura kuat, tidak perlu merapikan kata-kata dulu, dan tidak ada yang akan menyalahkan caramu bertahan.
         </p>
         <p>
-          Kita semua punya bagian yang retak—mungkin karena terlalu lama menanggung beban sendirian, karena langkah yang tidak sesuai harapan, atau karena terlalu sering memaksakan diri agar tetap terlihat baik-baik saja. Retak bukan berarti kamu rusak; sering kali itu hanya bekas dari betapa kerasnya kamu mencoba tetap berdiri ketika keadaan sedang berat.
+          Kita semua punya bagian yang retak—mungkin karena terlalu lama menahan beban sendirian, karena langkah yang meleset dari rencana, atau karena lelah menjadi orang yang selalu diharapkan baik-baik saja. Retak bukan berarti kamu rusak; sering kali itu hanya bekas dari betapa kerasnya kamu mencoba tetap berdiri ketika keadaan sedang tidak ramah.
         </p>
-        <p class="opening-warm">
+        <p class="warm-closing-line">
           Kamu masih berharga, ceritamu masih berarti, dan kamu masih sangat layak untuk hidup serta melangkah lagi—pelan-pelan, dengan ritmemu sendiri.
         </p>
-        <button type="button" class="btn-primary" id="btnToSheet1">Tulis Suratmu</button>
+        <button type="button" class="btn-primary" id="startLetterBtn">Tulis Suratmu</button>
       </div>
     </section>
 
-    <!-- LAYAR 2: LEMBAR I -->
-    <section class="stage-screen" id="screen-sheet-1" data-swipe-sheet="1">
-      <div class="sheet-top-meta">
-        <span>Lembar 1 dari 3 · Geser atau klik tombol untuk ke lembar berikutnya</span>
-        <span id="wc-1">0 kata</span>
+    <!-- 2. LEMBAR I -->
+    <section class="section-view" id="view-sheet-1" data-sheet-step="1">
+      <div class="sheet-meta-bar">
+        <span>Lembar 1 dari 3 · Geser jari ke kiri/kanan untuk membalik lembar</span>
+        <span id="wordCount1">0 kata</span>
       </div>
-      <div class="vintage-paper">
-        <span class="page-kicker">LEMBAR I</span>
-        <h2>Lembar Bernapas</h2>
-        <p class="sheet-guide">
-          Tuliskan apa saja yang sedang memenuhi kepala atau hatimu. Tulis sepanjang apa pun yang kamu mau—tidak perlu rapi, yang penting ada ruang untuk menurunkannya.
-        </p>
-        <textarea
-          id="inputSheet1"
-          class="vintage-textarea"
-          placeholder="Mulai tulis di lembar pertama... ceritakan sebanyak apa pun yang sedang kamu rasakan."
-        ></textarea>
-        <div class="sheet-footer-nav">
-          <button type="button" class="btn-soft" id="backFromSheet1">← Kembali</button>
-          <button type="button" class="btn-primary" id="toSheet2Btn">Balik ke Lembar II →</button>
+      <div class="letter-flip-scene">
+        <div class="vintage-letter-sheet" id="sheetCard1">
+          <span class="page-kicker">LEMBAR I</span>
+          <h2>Lembar Bernapas</h2>
+          <p class="sheet-prompt">
+            Tuliskan apa saja yang sedang memenuhi kepala atau hatimu. Tulis sepanjang apa pun yang kamu mau—tidak perlu rapi, yang penting ada ruang untuk menurunkannya.
+          </p>
+          <textarea
+            id="textSheet1"
+            class="vintage-letter-textarea"
+            placeholder="Mulai tulis di lembar pertama..."
+          ></textarea>
+          <div class="sheet-actions">
+            <button type="button" class="btn-soft" id="backToOpeningBtn">← Kembali</button>
+            <button type="button" class="btn-primary" id="goSheet2Btn">Balik ke Lembar II →</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- LAYAR 3: LEMBAR II -->
-    <section class="stage-screen" id="screen-sheet-2" data-swipe-sheet="2">
-      <div class="sheet-top-meta">
-        <span>Lembar 2 dari 3 · Geser atau klik tombol untuk melanjut</span>
-        <span id="wc-2">0 kata</span>
+    <!-- 3. LEMBAR II -->
+    <section class="section-view" id="view-sheet-2" data-sheet-step="2">
+      <div class="sheet-meta-bar">
+        <span>Lembar 2 dari 3 · Geser jari ke kiri/kanan untuk membalik lembar</span>
+        <span id="wordCount2">0 kata</span>
       </div>
-      <div class="vintage-paper">
-        <span class="page-kicker">LEMBAR II</span>
-        <h2>Lembar Menyingkap Retak</h2>
-        <p class="sheet-guide">
-          Dari cerita di lembar pertama, bagian mana yang sebenarnya paling perih atau paling menguras tenagamu? Uraikan pelan-pelan tanpa menyalahkan dirimu sendiri.
-        </p>
-        <textarea
-          id="inputSheet2"
-          class="vintage-textarea"
-          placeholder="Uraikan pelan bagian mana yang paling terasa berat atau membuatmu terluka..."
-        ></textarea>
-        <div class="sheet-footer-nav">
-          <button type="button" class="btn-soft" id="toSheet1Btn">← Lembar I</button>
-          <button type="button" class="btn-primary" id="toSheet3Btn">Balik ke Lembar III →</button>
+      <div class="letter-flip-scene">
+        <div class="vintage-letter-sheet" id="sheetCard2">
+          <span class="page-kicker">LEMBAR II</span>
+          <h2>Lembar Menyingkap Retak</h2>
+          <p class="sheet-prompt">
+            Dari cerita di lembar pertama, bagian mana yang sebenarnya paling perih atau paling menguras tenagamu? Uraikan pelan-pelan tanpa menyalahkan dirimu sendiri.
+          </p>
+          <textarea
+            id="textSheet2"
+            class="vintage-letter-textarea"
+            placeholder="Uraikan pelan bagian mana yang paling terasa berat atau membuatmu terluka..."
+          ></textarea>
+          <div class="sheet-actions">
+            <button type="button" class="btn-soft" id="backSheet1Btn">← Lembar I</button>
+            <button type="button" class="btn-primary" id="goSheet3Btn">Balik ke Lembar III →</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- LAYAR 4: LEMBAR III + CLOSING + TOMBOL PESAN PEJUANG -->
-    <section class="stage-screen" id="screen-sheet-3" data-swipe-sheet="3">
-      <div class="sheet-top-meta">
-        <span>Lembar 3 dari 3</span>
-        <span id="wc-3">0 kata</span>
+    <!-- 4. LEMBAR III (TERPISAH DARI CLOSING) -->
+    <section class="section-view" id="view-sheet-3" data-sheet-step="3">
+      <div class="sheet-meta-bar">
+        <span>Lembar 3 dari 3 · Geser jari ke kanan untuk kembali ke Lembar II</span>
+        <span id="wordCount3">0 kata</span>
       </div>
-      <div class="vintage-paper">
-        <span class="page-kicker">LEMBAR III</span>
-        <h2>Lembar Pulang &amp; Bertahan</h2>
-        <p class="sheet-guide">
-          Kamu tidak harus membereskan seluruh hidup sekaligus. Tuliskan satu hal kecil yang lembut dan realistis untuk kamu jaga hari ini.
-        </p>
-        <textarea
-          id="inputSheet3"
-          class="vintage-textarea"
-          placeholder="Tuliskan satu hal kecil yang ingin kamu jaga untuk dirimu sendiri hari ini..."
-        ></textarea>
+      <div class="letter-flip-scene">
+        <div class="vintage-letter-sheet" id="sheetCard3">
+          <span class="page-kicker">LEMBAR III</span>
+          <h2>Lembar Pulang &amp; Bertahan</h2>
+          <p class="sheet-prompt">
+            Kamu tidak harus membereskan seluruh hidup sekaligus. Tuliskan satu hal kecil yang lembut dan realistis untuk kamu jaga hari ini.
+          </p>
+          <textarea
+            id="textSheet3"
+            class="vintage-letter-textarea"
+            placeholder="Tuliskan satu hal kecil yang ingin kamu jaga untuk dirimu sendiri hari ini..."
+          ></textarea>
+          <div class="sheet-actions">
+            <button type="button" class="btn-soft" id="backSheet2Btn">← Lembar II</button>
+            <button type="button" class="btn-primary" id="goClosingBtn">Selesai Menulis Lembar →</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <div class="closing-block">
-          <h3>Kamu masih layak untuk hidup dan memulai lagi</h3>
-          <p>
-            “Bagian yang retak pada dirimu bukan bukti bahwa kamu gagal—kadang itu hanya tanda bahwa kamu pernah peduli terlalu dalam, berharap terlalu tulus, dan bertahan lebih lama dari yang seharusnya.”
-          </p>
-          <p>
-            Sekalipun hari ini langkahmu terasa lambat atau bergetar, nilai dirimu tidak pernah hilang. Masih ada banyak hari hangat yang layak kamu jalani, dan kamu berhak memberi dirimu kesempatan untuk pulang dan bernapas lagi.
-          </p>
-          <button type="button" class="btn-primary" id="toFighterNoteBtn">
+    <!-- 5. CLOSING TERPISAH SETELAH LEMBAR III -->
+    <section class="section-view" id="view-closing">
+      <div class="closing-panel">
+        <span class="page-kicker">UNTUK BAGIAN DIRIMU YANG SEDANG PULIH</span>
+        <h2>Bagian yang retak bukan <em>akhir</em> dari ceritamu</h2>
+        <p>
+          “Luka atau retak pada dirimu bukan bukti bahwa kamu gagal menjalani hidup—kadang itu hanya tanda bahwa kamu pernah peduli terlalu dalam, berharap terlalu tulus, dan bertahan lebih lama dari batas yang seharusnya.”
+        </p>
+        <p class="closing-worth-line">
+          Nilai hidupmu tidak pernah hilang hanya karena hari ini terasa berat. Kamu masih punya ruang untuk bertumbuh, masih layak untuk dirangkul dan didengarkan, dan hidupmu masih menyimpan banyak hari hangat yang layak untuk kamu jalani lagi.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-soft" id="backSheet3FromClosingBtn">← Kembali ke Lembar III</button>
+          <button type="button" class="btn-primary" id="goFighterNoteBoxBtn">
             Titip Secarik Pesan untuk Pejuang Lainnya
           </button>
         </div>
-
-        <div class="sheet-footer-nav">
-          <button type="button" class="btn-soft" id="toSheet2BackBtn">← Lembar II</button>
-          <button type="button" class="btn-soft" id="savePrivateBtn">Simpan privat di perangkat ini</button>
-        </div>
-        <div class="status-line" id="privateStatus" role="status"></div>
       </div>
     </section>
 
-    <!-- LAYAR 5: KOTAK SECARIK NOTES SAJA -->
-    <section class="stage-screen" id="screen-fighter-note">
-      <div class="notes-only-card">
+    <!-- 6. KOTAK SECARIK NOTES TERPISAH -->
+    <section class="section-view" id="view-note-box">
+      <div class="note-box-panel">
         <span class="page-kicker">SECARIK NOTES PEJUANG</span>
-        <h2>Titip pesan untuk <em>sesama pejuang</em></h2>
-        <p class="sheet-guide">
-          Tulis sepatah-dua patah kata penguat di secarik kertas notes ini sebelum disematkan ke tali.
+        <h2>Tulis satu pesan untuk <em>pejuang lainnya</em></h2>
+        <p class="sheet-prompt">
+          Tulis sepatah-dua patah kata penguat di secarik kertas notes ini, lalu sampaikan ke tali.
         </p>
-        <form id="fighterSlipForm">
+        <form id="slipForm">
           <input
             type="text"
-            id="fighterAuthor"
+            id="slipAuthorInput"
             placeholder="Nama panggilan atau Anonim (opsional)"
             maxlength="40"
           />
           <textarea
-            id="fighterMessage"
-            placeholder="Tulis pesan hangatmu di secarik kertas notes ini..."
+            id="slipMessageInput"
+            placeholder="Tulis pesan hangat di secarik kertas notes ini..."
             required
           ></textarea>
-          <div class="sheet-footer-nav" style="border-top:none;padding-top:4px;margin-top:0;">
-            <button type="button" class="btn-soft" id="backToSheet3Btn">← Kembali ke Lembar III</button>
-            <button type="submit" class="btn-primary" id="submitToRopeBtn">Sampaikan ke Tali</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="btn-soft" id="backToClosingBtn">← Kembali</button>
+            <button type="submit" class="btn-primary" id="sendToRopeBtn">Sampaikan ke Tali</button>
           </div>
-          <div class="status-line" id="slipStatus" role="status"></div>
+          <div class="status-note" id="slipStatusMsg" role="status"></div>
         </form>
       </div>
     </section>
 
-    <!-- LAYAR 6: TALI MUNCUL KANAN KE KIRI & NOTES SATU PER SATU -->
-    <section class="stage-screen" id="screen-rope">
-      <div class="rope-only-card">
+    <!-- 7. TALI BERTINGKAT & NOTES MENEMPEL DI TALINYA -->
+    <section class="section-view" id="view-rope-stage">
+      <div class="rope-stage-panel">
         <span class="page-kicker">TALI HARAPAN</span>
         <h2>Surat-surat di sepanjang <em>tali</em></h2>
-        <p class="sheet-guide">
-          Geser ke kiri atau kanan untuk membaca pesan dari pejuang lain agar kamu tahu kamu tidak sendirian bertahan hidup.
+        <p class="sheet-prompt">
+          Tali terbentang dari kiri ke kanan lalu bertingkat ke bawah dan lanjut ke kiri. Baca pesan dari pejuang lain agar kamu tahu kamu tidak sendirian bertahan hidup.
         </p>
 
-        <div class="rope-bar-top">
-          <span>Geser atau klik panah untuk membaca</span>
-          <div class="rope-arrows">
-            <button type="button" class="rope-arrow-btn" id="ropePrevBtn" aria-label="Geser ke kiri">←</button>
-            <button type="button" class="rope-arrow-btn" id="ropeNextBtn" aria-label="Geser ke kanan">→</button>
+        <div class="tiered-rope-board" id="tieredRopeBoard">
+          <div class="rope-tier rope-tier--ltr" data-tier="0">
+            <div class="rope-cord-bar" data-cord="0"></div>
+            <div class="rope-tier-notes" data-tier-notes="0"></div>
+          </div>
+
+          <div class="rope-tier rope-tier--rtl" data-tier="1">
+            <div class="rope-cord-bar" data-cord="1"></div>
+            <div class="rope-tier-notes" data-tier-notes="1"></div>
+          </div>
+
+          <div class="rope-tier rope-tier--ltr" data-tier="2">
+            <div class="rope-cord-bar" data-cord="2"></div>
+            <div class="rope-tier-notes" data-tier-notes="2"></div>
           </div>
         </div>
 
-        <div class="twine-strand" id="twineStrand" aria-hidden="true"></div>
-        <div class="rope-cards-row" id="ropeCardsRow"></div>
-
-        <div class="sheet-footer-nav">
-          <button type="button" class="btn-soft" id="backToNoteBoxBtn">← Tulis Secarik Notes Lagi</button>
-          <button type="button" class="btn-soft" id="backToOpeningBtn">Kembali ke Awal</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px;">
+          <button type="button" class="btn-soft" id="writeAnotherSlipBtn">← Tulis Secarik Notes Lagi</button>
+          <button type="button" class="btn-soft" id="restartFromOpeningBtn">Kembali ke Awal</button>
         </div>
       </div>
     </section>
   </div>
 
   <script>
-    (function initLayeredRuangAman() {
-      const PRIVATE_KEY = 'dyandra_ruang_aman_private_v1';
+    (function initEditorialRuangAman() {
       const DRAFT_KEY = 'dyandra_ruang_aman_draft_sheets_v1';
       const ROPE_CACHE_KEY = 'dyandra_ruang_aman_rope_cache_v1';
       const SUPABASE_URL = 'https://qeqtadzwlscbfpworefp.supabase.co';
@@ -644,31 +698,35 @@
           id: 'seed-3',
           author: 'Teman Sepanjang Jalan',
           message: 'Jangan terlalu keras sama dirimu yang sedang lelah. Peluk dulu bagian dirimu yang retak, baru melangkah lagi pelan-pelan.'
+        },
+        {
+          id: 'seed-4',
+          author: 'Pejuang Pagi',
+          message: 'Setiap langkah kecil yang kamu jaga hari ini tetap dihitung. Pelan-pelan saja, kamu tidak sendirian.'
         }
       ];
 
-      const screens = {
-        opening: document.getElementById('screen-opening'),
-        sheet1: document.getElementById('screen-sheet-1'),
-        sheet2: document.getElementById('screen-sheet-2'),
-        sheet3: document.getElementById('screen-sheet-3'),
-        note: document.getElementById('screen-fighter-note'),
-        rope: document.getElementById('screen-rope')
+      const views = {
+        opening: document.getElementById('view-opening'),
+        sheet1: document.getElementById('view-sheet-1'),
+        sheet2: document.getElementById('view-sheet-2'),
+        sheet3: document.getElementById('view-sheet-3'),
+        closing: document.getElementById('view-closing'),
+        noteBox: document.getElementById('view-note-box'),
+        ropeStage: document.getElementById('view-rope-stage')
       };
 
-      function showScreen(targetKey) {
-        Object.values(screens).forEach((el) => {
-          el?.classList.remove('is-active');
-        });
-        const nextEl = screens[targetKey];
-        if (nextEl) {
-          nextEl.classList.add('is-active');
+      function openView(key) {
+        Object.values(views).forEach((el) => el?.classList.remove('is-active'));
+        const target = views[key];
+        if (target) {
+          target.classList.add('is-active');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       }
 
-      function escapeHtml(str) {
-        return String(str ?? '')
+      function escapeText(val) {
+        return String(val ?? '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
@@ -676,113 +734,117 @@
           .replace(/'/g, '&#39;');
       }
 
-      function countWords(text) {
-        const clean = String(text || '').trim();
+      function wordCount(val) {
+        const clean = String(val || '').trim();
         return clean ? clean.split(/\s+/).length : 0;
       }
 
-      const s1 = document.getElementById('inputSheet1');
-      const s2 = document.getElementById('inputSheet2');
-      const s3 = document.getElementById('inputSheet3');
-      const wc1 = document.getElementById('wc-1');
-      const wc2 = document.getElementById('wc-2');
-      const wc3 = document.getElementById('wc-3');
+      const t1 = document.getElementById('textSheet1');
+      const t2 = document.getElementById('textSheet2');
+      const t3 = document.getElementById('textSheet3');
+      const wc1 = document.getElementById('wordCount1');
+      const wc2 = document.getElementById('wordCount2');
+      const wc3 = document.getElementById('wordCount3');
 
-      function updateCounters() {
-        if (wc1) wc1.textContent = `${countWords(s1?.value)} kata`;
-        if (wc2) wc2.textContent = `${countWords(s2?.value)} kata`;
-        if (wc3) wc3.textContent = `${countWords(s3?.value)} kata`;
+      function refreshCounters() {
+        if (wc1) wc1.textContent = `${wordCount(t1?.value)} kata`;
+        if (wc2) wc2.textContent = `${wordCount(t2?.value)} kata`;
+        if (wc3) wc3.textContent = `${wordCount(t3?.value)} kata`;
       }
 
-      function saveDraft() {
+      function saveDrafts() {
         try {
           localStorage.setItem(DRAFT_KEY, JSON.stringify({
-            s1: s1?.value || '',
-            s2: s2?.value || '',
-            s3: s3?.value || ''
+            s1: t1?.value || '',
+            s2: t2?.value || '',
+            s3: t3?.value || ''
           }));
         } catch {}
       }
 
       try {
-        const rawDraft = localStorage.getItem(DRAFT_KEY);
-        if (rawDraft) {
-          const d = JSON.parse(rawDraft);
-          if (s1) s1.value = d.s1 || '';
-          if (s2) s2.value = d.s2 || '';
-          if (s3) s3.value = d.s3 || '';
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (t1) t1.value = parsed.s1 || '';
+          if (t2) t2.value = parsed.s2 || '';
+          if (t3) t3.value = parsed.s3 || '';
         }
       } catch {}
 
-      [s1, s2, s3].forEach((inp) => {
-        inp?.addEventListener('input', () => {
-          updateCounters();
-          saveDraft();
+      [t1, t2, t3].forEach((el) => {
+        el?.addEventListener('input', () => {
+          refreshCounters();
+          saveDrafts();
         });
       });
-      updateCounters();
+      refreshCounters();
 
-      document.getElementById('btnToSheet1')?.addEventListener('click', () => showScreen('sheet1'));
-      document.getElementById('backFromSheet1')?.addEventListener('click', () => showScreen('opening'));
-      document.getElementById('toSheet2Btn')?.addEventListener('click', () => showScreen('sheet2'));
-      document.getElementById('toSheet1Btn')?.addEventListener('click', () => showScreen('sheet1'));
-      document.getElementById('toSheet3Btn')?.addEventListener('click', () => showScreen('sheet3'));
-      document.getElementById('toSheet2BackBtn')?.addEventListener('click', () => showScreen('sheet2'));
-      document.getElementById('toFighterNoteBtn')?.addEventListener('click', () => showScreen('note'));
-      document.getElementById('backToSheet3Btn')?.addEventListener('click', () => showScreen('sheet3'));
-      document.getElementById('backToNoteBoxBtn')?.addEventListener('click', () => showScreen('note'));
-      document.getElementById('backToOpeningBtn')?.addEventListener('click', () => showScreen('opening'));
+      function flipToView(cardEl, nextViewKey, dirClass) {
+        if (!cardEl) {
+          openView(nextViewKey);
+          return;
+        }
+        cardEl.classList.add(dirClass);
+        setTimeout(() => {
+          cardEl.classList.remove(dirClass);
+          openView(nextViewKey);
+        }, 340);
+      }
 
-      document.querySelectorAll('[data-swipe-sheet]').forEach((sectionEl) => {
-        let startX = 0;
-        const sheetNum = Number(sectionEl.getAttribute('data-swipe-sheet'));
-        sectionEl.addEventListener('touchstart', (e) => {
-          startX = e.changedTouches[0]?.clientX || 0;
+      document.getElementById('startLetterBtn')?.addEventListener('click', () => openView('sheet1'));
+      document.getElementById('backToOpeningBtn')?.addEventListener('click', () => openView('opening'));
+      document.getElementById('goSheet2Btn')?.addEventListener('click', () => {
+        flipToView(document.getElementById('sheetCard1'), 'sheet2', 'is-flip-forward');
+      });
+      document.getElementById('backSheet1Btn')?.addEventListener('click', () => {
+        flipToView(document.getElementById('sheetCard2'), 'sheet1', 'is-flip-backward');
+      });
+      document.getElementById('goSheet3Btn')?.addEventListener('click', () => {
+        flipToView(document.getElementById('sheetCard2'), 'sheet3', 'is-flip-forward');
+      });
+      document.getElementById('backSheet2Btn')?.addEventListener('click', () => {
+        flipToView(document.getElementById('sheetCard3'), 'sheet2', 'is-flip-backward');
+      });
+      document.getElementById('goClosingBtn')?.addEventListener('click', () => openView('closing'));
+      document.getElementById('backSheet3FromClosingBtn')?.addEventListener('click', () => openView('sheet3'));
+      document.getElementById('goFighterNoteBoxBtn')?.addEventListener('click', () => openView('noteBox'));
+      document.getElementById('backToClosingBtn')?.addEventListener('click', () => openView('closing'));
+      document.getElementById('writeAnotherSlipBtn')?.addEventListener('click', () => openView('noteBox'));
+      document.getElementById('restartFromOpeningBtn')?.addEventListener('click', () => openView('opening'));
+
+      document.querySelectorAll('[data-sheet-step]').forEach((stepEl) => {
+        let touchX = 0;
+        const step = Number(stepEl.getAttribute('data-sheet-step'));
+        const card = stepEl.querySelector('.vintage-letter-sheet');
+
+        stepEl.addEventListener('touchstart', (e) => {
+          touchX = e.changedTouches[0]?.clientX || 0;
         }, { passive: true });
-        sectionEl.addEventListener('touchend', (e) => {
+
+        stepEl.addEventListener('touchend', (e) => {
           const endX = e.changedTouches[0]?.clientX || 0;
-          const diff = endX - startX;
-          if (Math.abs(diff) < 60) return;
-          if (diff < 0) {
-            if (sheetNum === 1) showScreen('sheet2');
-            else if (sheetNum === 2) showScreen('sheet3');
-          } else if (diff > 0) {
-            if (sheetNum === 2) showScreen('sheet1');
-            else if (sheetNum === 3) showScreen('sheet2');
+          const delta = endX - touchX;
+          if (Math.abs(delta) < 55) return;
+
+          if (delta < 0) {
+            if (step === 1) flipToView(card, 'sheet2', 'is-flip-forward');
+            else if (step === 2) flipToView(card, 'sheet3', 'is-flip-forward');
+          } else if (delta > 0) {
+            if (step === 2) flipToView(card, 'sheet1', 'is-flip-backward');
+            else if (step === 3) flipToView(card, 'sheet2', 'is-flip-backward');
           }
         }, { passive: true });
       });
 
-      const privateStatus = document.getElementById('privateStatus');
-      document.getElementById('savePrivateBtn')?.addEventListener('click', () => {
-        try {
-          const prevRaw = localStorage.getItem(PRIVATE_KEY);
-          const prevList = prevRaw ? JSON.parse(prevRaw) : [];
-          const list = Array.isArray(prevList) ? prevList : [];
-          list.unshift({
-            id: `safe-${Date.now()}`,
-            sheet1: s1?.value || '',
-            sheet2: s2?.value || '',
-            sheet3: s3?.value || '',
-            savedAt: new Date().toISOString()
-          });
-          localStorage.setItem(PRIVATE_KEY, JSON.stringify(list));
-          if (privateStatus) privateStatus.textContent = 'Catatan tersimpan privat di perangkat ini.';
-        } catch {}
-      });
+      /* Tali Bertingkat & Notes Menempel */
+      const slipForm = document.getElementById('slipForm');
+      const slipAuthorInput = document.getElementById('slipAuthorInput');
+      const slipMessageInput = document.getElementById('slipMessageInput');
+      const sendToRopeBtn = document.getElementById('sendToRopeBtn');
+      const slipStatusMsg = document.getElementById('slipStatusMsg');
 
-      /* Secarik Notes & Tali Muncul Kanan ke Kiri + Notes Satu per Satu */
-      const fighterSlipForm = document.getElementById('fighterSlipForm');
-      const fighterAuthor = document.getElementById('fighterAuthor');
-      const fighterMessage = document.getElementById('fighterMessage');
-      const submitToRopeBtn = document.getElementById('submitToRopeBtn');
-      const slipStatus = document.getElementById('slipStatus');
-      const twineStrand = document.getElementById('twineStrand');
-      const ropeCardsRow = document.getElementById('ropeCardsRow');
-      const ropePrevBtn = document.getElementById('ropePrevBtn');
-      const ropeNextBtn = document.getElementById('ropeNextBtn');
-
-      function readRopeCache() {
+      function readCachedNotes() {
         try {
           const raw = localStorage.getItem(ROPE_CACHE_KEY);
           const parsed = raw ? JSON.parse(raw) : null;
@@ -792,19 +854,19 @@
         }
       }
 
-      function writeRopeCache(list) {
+      function writeCachedNotes(list) {
         try {
           localStorage.setItem(ROPE_CACHE_KEY, JSON.stringify(list));
         } catch {}
       }
 
-      let ropeItems = readRopeCache();
+      let notesPool = readCachedNotes();
 
-      async function syncRopeFromSupabase() {
+      async function fetchRemoteNotes() {
         if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return;
         try {
           const res = await fetch(
-            `${SUPABASE_URL}/rest/v1/ruang_aman_notes?select=id,author,message,created_at&order=created_at.desc&limit=30`,
+            `${SUPABASE_URL}/rest/v1/ruang_aman_notes?select=id,author,message,created_at&order=created_at.desc&limit=18`,
             {
               headers: {
                 apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -815,17 +877,17 @@
           if (!res.ok) return;
           const rows = await res.json();
           if (Array.isArray(rows) && rows.length) {
-            ropeItems = rows.map((r) => ({
+            notesPool = rows.map((r) => ({
               id: r.id,
               author: r.author || 'Anonim',
               message: r.message || ''
             }));
-            writeRopeCache(ropeItems);
+            writeCachedNotes(notesPool);
           }
         } catch {}
       }
 
-      async function postRopeToSupabase(payload) {
+      async function pushRemoteNote(payload) {
         if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return false;
         try {
           const res = await fetch(`${SUPABASE_URL}/rest/v1/ruang_aman_notes`, {
@@ -844,107 +906,113 @@
         }
       }
 
-      function playRopeAndNotesSequence() {
-        if (!twineStrand || !ropeCardsRow) return;
-        twineStrand.classList.remove('is-drawn');
+      function renderTieredRopeSequence() {
+        const cords = Array.from(document.querySelectorAll('[data-cord]'));
+        const tierContainers = Array.from(document.querySelectorAll('[data-tier-notes]'));
+        if (!cords.length || !tierContainers.length) return;
 
-        ropeCardsRow.innerHTML = ropeItems.map((item, idx) => {
-          const angle = idx % 2 === 0 ? '-1.3deg' : '1.3deg';
-          return `
-            <article class="taped-slip" style="--slip-angle:${angle};">
-              <span class="paper-tape" aria-hidden="true"></span>
-              <p class="taped-slip-msg">“${escapeHtml(item.message)}”</p>
-              <div class="taped-slip-author">${escapeHtml(item.author || 'Anonim')}</div>
-            </article>
-          `;
-        }).join('');
-
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            twineStrand.classList.add('is-drawn');
-          });
+        cords.forEach((c) => c.classList.remove('is-grown'));
+        tierContainers.forEach((t) => {
+          t.innerHTML = '';
         });
 
-        const slips = Array.from(ropeCardsRow.querySelectorAll('.taped-slip'));
-        slips.forEach((slip, idx) => {
+        const perTier = Math.max(1, Math.ceil(notesPool.length / tierContainers.length));
+        const allSlipsInOrder = [];
+
+        notesPool.slice(0, tierContainers.length * perTier).forEach((note, idx) => {
+          const tierIdx = Math.min(tierContainers.length - 1, Math.floor(idx / perTier));
+          const tilt = idx % 2 === 0 ? '-1.4deg' : '1.4deg';
+          const slipEl = document.createElement('article');
+          slipEl.className = 'hanging-note-slip';
+          slipEl.style.setProperty('--slip-tilt', tilt);
+          slipEl.innerHTML = `
+            <span class="tape-strip" aria-hidden="true"></span>
+            <p class="hanging-note-body">“${escapeText(note.message)}”</p>
+            <div class="hanging-note-from">${escapeText(note.author || 'Anonim')}</div>
+          `;
+          tierContainers[tierIdx]?.appendChild(slipEl);
+          allSlipsInOrder.push(slipEl);
+        });
+
+        /* Tali tingkat 1: kiri ke kanan */
+        setTimeout(() => cords[0]?.classList.add('is-grown'), 180);
+        /* Tali tingkat 2 (bagian bawah): kanan ke kiri */
+        setTimeout(() => cords[1]?.classList.add('is-grown'), 1150);
+        /* Tali tingkat 3 (bagian bawah lagi): kiri ke kanan */
+        setTimeout(() => cords[2]?.classList.add('is-grown'), 2100);
+
+        /* Notes muncul satu per satu seiring tali bergerak dan menempel */
+        allSlipsInOrder.forEach((slipEl, idx) => {
           setTimeout(() => {
-            slip.classList.add('is-shown');
-          }, 700 + idx * 360);
+            slipEl.classList.add('is-attached');
+          }, 650 + idx * 380);
         });
       }
 
-      function animateSlipFlyingSlowly(text, onDone) {
-        if (!fighterMessage) {
-          onDone();
+      function animateSlipFlyingToStage(messageText, afterLand) {
+        if (!slipMessageInput) {
+          afterLand();
           return;
         }
-        const rect = fighterMessage.getBoundingClientRect();
+        const fromRect = slipMessageInput.getBoundingClientRect();
         const flyer = document.createElement('div');
-        flyer.className = 'flying-slip-anim';
-        flyer.textContent = `“${text}”`;
-        flyer.style.left = `${Math.max(16, rect.left + 16)}px`;
-        flyer.style.top = `${Math.max(16, rect.top + 10)}px`;
+        flyer.className = 'flying-paper-slip';
+        flyer.textContent = `“${messageText}”`;
+        flyer.style.left = `${Math.max(16, fromRect.left + 16)}px`;
+        flyer.style.top = `${Math.max(16, fromRect.top + 8)}px`;
         flyer.style.opacity = '1';
         flyer.style.transform = 'rotate(-2.5deg) scale(1)';
         document.body.appendChild(flyer);
 
-        const targetX = Math.max(24, window.innerWidth * 0.55);
-        const targetY = Math.max(80, window.innerHeight * 0.25);
+        const targetX = Math.max(24, Math.min(window.innerWidth - 245, window.innerWidth * 0.45));
+        const targetY = Math.max(72, window.innerHeight * 0.24);
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
             flyer.style.left = `${targetX}px`;
             flyer.style.top = `${targetY}px`;
-            flyer.style.transform = 'rotate(2deg) scale(0.86)';
+            flyer.style.transform = 'rotate(1.6deg) scale(0.88)';
             flyer.style.opacity = '0.92';
           });
         });
 
         setTimeout(() => {
           flyer.style.opacity = '0';
-        }, 1250);
+        }, 1150);
 
         setTimeout(() => {
           flyer.remove();
-          onDone();
-        }, 1500);
+          afterLand();
+        }, 1380);
       }
 
-      fighterSlipForm?.addEventListener('submit', async (e) => {
+      slipForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const message = (fighterMessage?.value || '').trim();
-        const author = (fighterAuthor?.value || '').trim() || 'Anonim';
-        if (!message) return;
+        const msg = (slipMessageInput?.value || '').trim();
+        const author = (slipAuthorInput?.value || '').trim() || 'Anonim';
+        if (!msg) return;
 
-        if (submitToRopeBtn) submitToRopeBtn.disabled = true;
-        if (slipStatus) slipStatus.textContent = 'Kertas sedang melayang perlahan ke tali...';
+        if (sendToRopeBtn) sendToRopeBtn.disabled = true;
+        if (slipStatusMsg) slipStatusMsg.textContent = 'Kertas sedang melayang menuju tali...';
 
-        await postRopeToSupabase({ author, message });
+        await pushRemoteNote({ author, message: msg });
 
-        animateSlipFlyingSlowly(message, () => {
-          ropeItems = [{ id: `slip-${Date.now()}`, author, message }, ...ropeItems];
-          writeRopeCache(ropeItems);
+        animateSlipFlyingToStage(msg, () => {
+          notesPool = [{ id: `slip-${Date.now()}`, author, message: msg }, ...notesPool];
+          writeCachedNotes(notesPool);
 
-          if (fighterMessage) fighterMessage.value = '';
-          if (submitToRopeBtn) submitToRopeBtn.disabled = false;
-          if (slipStatus) slipStatus.textContent = '';
+          if (slipMessageInput) slipMessageInput.value = '';
+          if (sendToRopeBtn) sendToRopeBtn.disabled = false;
+          if (slipStatusMsg) slipStatusMsg.textContent = '';
 
-          showScreen('rope');
+          openView('ropeStage');
           setTimeout(() => {
-            playRopeAndNotesSequence();
-          }, 180);
+            renderTieredRopeSequence();
+          }, 200);
         });
       });
 
-      ropePrevBtn?.addEventListener('click', () => {
-        ropeCardsRow?.scrollBy({ left: -250, behavior: 'smooth' });
-      });
-
-      ropeNextBtn?.addEventListener('click', () => {
-        ropeCardsRow?.scrollBy({ left: 250, behavior: 'smooth' });
-      });
-
-      syncRopeFromSupabase();
+      fetchRemoteNotes();
     })();
   </script>
 </body>
