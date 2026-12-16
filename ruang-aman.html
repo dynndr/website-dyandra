@@ -442,7 +442,7 @@
       margin-bottom: 16px;
     }
 
-    /* 7. TALI HARAPAN */
+    /* 7. RENTANG CAHAYA */
     .rope-panel-card {
       background: var(--bg-paper);
       border: 1px solid var(--border-hairline);
@@ -803,21 +803,21 @@
       </div>
     </section>
 
-    <!-- 7. TALI HARAPAN -->
+    <!-- 7. RENTANG CAHAYA -->
     <section class="stage-panel" id="panel-rope">
       <div class="rope-panel-card">
         <span class="eyebrow-tag">RUANG AMAN · JEJAK PEJUANG</span>
-        <h2>Tali <em>Harapan</em></h2>
+        <h2>Rentang <em>Cahaya</em></h2>
 
         <div class="rope-inspiring-copy">
           <p>
-            Kalau hari ini kamu merasa langkahmu paling pelan di antara banyak orang, atau merasa lelah yang nggak semua orang ngerti, aku cuma mau bilang: kamu nggak sendirian. Di luar sana ada banyak kepala yang juga sedang berjuang menenangkan badai, ada banyak hati yang pernah patah lalu pelan-pelan belajar menyusun ulang potongan dirinya, dan nyatanya mereka masih bertahan sampai detik ini.
+            Kalau hari ini langkahmu terasa paling berat atau paling pelan dibanding banyak orang di sekitarmu, aku cuma mau kamu berhenti sebentar dan ingat satu hal: kamu nggak sendirian. Di luar sana ada banyak kepala yang juga sedang berjuang meredakan gaduh di dalam dirinya, ada banyak hati yang pernah retak lalu pelan-pelan belajar menyusun ulang serpihannya, dan nyatanya mereka masih bertahan sampai hari ini.
           </p>
           <p>
-            Tali ini bukan sekadar garis atau lembar-lembar kertas yang digantung. Setiap helai yang terbentang adalah pengingat bahwa harapan itu sering kali hadir lewat kalimat sederhana yang nggak kita duga—dari orang yang bahkan belum pernah kita temui, tapi punya luka dan keberanian yang mirip dengan kita.
+            Rentang ini bukan sekadar utas tali atau potongan kertas yang digantung begitu saja. Setiap simpul dan helai yang saling menyambung adalah bukti bahwa cahaya sering kali datang lewat kalimat singkat yang nggak kita sangka—dari orang yang bahkan belum pernah kita temui, tapi punya luka dan keberanian yang sama nyatanya denganmu.
           </p>
           <p class="rope-call-to-heart">
-            Baca pelan-pelan tiap pesan di sepanjang tali ini, lalu biarkan satu kalimatnya menguatkanmu hari ini. Kamu masih berharga, ceritamu belum selesai, dan kamu masih sangat layak untuk terus hidup serta melangkah lagi.
+            Baca pelan-pelan tiap pesan yang menempel di sepanjang rentang ini, lalu biarkan satu kalimatnya menemanimu bernapas lebih lega hari ini. Kamu masih berharga, ceritamu masih punya arti, dan kamu masih sangat layak untuk terus hidup serta melangkah lagi.
           </p>
         </div>
 
@@ -1024,7 +1024,6 @@
         }, 480);
       }
 
-      /* Bind tombol utama sejak awal */
       function bindButton(id, handler) {
         const el = document.getElementById(id);
         if (!el) return;
@@ -1057,7 +1056,6 @@
       bindButton('btnWriteAnotherNote', () => showPanel('noteBox'));
       bindButton('btnRestartOpening', () => showPanel('opening'));
 
-      /* Draft & word counters */
       try {
         const ta1 = document.getElementById('taSheet1');
         const ta2 = document.getElementById('taSheet2');
@@ -1102,7 +1100,6 @@
         updateWordCounts();
       } catch {}
 
-      /* Touch swipe antar lembar */
       try {
         document.querySelectorAll('[data-sheet]').forEach((wrapEl) => {
           let touchStartX = 0;
@@ -1132,7 +1129,6 @@
         });
       } catch {}
 
-      /* Form notes & animasi terbang ke tali */
       try {
         const fighterSlipForm = document.getElementById('fighterSlipForm');
         const slipWriterInput = document.getElementById('slipWriterInput');
