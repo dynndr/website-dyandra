@@ -675,6 +675,15 @@
       color: var(--text-secondary);
     }
 
+    .ai-insight-strip {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(150, 190, 238, 0.2);
+      font-size: 0.84rem;
+      color: var(--accent-ice);
+      line-height: 1.65;
+    }
+
     .week-tabs {
       display: flex;
       gap: 8px;
@@ -748,6 +757,48 @@
       font-size: 0.91rem;
       color: var(--text-secondary);
       line-height: 1.75;
+      margin-bottom: 10px;
+    }
+
+    .day-micro-step {
+      font-size: 0.83rem;
+      color: var(--accent-amber);
+      background: rgba(223, 188, 131, 0.08);
+      border-left: 2px solid rgba(223, 188, 131, 0.55);
+      padding: 6px 10px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 10px;
+    }
+
+    .day-mood-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .day-mood-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .mood-chip {
+      background: rgba(16, 28, 48, 0.8);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mood-chip.is-active {
+      background: rgba(150, 190, 238, 0.18);
+      color: #FFFFFF;
+      border-color: var(--accent-ice);
     }
 
     .day-check-btn {
@@ -992,7 +1043,7 @@
         Mau mulai merangkai langkahmu lewat <em>Sunya, Bara, dan Karsa</em>?
       </h2>
       <p class="commitment-lead">
-        Tulis satu komitmen yang realistis buat dirimu sendiri. Nanti kita susun peta 30 hari yang ringan diikuti—pelan-pelan saja, yang penting terus nyambung.
+        Tulis satu komitmen yang realistis buat dirimu sendiri. Nanti kita racik peta 30 hari yang dipersonalisasi sesuai fokus, waktu luang, dan kondisi harianmu—biar tiap hari punya arah yang jelas dan nggak terasa kaku.
       </p>
 
       <button type="button" class="btn-commit-primary" id="startCommitBtn" aria-expanded="false" aria-controls="commitmentPanel">
@@ -1074,6 +1125,7 @@
           <span class="saved-badge" id="activePillarBadge">Komitmen aktif · Titik Sunya</span>
           <p class="saved-statement" id="activeStatementText"></p>
           <p class="meta-sub" id="activeMetaText"></p>
+          <div class="ai-insight-strip" id="aiAdaptiveInsight"></div>
         </div>
 
         <div class="week-tabs" role="tablist" aria-label="Pilih pekan 30 hari">
@@ -1106,7 +1158,7 @@
       const SUPABASE_URL = 'https://qeqtadzwlscbfpworefp.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
       const PARTICIPANT_KEY = 'dyandra_tt_participant_code_v1';
-      const LOCAL_SNAPSHOT_KEY = 'dyandra_tt_local_plan_v1';
+      const LOCAL_SNAPSHOT_KEY = 'dyandra_tt_local_plan_v2';
 
       const hasSupabaseConfig =
         SUPABASE_URL.startsWith('https://') &&
@@ -1148,6 +1200,7 @@
       const activePillarBadge = document.getElementById('activePillarBadge');
       const activeStatementText = document.getElementById('activeStatementText');
       const activeMetaText = document.getElementById('activeMetaText');
+      const aiAdaptiveInsight = document.getElementById('aiAdaptiveInsight');
       const weekTabs = document.querySelectorAll('.week-tab');
       const dailyListContainer = document.getElementById('dailyListContainer');
 
@@ -1157,7 +1210,6 @@
       let highlightedDay = null;
       let currentPlan = null;
 
-      // Koordinat 30 bintang membentuk pola jaring konstelasi dari kiri (Sunya) -> tengah (Bara) -> kanan (Karsa)
       const STAR_COORDS = [
         [52, 125], [88, 72], [96, 178], [136, 118], [150, 56], [164, 194], [198, 146], [218, 92],
         [244, 176], [278, 64], [292, 132], [326, 192], [354, 98], [386, 152], [420, 58], [434, 124],
@@ -1165,7 +1217,6 @@
         [688, 134], [716, 78], [742, 184], [768, 114], [790, 62], [804, 152]
       ];
 
-      // Garis jaring konstelasi (indeks 0..29)
       const CONSTELLATION_EDGES = [
         [0, 1], [0, 2], [0, 3], [1, 3], [1, 4], [2, 3], [2, 5], [3, 6], [3, 7], [4, 7],
         [5, 6], [5, 8], [6, 8], [6, 10], [7, 9], [7, 10], [8, 10], [8, 11], [9, 12], [10, 12],
@@ -1174,93 +1225,281 @@
         [23, 26], [24, 27], [25, 28], [26, 29], [27, 28], [27, 29], [28, 29]
       ];
 
-      // Kalimat ditulis kayak teman ngobrol yang jujur, hangat, dan suportif
-      const WEEK_BLUEPRINTS = {
-        1: {
-          stageCode: 'Fase I · Hari 1–7',
-          label: 'Pelan-pelan baca ritme',
-          prompts: [
-            (ctx) => `Hari pertama kita mulai santai aja dulu. Luangin sekitar ${ctx.minutes} menit buat merhatiin kapan kamu gampang kepancing reaksi spontan${ctx.triggerText ? `—apalagi pas ${ctx.triggerText}` : ''}. Nggak usah buru-buru nyalahin diri, cukup lihat polanya dulu.`,
-            (ctx) => `Di hari kedua, coba pilih satu tanda paling kecil kalau komitmen "${ctx.commitment}" lagi mulai jalan hari ini. Satu hal kecil aja cukup, yang penting nyata.`,
-            (ctx) => `Coba amati suasana di sekitarmu selama ${ctx.minutes} menit hari ini. Kalau ada hal yang bikin pengen nunda atau ikut-ikutan aja, kasih nama di dalam hati tanpa ngehakimin.`,
-            (ctx) => `Sebelum balas chat atau mutusin sesuatu hari ini, kasih jeda sebentar aja. Latihan kecil di titik ${ctx.pillar} ini sering banget bikin langkah kita nggak kebablasan.`,
-            (ctx) => `Coba baca lagi kalimat komitmenmu: "${ctx.commitment}". Menurutmu, bagian mana yang paling gampang dikerjain hari ini dalam ${ctx.minutes} menit?`,
-            (ctx) => `Kalau hari ini ada yang terasa agak seret, ya wajar. Catat aja apa yang bikin seret biar kita ngerti cara ngakalinya, bukan malah berhenti.`,
-            (ctx) => `Seminggu pertama udah lewat. Coba tarik napas dan rangkum dalam hati: satu hal apa yang mulai kerasa lebih jelas soal dirimu dan komitmen ini?`
-          ]
-        },
-        2: {
-          stageCode: 'Fase II · Hari 8–14',
-          label: 'Ketemu gesekan & jaga batas',
-          prompts: [
-            (ctx) => `Masuk minggu kedua, biasanya mulai ada ujian kecil. Pas hal yang sering bikin goyah${ctx.triggerText ? ` (kayak ${ctx.triggerText})` : ''} muncul, inget lagi kenapa kamu mau jaga "${ctx.commitment}".`,
-            (ctx) => `Hari ini coba berani bikin satu batas yang sehat—bisa soal waktu layar, tenaga, atau ekspektasi. Jaga batas itu bukan egois, tapi biar tenagamu nggak habis di tengah jalan.`,
-            (ctx) => `Kalau kepala mulai penuh tebakan hari ini, berhenti sebentar dan tanya: ini beneran fakta, atau cuma asumsi yang kubikin sendiri?`,
-            (ctx) => `Hari ini mungkin nggak se-ideal yang dibayangin, tapi coba tetap hadir ${ctx.minutes} menit aja. Langkah kecil di hari biasa jauh lebih ngefek daripada semangat meledak sesekali.`,
-            (ctx) => `Perhatiin momen hari ini pas kamu milih bertahan sebentar alih-alih langsung kabur atau nunda. Itu tanda otot ${ctx.pillar}-mu lagi kerja.`,
-            (ctx) => `Jujur ke diri sendiri: bagian mana dari rencana ini yang paling sering bikin kamu menghindar? Kita atur ulang porsinya pelan-pelan, nggak perlu dipaksa.`,
-            (ctx) => `Nutup minggu kedua—ambil napas dan simpen satu pelajaran paling kerasa dari gesekan minggu ini buat komitmen "${ctx.commitment}".`
-          ]
-        },
-        3: {
-          stageCode: 'Fase III · Hari 15–21',
-          label: 'Rapihin ritme & kuatin pijakan',
-          prompts: [
-            (ctx) => `Udah separuh jalan nih. Hari ini jalanin aja langkah ${ctx.minutes} menitmu dengan tenang, nggak usah nuntut semuanya sempurna.`,
-            (ctx) => `Kalau energi hari ini lagi turun, turunin dikit targetnya tapi tetap jaga benang merahnya. Yang penting tetap nyambung sama "${ctx.commitment}".`,
-            (ctx) => `Coba tempelin langkahmu hari ini ke jam atau kebiasaan yang udah biasa kamu lakuin. Kebiasaan itu lebih gampang tumbuh kalau nyambung sama rutinitas lama.`,
-            (ctx) => `Coba bandingin caramu ngerespons hari ini sama minggu pertama. Ada bedanya nggak? Sekecil apa pun, itu tetap gerak maju.`,
-            (ctx) => `Hari ini pilih satu hal kecil yang sempat ketunda beberapa hari lalu, terus beresin dalam ${ctx.minutes} menit.`,
-            (ctx) => `Kalau hasilnya belum kelihatan kayak yang kamu mau, tetap tenang ya. Akar yang kuat emang tumbuh dulu di bawah sebelum kelihatan di atas.`,
-            (ctx) => `Akhir minggu ketiga: cek lagi mana yang udah enak dijalanin dan satu bagian mana yang mau dirapihin minggu depan.`
-          ]
-        },
-        4: {
-          stageCode: 'Fase IV · Hari 22–30',
-          label: 'Satukan arah & melangkah lebih matang',
-          prompts: [
-            (ctx) => `Hari ke-22—coba tengok lagi seberapa jauh kamu udah jalan sejak mulai "${ctx.commitment}". Hargai prosesnya, walau belum mulus-mulus amat.`,
-            (ctx) => `Hari ini coba kasih porsi yang sedikit lebih terarah dalam ${ctx.minutes} menit, tetap sesuai kapasitasmu di titik ${ctx.pillar}.`,
-            (ctx) => `Tulis minimal satu bukti nyata kalau kebiasaan ini mulai ngasih rasa baru di hari-harimu.`,
-            (ctx) => `Dari semua yang udah dicoba tiga minggu lebih ini, simpen cara yang paling pas buatmu dan lepasin yang malah bikin berat.`,
-            (ctx) => `Kalau ada tempat cerita atau orang yang kamu percaya, coba obrolin satu hal yang kamu pelajarin selama proses ini.`,
-            (ctx) => `Mulai bayangin ke mana arah langkahmu habis hari ke-30 nanti—apa yang mau diterusin dan apa yang mau dikembangin?`,
-            (ctx) => `Hari ke-30: tutup putaran ini dengan apresiasi buat dirimu sendiri. Lihat lagi komitmen "${ctx.commitment}" dan tentuin langkah berikutnya dengan kepala jernih.`
-          ]
+      function detectDomainFocus(commitmentText, triggerText) {
+        const hay = `${commitmentText} ${triggerText}`.toLowerCase();
+        if (/(tulis|nulis|jurnal|buku|baca|essay|artikel|karya|skripsi|catatan)/.test(hay)) {
+          return {
+            key: 'literacy',
+            label: 'Literasi & Ekspresi Tertulis',
+            artifact: 'draf/catatan mentah',
+            guardTip: 'jangan kejar kalimat sempurna dulu—prioritaskan alur pikiran mengalir.'
+          };
         }
-      };
+        if (/(lari|jogging|olahraga|gym|jalan|tidur|sehat|badan|fisik|makan)/.test(hay)) {
+          return {
+            key: 'wellbeing',
+            label: 'Kesehatan Fisik & Pemulihan',
+            artifact: 'ritme tubuh terukur',
+            guardTip: 'hindari membalas absen latihan dengan porsi berlebihan di satu hari.'
+          };
+        }
+        if (/(belajar|bahasa|inggris|ielts|kuliah|materi|ujian|tugas|skill|coding|desain)/.test(hay)) {
+          return {
+            key: 'learning',
+            label: 'Penguasaan Materi & Keterampilan',
+            artifact: 'satu konsep/latihan tuntas',
+            guardTip: 'pecah materi besar jadi satu sub-topik spesifik agar otak nggak kewalahan.'
+          };
+        }
+        if (/(tenang|emosi|cemas|overthink|marah|sabark|kesabaran|mental|fokus|hp|distraksi)/.test(hay)) {
+          return {
+            key: 'mindset',
+            label: 'Regulasi Diri & Kejernihan Fokus',
+            artifact: 'jeda sadar sebelum bereaksi',
+            guardTip: 'beri jarak 60–90 detik sebelum merespons pemicu yang bikin reaktif.'
+          };
+        }
+        return {
+          key: 'habit',
+          label: 'Konsistensi & Arah Langkah',
+          artifact: 'jejak eksekusi harian',
+          guardTip: 'utamakan keberlanjutan di atas kecepatan—langkah kecil yang diulang menang telak.'
+        };
+      }
 
-      function build30DayItems(commitment, pillar, minutes, triggerText, startDateStr) {
+      function getPhaseProfile(dayNumber) {
+        if (dayNumber <= 7) {
+          return {
+            week: 1,
+            stageCode: 'Fase Sunya · Pekan 1',
+            arc: 'Mengamati & Memetakan Titik Awal'
+          };
+        }
+        if (dayNumber <= 14) {
+          return {
+            week: 2,
+            stageCode: 'Fase Bara · Pekan 2',
+            arc: 'Menguji Ketahanan & Mengelola Gesekan'
+          };
+        }
+        if (dayNumber <= 21) {
+          return {
+            week: 3,
+            stageCode: 'Fase Bara–Karsa · Pekan 3',
+            arc: 'Menstabilkan Ritme & Menajamkan Cara'
+          };
+        }
+        return {
+          week: 4,
+          stageCode: 'Fase Karsa · Pekan 4',
+          arc: 'Mengunci Kebiasaan & Mengarahkan Langkah'
+        };
+      }
+
+      const DAILY_AI_TEMPLATES = [
+        // Hari 1 - 7 (Sunya)
+        (d) => ({
+          theme: 'Audit Titik Start & Pemicu Utama',
+          task: `Hari ${d.day}/30: Petakan kondisi aslimu untuk "${d.commitment}" tanpa ekspektasi muluk. Luangkan ${d.minutes} menit untuk menulis 3 hal: apa yang paling jelas ingin kamu capai, apa yang masih kabur, dan kapan hambatan${d.triggerClause} paling sering muncul.`,
+          microStep: `Langkah ${Math.max(3, Math.round(d.minutes * 0.4))} menit: tulis 1 kalimat jujur tentang tantangan terbesarmu di awal proses ini.`
+        }),
+        (d) => ({
+          theme: 'Menyederhanakan Ukuran "Berhasil" Hari Ini',
+          task: `Hari ${d.day}/30: Terjemahkan komitmen "${d.commitment}" ke bentuk ${d.domain.artifact} yang paling ringan diselesaikan dalam ${d.minutes} menit. Hindari target terlalu panjang yang bikin mulai saja sudah berat.`,
+          microStep: `Tentukan batas selesai minimum hari ini agar kamu tetap bisa mencentang progres walau hari sedang padat.`
+        }),
+        (d) => ({
+          theme: 'Membaca Pola Distraksi & Penundaan',
+          task: `Hari ${d.day}/30: Jalankan sesi ${d.minutes} menit sambil mengamati kapan perhatianmu mulai pecah${d.triggerClause}. Catat 1–2 pemicu utamanya di catatan kecil—bukan untuk menyalahkan diri, tapi biar besok kamu bisa mengantisipasinya.`,
+          microStep: `Jauhkan atau senyapkan satu gangguan paling sering sebelum mulai sesi ${d.minutes} menit.`
+        }),
+        (d) => ({
+          theme: 'Jeda Observasi Sebelum Bereaksi',
+          task: `Hari ${d.day}/30: Di titik ${d.pillar}, latih jeda sadar saat dorongan menunda atau terburu-buru muncul. Gunakan ${d.minutes} menit hari ini untuk mengurai satu bagian dari "${d.commitment}" secara runtut.`,
+          microStep: `Ambil 3 napas pelan sebelum membuka tugas/aksi utama hari ini.`
+        }),
+        (d) => ({
+          theme: 'Menyelaraskan Waktu Luang dengan Energi',
+          task: `Hari ${d.day}/30: Pilih jam terbaik hari ini (pagi, jeda siang, atau malam) yang paling cocok untuk alokasi ${d.minutes} menit. Fokus pada kualitas kehadiran saat mengerjakan "${d.commitment}", bukan sekadar mengejar durasi lewat.`,
+          microStep: `Pasang pengingat lembut 5 menit sebelum waktu eksekusi yang kamu pilih.`
+        }),
+        (d) => ({
+          theme: 'Evaluasi Friksi di Hari Kerja/Aktivitas',
+          task: `Hari ${d.day}/30: Cek bagian mana dari "${d.commitment}" yang terasa paling menguras tenaga hari ini. Sesuaikan caranya dalam ${d.minutes} menit agar selaras dengan ritmemu (${d.domain.guardTip}).`,
+          microStep: `Pangkas satu langkah yang kurang perlu dari rencana hari ini.`
+        }),
+        (d) => ({
+          theme: 'Refleksi Mingguan Pertama & Kalibrasi',
+          task: `Hari ${d.day}/30: Tutup pekan pertama dengan meninjau 7 hari terakhir untuk "${d.commitment}". Gunakan ${d.minutes} menit untuk mencatat 1 pola yang berhasil dan 1 penyesuaian untuk pekan kedua.`,
+          microStep: `Beri tanda pada hari paling konsisten di pekan ini dan catat alasannya.`
+        }),
+
+        // Hari 8 - 14 (Bara I)
+        (d) => ({
+          theme: 'Menghadapi Gesekan Nyata Tanpa Kehilangan Arah',
+          task: `Hari ${d.day}/30: Memasuki fase Bara, hambatan${d.triggerClause} mungkin terasa lebih nyata. Jalankan ${d.minutes} menit untuk "${d.commitment}" dengan prinsip: sedikit gerak lebih baik daripada diam total karena menunggu mood.`,
+          microStep: `Mulai dari bagian paling mudah selama 5 menit pertama untuk mematahkan resistensi awal.`
+        }),
+        (d) => ({
+          theme: 'Memasang Batas Proteksi Komitmen',
+          task: `Hari ${d.day}/30: Lindungi slot ${d.minutes} menitmu hari ini dari agenda tambahan yang bisa menggeser komitmen "${d.commitment}". Latih keberanian mengatakan "nanti dulu" pada hal yang kurang mendesak.`,
+          microStep: `Blokir waktu khusus di jadwal/catatan harianmu untuk hari ini.`
+        }),
+        (d) => ({
+          theme: 'Memisahkan Fakta Proses dari Asumsi Negatif',
+          task: `Hari ${d.day}/30: Kalau muncul pikiran "kayaknya progresku lambat", uji dengan fakta nyata selama ${d.minutes} menit. Kerjakan satu unit progres untuk "${d.commitment}" dan nilai berdasarkan langkah yang benar-benar dilakukan.`,
+          microStep: `Tuliskan 1 bukti kemajuan nyata yang sudah terjadi sejak hari ke-1.`
+        }),
+        (d) => ({
+          theme: 'Eksekusi di Tengah Hari yang Kurang Ideal',
+          task: `Hari ${d.day}/30: Hari ini mungkin tidak berjalan mulus sesuai skenario. Gunakan ${d.minutes} menit untuk menjaga ${d.domain.artifact} pada "${d.commitment}"—karena konsistensi terbentuk justru di hari biasa/kurang ideal.`,
+          microStep: `Jika waktu menipis, pakai versi ringkas 5–10 menit agar benang merah tetap terjaga.`
+        }),
+        (d) => ({
+          theme: 'Mengenali Titik Lelah Sebelum Tumbang',
+          task: `Hari ${d.day}/30: Perhatikan sinyal lelah mental atau fisik saat mengerjakan "${d.commitment}" selama ${d.minutes} menit. Berhenti sejenak saat fokus mulai pecah jauh lebih baik daripada memaksa dengan hasil berantakan.`,
+          microStep: `Lakukan peregangan atau minum air putih sebelum lanjut ke bagian berikutnya.`
+        }),
+        (d) => ({
+          theme: 'Merombak Bottleneck yang Berulang',
+          task: `Hari ${d.day}/30: Identifikasi satu hambatan berulang${d.triggerClause} dalam menjalankan "${d.commitment}". Gunakan ${d.minutes} menit untuk mengubah cara/lingkungan kerjanya, bukan sekadar memaksa diri lebih keras.`,
+          microStep: `Ubah 1 detail kecil di tempat atau cara kamu memulai aktivitas ini.`
+        }),
+        (d) => ({
+          theme: 'Review Pekan Kedua: Ketahanan vs Beban',
+          task: `Hari ${d.day}/30: Evaluasi pertengahan perjalanan untuk "${d.commitment}" selama ${d.minutes} menit. Pastikan porsi ${d.minutes} menit/hari masih realistis dan tidak berubah jadi beban yang bikin jenuh.`,
+          microStep: `Tentukan apakah porsi minggu depan perlu dijaga sama, diringankan, atau dinaikkan.`
+        }),
+
+        // Hari 15 - 21 (Bara -> Karsa)
+        (d) => ({
+          theme: 'Memperdalam Kedalaman Langkah (Bukan Sekadar Checklist)',
+          task: `Hari ${d.day}/30: Di paruh kedua ini, tingkatkan kualitas perhatian saat menjalankan "${d.commitment}" selama ${d.minutes} menit. Fokus pada ketuntasan satu bagian ketimbang terburu-buru menyentuh banyak hal.`,
+          microStep: `Selesaikan 1 target spesifik sampai tuntas sebelum pindah ke hal lain.`
+        }),
+        (d) => ({
+          theme: 'Menautkan Komitmen dengan Kebiasaan yang Sudah Ada',
+          task: `Hari ${d.day}/30: Kaitkan ${d.minutes} menit untuk "${d.commitment}" tepat sebelum atau sesudah kebiasaan harian yang sudah otomatis kamu lakukan (seperti setelah minum kopi/teh, pulang kuliah, atau sebelum tidur).`,
+          microStep: `Gunakan rumus "Setelah [kebiasaan lama], aku langsung [langkah ${d.minutes} menit]" hari ini.`
+        }),
+        (d) => ({
+          theme: 'Menguji Respons Baru Saat Pemicu Muncul',
+          task: `Hari ${d.day}/30: Saat pemicu${d.triggerClause} muncul hari ini, terapkan respons yang lebih sadar selama ${d.minutes} menit. Bandingkan rasanya dengan reaksi spontanmu di pekan pertama.`,
+          microStep: `Catat 1 kalimat tentang bagaimana kamu merespons tantangan hari ini.`
+        }),
+        (d) => ({
+          theme: 'Menyelesaikan Tugas Tertunda yang Menghambat',
+          task: `Hari ${d.day}/30: Pakai ${d.minutes} menit hari ini untuk membereskan satu bagian kecil dari "${d.commitment}" yang sempat tertunda. Mengurangi tunggakan memberi ruang napas untuk hari-hari berikutnya.`,
+          microStep: `Pilih hanya 1 item tertunda paling ringan untuk dibereskan hari ini.`
+        }),
+        (d) => ({
+          theme: 'Menjaga Kualitas di Bawah Tekanan Waktu',
+          task: `Hari ${d.day}/30: Latih ketenangan eksekusi dalam ${d.minutes} menit untuk "${d.commitment}" meski jadwal sedang padat. Ingat: ${d.domain.guardTip}`,
+          microStep: `Kerjakan dengan tempo stabil—hindari terburu-buru yang memicu kesalahan ceroboh.`
+        }),
+        (d) => ({
+          theme: 'Menyaring Apa yang Perlu Dipertahankan & Dilepas',
+          task: `Hari ${d.day}/30: Gunakan ${d.minutes} menit untuk meninjau cara kerjamu pada "${d.commitment}". Pertahankan strategi yang efektif dan lepaskan kebiasaan yang ternyata kurang membantu.`,
+          microStep: `Tuliskan 1 hal yang ingin kamu tinggalkan mulai besok.`
+        }),
+        (d) => ({
+          theme: 'Konsolidasi Pekan Ketiga: Menuju Karsa',
+          task: `Hari ${d.day}/30: Rangkum kemajuan minggu ketiga untuk "${d.commitment}" dalam ${d.minutes} menit. Lihat bagaimana latihan di titik ${d.pillar} mulai membentuk pola yang lebih sadar dan terarah.`,
+          microStep: `Catat 1 insight utama yang paling membantumu bertahan sampai hari ke-21.`
+        }),
+
+        // Hari 22 - 30 (Karsa)
+        (d) => ({
+          theme: 'Mengambil Kendali Penuh Atas Ritme Harian',
+          task: `Hari ${d.day}/30: Memasuki fase Karsa, jalankan ${d.minutes} menit untuk "${d.commitment}" sebagai keputusan sadar yang kamu pilih—bukan karena keterpaksaan. Rasakan bedanya saat kamu memegang kemudi.`,
+          microStep: `Nyatakan secara sadar tujuan ${d.minutes} menitmu sebelum mulai.`
+        }),
+        (d) => ({
+          theme: 'Meningkatkan Ketepatan Eksekusi',
+          task: `Hari ${d.day}/30: Gunakan ${d.minutes} menit untuk menyempurnakan satu bagian penting dari "${d.commitment}" dengan lebih terstruktur dan rapi sesuai kapasitasmu hari ini.`,
+          microStep: `Fokus pada 1 hasil konkret yang bisa langsung kamu lihat di akhir sesi.`
+        }),
+        (d) => ({
+          theme: 'Mendokumentasikan Bukti Pertumbuhan',
+          task: `Hari ${d.day}/30: Luangkan ${d.minutes} menit untuk mengumpulkan jejak atau bukti progres "${d.commitment}" dari hari-hari sebelumnya agar terlihat jelas seberapa jauh kamu sudah melangkah.`,
+          microStep: `Tulis 2–3 poin ringkas perubahan yang paling terasa sejak awal.`
+        }),
+        (d) => ({
+          theme: 'Menguji Ketahanan di Luar Zona Nyaman',
+          task: `Hari ${d.day}/30: Ambil langkah yang sedikit lebih menantang dalam batas ${d.minutes} menit untuk "${d.commitment}", tetap dengan pijakan tenang dari ${d.pillar} dan ${d.domain.guardTip}`,
+          microStep: `Lakukan satu langkah kecil yang sebelumnya terasa agak ragu untuk dicoba.`
+        }),
+        (d) => ({
+          theme: 'Berbagi atau Menjadikan Proses Sebagai Cermin',
+          task: `Hari ${d.day}/30: Gunakan ${d.minutes} menit untuk merumuskan pelajaran dari perjalanan "${d.commitment}" dengan bahasa yang jelas—baik untuk dibagikan maupun sebagai catatan pribadimu.`,
+          microStep: `Ringkas perjalananmu jadi 1 paragraf singkat yang jujur.`
+        }),
+        (d) => ({
+          theme: 'Merancang Kelanjutan Pasca-Hari ke-30',
+          task: `Hari ${d.day}/30: Rancang kelanjutan "${d.commitment}" setelah hari ke-30 berakhir dalam ${d.minutes} menit. Tentukan apakah kamu ingin melanjutkannya ke level berikutnya atau menyesuaikannya ke tujuan baru.`,
+          microStep: `Tulis 1 rencana lanjutan yang realistis untuk pekan setelah hari ke-30.`
+        }),
+        (d) => ({
+          theme: 'Penutupan Siklus 30 Hari & Komitmen Baru',
+          task: `Hari ${d.day}/30: Genap 30 hari! Gunakan ${d.minutes} menit untuk merayakan ketekunanmu pada "${d.commitment}", lalu tetapkan langkah sadar berikutnya melalui Sunya, Bara, dan Karsa.`,
+          microStep: `Beri apresiasi tulus pada dirimu atas setiap hari yang sudah dijalani.`
+        })
+      ];
+
+      function generateAdaptive30DayPlan(commitmentText, pillar, minutes, triggerText, startDateStr) {
         const baseDate = new Date(startDateStr ? `${startDateStr}T00:00:00` : Date.now());
+        const domain = detectDomainFocus(commitmentText, triggerText || '');
+        const cleanTrigger = (triggerText || '').trim();
+        const triggerClause = cleanTrigger ? ` (seperti saat ${cleanTrigger})` : '';
         const items = [];
 
         for (let day = 1; day <= 30; day++) {
-          const week = day <= 7 ? 1 : day <= 14 ? 2 : day <= 21 ? 3 : 4;
-          const idxInWeek = (day - 1) % 7;
-          const blueprint = WEEK_BLUEPRINTS[week];
-          const d = new Date(baseDate);
-          d.setDate(baseDate.getDate() + (day - 1));
-          const isoDate = d.toISOString().slice(0, 10);
+          const phase = getPhaseProfile(day);
+          const dObj = new Date(baseDate);
+          dObj.setDate(baseDate.getDate() + (day - 1));
+          const isoDate = dObj.toISOString().slice(0, 10);
 
-          const promptFn = blueprint.prompts[idxInWeek];
-          const actionText = promptFn({
-            commitment,
+          const templateFn = DAILY_AI_TEMPLATES[(day - 1) % DAILY_AI_TEMPLATES.length];
+          const ctx = {
+            day,
+            commitment: commitmentText,
             pillar,
             minutes,
-            triggerText
-          });
+            triggerClause,
+            domain
+          };
+          const generated = templateFn(ctx);
 
           items.push({
             day_number: day,
-            week,
+            week: phase.week,
             scheduled_date: isoDate,
-            stage_code: blueprint.stageCode,
-            phase_label: blueprint.label,
-            action_prompt: actionText,
+            stage_code: phase.stageCode,
+            phase_label: `${generated.theme} · ${phase.arc}`,
+            action_prompt: generated.task,
+            micro_step: generated.microStep,
+            energy_mode: 'normal',
             completed: false
           });
         }
-        return items;
+
+        return {
+          items,
+          domain
+        };
+      }
+
+      function applyEnergyModeToPrompt(item, plan) {
+        const basePrompt = item.action_prompt;
+        const mins = plan.daily_minutes || 10;
+        if (item.energy_mode === 'low') {
+          const lightMins = Math.max(5, Math.ceil(mins * 0.5));
+          return `${basePrompt} [Mode Hemat Energi: cukup ${lightMins} menit fokus pada inti "${item.micro_step.replace(/^Langkah[^:]*:\s*/i, '')}"]`;
+        }
+        if (item.energy_mode === 'high') {
+          return `${basePrompt} [Mode Energi Ekstra: manfaatkan alokasi ${mins} menit penuh untuk menuntaskan satu sub-bagian tambahan dari "${plan.commitment_text}".]`;
+        }
+        return basePrompt;
       }
 
       function selectChoice(group, val) {
@@ -1284,7 +1523,6 @@
 
         constellationSummary.textContent = `${doneCount} / ${total} bintang menyala · ${pct}%`;
 
-        // Jaring dasar yang samar di latar belakang
         const webMarkup = CONSTELLATION_EDGES.map(([aIdx, bIdx]) => {
           const [x1, y1] = STAR_COORDS[aIdx];
           const [x2, y2] = STAR_COORDS[bIdx];
@@ -1292,7 +1530,6 @@
         }).join('');
         constellationWeb.innerHTML = webMarkup;
 
-        // Garis penghubung aktif menyala saat kedua ujung bintangnya sudah selesai
         const activeLinksMarkup = CONSTELLATION_EDGES.map(([aIdx, bIdx]) => {
           const dayA = aIdx + 1;
           const dayB = bIdx + 1;
@@ -1303,7 +1540,6 @@
         }).join('');
         constellationActiveLinks.innerHTML = activeLinksMarkup;
 
-        // 30 titik bintang
         const starsMarkup = STAR_COORDS.map(([cx, cy], idx) => {
           const dayNum = idx + 1;
           const isDone = doneSet.has(dayNum);
@@ -1368,32 +1604,62 @@
         if (!currentPlan || !Array.isArray(currentPlan.days)) return;
         const weekDays = currentPlan.days.filter(item => item.week === weekNum);
 
-        dailyListContainer.innerHTML = weekDays.map(item => `
-          <article class="day-card ${item.completed ? 'is-done' : ''} ${highlightedDay === item.day_number ? 'is-highlighted' : ''}" data-day="${item.day_number}">
-            <div class="day-info">
-              <div class="day-header-line">Hari ${item.day_number} dari 30 · ${item.scheduled_date} · ${item.stage_code || 'Pekan ' + item.week}</div>
-              <h3 class="day-theme">${item.phase_label}</h3>
-              <p class="day-task">${item.action_prompt}</p>
-            </div>
-            <button type="button" class="day-check-btn" data-toggle-day="${item.day_number}">
-              ${item.completed ? '✓ Sudah Dijalani' : 'Tandai Selesai'}
-            </button>
-          </article>
-        `).join('');
+        dailyListContainer.innerHTML = weekDays.map(item => {
+          const adaptedPrompt = applyEnergyModeToPrompt(item, currentPlan);
+          const mode = item.energy_mode || 'normal';
+          return `
+            <article class="day-card ${item.completed ? 'is-done' : ''} ${highlightedDay === item.day_number ? 'is-highlighted' : ''}" data-day="${item.day_number}">
+              <div class="day-info">
+                <div class="day-header-line">Hari ${item.day_number} dari 30 · ${item.scheduled_date} · ${item.stage_code || 'Pekan ' + item.week}</div>
+                <h3 class="day-theme">${item.phase_label}</h3>
+                <p class="day-task">${adaptedPrompt}</p>
+                ${item.micro_step ? `<div class="day-micro-step">Fokus mikro: ${item.micro_step}</div>` : ''}
+                <div class="day-mood-row" role="group" aria-label="Kondisi hari ke-${item.day_number}">
+                  <span class="day-mood-label">Kondisi hari ini:</span>
+                  <button type="button" class="mood-chip ${mode === 'normal' ? 'is-active' : ''}" data-mood-day="${item.day_number}" data-mood="normal">Normal</button>
+                  <button type="button" class="mood-chip ${mode === 'low' ? 'is-active' : ''}" data-mood-day="${item.day_number}" data-mood="low">Lagi padat / capek</button>
+                  <button type="button" class="mood-chip ${mode === 'high' ? 'is-active' : ''}" data-mood-day="${item.day_number}" data-mood="high">Semangat ekstra</button>
+                </div>
+              </div>
+              <button type="button" class="day-check-btn" data-toggle-day="${item.day_number}">
+                ${item.completed ? '✓ Sudah Dijalani' : 'Tandai Selesai'}
+              </button>
+            </article>
+          `;
+        }).join('');
 
         dailyListContainer.querySelectorAll('[data-toggle-day]').forEach(btn => {
           btn.addEventListener('click', () => handleToggleDay(Number(btn.dataset.toggleDay)));
+        });
+
+        dailyListContainer.querySelectorAll('[data-mood-day]').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const dNum = Number(chip.dataset.moodDay);
+            const nextMode = chip.dataset.mood;
+            if (!currentPlan) return;
+            const target = currentPlan.days.find(d => d.day_number === dNum);
+            if (!target) return;
+            target.energy_mode = nextMode;
+            renderWorkspace(currentPlan, false);
+          });
         });
       }
 
       function renderWorkspace(plan, shouldScroll = false) {
         currentPlan = plan;
         const doneCount = plan.days.filter(d => d.completed).length;
+        const domainInfo = detectDomainFocus(plan.commitment_text || '', plan.trigger_context || '');
+
         activePillarBadge.textContent = `Komitmen aktif · Titik ${plan.pillar}`;
         activeStatementText.textContent = `“${plan.commitment_text}”`;
         activeMetaText.textContent =
           `Ritme ${plan.daily_minutes} menit/hari · Dimulai ${plan.started_at} · ${doneCount}/30 hari rampung` +
           (plan.trigger_context ? ` · Pemicu: ${plan.trigger_context}` : '');
+
+        if (aiAdaptiveInsight) {
+          aiAdaptiveInsight.textContent =
+            `Peta Adaptif (${domainInfo.label}): Tiap hari menyusun fokus bertahap dari pengamatan (Sunya), ketahanan menghadapi hambatan (Bara), hingga eksekusi sadar (Karsa). Prinsip utama: ${domainInfo.guardTip}`;
+        }
 
         workspace.classList.add('is-visible');
         renderConstellation(plan);
@@ -1437,7 +1703,13 @@
 
       async function saveCommitmentToSupabase(commitmentText, pillar, minutes, triggerText) {
         const startedAt = new Date().toISOString().slice(0, 10);
-        const generatedDays = build30DayItems(commitmentText, pillar, minutes, triggerText, startedAt);
+        const { items: generatedDays } = generateAdaptive30DayPlan(
+          commitmentText,
+          pillar,
+          minutes,
+          triggerText,
+          startedAt
+        );
 
         const localPlan = {
           id: null,
@@ -1451,13 +1723,13 @@
         };
 
         if (!sb) {
-          statusNote.textContent = 'Langkah pertamamu sudah tersimpan. Peta 30 hari siap menemani prosesmu.';
+          statusNote.textContent = 'Komitmen tersimpan. Peta 30 hari adaptif sudah disusun per hari.';
           renderWorkspace(localPlan, true);
           return;
         }
 
         saveBtn.disabled = true;
-        statusNote.textContent = 'Lagi nyusun peta 30 hari buat langkahmu...';
+        statusNote.textContent = 'Lagi meracik rencana harian 1–30 yang dipersonalisasi...';
 
         const { data: createdCommitment, error: commitErr } = await sb
           .from('three_theory_commitments')
@@ -1474,7 +1746,7 @@
 
         if (commitErr || !createdCommitment) {
           saveBtn.disabled = false;
-          statusNote.textContent = 'Langkah pertamamu sudah tersimpan. Peta 30 hari siap menemani prosesmu.';
+          statusNote.textContent = 'Komitmen tersimpan. Peta 30 hari adaptif sudah disusun per hari.';
           renderWorkspace(localPlan, true);
           return;
         }
@@ -1494,12 +1766,12 @@
         saveBtn.disabled = false;
 
         if (logsErr) {
-          statusNote.textContent = 'Langkah pertamamu sudah tersimpan. Peta 30 hari siap menemani prosesmu.';
+          statusNote.textContent = 'Komitmen tersimpan. Peta 30 hari adaptif sudah disusun per hari.';
           renderWorkspace({ ...localPlan, id: createdCommitment.id }, true);
           return;
         }
 
-        statusNote.textContent = 'Langkah pertamamu sudah tersimpan. Peta 30 hari siap menemani prosesmu.';
+        statusNote.textContent = 'Komitmen tersimpan. Peta 30 hari adaptif sudah disusun per hari.';
         renderWorkspace({
           ...localPlan,
           id: createdCommitment.id
@@ -1524,25 +1796,20 @@
               .order('day_number', { ascending: true });
 
             if (logs && logs.length > 0) {
-              const hydratedDays = logs.map(row => {
-                const week = row.day_number <= 7 ? 1 : row.day_number <= 14 ? 2 : row.day_number <= 21 ? 3 : 4;
-                const idxInWeek = (row.day_number - 1) % 7;
-                const bp = WEEK_BLUEPRINTS[week];
-                const friendlyPrompt = bp.prompts[idxInWeek]({
-                  commitment: latestCommit.commitment_text,
-                  pillar: latestCommit.pillar,
-                  minutes: latestCommit.daily_minutes,
-                  triggerText: latestCommit.trigger_context || ''
-                });
+              const { items: freshDays } = generateAdaptive30DayPlan(
+                latestCommit.commitment_text,
+                latestCommit.pillar,
+                latestCommit.daily_minutes,
+                latestCommit.trigger_context || '',
+                latestCommit.started_at
+              );
 
+              const hydratedDays = freshDays.map(genDay => {
+                const dbRow = logs.find(r => r.day_number === genDay.day_number);
                 return {
-                  day_number: row.day_number,
-                  week,
-                  scheduled_date: row.scheduled_date,
-                  stage_code: bp.stageCode,
-                  phase_label: bp.label,
-                  action_prompt: friendlyPrompt,
-                  completed: Boolean(row.completed)
+                  ...genDay,
+                  scheduled_date: dbRow ? dbRow.scheduled_date : genDay.scheduled_date,
+                  completed: dbRow ? Boolean(dbRow.completed) : false
                 };
               });
 
