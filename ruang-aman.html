@@ -82,15 +82,22 @@
 
     .stage-panel {
       display: none;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .stage-panel.is-active {
       display: block;
-      opacity: 1;
-      transform: translateY(0);
+      animation: panelFadeIn 0.32s ease forwards;
+    }
+
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .eyebrow-tag {
@@ -128,6 +135,8 @@
     }
 
     .btn-editorial {
+      position: relative;
+      z-index: 2;
       background: var(--ink-primary);
       color: #FFFFFF;
       border: none;
@@ -146,6 +155,8 @@
     }
 
     .btn-outline {
+      position: relative;
+      z-index: 2;
       background: var(--bg-paper);
       color: var(--ink-primary);
       border: 1px solid var(--border-hairline);
@@ -180,7 +191,7 @@
 
     .opening-letter-card {
       position: relative;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border-hairline);
       border-radius: 24px;
@@ -195,6 +206,12 @@
       border: 1px solid rgba(133, 166, 201, 0.22);
       border-radius: 34px;
       pointer-events: none;
+      z-index: 0;
+    }
+
+    .opening-letter-card > * {
+      position: relative;
+      z-index: 1;
     }
 
     @media (max-width: 640px) {
@@ -350,7 +367,7 @@
 
     .sheet-nav-row {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       margin-top: 18px;
       display: flex;
       justify-content: space-between;
@@ -712,10 +729,10 @@
         <div class="typewriter-page" id="cardSheet3">
           <div class="typewriter-top-strip">
             <span>dyandra.sheet · 03</span>
-            <span>pulang & bertahan</span>
+            <span>pulang &amp; bertahan</span>
           </div>
           <span class="eyebrow-tag">LEMBAR III</span>
-          <h2>Lembar Pulang & <em>Bertahan</em></h2>
+          <h2>Lembar Pulang &amp; <em>Bertahan</em></h2>
           <p class="sheet-guide-copy">
             Kamu tidak harus membereskan seluruh hidup sekaligus. Tuliskan satu hal kecil yang lembut dan realistis untuk kamu jaga hari ini.
           </p>
@@ -869,22 +886,43 @@
         rope: document.getElementById('panel-rope')
       };
 
+      let isTurningSheet = false;
+      const animationTimers = [];
+
+      function clearRopeTimers() {
+        while (animationTimers.length > 0) {
+          clearTimeout(animationTimers.pop());
+        }
+      }
+
+      function scheduleRopeTimer(fn, delay) {
+        const id = setTimeout(fn, delay);
+        animationTimers.push(id);
+        return id;
+      }
+
       function showPanel(key) {
-        Object.values(panels).forEach((el) => el?.classList.remove('is-active'));
+        Object.values(panels).forEach((el) => {
+          if (el) el.classList.remove('is-active');
+        });
         const next = panels[key];
         if (next) {
           next.classList.add('is-active');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          try {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } catch {
+            window.scrollTo(0, 0);
+          }
         }
       }
 
       function escapeHtml(val) {
         return String(val ?? '')
-          .replace(/&/g, '&')
-          .replace(/</g, '<')
-          .replace(/>/g, '>')
-          .replace(/"/g, '"')
-          .replace(/'/g, ''');
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
       function countWords(str) {
@@ -892,125 +930,11 @@
         return clean ? clean.split(/\s+/).length : 0;
       }
 
-      const ta1 = document.getElementById('taSheet1');
-      const ta2 = document.getElementById('taSheet2');
-      const ta3 = document.getElementById('taSheet3');
-      const wc1 = document.getElementById('wcSheet1');
-      const wc2 = document.getElementById('wcSheet2');
-      const wc3 = document.getElementById('wcSheet3');
-
-      function updateWordCounts() {
-        if (wc1) wc1.textContent = `${countWords(ta1?.value)} kata`;
-        if (wc2) wc2.textContent = `${countWords(ta2?.value)} kata`;
-        if (wc3) wc3.textContent = `${countWords(ta3?.value)} kata`;
-      }
-
-      function persistDraft() {
-        try {
-          localStorage.setItem(DRAFT_KEY, JSON.stringify({
-            s1: ta1?.value || '',
-            s2: ta2?.value || '',
-            s3: ta3?.value || ''
-          }));
-        } catch {}
-      }
-
-      try {
-        const saved = localStorage.getItem(DRAFT_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (ta1) ta1.value = parsed.s1 || '';
-          if (ta2) ta2.value = parsed.s2 || '';
-          if (ta3) ta3.value = parsed.s3 || '';
-        }
-      } catch {}
-
-      [ta1, ta2, ta3].forEach((el) => {
-        el?.addEventListener('input', () => {
-          updateWordCounts();
-          persistDraft();
-        });
-      });
-      updateWordCounts();
-
-      function foldAndTurnSheet(cardEl, targetKey, foldClass) {
-        if (!cardEl) {
-          showPanel(targetKey);
-          return;
-        }
-        cardEl.classList.add(foldClass);
-        setTimeout(() => {
-          cardEl.classList.remove(foldClass);
-          showPanel(targetKey);
-        }, 520);
-      }
-
-      function openRopeDirectly() {
-        showPanel('rope');
-        setTimeout(() => {
-          playTieredRopeAnimation();
-        }, 200);
-      }
-
-      document.getElementById('btnOpenSheet1')?.addEventListener('click', () => showPanel('sheet1'));
-      document.getElementById('btnFindLightOpening')?.addEventListener('click', openRopeDirectly);
-      document.getElementById('btnFindLightClosing')?.addEventListener('click', openRopeDirectly);
-      document.getElementById('btnBackOpening')?.addEventListener('click', () => showPanel('opening'));
-      document.getElementById('btnNextSheet2')?.addEventListener('click', () => {
-        foldAndTurnSheet(document.getElementById('cardSheet1'), 'sheet2', 'is-folding-forward');
-      });
-      document.getElementById('btnBackSheet1')?.addEventListener('click', () => {
-        foldAndTurnSheet(document.getElementById('cardSheet2'), 'sheet1', 'is-folding-backward');
-      });
-      document.getElementById('btnNextSheet3')?.addEventListener('click', () => {
-        foldAndTurnSheet(document.getElementById('cardSheet2'), 'sheet3', 'is-folding-forward');
-      });
-      document.getElementById('btnBackSheet2')?.addEventListener('click', () => {
-        foldAndTurnSheet(document.getElementById('cardSheet3'), 'sheet2', 'is-folding-backward');
-      });
-      document.getElementById('btnGoClosing')?.addEventListener('click', () => showPanel('closing'));
-      document.getElementById('btnBackToSheet3')?.addEventListener('click', () => showPanel('sheet3'));
-      document.getElementById('btnOpenNoteBox')?.addEventListener('click', () => showPanel('noteBox'));
-      document.getElementById('btnBackClosing')?.addEventListener('click', () => showPanel('closing'));
-      document.getElementById('btnWriteAnotherNote')?.addEventListener('click', () => showPanel('noteBox'));
-      document.getElementById('btnRestartOpening')?.addEventListener('click', () => showPanel('opening'));
-
-      document.querySelectorAll('[data-sheet]').forEach((wrapEl) => {
-        let touchStartX = 0;
-        const step = Number(wrapEl.getAttribute('data-sheet'));
-        const card = wrapEl.querySelector('.typewriter-page');
-
-        wrapEl.addEventListener('touchstart', (e) => {
-          touchStartX = e.changedTouches[0]?.clientX || 0;
-        }, { passive: true });
-
-        wrapEl.addEventListener('touchend', (e) => {
-          const touchEndX = e.changedTouches[0]?.clientX || 0;
-          const diff = touchEndX - touchStartX;
-          if (Math.abs(diff) < 55) return;
-
-          if (diff < 0) {
-            if (step === 1) foldAndTurnSheet(card, 'sheet2', 'is-folding-forward');
-            else if (step === 2) foldAndTurnSheet(card, 'sheet3', 'is-folding-forward');
-          } else if (diff > 0) {
-            if (step === 2) foldAndTurnSheet(card, 'sheet1', 'is-folding-backward');
-            else if (step === 3) foldAndTurnSheet(card, 'sheet2', 'is-folding-backward');
-          }
-        }, { passive: true });
-      });
-
-      /* Tali Harapan & Notes Cokelat Beige */
-      const fighterSlipForm = document.getElementById('fighterSlipForm');
-      const slipWriterInput = document.getElementById('slipWriterInput');
-      const slipTextInput = document.getElementById('slipTextInput');
-      const btnSendToRope = document.getElementById('btnSendToRope');
-      const slipStatusText = document.getElementById('slipStatusText');
-
       function readRopeCache() {
         try {
           const raw = localStorage.getItem(ROPE_CACHE_KEY);
           const parsed = raw ? JSON.parse(raw) : null;
-          return Array.isArray(parsed) && parsed.length ? parsed : [...SEED_NOTES];
+          return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...SEED_NOTES];
         } catch {
           return [...SEED_NOTES];
         }
@@ -1024,51 +948,8 @@
 
       let notesList = readRopeCache();
 
-      async function loadNotesFromSupabase() {
-        if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return;
-        try {
-          const res = await fetch(
-            `${SUPABASE_URL}/rest/v1/ruang_aman_notes?select=id,author,message,created_at&order=created_at.desc&limit=18`,
-            {
-              headers: {
-                apikey: SUPABASE_PUBLISHABLE_KEY,
-                Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
-              }
-            }
-          );
-          if (!res.ok) return;
-          const rows = await res.json();
-          if (Array.isArray(rows) && rows.length) {
-            notesList = rows.map((r) => ({
-              id: r.id,
-              author: r.author || 'Anonim',
-              message: r.message || ''
-            }));
-            writeRopeCache(notesList);
-          }
-        } catch {}
-      }
-
-      async function saveNoteToSupabase(payload) {
-        if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return false;
-        try {
-          const res = await fetch(`${SUPABASE_URL}/rest/v1/ruang_aman_notes`, {
-            method: 'POST',
-            headers: {
-              apikey: SUPABASE_PUBLISHABLE_KEY,
-              Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-              'Content-Type': 'application/json',
-              Prefer: 'return=representation'
-            },
-            body: JSON.stringify(payload)
-          });
-          return res.ok;
-        } catch {
-          return false;
-        }
-      }
-
       function playTieredRopeAnimation() {
+        clearRopeTimers();
         const lines = Array.from(document.querySelectorAll('[data-rope-line]'));
         const slipSlots = Array.from(document.querySelectorAll('[data-rope-slips]'));
         if (!lines.length || !slipSlots.length) return;
@@ -1078,10 +959,11 @@
           slot.innerHTML = '';
         });
 
-        const perRow = Math.max(1, Math.ceil(notesList.length / slipSlots.length));
+        const safeNotes = Array.isArray(notesList) && notesList.length > 0 ? notesList : SEED_NOTES;
+        const perRow = Math.max(1, Math.ceil(safeNotes.length / slipSlots.length));
         const orderedNotes = [];
 
-        notesList.slice(0, slipSlots.length * perRow).forEach((note, idx) => {
+        safeNotes.slice(0, slipSlots.length * perRow).forEach((note, idx) => {
           const rowIndex = Math.min(slipSlots.length - 1, Math.floor(idx / perRow));
           const tilt = idx % 2 === 0 ? '-1.4deg' : '1.4deg';
           const card = document.createElement('article');
@@ -1092,86 +974,286 @@
             <p class="taped-note-copy">“${escapeHtml(note.message)}”</p>
             <div class="taped-note-writer">${escapeHtml(note.author || 'Anonim')}</div>
           `;
-          slipSlots[rowIndex]?.appendChild(card);
-          orderedNotes.push(card);
+          if (slipSlots[rowIndex]) {
+            slipSlots[rowIndex].appendChild(card);
+            orderedNotes.push(card);
+          }
         });
 
-        setTimeout(() => lines[0]?.classList.add('is-drawn'), 180);
-        setTimeout(() => lines[1]?.classList.add('is-drawn'), 1200);
-        setTimeout(() => lines[2]?.classList.add('is-drawn'), 2200);
+        scheduleRopeTimer(() => {
+          if (lines[0]) lines[0].classList.add('is-drawn');
+        }, 180);
+
+        scheduleRopeTimer(() => {
+          if (lines[1]) lines[1].classList.add('is-drawn');
+        }, 1200);
+
+        scheduleRopeTimer(() => {
+          if (lines[2]) lines[2].classList.add('is-drawn');
+        }, 2200);
 
         orderedNotes.forEach((card, i) => {
-          setTimeout(() => {
+          scheduleRopeTimer(() => {
             card.classList.add('is-stuck');
           }, 700 + i * 380);
         });
       }
 
-      function flyNoteTowardRopeStage(messageText, doneCallback) {
-        if (!slipTextInput) {
-          doneCallback();
-          return;
-        }
-
-        const startRect = slipTextInput.getBoundingClientRect();
-        const flyer = document.createElement('div');
-        flyer.className = 'flying-note-el';
-        flyer.textContent = `“${messageText}”`;
-        flyer.style.left = `${Math.max(16, startRect.left + 16)}px`;
-        flyer.style.top = `${Math.max(16, startRect.top + 10)}px`;
-        flyer.style.opacity = '1';
-        flyer.style.transform = 'rotate(-2deg) scale(1)';
-        document.body.appendChild(flyer);
-
-        const destX = Math.max(24, Math.min(window.innerWidth - 245, window.innerWidth * 0.45));
-        const destY = Math.max(76, window.innerHeight * 0.24);
-
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            flyer.style.left = `${destX}px`;
-            flyer.style.top = `${destY}px`;
-            flyer.style.transform = 'rotate(1.5deg) scale(0.88)';
-            flyer.style.opacity = '0.92';
-          });
-        });
-
-        setTimeout(() => {
-          flyer.style.opacity = '0';
-        }, 1150);
-
-        setTimeout(() => {
-          flyer.remove();
-          doneCallback();
-        }, 1380);
+      function openRopeDirectly() {
+        isTurningSheet = false;
+        showPanel('rope');
+        scheduleRopeTimer(() => {
+          playTieredRopeAnimation();
+        }, 120);
       }
 
-      fighterSlipForm?.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const msg = (slipTextInput?.value || '').trim();
-        const author = (slipWriterInput?.value || '').trim() || 'Anonim';
-        if (!msg) return;
+      function foldAndTurnSheet(cardEl, targetKey, foldClass) {
+        if (isTurningSheet) return;
+        if (!cardEl) {
+          showPanel(targetKey);
+          return;
+        }
+        isTurningSheet = true;
+        cardEl.classList.remove('is-folding-forward', 'is-folding-backward');
+        cardEl.classList.add(foldClass);
 
-        if (btnSendToRope) btnSendToRope.disabled = true;
-        if (slipStatusText) slipStatusText.textContent = 'Kertas sedang melayang menuju tali...';
+        setTimeout(() => {
+          cardEl.classList.remove(foldClass);
+          showPanel(targetKey);
+          isTurningSheet = false;
+        }, 480);
+      }
 
-        await saveNoteToSupabase({ author, message: msg });
-
-        flyNoteTowardRopeStage(msg, () => {
-          notesList = [{ id: `slip-${Date.now()}`, author, message: msg }, ...notesList];
-          writeRopeCache(notesList);
-
-          if (slipTextInput) slipTextInput.value = '';
-          if (btnSendToRope) btnSendToRope.disabled = false;
-          if (slipStatusText) slipStatusText.textContent = '';
-
-          showPanel('rope');
-          setTimeout(() => {
-            playTieredRopeAnimation();
-          }, 200);
+      /* Bind tombol utama sejak awal */
+      function bindButton(id, handler) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          handler(e);
         });
-      });
+      }
 
-      loadNotesFromSupabase();
+      bindButton('btnOpenSheet1', () => showPanel('sheet1'));
+      bindButton('btnFindLightOpening', openRopeDirectly);
+      bindButton('btnFindLightClosing', openRopeDirectly);
+      bindButton('btnBackOpening', () => showPanel('opening'));
+      bindButton('btnNextSheet2', () => {
+        foldAndTurnSheet(document.getElementById('cardSheet1'), 'sheet2', 'is-folding-forward');
+      });
+      bindButton('btnBackSheet1', () => {
+        foldAndTurnSheet(document.getElementById('cardSheet2'), 'sheet1', 'is-folding-backward');
+      });
+      bindButton('btnNextSheet3', () => {
+        foldAndTurnSheet(document.getElementById('cardSheet2'), 'sheet3', 'is-folding-forward');
+      });
+      bindButton('btnBackSheet2', () => {
+        foldAndTurnSheet(document.getElementById('cardSheet3'), 'sheet2', 'is-folding-backward');
+      });
+      bindButton('btnGoClosing', () => showPanel('closing'));
+      bindButton('btnBackToSheet3', () => showPanel('sheet3'));
+      bindButton('btnOpenNoteBox', () => showPanel('noteBox'));
+      bindButton('btnBackClosing', () => showPanel('closing'));
+      bindButton('btnWriteAnotherNote', () => showPanel('noteBox'));
+      bindButton('btnRestartOpening', () => showPanel('opening'));
+
+      /* Draft & word counters */
+      try {
+        const ta1 = document.getElementById('taSheet1');
+        const ta2 = document.getElementById('taSheet2');
+        const ta3 = document.getElementById('taSheet3');
+        const wc1 = document.getElementById('wcSheet1');
+        const wc2 = document.getElementById('wcSheet2');
+        const wc3 = document.getElementById('wcSheet3');
+
+        function updateWordCounts() {
+          if (wc1 && ta1) wc1.textContent = `${countWords(ta1.value)} kata`;
+          if (wc2 && ta2) wc2.textContent = `${countWords(ta2.value)} kata`;
+          if (wc3 && ta3) wc3.textContent = `${countWords(ta3.value)} kata`;
+        }
+
+        function persistDraft() {
+          try {
+            localStorage.setItem(DRAFT_KEY, JSON.stringify({
+              s1: ta1 ? ta1.value : '',
+              s2: ta2 ? ta2.value : '',
+              s3: ta3 ? ta3.value : ''
+            }));
+          } catch {}
+        }
+
+        try {
+          const saved = localStorage.getItem(DRAFT_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (ta1 && typeof parsed.s1 === 'string') ta1.value = parsed.s1;
+            if (ta2 && typeof parsed.s2 === 'string') ta2.value = parsed.s2;
+            if (ta3 && typeof parsed.s3 === 'string') ta3.value = parsed.s3;
+          }
+        } catch {}
+
+        [ta1, ta2, ta3].forEach((el) => {
+          if (!el) return;
+          el.addEventListener('input', () => {
+            updateWordCounts();
+            persistDraft();
+          });
+        });
+        updateWordCounts();
+      } catch {}
+
+      /* Touch swipe antar lembar */
+      try {
+        document.querySelectorAll('[data-sheet]').forEach((wrapEl) => {
+          let touchStartX = 0;
+          const step = Number(wrapEl.getAttribute('data-sheet'));
+          const card = wrapEl.querySelector('.typewriter-page');
+
+          wrapEl.addEventListener('touchstart', (e) => {
+            if (e.changedTouches && e.changedTouches[0]) {
+              touchStartX = e.changedTouches[0].clientX;
+            }
+          }, { passive: true });
+
+          wrapEl.addEventListener('touchend', (e) => {
+            if (!e.changedTouches || !e.changedTouches[0]) return;
+            const touchEndX = e.changedTouches[0].clientX;
+            const diff = touchEndX - touchStartX;
+            if (Math.abs(diff) < 55) return;
+
+            if (diff < 0) {
+              if (step === 1) foldAndTurnSheet(card, 'sheet2', 'is-folding-forward');
+              else if (step === 2) foldAndTurnSheet(card, 'sheet3', 'is-folding-forward');
+            } else if (diff > 0) {
+              if (step === 2) foldAndTurnSheet(card, 'sheet1', 'is-folding-backward');
+              else if (step === 3) foldAndTurnSheet(card, 'sheet2', 'is-folding-backward');
+            }
+          }, { passive: true });
+        });
+      } catch {}
+
+      /* Form notes & animasi terbang ke tali */
+      try {
+        const fighterSlipForm = document.getElementById('fighterSlipForm');
+        const slipWriterInput = document.getElementById('slipWriterInput');
+        const slipTextInput = document.getElementById('slipTextInput');
+        const btnSendToRope = document.getElementById('btnSendToRope');
+        const slipStatusText = document.getElementById('slipStatusText');
+
+        async function loadNotesFromSupabase() {
+          if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY || typeof fetch !== 'function') return;
+          try {
+            const res = await fetch(
+              `${SUPABASE_URL}/rest/v1/ruang_aman_notes?select=id,author,message,created_at&order=created_at.desc&limit=18`,
+              {
+                headers: {
+                  apikey: SUPABASE_PUBLISHABLE_KEY,
+                  Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+                }
+              }
+            );
+            if (!res.ok) return;
+            const rows = await res.json();
+            if (Array.isArray(rows) && rows.length > 0) {
+              notesList = rows.map((r) => ({
+                id: r.id,
+                author: r.author || 'Anonim',
+                message: r.message || ''
+              }));
+              writeRopeCache(notesList);
+            }
+          } catch {}
+        }
+
+        async function saveNoteToSupabase(payload) {
+          if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY || typeof fetch !== 'function') return false;
+          try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/ruang_aman_notes`, {
+              method: 'POST',
+              headers: {
+                apikey: SUPABASE_PUBLISHABLE_KEY,
+                Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+                'Content-Type': 'application/json',
+                Prefer: 'return=representation'
+              },
+              body: JSON.stringify(payload)
+            });
+            return res.ok;
+          } catch {
+            return false;
+          }
+        }
+
+        function flyNoteTowardRopeStage(messageText, doneCallback) {
+          if (!slipTextInput) {
+            doneCallback();
+            return;
+          }
+
+          const startRect = slipTextInput.getBoundingClientRect();
+          const flyer = document.createElement('div');
+          flyer.className = 'flying-note-el';
+          flyer.textContent = `“${messageText}”`;
+          flyer.style.left = `${Math.max(16, startRect.left + 16)}px`;
+          flyer.style.top = `${Math.max(16, startRect.top + 10)}px`;
+          flyer.style.opacity = '1';
+          flyer.style.transform = 'rotate(-2deg) scale(1)';
+          document.body.appendChild(flyer);
+
+          const destX = Math.max(24, Math.min(window.innerWidth - 245, window.innerWidth * 0.45));
+          const destY = Math.max(76, window.innerHeight * 0.24);
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              flyer.style.left = `${destX}px`;
+              flyer.style.top = `${destY}px`;
+              flyer.style.transform = 'rotate(1.5deg) scale(0.88)';
+              flyer.style.opacity = '0.92';
+            });
+          });
+
+          setTimeout(() => {
+            flyer.style.opacity = '0';
+          }, 1150);
+
+          setTimeout(() => {
+            if (flyer.parentNode) flyer.remove();
+            doneCallback();
+          }, 1380);
+        }
+
+        if (fighterSlipForm) {
+          fighterSlipForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msg = slipTextInput ? slipTextInput.value.trim() : '';
+            const author = slipWriterInput && slipWriterInput.value.trim()
+              ? slipWriterInput.value.trim()
+              : 'Anonim';
+            if (!msg) return;
+
+            if (btnSendToRope) btnSendToRope.disabled = true;
+            if (slipStatusText) slipStatusText.textContent = 'Kertas sedang melayang menuju tali...';
+
+            await saveNoteToSupabase({ author, message: msg });
+
+            flyNoteTowardRopeStage(msg, () => {
+              notesList = [{ id: `slip-${Date.now()}`, author, message: msg }, ...notesList];
+              writeRopeCache(notesList);
+
+              if (slipTextInput) slipTextInput.value = '';
+              if (btnSendToRope) btnSendToRope.disabled = false;
+              if (slipStatusText) slipStatusText.textContent = '';
+
+              showPanel('rope');
+              scheduleRopeTimer(() => {
+                playTieredRopeAnimation();
+              }, 160);
+            });
+          });
+        }
+
+        loadNotesFromSupabase();
+      } catch {}
     })();
   </script>
 </body>
