@@ -15,12 +15,14 @@
       --bg-page: #FAF9F6;
       --bg-safe: #F3F1EC;
       --bg-card: #FFFFFF;
+      --bg-vintage: #FBF7EE;
       --text-ink: #141414;
       --text-muted: #5C5B57;
       --accent-blue: #3B5B78;
       --accent-leaf: #4A6B53;
       --border-soft: #E6E3DC;
-      --tape-color: rgba(226, 206, 166, 0.88);
+      --vintage-border: #DFD5C2;
+      --tape-color: rgba(226, 206, 166, 0.92);
     }
 
     *, *::before, *::after {
@@ -39,7 +41,7 @@
     .wrapper {
       max-width: 780px;
       margin: 0 auto;
-      padding: 28px 24px 80px;
+      padding: 28px 24px 84px;
     }
 
     header {
@@ -90,108 +92,217 @@
       color: var(--accent-blue);
     }
 
-    .opening-embrace {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      margin-bottom: 32px;
-      max-width: 700px;
+    /* Lapisan 1: Opening */
+    .opening-box {
+      background: var(--bg-safe);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 30px 26px;
+      margin-bottom: 28px;
     }
 
-    .opening-embrace p {
+    .opening-box p {
+      font-size: 0.97rem;
+      color: var(--text-muted);
       margin-bottom: 14px;
     }
 
-    .opening-embrace p:last-child {
-      margin-bottom: 0;
+    .opening-box p:last-of-type {
+      margin-bottom: 22px;
     }
 
-    .embrace-emphasis {
+    .opening-warm-line {
       font-family: 'Newsreader', serif;
       font-style: italic;
-      font-size: 1.08rem;
-      color: var(--text-ink);
+      font-size: 1.1rem;
+      color: var(--text-ink) !important;
     }
 
-    .safe-journal-box {
-      background: var(--bg-safe);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 28px 26px;
-      margin-bottom: 36px;
-    }
-
-    /* 3 Lembar Kertas Jurnal */
-    .paper-sheet {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-left: 6px solid #D9D2C5;
-      border-radius: 8px 16px 16px 8px;
-      padding: 22px 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 8px 20px rgba(20, 20, 20, 0.03);
-    }
-
-    .paper-guide-box {
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed var(--border-soft);
-    }
-
-    .field-label {
-      display: block;
-      font-family: 'Newsreader', serif;
-      font-size: 1.24rem;
-      font-weight: 500;
-      margin-bottom: 4px;
-      color: var(--text-ink);
-    }
-
-    .field-hint {
-      display: block;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    /* Font klasik yang lembut di mata saat menuliskan curhatan panjang */
-    .journal-paper-input {
-      width: 100%;
-      background: #FFFDF9;
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 15px 17px;
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.12rem;
-      color: var(--text-ink);
-      line-height: 1.85;
-      letter-spacing: 0.01em;
-      resize: vertical;
-    }
-
-    .journal-paper-input--primary {
-      min-height: 230px;
-    }
-
-    .journal-paper-input--secondary {
-      min-height: 165px;
-    }
-
-    .journal-paper-input:focus {
-      outline: none;
-      border-color: var(--accent-blue);
-      background: #FFFFFF;
-    }
-
-    .btn-save-private {
+    .btn-primary {
       background: var(--text-ink);
       color: #FFFFFF;
       border: none;
       border-radius: 999px;
-      padding: 11px 22px;
+      padding: 12px 24px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+
+    .btn-soft {
+      background: var(--bg-card);
+      color: var(--text-ink);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-soft:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Lapisan 2: Lembar Surat Vintage Berlapis */
+    .letter-stage {
+      display: none;
+      margin-bottom: 36px;
+      animation: gentleReveal 0.65s ease;
+    }
+
+    .letter-stage.is-active {
+      display: block;
+    }
+
+    @keyframes gentleReveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-indicator-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .vintage-sheet-card {
+      position: relative;
+      background-color: var(--bg-vintage);
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(166, 134, 84, 0.08), transparent 42%),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 37px,
+          rgba(150, 126, 92, 0.09) 38px
+        );
+      border: 1px solid var(--vintage-border);
+      border-radius: 6px 20px 20px 6px;
+      box-shadow:
+        0 14px 32px rgba(20, 20, 20, 0.06),
+        inset 0 0 42px rgba(176, 148, 102, 0.08);
+      padding: 32px 28px 28px;
+      touch-action: pan-y;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+
+    @media (max-width: 640px) {
+      .vintage-sheet-card {
+        padding: 24px 18px 22px;
+      }
+    }
+
+    .vintage-sheet-card.is-turning-next {
+      opacity: 0.25;
+      transform: translateX(-18px) rotate(-1deg);
+    }
+
+    .vintage-sheet-card.is-turning-prev {
+      opacity: 0.25;
+      transform: translateX(18px) rotate(1deg);
+    }
+
+    .sheet-panel {
+      display: none;
+    }
+
+    .sheet-panel.is-current {
+      display: block;
+    }
+
+    .sheet-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      color: var(--text-ink);
+      margin-bottom: 6px;
+    }
+
+    .sheet-direction {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Font klasik yang menenangkan mata saat menulis curhatan panjang */
+    .vintage-letter-textarea {
+      width: 100%;
+      min-height: 270px;
+      background: rgba(255, 252, 244, 0.72);
+      border: 1px solid #E2D7C3;
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.15rem;
+      line-height: 1.9;
+      letter-spacing: 0.01em;
+      color: #1D1B18;
+      resize: vertical;
+    }
+
+    .vintage-letter-textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      background: rgba(255, 254, 250, 0.96);
+    }
+
+    /* Blok Closing + Tombol Pesan Pejuang di Lembar Ketiga */
+    .third-sheet-closing {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px dashed #D8CCB6;
+    }
+
+    .third-sheet-closing h3 {
+      font-family: 'Newsreader', serif;
+      font-size: 1.42rem;
+      font-weight: 400;
+      color: var(--text-ink);
+      margin-bottom: 10px;
+    }
+
+    .third-sheet-closing p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .third-sheet-closing p:last-of-type {
+      margin-bottom: 18px;
+    }
+
+    .sheet-nav-bar {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(180, 162, 132, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .status-msg {
@@ -201,10 +312,248 @@
       min-height: 20px;
     }
 
+    /* Lapisan 3: Kotak Notes Pesan Pejuang */
+    .fighter-composer-box {
+      display: none;
+      background: var(--bg-safe);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 26px 24px;
+      margin-bottom: 34px;
+      animation: gentleReveal 0.65s ease;
+    }
+
+    .fighter-composer-box.is-open {
+      display: block;
+    }
+
+    .fighter-composer-box h2 {
+      font-family: 'Newsreader', serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .fighter-composer-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .notes-slip-paper {
+      background: #FFFDF7;
+      border: 1px solid var(--vintage-border);
+      border-radius: 6px 6px 16px 16px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(20, 20, 20, 0.05);
+    }
+
+    .notes-slip-paper input[type="text"] {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-ink);
+      margin-bottom: 10px;
+    }
+
+    .notes-slip-paper textarea {
+      width: 100%;
+      min-height: 120px;
+      background: #FFFDF9;
+      border: 1px solid var(--vintage-border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-family: 'Newsreader', serif;
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: var(--text-ink);
+      resize: vertical;
+      margin-bottom: 14px;
+    }
+
+    /* Lapisan 4: Tali Muncul dari Kanan ke Kiri & Notes Satu per Satu */
+    .rope-gallery-section {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 28px 24px;
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    .rope-gallery-section.is-visible {
+      display: block;
+      animation: gentleReveal 0.7s ease;
+    }
+
+    .rope-gallery-section h2 {
+      font-family: 'Newsreader', serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .rope-gallery-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .rope-header-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .rope-arrows {
+      display: flex;
+      gap: 6px;
+    }
+
+    .rope-arrow-btn {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-safe);
+      color: var(--text-ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .rope-strand-stage {
+      position: relative;
+      padding-top: 16px;
+    }
+
+    /* Tali muncul perlahan dari kanan ke kiri */
+    .twine-line {
+      height: 2.5px;
+      width: 0%;
+      margin-left: auto;
+      background: repeating-linear-gradient(
+        90deg,
+        #9B8260 0px,
+        #9B8260 11px,
+        transparent 11px,
+        transparent 15px
+      );
+      transition: width 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+      margin-bottom: -8px;
+    }
+
+    .twine-line.is-drawn {
+      width: 100%;
+    }
+
+    .rope-notes-row {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 16px 6px 20px;
+    }
+
+    .taped-note-card {
+      flex: 0 0 230px;
+      scroll-snap-align: start;
+      position: relative;
+      background: #FFFDF7;
+      border: 1px solid var(--vintage-border);
+      border-radius: 4px 4px 14px 14px;
+      padding: 24px 16px 16px;
+      box-shadow: 0 10px 22px rgba(20, 20, 20, 0.06);
+      transform: rotate(var(--card-angle, -1deg)) translateY(14px);
+      opacity: 0;
+      transition:
+        opacity 0.7s ease,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s ease;
+    }
+
+    .taped-note-card.is-landed {
+      opacity: 1;
+      transform: rotate(var(--card-angle, -1deg)) translateY(0);
+    }
+
+    .taped-note-card.is-fresh-attach {
+      box-shadow: 0 16px 34px rgba(59, 91, 120, 0.16);
+    }
+
+    .paper-tape-strip {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 54px;
+      height: 15px;
+      background: var(--tape-color);
+      border-left: 1px dashed rgba(118, 95, 58, 0.35);
+      border-right: 1px dashed rgba(118, 95, 58, 0.35);
+    }
+
+    .taped-note-text {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-ink);
+      margin-bottom: 10px;
+    }
+
+    .taped-note-sender {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+    }
+
+    /* Surat yang terbang perlahan menuju tali */
+    .slow-flying-note {
+      position: fixed;
+      z-index: 999;
+      width: 225px;
+      padding: 18px 15px 14px;
+      background: #FFFDF7;
+      border: 1px solid var(--vintage-border);
+      border-radius: 4px 4px 14px 14px;
+      box-shadow: 0 22px 44px rgba(20, 20, 20, 0.2);
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--text-ink);
+      pointer-events: none;
+      transition:
+        left 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+        top 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 1.35s ease;
+    }
+
+    .slow-flying-note::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 14px;
+      background: var(--tape-color);
+    }
+
+    /* Riwayat privat tersimpan */
     .saved-entries-wrap {
       margin-top: 28px;
-      padding-top: 20px;
+      padding-top: 22px;
       border-top: 1px dashed var(--border-soft);
+      margin-bottom: 28px;
     }
 
     .saved-entries-title {
@@ -229,7 +578,7 @@
 
     .entry-body {
       font-family: 'Newsreader', serif;
-      font-size: 1.02rem;
+      font-size: 1.03rem;
       color: var(--text-ink);
       white-space: pre-line;
       margin-bottom: 8px;
@@ -240,206 +589,6 @@
       color: var(--accent-blue);
       white-space: pre-line;
       margin-top: 4px;
-    }
-
-    /* Closing yang merengkuh dan mengembalikan rasa layak hidup */
-    .closing-embrace {
-      background: var(--bg-safe);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 26px 24px;
-      margin-bottom: 36px;
-    }
-
-    .closing-embrace h2 {
-      font-family: 'Newsreader', serif;
-      font-size: 1.55rem;
-      font-weight: 400;
-      margin-bottom: 12px;
-      color: var(--text-ink);
-    }
-
-    .closing-embrace p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin-bottom: 13px;
-    }
-
-    .closing-embrace p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Secarik Notes & Tali Pejuang */
-    .rope-section {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 26px 24px;
-      margin-bottom: 28px;
-    }
-
-    .rope-section h2 {
-      font-family: 'Newsreader', serif;
-      font-size: 1.55rem;
-      font-weight: 400;
-      margin-bottom: 8px;
-    }
-
-    .rope-lead {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-    }
-
-    .note-slip-box {
-      background: #FFFDF8;
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 24px;
-    }
-
-    .note-slip-box input[type="text"] {
-      width: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 10px 13px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      color: var(--text-ink);
-      margin-bottom: 10px;
-    }
-
-    .note-slip-box textarea {
-      width: 100%;
-      min-height: 110px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-family: 'Newsreader', serif;
-      font-size: 1.05rem;
-      color: var(--text-ink);
-      line-height: 1.75;
-      resize: vertical;
-      margin-bottom: 12px;
-    }
-
-    .rope-line-wrap {
-      position: relative;
-      padding-top: 14px;
-    }
-
-    .twine-cord {
-      height: 2px;
-      background: repeating-linear-gradient(
-        90deg,
-        #9A8365 0px,
-        #9A8365 10px,
-        transparent 10px,
-        transparent 14px
-      );
-      margin-bottom: -8px;
-    }
-
-    .rope-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .rope-arrow-group {
-      display: flex;
-      gap: 6px;
-    }
-
-    .rope-arrow-btn {
-      border: 1px solid var(--border-soft);
-      background: var(--bg-safe);
-      color: var(--text-ink);
-      border-radius: 999px;
-      padding: 3px 11px;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .rope-track {
-      display: flex;
-      gap: 16px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding: 14px 4px 18px;
-    }
-
-    .hanging-slip {
-      flex: 0 0 225px;
-      scroll-snap-align: start;
-      position: relative;
-      background: #FFFDF8;
-      border: 1px solid var(--border-soft);
-      border-radius: 4px 4px 14px 14px;
-      padding: 22px 15px 14px;
-      box-shadow: 0 8px 18px rgba(20, 20, 20, 0.05);
-      transform: rotate(var(--slip-tilt, -1deg));
-    }
-
-    .paper-tape {
-      position: absolute;
-      top: -8px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-1.5deg);
-      width: 52px;
-      height: 14px;
-      background: var(--tape-color);
-      border-left: 1px dashed rgba(120, 98, 62, 0.35);
-      border-right: 1px dashed rgba(120, 98, 62, 0.35);
-    }
-
-    .hanging-slip-msg {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 0.98rem;
-      color: var(--text-ink);
-      line-height: 1.65;
-      margin-bottom: 10px;
-    }
-
-    .hanging-slip-author {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--accent-blue);
-    }
-
-    .flying-paper {
-      position: fixed;
-      z-index: 999;
-      width: 210px;
-      padding: 16px 14px 12px;
-      background: #FFFDF8;
-      border: 1px solid var(--border-soft);
-      border-radius: 4px 4px 12px 12px;
-      box-shadow: 0 18px 36px rgba(20, 20, 20, 0.18);
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 0.96rem;
-      color: var(--text-ink);
-      pointer-events: none;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
-    }
-
-    .flying-paper::before {
-      content: "";
-      position: absolute;
-      top: -7px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 46px;
-      height: 13px;
-      background: var(--tape-color);
     }
 
     .support-note {
@@ -462,117 +611,140 @@
     <span class="page-kicker">RUANG AMAN · PULANG SEJENAK</span>
     <h1>Tempat meletakkan cerita tanpa <em>takut dihakimi</em>.</h1>
 
-    <div class="opening-embrace">
+    <!-- LAPISAN 1: OPENING -->
+    <section class="opening-box" id="openingSection">
       <p>
-        Selamat datang. Kalau harimu terasa terlalu bising, kalau dadamu berat oleh hal-hal yang tidak sempat kamu ceritakan ke siapa pun, atau kalau kamu baru saja pulang dengan rasa lelah yang sulit dijelaskan—tarik napas dulu. Di sini kamu tidak perlu berpura-pura kuat, tidak perlu merapikan kalimat dulu, dan tidak ada yang akan menuntutmu untuk langsung pulih.
+        Selamat datang. Kalau hari ini dadamu terasa penuh oleh hal-hal yang tidak sempat kamu ceritakan ke siapa pun, kalau kepalamu berisik oleh lelah dan kecewa yang menumpuk, atau kalau kamu baru saja pulang dengan rasa kosong yang sulit dijelaskan—silakan duduk dulu. Di ruang ini kamu tidak perlu pura-pura kuat, tidak perlu merapikan kata-kata, dan tidak ada yang akan menghakimi caramu bertahan.
       </p>
       <p>
-        Kita semua punya bagian yang retak—mungkin karena terlalu lama menahan kecewa sendirian, karena langkah yang tidak sesuai rencana, atau karena terus-menerus memaksakan diri agar terlihat baik-baik saja. Retak bukan berarti kamu rusak; sering kali itu hanya bekas dari betapa kerasnya kamu mencoba tetap bertahan saat keadaan sedang tidak ramah.
+        Kita semua punya bagian yang retak—mungkin karena terlalu lama menanggung beban sendirian, karena langkah yang tidak sesuai harapan, atau karena terlalu sering memaksakan diri agar tetap terlihat baik-baik saja. Retak bukan berarti kamu rusak; sering kali itu hanya bekas dari betapa kerasnya kamu mencoba tetap berdiri ketika keadaan sedang berat.
       </p>
-      <p class="embrace-emphasis">
-        Ambil waktumu di tiga lembar kertas di bawah ini. Kamu masih berharga, ceritamu masih berarti, dan kamu masih sangat layak untuk hidup serta melangkah lagi—pelan-pelan, dengan caramu sendiri.
+      <p class="opening-warm-line">
+        Kamu masih berharga, ceritamu masih berarti, dan kamu masih sangat layak untuk hidup serta melangkah lagi—pelan-pelan, dengan ritmemu sendiri.
       </p>
-    </div>
+      <button type="button" class="btn-primary" id="openLettersBtn">Tulis Suratmu</button>
+    </section>
 
-    <section class="safe-journal-box">
-      <form id="safeForm">
-        <div class="paper-sheet">
-          <div class="paper-guide-box">
-            <label for="layDownInput" class="field-label">01 · Lembar Bernapas</label>
-            <span class="field-hint">
-              Letakkan di sini apa pun yang sedang memenuhi kepala atau hatimu. Tulis sebanyak yang kamu mau, acak atau panjang tidak apa-apa—yang penting ada tempat untuk menurunkannya.
-            </span>
-          </div>
+    <!-- LAPISAN 2: LEMBAR SURAT VINTAGE BERLAPIS (1 -> 2 -> 3) -->
+    <section class="letter-stage" id="letterStage" aria-label="Lembar surat jurnal">
+      <div class="sheet-indicator-row">
+        <span id="sheetProgressLabel">Lembar 1 dari 3 · Geser atau balik lembar untuk melanjutkan</span>
+        <span id="sheetWordCounter">0 kata</span>
+      </div>
+
+      <div class="vintage-sheet-card" id="vintageSheetCard">
+        <!-- Lembar 1 -->
+        <div class="sheet-panel is-current" data-sheet="0">
+          <h2 class="sheet-title">Lembar I · Lembar Bernapas</h2>
+          <p class="sheet-direction">
+            Di lembar ini, tuliskan apa saja yang sedang memenuhi kepala atau hatimu. Tulis sepanjang apa pun yang kamu mau—tidak perlu rapi, yang penting ada ruang untuk menurunkannya.
+          </p>
           <textarea
-            id="layDownInput"
-            class="journal-paper-input journal-paper-input--primary"
-            placeholder="Mulai tulis di lembar pertama... ceritakan apa saja yang sedang terasa sesak atau melelahkan."
-            required
+            id="sheetInput1"
+            class="vintage-letter-textarea"
+            placeholder="Mulai tulis suratmu di sini... ceritakan sebanyak apa pun yang sedang kamu rasakan."
           ></textarea>
         </div>
 
-        <div class="paper-sheet">
-          <div class="paper-guide-box">
-            <label for="unravelInput" class="field-label">02 · Lembar Menyingkap Retak</label>
-            <span class="field-hint">
-              Dari cerita di lembar pertama, bagian mana yang sebenarnya paling perih atau paling menguras tenagamu? Pilah pelan-pelan tanpa menyalahkan dirimu sendiri.
-            </span>
-          </div>
+        <!-- Lembar 2 -->
+        <div class="sheet-panel" data-sheet="1">
+          <h2 class="sheet-title">Lembar II · Lembar Menyingkap Retak</h2>
+          <p class="sheet-direction">
+            Dari cerita di lembar pertama, bagian mana yang sebenarnya paling perih atau paling menguras tenagamu? Uraikan pelan-pelan tanpa menyalahkan dirimu sendiri.
+          </p>
           <textarea
-            id="unravelInput"
-            class="journal-paper-input journal-paper-input--secondary"
-            placeholder="Uraikan bagian mana yang paling terasa berat, membuat kecewa, atau perlu dipahami lebih lembut..."
+            id="sheetInput2"
+            class="vintage-letter-textarea"
+            placeholder="Uraikan pelan bagian mana yang paling terasa berat atau membuatmu terluka..."
           ></textarea>
         </div>
 
-        <div class="paper-sheet">
-          <div class="paper-guide-box">
-            <label for="nextStepInput" class="field-label">03 · Lembar Pulang &amp; Bertahan</label>
-            <span class="field-hint">
-              Kamu tidak perlu membereskan seluruh hidup sekaligus. Pilih satu hal kecil yang paling menenangkan dan realistis untuk kamu jaga hari ini.
-            </span>
-          </div>
+        <!-- Lembar 3 + Closing + Tombol Pesan Pejuang -->
+        <div class="sheet-panel" data-sheet="2">
+          <h2 class="sheet-title">Lembar III · Lembar Pulang &amp; Bertahan</h2>
+          <p class="sheet-direction">
+            Kamu tidak harus membereskan seluruh hidup sekaligus. Tuliskan satu hal kecil yang lembut dan realistis untuk kamu jaga hari ini.
+          </p>
           <textarea
-            id="nextStepInput"
-            class="journal-paper-input journal-paper-input--secondary"
-            placeholder="Tuliskan satu hal kecil untuk dirimu sendiri hari ini, sekecil apa pun itu..."
+            id="sheetInput3"
+            class="vintage-letter-textarea"
+            placeholder="Tuliskan satu hal kecil yang ingin kamu jaga untuk dirimu sendiri hari ini..."
           ></textarea>
+
+          <div class="third-sheet-closing">
+            <h3>Kamu masih layak untuk hidup dan memulai lagi</h3>
+            <p>
+              “Bagian yang retak pada dirimu bukan bukti bahwa kamu gagal—kadang itu hanya tanda bahwa kamu pernah peduli terlalu dalam, berharap terlalu tulus, dan bertahan lebih lama dari yang seharusnya.”
+            </p>
+            <p>
+              Sekalipun hari ini langkahmu terasa lambat atau bergetar, nilai dirimu tidak pernah hilang. Masih ada banyak hari hangat yang layak kamu jalani, dan kamu berhak memberi dirimu kesempatan untuk pulang dan bernapas lagi.
+            </p>
+            <button type="button" class="btn-primary" id="openFighterComposerBtn">
+              Titip Secarik Pesan untuk Pejuang Lainnya
+            </button>
+          </div>
         </div>
 
-        <button type="submit" class="btn-save-private">Simpan privat di perangkat ini</button>
-        <div class="status-msg" id="safeStatus" role="status"></div>
-      </form>
-
-      <div class="saved-entries-wrap" id="savedEntriesWrap">
-        <h2 class="saved-entries-title">Catatan privat tersimpan di perangkat ini</h2>
-        <div id="entriesList"></div>
+        <div class="sheet-nav-bar">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-soft" id="prevSheetBtn" disabled>← Lembar Sebelumnya</button>
+            <button type="button" class="btn-soft" id="nextSheetBtn">Balik ke Lembar Berikutnya →</button>
+          </div>
+          <button type="button" class="btn-soft" id="savePrivateSheetsBtn">Simpan privat di perangkat ini</button>
+        </div>
+        <div class="status-msg" id="sheetSaveStatus" role="status"></div>
       </div>
     </section>
 
-    <section class="closing-embrace" aria-label="Penguat setelah menulis">
-      <h2>Bagian yang retak bukan akhir dari ceritamu</h2>
+    <!-- LAPISAN 3: KOTAK NOTES PESAN PEJUANG (MUNCUL SETELAH TOMBOL DI LEMBAR 3 DITEKAN) -->
+    <section class="fighter-composer-box" id="fighterComposerBox" aria-label="Secarik notes untuk pejuang lainnya">
+      <h2>Secarik notes untuk sesama pejuang</h2>
       <p>
-        “Luka atau retak pada dirimu bukan bukti bahwa kamu gagal menjalani hidup—kadang itu hanya tanda bahwa kamu pernah peduli terlalu dalam, berharap terlalu tulus, dan bertahan lebih lama dari batas yang seharusnya.”
+        Tuliskan satu pesan singkat yang menguatkan agar pejuang lain yang membacanya tahu bahwa mereka tidak sendirian bertahan hidup.
       </p>
-      <p>
-        Kalau hari ini kamu merasa ragu atau lelah dengan dirimu sendiri, ingatlah bahwa nilai hidupmu tidak diukur dari kesempurnaan harimu. Kamu masih punya ruang untuk bertumbuh, masih layak untuk dirangkul dan didengarkan, dan hidupmu masih menyimpan banyak hari yang layak untuk kamu jalani lagi.
-      </p>
-    </section>
-
-    <section class="rope-section" aria-label="Surat untuk sesama pejuang">
-      <h2>Titip secarik notes untuk sesama pejuang</h2>
-      <p class="rope-lead">
-        Tulis satu pesan hangat di secarik kertas notes di bawah ini, lalu tekan tombolnya agar kertas melayang dan terikat selotip di tali. Geser tali untuk membaca surat dari pejuang lain agar kamu tahu kamu tidak sendirian bertahan hidup.
-      </p>
-
-      <form id="ropeNoteForm" class="note-slip-box">
+      <form id="fighterNoteForm" class="notes-slip-paper">
         <input
           type="text"
-          id="ropeAuthorInput"
+          id="fighterAuthorInput"
           placeholder="Nama panggilan atau Anonim (opsional)"
           maxlength="40"
         />
         <textarea
-          id="ropeMessageInput"
-          placeholder="Tulis sepatah-dua patah kata penguat di secarik kertas notes ini..."
+          id="fighterMessageInput"
+          placeholder="Tulis pesan hangat di secarik kertas notes ini..."
           required
         ></textarea>
-        <button type="submit" class="btn-save-private" id="sendSlipToRopeBtn">Sampaikan ke Tali</button>
-        <div class="status-msg" id="ropeStatus" role="status"></div>
+        <button type="submit" class="btn-primary" id="deliverNoteToRopeBtn">Sampaikan ke Tali</button>
+        <div class="status-msg" id="fighterNoteStatus" role="status"></div>
       </form>
+    </section>
 
-      <div class="rope-line-wrap">
-        <div class="rope-controls">
-          <span>Geser ke kiri atau kanan untuk membaca surat pejuang lain</span>
-          <div class="rope-arrow-group">
-            <button type="button" class="rope-arrow-btn" id="slideRopeLeft" aria-label="Geser ke kiri">←</button>
-            <button type="button" class="rope-arrow-btn" id="slideRopeRight" aria-label="Geser ke kanan">→</button>
-          </div>
+    <!-- LAPISAN 4: TALI MUNCUL DARI KANAN KE KIRI & NOTES MENEMPEL SATU PER SATU -->
+    <section class="rope-gallery-section" id="ropeGallerySection" aria-label="Tali surat pejuang">
+      <h2>Tali surat antar pejuang</h2>
+      <p class="rope-gallery-sub">
+        Kertas-kertas ini terikat selotip di tali. Geser ke kiri atau kanan untuk membaca pesan dari pejuang lain.
+      </p>
+
+      <div class="rope-header-controls">
+        <span>Geser atau klik panah untuk membaca surat di tali</span>
+        <div class="rope-arrows">
+          <button type="button" class="rope-arrow-btn" id="ropeLeftBtn" aria-label="Geser ke kiri">←</button>
+          <button type="button" class="rope-arrow-btn" id="ropeRightBtn" aria-label="Geser ke kanan">→</button>
         </div>
-        <div class="twine-cord" aria-hidden="true"></div>
-        <div class="rope-track" id="ropeTrack"></div>
+      </div>
+
+      <div class="rope-strand-stage">
+        <div class="twine-line" id="twineLine" aria-hidden="true"></div>
+        <div class="rope-notes-row" id="ropeNotesRow"></div>
       </div>
     </section>
+
+    <!-- RIWAYAT CATATAN PRIVAT DI PERANGKAT -->
+    <div class="saved-entries-wrap" id="savedEntriesWrap">
+      <h2 class="saved-entries-title">Catatan privat tersimpan di perangkat ini</h2>
+      <div id="entriesList"></div>
+    </div>
 
     <aside class="support-note">
       Jika kamu sedang menghadapi tekanan emosional yang terasa terlalu berat untuk ditanggung sendiri, pertimbangkan untuk berbicara dengan konselor, psikolog, atau layanan dukungan profesional terdekat.
@@ -581,12 +753,13 @@
 
   <script>
     (function initRuangAman() {
-      const STORAGE_KEY = 'dyandra_ruang_aman_private_v1';
+      const PRIVATE_KEY = 'dyandra_ruang_aman_private_v1';
+      const DRAFT_KEY = 'dyandra_ruang_aman_draft_sheets_v1';
       const ROPE_CACHE_KEY = 'dyandra_ruang_aman_rope_cache_v1';
       const SUPABASE_URL = 'https://qeqtadzwlscbfpworefp.supabase.co';
       const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
 
-      const SEED_NOTES = [
+      const SEED_FIGHTER_NOTES = [
         {
           id: 'seed-1',
           author: 'Pejuang Hujan',
@@ -604,13 +777,6 @@
         }
       ];
 
-      const form = document.getElementById('safeForm');
-      const layDownInput = document.getElementById('layDownInput');
-      const unravelInput = document.getElementById('unravelInput');
-      const nextStepInput = document.getElementById('nextStepInput');
-      const statusEl = document.getElementById('safeStatus');
-      const listEl = document.getElementById('entriesList');
-
       function escapeText(val) {
         return String(val ?? '')
           .replace(/&/g, '&amp;')
@@ -620,9 +786,127 @@
           .replace(/'/g, '&#39;');
       }
 
-      function readEntries() {
+      function countWords(text) {
+        const clean = String(text || '').trim();
+        return clean ? clean.split(/\s+/).length : 0;
+      }
+
+      /* Lapisan 1 & 2: Opening -> 3 Lembar Surat Vintage */
+      const openLettersBtn = document.getElementById('openLettersBtn');
+      const letterStage = document.getElementById('letterStage');
+      const vintageSheetCard = document.getElementById('vintageSheetCard');
+      const panels = Array.from(document.querySelectorAll('.sheet-panel'));
+      const prevSheetBtn = document.getElementById('prevSheetBtn');
+      const nextSheetBtn = document.getElementById('nextSheetBtn');
+      const sheetProgressLabel = document.getElementById('sheetProgressLabel');
+      const sheetWordCounter = document.getElementById('sheetWordCounter');
+      const savePrivateSheetsBtn = document.getElementById('savePrivateSheetsBtn');
+      const sheetSaveStatus = document.getElementById('sheetSaveStatus');
+
+      const sheet1 = document.getElementById('sheetInput1');
+      const sheet2 = document.getElementById('sheetInput2');
+      const sheet3 = document.getElementById('sheetInput3');
+      const sheetInputs = [sheet1, sheet2, sheet3];
+
+      let currentSheetIndex = 0;
+
+      function loadDraft() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(DRAFT_KEY);
+          const parsed = raw ? JSON.parse(raw) : null;
+          if (parsed) {
+            if (sheet1) sheet1.value = parsed.s1 || '';
+            if (sheet2) sheet2.value = parsed.s2 || '';
+            if (sheet3) sheet3.value = parsed.s3 || '';
+          }
+        } catch {
+          // Abaikan error storage
+        }
+      }
+
+      function saveDraft() {
+        try {
+          localStorage.setItem(DRAFT_KEY, JSON.stringify({
+            s1: sheet1?.value || '',
+            s2: sheet2?.value || '',
+            s3: sheet3?.value || ''
+          }));
+        } catch {
+          // Abaikan error storage
+        }
+      }
+
+      function updateWordCounter() {
+        const activeInput = sheetInputs[currentSheetIndex];
+        if (sheetWordCounter) {
+          sheetWordCounter.textContent = `${countWords(activeInput?.value)} kata pada lembar ini`;
+        }
+      }
+
+      function goToSheet(nextIdx, direction = 'next') {
+        const clamped = Math.max(0, Math.min(panels.length - 1, nextIdx));
+        if (clamped === currentSheetIndex) return;
+
+        const turnClass = direction === 'prev' ? 'is-turning-prev' : 'is-turning-next';
+        vintageSheetCard?.classList.add(turnClass);
+
+        setTimeout(() => {
+          currentSheetIndex = clamped;
+          panels.forEach((panel, idx) => {
+            panel.classList.toggle('is-current', idx === currentSheetIndex);
+          });
+
+          if (prevSheetBtn) prevSheetBtn.disabled = currentSheetIndex === 0;
+          if (nextSheetBtn) nextSheetBtn.disabled = currentSheetIndex === panels.length - 1;
+
+          if (sheetProgressLabel) {
+            sheetProgressLabel.textContent = `Lembar ${currentSheetIndex + 1} dari ${panels.length} · Geser atau balik lembar untuk melanjutkan`;
+          }
+
+          updateWordCounter();
+          vintageSheetCard?.classList.remove(turnClass);
+        }, 210);
+      }
+
+      openLettersBtn?.addEventListener('click', () => {
+        letterStage?.classList.add('is-active');
+        updateWordCounter();
+        letterStage?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      prevSheetBtn?.addEventListener('click', () => goToSheet(currentSheetIndex - 1, 'prev'));
+      nextSheetBtn?.addEventListener('click', () => goToSheet(currentSheetIndex + 1, 'next'));
+
+      sheetInputs.forEach((inp) => {
+        inp?.addEventListener('input', () => {
+          saveDraft();
+          updateWordCounter();
+        });
+      });
+
+      /* Dukungan swipe horizontal pada lembar surat */
+      let touchStartX = 0;
+      vintageSheetCard?.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0]?.clientX || 0;
+      }, { passive: true });
+
+      vintageSheetCard?.addEventListener('touchend', (e) => {
+        const touchEndX = e.changedTouches[0]?.clientX || 0;
+        const diffX = touchEndX - touchStartX;
+        if (Math.abs(diffX) < 55) return;
+        if (diffX < 0 && currentSheetIndex < panels.length - 1) {
+          goToSheet(currentSheetIndex + 1, 'next');
+        } else if (diffX > 0 && currentSheetIndex > 0) {
+          goToSheet(currentSheetIndex - 1, 'prev');
+        }
+      }, { passive: true });
+
+      /* Riwayat catatan privat */
+      const listEl = document.getElementById('entriesList');
+
+      function readPrivateEntries() {
+        try {
+          const raw = localStorage.getItem(PRIVATE_KEY);
           const parsed = raw ? JSON.parse(raw) : [];
           return Array.isArray(parsed) ? parsed : [];
         } catch {
@@ -630,43 +914,41 @@
         }
       }
 
-      function writeEntries(items) {
+      function writePrivateEntries(items) {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+          localStorage.setItem(PRIVATE_KEY, JSON.stringify(items));
         } catch {
-          // Abaikan jika storage dibatasi
+          // Abaikan error storage
         }
       }
 
-      function renderEntries() {
+      function renderPrivateEntries() {
         if (!listEl) return;
-        const items = readEntries();
+        const items = readPrivateEntries();
         if (!items.length) {
           listEl.innerHTML = '<p style="font-size:0.86rem;color:var(--text-muted);">Belum ada catatan privat yang tersimpan di perangkat ini.</p>';
           return;
         }
 
-        listEl.innerHTML = items.map((item) => {
-          const safeBody = escapeText(item.body);
-          const safeUnravel = escapeText(item.unravel);
-          const safeStep = escapeText(item.step);
-          const safeTime = escapeText(item.timeLabel);
-
-          return `
-            <article class="entry-card">
-              <div class="entry-time">${safeTime}</div>
-              <p class="entry-body">${safeBody}</p>
-              ${safeUnravel ? `<div class="entry-step">Lembar Menyingkap Retak: ${safeUnravel}</div>` : ''}
-              ${safeStep ? `<div class="entry-step">Lembar Pulang &amp; Bertahan: ${safeStep}</div>` : ''}
-            </article>
-          `;
-        }).join('');
+        listEl.innerHTML = items.map((item) => `
+          <article class="entry-card">
+            <div class="entry-time">${escapeText(item.timeLabel)}</div>
+            <p class="entry-body">${escapeText(item.body)}</p>
+            ${item.unravel ? `<div class="entry-step">Lembar Menyingkap Retak: ${escapeText(item.unravel)}</div>` : ''}
+            ${item.step ? `<div class="entry-step">Lembar Pulang &amp; Bertahan: ${escapeText(item.step)}</div>` : ''}
+          </article>
+        `).join('');
       }
 
-      form?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const body = (layDownInput?.value || '').trim();
-        if (!body) return;
+      savePrivateSheetsBtn?.addEventListener('click', () => {
+        const body = (sheet1?.value || '').trim();
+        const unravel = (sheet2?.value || '').trim();
+        const step = (sheet3?.value || '').trim();
+
+        if (!body && !unravel && !step) {
+          if (sheetSaveStatus) sheetSaveStatus.textContent = 'Tuliskan dulu isi suratmu sebelum menyimpan.';
+          return;
+        }
 
         const now = new Date();
         const timeLabel = now.toLocaleString('id-ID', {
@@ -677,69 +959,61 @@
           minute: '2-digit'
         });
 
-        const current = readEntries();
+        const current = readPrivateEntries();
         current.unshift({
           id: `safe-${Date.now()}`,
-          body,
-          unravel: (unravelInput?.value || '').trim(),
-          step: (nextStepInput?.value || '').trim(),
+          body: body || '(Catatan lanjutan pada lembar berikutnya)',
+          unravel,
+          step,
           timeLabel
         });
 
-        writeEntries(current);
-        form.reset();
-        if (statusEl) statusEl.textContent = 'Catatan tersimpan secara privat di perangkat ini.';
-        renderEntries();
+        writePrivateEntries(current);
+        renderPrivateEntries();
+        if (sheetSaveStatus) {
+          sheetSaveStatus.textContent = 'Suratmu tersimpan secara privat di perangkat ini.';
+        }
       });
 
-      renderEntries();
+      loadDraft();
+      renderPrivateEntries();
 
-      /* Secarik Notes ke Tali + Supabase */
-      const ropeForm = document.getElementById('ropeNoteForm');
-      const ropeAuthorInput = document.getElementById('ropeAuthorInput');
-      const ropeMessageInput = document.getElementById('ropeMessageInput');
-      const ropeStatus = document.getElementById('ropeStatus');
-      const sendSlipBtn = document.getElementById('sendSlipToRopeBtn');
-      const ropeTrack = document.getElementById('ropeTrack');
-      const twineCord = document.querySelector('.twine-cord');
-      const slideLeftBtn = document.getElementById('slideRopeLeft');
-      const slideRightBtn = document.getElementById('slideRopeRight');
+      /* Lapisan 3 & 4: Pesan Pejuang -> Tali Muncul Kanan ke Kiri -> Notes Satu per Satu */
+      const openFighterComposerBtn = document.getElementById('openFighterComposerBtn');
+      const fighterComposerBox = document.getElementById('fighterComposerBox');
+      const fighterNoteForm = document.getElementById('fighterNoteForm');
+      const fighterAuthorInput = document.getElementById('fighterAuthorInput');
+      const fighterMessageInput = document.getElementById('fighterMessageInput');
+      const deliverNoteToRopeBtn = document.getElementById('deliverNoteToRopeBtn');
+      const fighterNoteStatus = document.getElementById('fighterNoteStatus');
 
-      function readCachedNotes() {
+      const ropeGallerySection = document.getElementById('ropeGallerySection');
+      const twineLine = document.getElementById('twineLine');
+      const ropeNotesRow = document.getElementById('ropeNotesRow');
+      const ropeLeftBtn = document.getElementById('ropeLeftBtn');
+      const ropeRightBtn = document.getElementById('ropeRightBtn');
+
+      function readCachedRopeNotes() {
         try {
           const raw = localStorage.getItem(ROPE_CACHE_KEY);
           const parsed = raw ? JSON.parse(raw) : null;
-          return Array.isArray(parsed) && parsed.length ? parsed : [...SEED_NOTES];
+          return Array.isArray(parsed) && parsed.length ? parsed : [...SEED_FIGHTER_NOTES];
         } catch {
-          return [...SEED_NOTES];
+          return [...SEED_FIGHTER_NOTES];
         }
       }
 
-      function writeCachedNotes(items) {
+      function writeCachedRopeNotes(items) {
         try {
           localStorage.setItem(ROPE_CACHE_KEY, JSON.stringify(items));
         } catch {
-          // Abaikan jika storage dibatasi
+          // Abaikan error storage
         }
       }
 
-      let ropeNotes = readCachedNotes();
+      let ropeNotes = readCachedRopeNotes();
 
-      function renderRopeNotes() {
-        if (!ropeTrack) return;
-        ropeTrack.innerHTML = ropeNotes.map((note, idx) => {
-          const tilt = idx % 2 === 0 ? '-1.2deg' : '1.2deg';
-          return `
-            <article class="hanging-slip" style="--slip-tilt:${tilt};">
-              <span class="paper-tape" aria-hidden="true"></span>
-              <p class="hanging-slip-msg">“${escapeText(note.message)}”</p>
-              <div class="hanging-slip-author">${escapeText(note.author || 'Anonim')}</div>
-            </article>
-          `;
-        }).join('');
-      }
-
-      async function fetchNotesFromSupabase() {
+      async function fetchRopeNotesFromSupabase() {
         if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return;
         try {
           const res = await fetch(
@@ -759,15 +1033,14 @@
               author: r.author || 'Anonim',
               message: r.message || ''
             }));
-            writeCachedNotes(ropeNotes);
-            renderRopeNotes();
+            writeCachedRopeNotes(ropeNotes);
           }
         } catch {
-          // Gunakan cache lokal bila jaringan bermasalah
+          // Gunakan cache lokal jika jaringan bermasalah
         }
       }
 
-      async function insertNoteToSupabase(payload) {
+      async function saveRopeNoteToSupabase(payload) {
         if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return false;
         try {
           const res = await fetch(`${SUPABASE_URL}/rest/v1/ruang_aman_notes`, {
@@ -786,82 +1059,125 @@
         }
       }
 
-      function flySlipToRope(messageText, doneCallback) {
-        if (!ropeMessageInput || !twineCord) {
-          doneCallback();
-          return;
-        }
-        const fromRect = ropeMessageInput.getBoundingClientRect();
-        const toRect = twineCord.getBoundingClientRect();
+      /* Munculkan tali perlahan dari kanan ke kiri, lalu notes satu per satu */
+      function revealRopeAndNotesGradually(highlightFirstId = '') {
+        if (!ropeGallerySection || !twineLine || !ropeNotesRow) return;
 
-        const flyer = document.createElement('div');
-        flyer.className = 'flying-paper';
-        flyer.textContent = `“${messageText}”`;
-        flyer.style.left = `${Math.max(16, fromRect.left + 16)}px`;
-        flyer.style.top = `${Math.max(16, fromRect.top + 8)}px`;
-        flyer.style.opacity = '1';
-        flyer.style.transform = 'rotate(-2deg) scale(1)';
-        document.body.appendChild(flyer);
+        ropeGallerySection.classList.add('is-visible');
+        twineLine.classList.remove('is-drawn');
 
-        const destX = Math.max(20, Math.min(window.innerWidth - 230, toRect.left + 32));
-        const destY = Math.max(20, toRect.top - 12);
+        ropeNotesRow.innerHTML = ropeNotes.map((note, idx) => {
+          const angle = idx % 2 === 0 ? '-1.4deg' : '1.4deg';
+          const freshClass = note.id === highlightFirstId ? ' is-fresh-attach' : '';
+          return `
+            <article class="taped-note-card${freshClass}" style="--card-angle:${angle};">
+              <span class="paper-tape-strip" aria-hidden="true"></span>
+              <p class="taped-note-text">“${escapeText(note.message)}”</p>
+              <div class="taped-note-sender">${escapeText(note.author || 'Anonim')}</div>
+            </article>
+          `;
+        }).join('');
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
-            flyer.style.left = `${destX}px`;
-            flyer.style.top = `${destY}px`;
-            flyer.style.transform = 'rotate(1.5deg) scale(0.85)';
-            flyer.style.opacity = '0.9';
+            twineLine.classList.add('is-drawn');
+          });
+        });
+
+        const cards = Array.from(ropeNotesRow.querySelectorAll('.taped-note-card'));
+        cards.forEach((card, i) => {
+          setTimeout(() => {
+            card.classList.add('is-landed');
+          }, 550 + i * 260);
+        });
+      }
+
+      /* Animasi secarik notes terbang perlahan ke tali */
+      function flyNoteSlowlyToRope(messageText, onLanded) {
+        if (!fighterMessageInput || !twineLine) {
+          onLanded();
+          return;
+        }
+
+        const startRect = fighterMessageInput.getBoundingClientRect();
+        const targetRect = twineLine.getBoundingClientRect();
+
+        const flyer = document.createElement('div');
+        flyer.className = 'slow-flying-note';
+        flyer.textContent = `“${messageText}”`;
+        flyer.style.left = `${Math.max(16, startRect.left + 16)}px`;
+        flyer.style.top = `${Math.max(16, startRect.top + 8)}px`;
+        flyer.style.opacity = '1';
+        flyer.style.transform = 'rotate(-2.5deg) scale(1)';
+        document.body.appendChild(flyer);
+
+        const endX = Math.max(20, Math.min(window.innerWidth - 245, targetRect.left + 28));
+        const endY = Math.max(20, targetRect.top - 14);
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            flyer.style.left = `${endX}px`;
+            flyer.style.top = `${endY}px`;
+            flyer.style.transform = 'rotate(1.8deg) scale(0.88)';
+            flyer.style.opacity = '0.92';
           });
         });
 
         setTimeout(() => {
           flyer.style.opacity = '0';
-        }, 650);
+        }, 1150);
 
         setTimeout(() => {
           flyer.remove();
-          doneCallback();
-        }, 820);
+          onLanded();
+        }, 1420);
       }
 
-      ropeForm?.addEventListener('submit', async (e) => {
+      openFighterComposerBtn?.addEventListener('click', () => {
+        fighterComposerBox?.classList.add('is-open');
+        fighterComposerBox?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        fighterMessageInput?.focus();
+      });
+
+      fighterNoteForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const message = (ropeMessageInput?.value || '').trim();
-        const author = (ropeAuthorInput?.value || '').trim() || 'Anonim';
+        const message = (fighterMessageInput?.value || '').trim();
+        const author = (fighterAuthorInput?.value || '').trim() || 'Anonim';
         if (!message) return;
 
-        if (sendSlipBtn) sendSlipBtn.disabled = true;
-        if (ropeStatus) ropeStatus.textContent = 'Mengikat kertas ke tali...';
+        if (deliverNoteToRopeBtn) deliverNoteToRopeBtn.disabled = true;
+        if (fighterNoteStatus) fighterNoteStatus.textContent = 'Kertas sedang melayang perlahan ke tali...';
 
-        const savedRemote = await insertNoteToSupabase({ author, message });
+        const savedRemote = await saveRopeNoteToSupabase({ author, message });
 
-        flySlipToRope(message, () => {
-          ropeNotes = [{ id: `local-${Date.now()}`, author, message }, ...ropeNotes];
-          writeCachedNotes(ropeNotes);
-          renderRopeNotes();
+        flyNoteSlowlyToRope(message, () => {
+          const newId = `note-${Date.now()}`;
+          ropeNotes = [{ id: newId, author, message }, ...ropeNotes];
+          writeCachedRopeNotes(ropeNotes);
 
-          if (ropeMessageInput) ropeMessageInput.value = '';
-          if (sendSlipBtn) sendSlipBtn.disabled = false;
-          if (ropeStatus) {
-            ropeStatus.textContent = savedRemote
-              ? 'Kertas sudah terikat selotip di tali dan tersimpan di Supabase.'
-              : 'Kertas sudah terikat selotip di tali di perangkat ini.';
+          ropeGallerySection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          revealRopeAndNotesGradually(newId);
+
+          if (fighterMessageInput) fighterMessageInput.value = '';
+          if (deliverNoteToRopeBtn) deliverNoteToRopeBtn.disabled = false;
+          if (fighterNoteStatus) {
+            fighterNoteStatus.textContent = savedRemote
+              ? 'Notes sudah menempel di tali dengan selotip dan tersimpan di Supabase.'
+              : 'Notes sudah menempel di tali dengan selotip di perangkat ini.';
           }
-          ropeTrack?.scrollTo({ left: 0, behavior: 'smooth' });
+          ropeNotesRow?.scrollTo({ left: 0, behavior: 'smooth' });
         });
       });
 
-      slideLeftBtn?.addEventListener('click', () => {
-        ropeTrack?.scrollBy({ left: -245, behavior: 'smooth' });
+      ropeLeftBtn?.addEventListener('click', () => {
+        ropeNotesRow?.scrollBy({ left: -250, behavior: 'smooth' });
       });
 
-      slideRightBtn?.addEventListener('click', () => {
-        ropeTrack?.scrollBy({ left: 245, behavior: 'smooth' });
+      ropeRightBtn?.addEventListener('click', () => {
+        ropeNotesRow?.scrollBy({ left: 250, behavior: 'smooth' });
       });
 
-      renderRopeNotes();
-      fetchNotesFromSupabase();
+      fetchRopeNotesFromSupabase();
     })();
   </script>
 </body>
