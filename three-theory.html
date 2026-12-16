@@ -1787,6 +1787,31 @@
         loadExistingPlan();
       } catch (err) {}
     })();
+  <script>
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('#startCommitBtn');
+      if (!btn) return;
+
+      e.preventDefault();
+      const panel = document.getElementById('commitmentPanel');
+      if (!panel) return;
+
+      const currentlyHidden =
+        window.getComputedStyle(panel).display === 'none' ||
+        !panel.classList.contains('is-open');
+
+      if (currentlyHidden) {
+        panel.classList.add('is-open');
+        panel.style.display = 'block';
+        btn.setAttribute('aria-expanded', 'true');
+        const input = document.getElementById('commitmentInput');
+        if (input) input.focus();
+      } else {
+        panel.classList.remove('is-open');
+        panel.style.display = 'none';
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
   </script>
 </body>
 </html>
