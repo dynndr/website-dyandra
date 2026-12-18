@@ -55,7 +55,6 @@
       padding: 28px 24px 88px;
     }
 
-    /* Header Editorial */
     header {
       display: flex;
       justify-content: space-between;
@@ -107,7 +106,6 @@
       background: rgba(16, 28, 48, 0.72);
     }
 
-    /* Masthead Editorial */
     .editorial-mast {
       padding: 18px 4px 48px;
       margin-bottom: 64px;
@@ -194,7 +192,6 @@
       font-style: normal;
     }
 
-    /* Bagian Halaman */
     .section-block {
       margin-bottom: 76px;
     }
@@ -222,7 +219,6 @@
       color: var(--accent-ice);
     }
 
-    /* Narasi Asal-Usul */
     .origin-sheet {
       background: rgba(16, 28, 48, 0.56);
       border-top: 1px solid var(--border-editorial);
@@ -262,7 +258,6 @@
       color: var(--text-primary);
     }
 
-    /* Album Perjalanan */
     .album-intro {
       max-width: 660px;
       color: var(--text-secondary);
@@ -353,7 +348,6 @@
       line-height: 1.68;
     }
 
-    /* Sunya · Bara · Karsa */
     .pillars-editorial-list {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -425,7 +419,6 @@
       color: var(--text-muted);
     }
 
-    /* Komitmen & Konstelasi 30 Hari */
     .commitment-section {
       position: relative;
       z-index: 1;
@@ -569,7 +562,6 @@
 
     .mapping-workspace.is-visible { display: block; }
 
-    /* Framework Konstelasi Bintang di Atas Peta */
     .constellation-box {
       background:
         radial-gradient(circle at 50% 35%, rgba(59, 130, 246, 0.12), transparent 65%),
@@ -623,9 +615,7 @@
       display: block;
     }
 
-    .star-node-group {
-      cursor: pointer;
-    }
+    .star-node-group { cursor: pointer; }
 
     .star-dot {
       transition: r 0.22s ease, opacity 0.22s ease, fill 0.22s ease;
@@ -732,9 +722,7 @@
       transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .day-card.is-highlighted {
-      border-color: var(--accent-amber);
-    }
+    .day-card.is-highlighted { border-color: var(--accent-amber); }
 
     .day-card.is-done {
       border-color: rgba(52, 211, 153, 0.45);
@@ -1191,8 +1179,23 @@
       const PARTICIPANT_KEY = 'dyandra_tt_participant_code_v1';
       const LOCAL_SNAPSHOT_KEY = 'dyandra_tt_local_plan_v4';
 
-      const startBtn = document.getElementById('startCommitBtn');
-      const panel = document.getElementById('commitmentPanel');
+      // Event delegation agar tombol tetap merespons meski ada error pada blok lain
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest('#startCommitBtn');
+        if (!btn) return;
+        e.preventDefault();
+        const panelEl = document.getElementById('commitmentPanel');
+        if (!panelEl) return;
+        const shouldOpen = !panelEl.classList.contains('is-open');
+        panelEl.classList.toggle('is-open', shouldOpen);
+        panelEl.style.display = shouldOpen ? 'block' : 'none';
+        btn.setAttribute('aria-expanded', String(shouldOpen));
+        if (shouldOpen) {
+          const inputEl = document.getElementById('commitmentInput');
+          if (inputEl) inputEl.focus();
+        }
+      });
+
       const choicePills = document.querySelectorAll('.choice-pill');
       const triggerInput = document.getElementById('triggerInput');
       const commitmentInput = document.getElementById('commitmentInput');
@@ -1210,18 +1213,6 @@
       const aiAdaptiveInsight = document.getElementById('aiAdaptiveInsight');
       const weekTabs = document.querySelectorAll('.week-tab');
       const dailyListContainer = document.getElementById('dailyListContainer');
-
-      // Pasang klik tombol utama di awal supaya selalu merespons
-      if (startBtn && panel) {
-        startBtn.addEventListener('click', function () {
-          const isOpen = panel.classList.contains('is-open');
-          panel.classList.toggle('is-open', !isOpen);
-          startBtn.setAttribute('aria-expanded', String(!isOpen));
-          if (!isOpen && commitmentInput) {
-            commitmentInput.focus();
-          }
-        });
-      }
 
       let selectedPillar = 'Sunya';
       let selectedMinutes = 10;
@@ -1287,14 +1278,7 @@
         else if (/(malas|mager|nunda|prokrastinasi|berat memulai)/.test(lower)) triggerAngle = 'procrastination';
         else if (/(ragu|overthink|cemas|takut salah|perfeksionis)/.test(lower)) triggerAngle = 'overthink';
 
-        return {
-          raw: clean,
-          subject,
-          actionCore,
-          purposeCore,
-          trigger: triggerClean,
-          triggerAngle
-        };
+        return { raw: clean, subject, actionCore, purposeCore, trigger: triggerClean, triggerAngle };
       }
 
       const PARAPHRASE_ANGLES = [
@@ -1304,17 +1288,11 @@
         }),
         (ctx, mins, pillar, day) => {
           const triggerNote =
-            ctx.triggerAngle === 'fatigue'
-              ? 'saat energi mulai turun atau waktu terasa mepet'
-              : ctx.triggerAngle === 'distraction'
-              ? 'saat godaan buka layar/notifikasi mulai muncul'
-              : ctx.triggerAngle === 'procrastination'
-              ? 'saat rasa enggan memulai mencoba menawar waktu'
-              : ctx.triggerAngle === 'overthink'
-              ? 'saat pikiran mulai mempertanyakan apakah hasilnya sudah cukup bagus'
-              : ctx.trigger
-              ? `saat ${ctx.trigger} muncul`
-              : 'saat ritme harian mulai goyah';
+            ctx.triggerAngle === 'fatigue' ? 'saat energi mulai turun atau waktu terasa mepet' :
+            ctx.triggerAngle === 'distraction' ? 'saat godaan buka layar/notifikasi mulai muncul' :
+            ctx.triggerAngle === 'procrastination' ? 'saat rasa enggan memulai mencoba menawar waktu' :
+            ctx.triggerAngle === 'overthink' ? 'saat pikiran mulai mempertanyakan apakah hasilnya sudah cukup bagus' :
+            ctx.trigger ? `saat ${ctx.trigger} muncul` : 'saat ritme harian mulai goyah';
 
           return {
             target: `Menjaga ${ctx.actionCore} tetap jalan saat hambatan muncul`,
@@ -1371,30 +1349,12 @@
       function generateRefined30DayPlan(commitmentText, pillar, minutes, triggerText, startDateStr) {
         const days = [];
         let lastAngle = -1;
-
         for (let day = 1; day <= 30; day++) {
           let chosenAngle = (day - 1) % PARAPHRASE_ANGLES.length;
-          if (chosenAngle === lastAngle) {
-            chosenAngle = (chosenAngle + 1) % PARAPHRASE_ANGLES.length;
-          }
+          if (chosenAngle === lastAngle) chosenAngle = (chosenAngle + 1) % PARAPHRASE_ANGLES.length;
           lastAngle = chosenAngle;
-
-          days.push(
-            buildRefinedDayItem(
-              day,
-              commitmentText,
-              pillar,
-              minutes,
-              triggerText,
-              startDateStr,
-              chosenAngle,
-              false,
-              'normal',
-              null
-            )
-          );
+          days.push(buildRefinedDayItem(day, commitmentText, pillar, minutes, triggerText, startDateStr, chosenAngle));
         }
-
         return days;
       }
 
@@ -1413,7 +1373,6 @@
       function selectChoice(group, val) {
         if (group === 'pillar') selectedPillar = val;
         if (group === 'minutes') selectedMinutes = Number(val) || 10;
-
         choicePills.forEach(btn => {
           if (btn.dataset.group === group) {
             btn.classList.toggle('is-selected', btn.dataset.value === String(val));
@@ -1423,14 +1382,12 @@
 
       function renderConstellation(plan) {
         if (!plan || !Array.isArray(plan.days) || !constellationStars) return;
-
         const doneSet = new Set(plan.days.filter(d => d.completed).map(d => d.day_number));
         const total = plan.days.length || 30;
         const doneCount = doneSet.size;
         const pct = Math.round((doneCount / total) * 100);
 
         if (constellationSummary) constellationSummary.textContent = `${doneCount} / ${total} bintang menyala · ${pct}%`;
-
         if (constellationWeb) {
           constellationWeb.innerHTML = CONSTELLATION_EDGES.map(([aIdx, bIdx]) => {
             const [x1, y1] = STAR_COORDS[aIdx];
@@ -1438,12 +1395,9 @@
             return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(150, 190, 238, 0.14)" stroke-width="1" stroke-dasharray="2 3" />`;
           }).join('');
         }
-
         if (constellationActiveLinks) {
           constellationActiveLinks.innerHTML = CONSTELLATION_EDGES.map(([aIdx, bIdx]) => {
-            const dayA = aIdx + 1;
-            const dayB = bIdx + 1;
-            if (!doneSet.has(dayA) || !doneSet.has(dayB)) return '';
+            if (!doneSet.has(aIdx + 1) || !doneSet.has(bIdx + 1)) return '';
             const [x1, y1] = STAR_COORDS[aIdx];
             const [x2, y2] = STAR_COORDS[bIdx];
             return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(223, 188, 131, 0.78)" stroke-width="1.65" filter="url(#starGlow)" />`;
@@ -1456,37 +1410,22 @@
           const isSelected = highlightedDay === dayNum;
           const fill = isDone ? '#F6D99F' : (isSelected ? '#96BEEE' : '#415575');
           const radius = isDone ? (isSelected ? 7.2 : 5.8) : (isSelected ? 5.6 : 4.1);
-          const opacity = isDone ? 1 : (isSelected ? 0.95 : 0.65);
-          const filterAttr = isDone ? 'url(#starGlow)' : '';
-
           return `
-            <g class="star-node-group" data-star-day="${dayNum}" tabindex="0" role="button" aria-label="Hari ke-${dayNum} ${isDone ? 'sudah dijalani' : 'belum ditandai'}">
+            <g class="star-node-group" data-star-day="${dayNum}" tabindex="0" role="button">
               <circle cx="${cx}" cy="${cy}" r="12" fill="transparent" />
-              <circle class="star-dot" cx="${cx}" cy="${cy}" r="${radius}" fill="${fill}" opacity="${opacity}" filter="${filterAttr}" />
+              <circle class="star-dot" cx="${cx}" cy="${cy}" r="${radius}" fill="${fill}" opacity="${isDone ? 1 : 0.7}" filter="${isDone ? 'url(#starGlow)' : ''}" />
               <text x="${cx}" y="${cy - 9}" text-anchor="middle" fill="${isDone ? '#F4F7FC' : '#7F93B3'}" font-size="9.5" font-family="Plus Jakarta Sans, sans-serif">${dayNum}</text>
             </g>
           `;
         }).join('');
 
         constellationStars.querySelectorAll('[data-star-day]').forEach(el => {
-          const dayNum = Number(el.dataset.starDay);
-          const activateStar = () => {
+          el.addEventListener('click', () => {
+            const dayNum = Number(el.dataset.starDay);
             highlightedDay = dayNum;
             const targetWeek = dayNum <= 7 ? 1 : dayNum <= 14 ? 2 : dayNum <= 21 ? 3 : 4;
-            const dayItem = plan.days.find(d => d.day_number === dayNum);
-            const statusLabel = dayItem && dayItem.completed ? 'sudah dijalani' : 'belum ditandai';
-            if (constellationReadout) {
-              constellationReadout.textContent = `Hari ke-${dayNum} (${dayItem ? dayItem.scheduled_date : ''}) · ${statusLabel}`;
-            }
+            if (constellationReadout) constellationReadout.textContent = `Hari ke-${dayNum} dipilih`;
             renderDailyWeek(targetWeek);
-          };
-
-          el.addEventListener('click', activateStar);
-          el.addEventListener('keydown', (ev) => {
-            if (ev.key === 'Enter' || ev.key === ' ') {
-              ev.preventDefault();
-              activateStar();
-            }
           });
         });
       }
@@ -1499,16 +1438,15 @@
         const weekDays = currentPlan.days.filter(item => item.week === weekNum);
         dailyListContainer.innerHTML = weekDays.map(item => {
           const mode = item.energy_mode || 'normal';
-          const formattedBody = formatDailyBodyWithEnergy(item, currentPlan);
           return `
             <article class="day-card ${item.completed ? 'is-done' : ''} ${highlightedDay === item.day_number ? 'is-highlighted' : ''}" data-day="${item.day_number}">
               <div class="day-info">
-                <div class="day-header-line">Hari ${item.day_number} dari 30 · ${item.scheduled_date} · ${item.stage_code || 'Pekan ' + item.week}</div>
+                <div class="day-header-line">Hari ${item.day_number} dari 30 · ${item.scheduled_date} · ${item.stage_code}</div>
                 <h3 class="day-theme">${item.phase_label}</h3>
                 <span class="day-target-pill">Target hari ini: ${item.daily_target}</span>
-                <p class="day-task">${formattedBody}</p>
+                <p class="day-task">${formatDailyBodyWithEnergy(item, currentPlan)}</p>
                 <div class="day-controls-row">
-                  <div class="day-mood-row" role="group" aria-label="Kondisi hari ke-${item.day_number}">
+                  <div class="day-mood-row">
                     <span class="day-mood-label">Kondisi:</span>
                     <button type="button" class="mood-chip ${mode === 'normal' ? 'is-active' : ''}" data-mood-day="${item.day_number}" data-mood="normal">Normal</button>
                     <button type="button" class="mood-chip ${mode === 'low' ? 'is-active' : ''}" data-mood-day="${item.day_number}" data-mood="low">Padat / capek</button>
@@ -1541,30 +1479,21 @@
         dailyListContainer.querySelectorAll('[data-rephrase-day]').forEach(btn => {
           btn.addEventListener('click', async () => {
             const dNum = Number(btn.dataset.rephraseDay);
-            if (!currentPlan) return;
             const idx = currentPlan.days.findIndex(d => d.day_number === dNum);
             if (idx === -1) return;
             const prev = currentPlan.days[idx];
             const nextAngle = ((prev.variant_offset || 0) + 1) % PARAPHRASE_ANGLES.length;
             const updatedDay = buildRefinedDayItem(
-              dNum,
-              currentPlan.commitment_text,
-              currentPlan.pillar,
-              currentPlan.daily_minutes,
-              currentPlan.trigger_context || '',
-              currentPlan.started_at,
-              nextAngle,
-              prev.completed,
-              prev.energy_mode,
-              prev.scheduled_date
+              dNum, currentPlan.commitment_text, currentPlan.pillar, currentPlan.daily_minutes,
+              currentPlan.trigger_context || '', currentPlan.started_at, nextAngle,
+              prev.completed, prev.energy_mode, prev.scheduled_date
             );
             currentPlan.days[idx] = updatedDay;
             renderWorkspace(currentPlan, false);
 
             if (sb && currentPlan.id) {
               try {
-                await sb
-                  .from('three_theory_daily_logs')
+                await sb.from('three_theory_daily_logs')
                   .update({ action_prompt: `${updatedDay.daily_target} — ${updatedDay.action_prompt}` })
                   .eq('commitment_id', currentPlan.id)
                   .eq('day_number', dNum);
@@ -1588,7 +1517,7 @@
         }
         if (aiAdaptiveInsight) {
           aiAdaptiveInsight.textContent =
-            `Fokus terdeteksi: ${ctx.actionCore}${ctx.purposeCore ? ` (tujuan: ${ctx.purposeCore})` : ''}. Tiap hari (1/30–30/30) divariasikan sudut pandangnya tanpa pengulangan beruntun—kamu bisa klik "Parafrase Ulang" atau sesuaikan kondisi hari kapan saja.`;
+            `Fokus terdeteksi: ${ctx.actionCore}${ctx.purposeCore ? ` (tujuan: ${ctx.purposeCore})` : ''}. Tiap hari (1/30–30/30) divariasikan sudut pandangnya.`;
         }
         if (workspace) workspace.classList.add('is-visible');
         renderConstellation(plan);
@@ -1607,29 +1536,16 @@
         if (!currentPlan) return;
         const target = currentPlan.days.find(d => d.day_number === dayNumber);
         if (!target) return;
-
-        const nextCompleted = !target.completed;
-        target.completed = nextCompleted;
+        target.completed = !target.completed;
         highlightedDay = dayNumber;
-        if (constellationReadout) {
-          constellationReadout.textContent = `Hari ke-${dayNumber} (${target.scheduled_date}) · ${nextCompleted ? 'sudah dijalani' : 'belum ditandai'}`;
-        }
         renderWorkspace(currentPlan, false);
 
         if (sb && currentPlan.id) {
           try {
-            const { error } = await sb
-              .from('three_theory_daily_logs')
-              .update({
-                completed: nextCompleted,
-                completed_at: nextCompleted ? new Date().toISOString() : null
-              })
+            await sb.from('three_theory_daily_logs')
+              .update({ completed: target.completed, completed_at: target.completed ? new Date().toISOString() : null })
               .eq('commitment_id', currentPlan.id)
               .eq('day_number', dayNumber);
-
-            if (error && statusNote) {
-              statusNote.textContent = 'Catatan harianmu sudah tersimpan di perangkat ini.';
-            }
           } catch (err) {}
         }
       }
@@ -1648,17 +1564,14 @@
           days: generatedDays
         };
 
-        if (!sb) {
-          if (statusNote) statusNote.textContent = 'Komitmen tersimpan. Peta 30 hari dengan parafrase bervariasi sudah siap.';
-          renderWorkspace(localPlan, true);
-          return;
-        }
+        if (statusNote) statusNote.textContent = 'Komitmen tersimpan. Peta 30 hari sudah siap.';
+        renderWorkspace(localPlan, true);
 
+        if (!sb) return;
         if (saveBtn) saveBtn.disabled = true;
-        if (statusNote) statusNote.textContent = 'Lagi meracik target & parafrase harian 1–30...';
 
         try {
-          const { data: createdCommitment, error: commitErr } = await sb
+          const { data: createdCommitment } = await sb
             .from('three_theory_commitments')
             .insert({
               participant_code: participantCode,
@@ -1671,30 +1584,19 @@
             .select()
             .single();
 
-          if (commitErr || !createdCommitment) {
-            if (saveBtn) saveBtn.disabled = false;
-            if (statusNote) statusNote.textContent = 'Komitmen tersimpan. Peta 30 hari dengan parafrase bervariasi sudah siap.';
-            renderWorkspace(localPlan, true);
-            return;
+          if (createdCommitment) {
+            localPlan.id = createdCommitment.id;
+            const logRows = generatedDays.map(d => ({
+              commitment_id: createdCommitment.id,
+              day_number: d.day_number,
+              scheduled_date: d.scheduled_date,
+              action_prompt: `${d.daily_target} — ${d.action_prompt}`,
+              completed: false
+            }));
+            await sb.from('three_theory_daily_logs').insert(logRows);
           }
-
-          const logRows = generatedDays.map(d => ({
-            commitment_id: createdCommitment.id,
-            day_number: d.day_number,
-            scheduled_date: d.scheduled_date,
-            action_prompt: `${d.daily_target} — ${d.action_prompt}`,
-            completed: false
-          }));
-
-          await sb.from('three_theory_daily_logs').insert(logRows);
-
+        } catch (err) {} finally {
           if (saveBtn) saveBtn.disabled = false;
-          if (statusNote) statusNote.textContent = 'Komitmen tersimpan. Peta 30 hari dengan parafrase bervariasi sudah siap.';
-          renderWorkspace({ ...localPlan, id: createdCommitment.id }, true);
-        } catch (err) {
-          if (saveBtn) saveBtn.disabled = false;
-          if (statusNote) statusNote.textContent = 'Komitmen tersimpan. Peta 30 hari dengan parafrase bervariasi sudah siap.';
-          renderWorkspace(localPlan, true);
         }
       }
 
@@ -1724,7 +1626,6 @@
                   latestCommit.trigger_context || '',
                   latestCommit.started_at
                 );
-
                 const hydratedDays = freshDays.map(genDay => {
                   const dbRow = logs.find(r => r.day_number === genDay.day_number);
                   return {
@@ -1733,12 +1634,10 @@
                     completed: dbRow ? Boolean(dbRow.completed) : false
                   };
                 });
-
                 selectChoice('pillar', latestCommit.pillar);
                 selectChoice('minutes', latestCommit.daily_minutes);
                 if (latestCommit.trigger_context && triggerInput) triggerInput.value = latestCommit.trigger_context;
                 if (commitmentInput) commitmentInput.value = latestCommit.commitment_text;
-
                 renderWorkspace({ ...latestCommit, days: hydratedDays }, false);
                 return;
               }
@@ -1783,35 +1682,8 @@
         });
       }
 
-      try {
-        loadExistingPlan();
-      } catch (err) {}
+      loadExistingPlan();
     })();
-  <script>
-    document.addEventListener('click', function (e) {
-      const btn = e.target.closest('#startCommitBtn');
-      if (!btn) return;
-
-      e.preventDefault();
-      const panel = document.getElementById('commitmentPanel');
-      if (!panel) return;
-
-      const currentlyHidden =
-        window.getComputedStyle(panel).display === 'none' ||
-        !panel.classList.contains('is-open');
-
-      if (currentlyHidden) {
-        panel.classList.add('is-open');
-        panel.style.display = 'block';
-        btn.setAttribute('aria-expanded', 'true');
-        const input = document.getElementById('commitmentInput');
-        if (input) input.focus();
-      } else {
-        panel.classList.remove('is-open');
-        panel.style.display = 'none';
-        btn.setAttribute('aria-expanded', 'false');
-      }
-    });
   </script>
 </body>
 </html>
