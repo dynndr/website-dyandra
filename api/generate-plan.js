@@ -14,25 +14,40 @@ export default async function handler(req, res) {
   }
 
   const prompt = `
-Kamu adalah perencana perilaku 30 hari untuk aplikasi "The 30 Theory" (berbasis fase Sunya, Bara, Karsa).
+Kamu adalah perencana perilaku 30 hari untuk "The 30 Theory" (fase Sunya, Bara, Karsa).
 Data user:
 - Komitmen utama: ${commitment}
 - Fokus area: ${focusArea || 'Umum'}
 - Budget bulanan (IDR): ${budget || 0}
-- Waktu luang per hari (jam): ${dailyHours || 1}
+- Kapasitas per hari (jam): ${dailyHours || 1.5}
 
-Buatkan rencana dalam format JSON valid SAJA dengan struktur persis:
+Buat JSON valid SAJA (tanpa markdown) dengan struktur:
 {
-  "visionSummary": "1 kalimat visi singkat untuk tahun depan",
+  "visionSummary": "1 kalimat visi singkat",
   "mit": ["MIT 1", "MIT 2", "MIT 3"],
-  "sunyaPrompt": "1 pertanyaan refleksi harian khusus untuk komitmen user",
-  "baraMva": "1 aksi versi 5 menit saat user lagi malas/capek",
+  "sunyaPrompt": "1 pertanyaan refleksi harian",
+  "baraMva": "aksi versi 5 menit saat energi rendah",
   "scheduleSample": [
-    { "time": "07:00", "period": "Morning", "title": "...", "tag": "SELF-CARE" },
-    { "time": "14:00", "period": "Afternoon", "title": "...", "tag": "WORK" },
-    { "time": "20:00", "period": "Evening", "title": "...", "tag": "GROWTH" }
+    { "time": "08:00", "period": "Pagi", "title": "...", "tag": "SUNYA" },
+    { "time": "14:00", "period": "Siang", "title": "...", "tag": "KARSA" },
+    { "time": "20:30", "period": "Malam", "title": "...", "tag": "BARA" }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "stage": "Fondasi",
+      "sunya": "Fokus tenang hari 1",
+      "bara": "Versi 5 menit hari 1",
+      "karsa": "Target utama hari 1",
+      "slots": [
+        { "slot": "Pagi", "clock": "08:00", "title": "..." },
+        { "slot": "Siang", "clock": "13:30", "title": "..." },
+        { "slot": "Malam", "clock": "20:00", "title": "..." }
+      ]
+    }
   ]
 }
+Wajib isi "days" lengkap dari day 1 sampai day 30 dengan progres bertahap (Minggu 1 fondasi, Minggu 2 konsistensi & hambatan, Minggu 3 pendalaman, Minggu 4 evaluasi & penguncian). Setiap hari harus berbeda, spesifik, dan realistis untuk ${dailyHours || 1.5} jam/hari.
 `;
 
   try {
