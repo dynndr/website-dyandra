@@ -454,6 +454,8 @@
     .btn-commit-primary {
       position: relative;
       z-index: 2;
+      display: inline-block;
+      text-decoration: none;
       background: #F4F7FC;
       color: #080B12;
       border: none;
@@ -464,12 +466,14 @@
       font-weight: 700;
       cursor: pointer;
       pointer-events: auto;
-      transition: transform 0.2s, background 0.2s;
+      box-shadow: 0 0 18px rgba(150, 190, 238, 0.45), 0 0 32px rgba(223, 188, 131, 0.28);
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
     }
 
     .btn-commit-primary:hover {
-      transform: translateY(-1px);
-      background: #DCE8FA;
+      transform: translateY(-2px);
+      background: #FFFFFF;
+      box-shadow: 0 0 26px rgba(150, 190, 238, 0.72), 0 0 42px rgba(223, 188, 131, 0.45);
     }
 
     .btn-commit-primary:disabled {
@@ -1066,9 +1070,9 @@
         Tulis satu komitmen yang realistis buat dirimu sendiri. Mesin peracik harian akan memparafrasa target per hari secara bervariasi sesuai maksud komitmen, durasi, dan kondisi harianmu.
       </p>
 
-      <button type="button" class="btn-commit-primary" id="startCommitBtn" aria-expanded="false" aria-controls="commitmentPanel">
+      <a href="workspace-30.html" class="btn-commit-primary" id="startCommitBtn">
         Mulai Berkomitmen
-      </button>
+      </a>
 
       <div class="commitment-panel" id="commitmentPanel">
         <span class="commitment-field-label">1. Titik mana yang paling pengen kamu latih sekarang?</span>
@@ -1179,23 +1183,6 @@
       const PARTICIPANT_KEY = 'dyandra_tt_participant_code_v1';
       const LOCAL_SNAPSHOT_KEY = 'dyandra_tt_local_plan_v4';
 
-      // Event delegation agar tombol tetap merespons meski ada error pada blok lain
-      document.addEventListener('click', function (e) {
-        const btn = e.target.closest('#startCommitBtn');
-        if (!btn) return;
-        e.preventDefault();
-        const panelEl = document.getElementById('commitmentPanel');
-        if (!panelEl) return;
-        const shouldOpen = !panelEl.classList.contains('is-open');
-        panelEl.classList.toggle('is-open', shouldOpen);
-        panelEl.style.display = shouldOpen ? 'block' : 'none';
-        btn.setAttribute('aria-expanded', String(shouldOpen));
-        if (shouldOpen) {
-          const inputEl = document.getElementById('commitmentInput');
-          if (inputEl) inputEl.focus();
-        }
-      });
-
       const choicePills = document.querySelectorAll('.choice-pill');
       const triggerInput = document.getElementById('triggerInput');
       const commitmentInput = document.getElementById('commitmentInput');
@@ -1298,7 +1285,7 @@
             target: `Menjaga ${ctx.actionCore} tetap jalan saat hambatan muncul`,
             body: `Pada hari ke-${day}, siapkan respons sadar ${triggerNote}. Alokasikan ${mins} menit untuk menjaga ${ctx.subject} tetap berjalan dalam koridor ${pillar}—cukup selesaikan satu unit kerja yang jelas lalu berhenti dengan rapi.`
           };
-        }),
+        },
         (ctx, mins, pillar, day) => ({
           target: `Menuntaskan satu porsi terukur dalam ${mins} menit`,
           body: `Di hari ke-${day}, tentukan sejak awal seperti apa bentuk "cukup" untuk ${ctx.actionCore} dalam ${mins} menit. Dengan batas yang jelas, kamu tidak perlu menebak-nebak apakah hari ini sudah berhasil—cukup penuhi target kecil yang disepakati.`
