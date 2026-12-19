@@ -1,510 +1,1738 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruang Komitmen 30 Hari — The 30 Theory</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>The 30 Theory — Special Commitment Workspace</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0c0e13',
+            navy: '#111622',
+            surface: '#151b28',
+            surfaceHover: '#1c2435',
+            maroon: '#7a2e3a',
+            gold: '#c9a86a',
+            ivory: '#ede7db',
+            muted: '#9aa0ad',
+            hairline: '#242c3d'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg-void: #06070C;
-      --bg-surface: #0D101B;
-      --bg-card: #131829;
-      --bg-card-soft: #181E33;
-      --border: rgba(214, 198, 235, 0.16);
-      --border-strong: rgba(223, 188, 131, 0.34);
-      --text: #F5F3FA;
-      --text-soft: #C3BDD3;
-      --text-muted: #87819B;
-      --plum: #B89CE0;
-      --gold: #DFBC83;
-      --ice: #96BEEE;
-      --mint: #5EEAD4;
+      --bg: #0c0e13;
+      --navy: #111622;
+      --surface: #151b28;
+      --maroon: #7a2e3a;
+      --gold: #c9a86a;
+      --ivory: #ede7db;
+      --hairline: #242c3d;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background:
-        radial-gradient(circle at 15% 8%, rgba(184, 156, 224, 0.18), transparent 42%),
-        radial-gradient(circle at 86% 18%, rgba(223, 188, 131, 0.12), transparent 40%),
-        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-surface) 55%, #090C15 100%);
-      color: var(--text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.72;
-      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--ivory);
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(201, 168, 106, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 88% 92%, rgba(122, 46, 58, 0.09) 0%, transparent 45%);
+      background-attachment: fixed;
     }
 
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 24px 20px 88px; }
-
-    .topbar {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-      padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--border);
-    }
-    .brand { display: flex; align-items: baseline; gap: 10px; }
-    .logo {
-      font-family: 'Caveat', cursive; font-size: 2rem; font-weight: 700;
-      color: var(--text); text-decoration: none; transform: rotate(-2deg);
-    }
-    .sub { font-family: 'Newsreader', serif; font-style: italic; color: var(--gold); font-size: 0.96rem; }
-    .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill-link {
-      text-decoration: none; color: var(--text-soft); font-size: 0.82rem;
-      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border);
-      background: rgba(19, 24, 41, 0.72);
-    }
-
-    .hero-card {
-      background: linear-gradient(160deg, rgba(24, 30, 51, 0.9), rgba(11, 14, 24, 0.95));
-      border: 1px solid var(--border-strong); border-radius: 24px; padding: 28px;
-      margin-bottom: 20px;
-    }
-    .hero-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 22px; align-items: start; }
-    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
-
-    .kicker { font-family: 'Newsreader', serif; font-style: italic; color: var(--gold); font-size: 0.96rem; }
-    h1 { font-family: 'Newsreader', serif; font-size: clamp(2rem, 4vw, 2.7rem); font-weight: 400; line-height: 1.15; margin: 4px 0 12px; }
-    h1 em { font-style: italic; color: var(--plum); }
-    .intro-copy p { color: var(--text-soft); font-size: 0.95rem; margin-bottom: 12px; }
-    .intro-copy p:last-child { margin-bottom: 0; }
-
-    .vision-box {
-      background: rgba(8, 10, 18, 0.72); border: 1px solid var(--border);
-      border-radius: 18px; padding: 18px;
-    }
-    .vision-tag { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
-    .vision-quote { font-family: 'Newsreader', serif; font-size: 1.12rem; color: var(--text); margin: 8px 0 14px; }
-    .meta-row { display: flex; justify-content: space-between; gap: 10px; font-size: 0.8rem; color: var(--text-muted); padding-top: 10px; border-top: 1px solid var(--border); }
-
-    .toolbar {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-    .seg {
-      display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px;
-      background: rgba(10, 13, 23, 0.9); border: 1px solid var(--border);
-    }
-    .seg button {
-      background: transparent; border: none; color: var(--text-soft); border-radius: 999px;
-      padding: 7px 14px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
-    }
-    .seg button.active { background: linear-gradient(135deg, var(--gold), var(--plum)); color: #090B12; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0c0e13; }
+    ::-webkit-scrollbar-thumb { background: #242c3d; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #c9a86a; }
 
     .card {
-      background: rgba(19, 24, 41, 0.82); border: 1px solid var(--border);
-      border-radius: 20px; padding: 22px; margin-bottom: 18px;
+      background: rgba(17, 22, 34, 0.88);
+      border: 1px solid var(--hairline);
+      backdrop-filter: blur(8px);
     }
-    .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-    .card-title { font-family: 'Newsreader', serif; font-size: 1.42rem; font-weight: 400; }
-    .card-note { font-size: 0.83rem; color: var(--text-muted); }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
-
-    label { display: block; font-size: 0.79rem; color: var(--plum); font-weight: 600; margin-bottom: 5px; }
-    .input, .select, .textarea {
-      width: 100%; background: rgba(7, 9, 16, 0.9); color: var(--text);
-      border: 1px solid var(--border); border-radius: 12px; padding: 10px 13px; font-family: inherit; font-size: 0.89rem;
+    .gold-btn {
+      background: linear-gradient(135deg, #c9a86a 0%, #a88647 100%);
+      color: #0c0e13;
+      transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #F4E1BE); color: #090B12; border: none;
-      border-radius: 999px; padding: 11px 22px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    .gold-btn:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 6px 20px rgba(201, 168, 106, 0.22);
     }
-    .btn-ghost {
-      background: rgba(12, 16, 29, 0.88); color: var(--text); border: 1px solid var(--border);
-      border-radius: 999px; padding: 9px 16px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    .gold-btn:active { transform: scale(0.98); }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
     }
-    .status { margin-top: 10px; font-family: 'Newsreader', serif; font-style: italic; color: var(--gold); min-height: 20px; }
-
-    .essentials { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; }
-    @media (max-width: 780px) { .essentials { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .ess-btn {
-      background: rgba(9, 12, 22, 0.85); border: 1px solid var(--border); border-radius: 15px;
-      padding: 12px 8px; text-align: center; color: var(--text-soft); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .ess-ring {
-      width: 24px; height: 24px; border-radius: 50%; margin: 0 auto 6px;
-      border: 2px solid var(--text-muted); display: grid; place-items: center; font-size: 0.72rem;
+
+    .breath-circle {
+      transition: transform 1.2s ease-in-out, box-shadow 1.2s ease-in-out;
     }
-    .ess-btn.done { border-color: rgba(94, 234, 212, 0.55); color: var(--text); }
-    .ess-btn.done .ess-ring { background: var(--mint); border-color: var(--mint); color: #061014; }
-
-    .energy-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
-    input[type="range"] { flex: 1; accent-color: var(--plum); }
-
-    .balance-wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .bar-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 5px; }
-    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--plum), var(--gold)); }
-
-    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-    .cal-day {
-      background: rgba(9, 12, 22, 0.85); border: 1px solid var(--border); border-radius: 11px;
-      min-height: 62px; padding: 7px; color: var(--text); cursor: pointer;
-      display: flex; flex-direction: column; justify-content: space-between;
+    .breath-inhale {
+      transform: scale(1.28);
+      box-shadow: 0 0 32px rgba(201, 168, 106, 0.35);
     }
-    .cal-day.muted { opacity: 0.25; cursor: default; }
-    .cal-day.active { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(223, 188, 131, 0.45); }
-    .cal-day.done .dot { background: var(--mint); }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--plum); align-self: flex-end; }
-
-    .slot-list { display: grid; gap: 9px; }
-    .slot-item {
-      background: rgba(9, 12, 22, 0.88); border: 1px solid var(--border); border-radius: 13px;
-      padding: 12px 14px; display: flex; justify-content: space-between; gap: 12px; align-items: start;
+    .breath-hold {
+      transform: scale(1.28);
+      box-shadow: 0 0 42px rgba(122, 46, 58, 0.45);
     }
-    .slot-time { font-size: 0.74rem; font-weight: 700; color: var(--gold); min-width: 82px; }
-    .slot-tag { font-size: 0.7rem; color: var(--plum); border: 1px solid rgba(184, 156, 224, 0.35); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+    .breath-exhale {
+      transform: scale(0.92);
+      box-shadow: 0 0 12px rgba(201, 168, 106, 0.15);
+    }
 
-    .folder-card { background: rgba(9, 12, 22, 0.84); border: 1px solid var(--border); border-radius: 16px; padding: 15px; }
-    .folder-title { font-weight: 700; font-size: 0.92rem; color: var(--gold); margin-bottom: 8px; }
-    .folder-list { list-style: none; display: grid; gap: 6px; font-size: 0.84rem; color: var(--text-soft); }
-    .folder-list li::before { content: "• "; color: var(--plum); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .star-lit {
+      background: linear-gradient(145deg, rgba(201, 168, 106, 0.2), rgba(21, 27, 40, 0.95));
+      border-color: rgba(201, 168, 106, 0.7);
+      color: #c9a86a;
+      box-shadow: 0 0 14px rgba(201, 168, 106, 0.18);
+    }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <header class="topbar">
-      <div class="brand">
-        <a href="three-theory.html" class="logo">dyandra</a>
-        <span class="sub">The 30 Theory · Ruang Komitmen</span>
-      </div>
-      <nav class="nav-pills">
-        <a href="three-theory.html" class="pill-link">← Cerita Three Theory</a>
-        <a href="index.html" class="pill-link">Beranda</a>
-      </nav>
-    </header>
+<body class="min-h-screen antialiased selection:bg-gold/30 selection:text-ivory">
 
-    <section class="hero-card">
-      <div class="hero-grid">
-        <div class="intro-copy">
-          <span class="kicker">Catatan pembuka dariku untukmu</span>
-          <h1>Selamat datang di <em>Ruang Komitmen</em>.</h1>
-          <p>
-            Aku bikin halaman ini supaya kamu punya satu tempat yang nggak berisik buat menaruh niat 30 hari ke depan. Bukan buat bikin kamu merasa bersalah kalau satu hari meleset, tapi biar setiap langkah kecilmu punya rumah dan arah yang jelas.
-          </p>
-          <p>
-            Di sini kamu bisa merapikan komitmen utama, mengecek kebiasaan dasar, memilih ritme <strong>Sunya</strong> (jeda & napas), <strong>Bara</strong> (langkah 5 menit saat energi turun), atau <strong>Karsa</strong> (gerak penuh fokus), lalu melihat tiap hari berubah pelan-pelan—nggak harus selalu diikat jam kalau itu bikin kepalamu makin sempit.
+  <!-- Toast Container -->
+  <div id="toastWrap" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full px-3 sm:px-0 pointer-events-none"></div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="card rounded-2xl max-w-md w-full p-6 fade-in shadow-2xl">
+      <h3 class="font-serif text-2xl text-ivory mb-2">Atur Ulang Ruang Komitmen?</h3>
+      <p class="text-sm text-muted leading-relaxed mb-5">
+        Kamu bisa membuka ulang panduan awal untuk menyesuaikan nama, komitmen, atau pembagian anggaran—atau mengosongkan seluruh catatan di perangkat ini.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button id="btnRerunWizard" class="flex-1 gold-btn py-2.5 px-4 rounded-xl text-sm font-semibold">Ulang Panduan</button>
+        <button id="btnHardReset" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-medium border border-maroon bg-maroon/30 text-ivory hover:bg-maroon/50 transition">Kosongkan Semua</button>
+      </div>
+      <button id="btnCancelModal" class="w-full mt-3 py-2 text-xs text-muted hover:text-ivory transition">Batal</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. CINEMATIC ONBOARDING (SUNYA -> BARA -> KARSA)                      -->
+  <!-- ===================================================================== -->
+  <section id="onboardingView" class="min-h-screen flex items-center justify-center px-4 py-10">
+    <div id="cinemaStage" class="max-w-3xl w-full text-center space-y-6 fade-in">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy border border-gold/30 text-[11px] uppercase tracking-[0.22em] text-gold">
+        <span>✦</span><span>Sunya · Bara · Karsa</span><span>✦</span>
+      </div>
+
+      <div class="relative h-72 sm:h-80 w-full rounded-3xl card overflow-hidden flex items-center justify-center">
+        <canvas id="sunyaCanvas" class="absolute inset-0 w-full h-full"></canvas>
+
+        <div id="wordCloud" class="relative z-10 flex flex-wrap justify-center gap-3 px-6 max-w-lg transition-opacity duration-500">
+          <span class="font-serif italic text-xl text-ivory/85">Sunya</span>
+          <span class="text-xs uppercase tracking-widest text-gold self-center">Vision</span>
+          <span class="font-serif text-lg text-muted">50/30/20</span>
+          <span class="font-serif italic text-lg text-maroon">Bara</span>
+          <span class="font-serif text-2xl text-gold">Karsa</span>
+          <span class="text-xs uppercase tracking-widest text-muted self-center">Deep Work</span>
+          <span class="font-serif italic text-base text-ivory/80">Journal</span>
+          <span class="text-xs text-gold/80 self-center">Constellation</span>
+        </div>
+
+        <div id="pillarWheel" class="hidden relative z-10 flex-col items-center justify-center px-4 fade-in">
+          <div id="pillarGrid" class="grid grid-cols-3 gap-2.5 max-w-md w-full"></div>
+          <p id="pillarInfo" class="mt-4 text-xs sm:text-sm text-muted max-w-md">
+            Klik salah satu dari 6 pilar di atas untuk melihat perannya di ruang ini.
           </p>
         </div>
-        <div class="vision-box">
-          <div class="vision-tag">Arah 30 Hari & 2027</div>
-          <div class="vision-quote" id="visionQuote">Menjaga ketenangan Sunya, ketahanan Bara, dan arah Karsa sepanjang 30 hari.</div>
-          <div class="meta-row">
-            <span id="phaseBadge">Ritme: SUNYA</span>
-            <span id="daysLeftText">30 hari terpetakan</span>
-          </div>
-        </div>
       </div>
-    </section>
 
-    <div class="toolbar">
-      <div class="seg" role="group" aria-label="Pilih ritme">
-        <button type="button" class="active" data-mode="sunya">SUNYA</button>
-        <button type="button" data-mode="bara">BARA</button>
-        <button type="button" data-mode="karsa">KARSA</button>
+      <div class="space-y-3">
+        <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory tracking-tight">
+          The 30 Theory <span class="italic font-normal text-gold">Workspace</span>
+        </h1>
+        <p class="text-sm text-muted max-w-2xl mx-auto leading-relaxed">
+          Ruang ini kubuat bukan untuk menuntutmu sempurna selama 30 hari, melainkan untuk memberi rumah pada niat yang sering buyar di tengah jalan. Kita merawatnya lewat tiga napas: <em class="font-serif text-ivory/90">Sunya</em> saat kamu butuh menenangkan kepala, <em class="font-serif text-ivory/90">Bara</em> saat tenaga turun tapi kamu tetap mau menjaga satu langkah kecil, dan <em class="font-serif text-ivory/90">Karsa</em> saat kamu siap bergerak terarah.
+        </p>
       </div>
-      <div class="seg" role="group" aria-label="Format jadwal">
-        <button type="button" class="active" id="slotModeBtn">Tanpa Jam (Slot)</button>
-        <button type="button" id="clockModeBtn">Pakai Jam</button>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button id="btnBeginWizard" class="gold-btn px-8 py-3.5 rounded-2xl text-sm font-semibold tracking-wide">
+          Mulai Menata 30 Hari →
+        </button>
+        <button id="btnReplayCinema" class="px-4 py-3.5 rounded-2xl bg-surface border border-hairline text-xs text-muted hover:text-ivory transition">
+          ✦ Putar Ulang Jeda
+        </button>
       </div>
     </div>
 
-    <section class="card">
-      <div class="card-head">
-        <h2 class="card-title">1. Rancang Komitmen 30 Harimu</h2>
-        <span class="card-note">Isi sejujurnya, lalu biarkan rencana tiap hari ikut bergeser sesuai pekan.</span>
+    <!-- Stage B: 3-Step Setup Wizard -->
+    <div id="wizardStage" class="hidden max-w-xl w-full card rounded-3xl p-6 sm:p-8 shadow-2xl fade-in">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <span id="wizStepTag" class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">Langkah 1 dari 3</span>
+          <h2 id="wizStepHeading" class="font-serif text-2xl text-ivory mt-0.5">Identitas & Komitmen</h2>
+        </div>
+        <button id="btnBackCinema" class="text-xs text-muted hover:text-ivory underline">← Pembuka</button>
       </div>
-      <div class="grid-2">
-        <div>
-          <label for="commitmentInput">Komitmen utama 30 hari</label>
-          <input id="commitmentInput" class="input" type="text" placeholder="Contoh: Fokus IELTS & persiapan studi ke luar negeri" />
-        </div>
-        <div>
-          <label for="focusInput">Ranah utama</label>
-          <select id="focusInput" class="select">
-            <option value="Growth & Study">Growth & Study</option>
-            <option value="Career & Leadership">Career & Leadership</option>
-            <option value="Health & Rhythm">Health & Rhythm</option>
-            <option value="Writing & Creative">Writing & Creative</option>
-          </select>
-        </div>
-        <div>
-          <label for="budgetInput">Anggaran bulanan (IDR)</label>
-          <input id="budgetInput" class="input" type="number" min="0" step="50000" value="1500000" />
-        </div>
-        <div>
-          <label for="hoursInput">Kapasitas realistis per hari (jam)</label>
-          <input id="hoursInput" class="input" type="number" min="0.5" max="12" step="0.5" value="1.5" />
-        </div>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
-        <button type="button" class="btn-gold" id="generateBtn">Susun Peta 30 Hariku</button>
-        <button type="button" class="btn-ghost" id="icsBtn">Unduh Jadwal Hari Ini (.ics)</button>
-      </div>
-      <p class="status" id="statusText" aria-live="polite"></p>
-    </section>
 
-    <section class="card">
-      <div class="card-head">
-        <h2 class="card-title">2. Daily Essentials & Energy Check-In</h2>
-        <span class="card-note" id="essSummary">0 / 6 selesai</span>
+      <div class="w-full h-1 rounded-full bg-obsidian overflow-hidden mb-6">
+        <div id="wizBar" class="h-full bg-gold transition-all duration-300" style="width:33%"></div>
       </div>
-      <div class="essentials" id="essentialsGrid"></div>
-      <div class="energy-row" style="margin-top:16px;">
-        <span style="font-size:0.82rem;color:var(--text-soft);">Energi hari ini: <strong id="energyVal">65%</strong></span>
-        <input id="energySlider" type="range" min="10" max="100" value="65" />
-      </div>
-    </section>
 
-    <section class="card">
-      <div class="grid-2">
+      <div id="wizStep1" class="space-y-4">
         <div>
-          <div class="card-head">
-            <h2 class="card-title">Desember 2026 · Hari 1–30</h2>
-            <button type="button" class="btn-ghost" id="toggleDoneBtn">Tandai Selesai</button>
-          </div>
-          <div class="cal-grid" id="calGrid"></div>
+          <label class="block text-xs uppercase tracking-wider text-gold mb-1.5">Nama Panggilan</label>
+          <input id="inName" type="text" placeholder="Dyandra" class="w-full rounded-xl bg-obsidian border border-hairline px-4 py-3 text-sm text-ivory focus:outline-none focus:border-gold" />
         </div>
         <div>
-          <div class="card-head">
-            <h2 class="card-title" id="dayHeading">Hari ke-1 · Pekan 1 (Fondasi)</h2>
-            <span class="card-note" id="phasePrompt"></span>
+          <label class="block text-xs uppercase tracking-wider text-gold mb-1.5">Satu Komitmen Utama 30 Hari</label>
+          <textarea id="inCommitment" rows="2" placeholder="Contoh: Konsisten latihan IELTS, merapikan berkas studi, dan menjaga ritme tidur." class="w-full rounded-xl bg-obsidian border border-hairline px-4 py-3 text-sm text-ivory focus:outline-none focus:border-gold resize-none"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-gold mb-1.5">Anggaran Bulanan (IDR)</label>
+            <input id="inBudget" type="number" min="100000" step="50000" value="4000000" class="w-full rounded-xl bg-obsidian border border-hairline px-4 py-3 text-sm text-ivory focus:outline-none focus:border-gold" />
           </div>
-          <div class="slot-list" id="slotList"></div>
-          <div style="margin-top:14px;">
-            <label for="diaryInput">Dear Diary</label>
-            <textarea id="diaryInput" class="textarea" rows="3" placeholder="Tulis satu hal yang benar-benar kamu rasakan hari ini..."></textarea>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-gold mb-1.5">Kapasitas / Hari (Jam)</label>
+            <input id="inHours" type="number" min="0.5" max="12" step="0.5" value="1.5" class="w-full rounded-xl bg-obsidian border border-hairline px-4 py-3 text-sm text-ivory focus:outline-none focus:border-gold" />
           </div>
         </div>
       </div>
-    </section>
 
-    <section class="card">
-      <div class="card-head">
-        <h2 class="card-title">3. Life Balance, Folders & Alokasi 50/30/20</h2>
-        <span class="card-note" id="budgetBreakdown">Kebutuhan Rp 750.000 · Ruang Napas Rp 450.000 · Tabungan Rp 300.000</span>
-      </div>
-      <div class="grid-3">
-        <div class="folder-card">
-          <div class="folder-title">Life & Rhythm</div>
-          <ul class="folder-list" id="lifeFolder"></ul>
-          <div class="bar-track"><div class="bar-fill" style="width:72%"></div></div>
+      <div id="wizStep2" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gold mb-2">Ranah yang Paling Ingin Kamu Rawat</label>
+          <div id="wizPillarChips" class="flex flex-wrap gap-2"></div>
         </div>
-        <div class="folder-card">
-          <div class="folder-title">Study & Craft</div>
-          <ul class="folder-list" id="studyFolder"></ul>
-          <div class="bar-track"><div class="bar-fill" style="width:64%"></div></div>
-        </div>
-        <div class="folder-card">
-          <div class="folder-title">Money & Calm</div>
-          <ul class="folder-list" id="moneyFolder"></ul>
-          <div class="bar-track"><div class="bar-fill" style="width:58%"></div></div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gold mb-1.5">Kata Pegangan Tahun Ini</label>
+          <input id="inWordOfYear" type="text" placeholder="Contoh: Grounded / Intentional / Clarity" value="Intentional" class="w-full rounded-xl bg-obsidian border border-hairline px-4 py-3 text-sm text-ivory focus:outline-none focus:border-gold" />
         </div>
       </div>
-    </section>
+
+      <div id="wizStep3" class="hidden space-y-4 text-center py-2">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold text-2xl font-serif">✦</div>
+        <h3 class="font-serif text-xl text-ivory">Menyusun Peta 30 Harimu</h3>
+        <p class="text-xs sm:text-sm text-muted leading-relaxed">
+          Setiap hari dari Hari 1 sampai 30 akan disusun bertahap—dari fondasi awal, masa rawan turun semangat, sampai penutupan—bersama pembagian <strong class="text-ivory">50/30/20</strong>, kebiasaan harian, dan jurnal.
+        </p>
+        <p id="wizStatusMsg" class="text-xs font-serif italic text-gold min-h-[18px]"></p>
+      </div>
+
+      <div class="mt-7 pt-5 border-t border-hairline flex items-center justify-between">
+        <button id="wizPrev" class="hidden px-4 py-2.5 rounded-xl bg-surface border border-hairline text-xs text-muted hover:text-ivory">← Kembali</button>
+        <button id="wizNext" class="ml-auto gold-btn px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">Lanjut →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN WORKSPACE                                                     -->
+  <!-- ===================================================================== -->
+  <div id="workspaceView" class="hidden min-h-screen flex-col lg:flex-row">
+
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-navy/95 border-r border-hairline px-4 py-6 justify-between z-30">
+      <div>
+        <div class="flex items-center gap-2.5 px-2 mb-7">
+          <div class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold font-serif text-lg">✦</div>
+          <div>
+            <p class="font-serif text-lg font-semibold leading-none text-ivory">The 30 Theory</p>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-muted mt-0.5">Ruang Komitmen</p>
+          </div>
+        </div>
+        <nav id="desktopNav" class="space-y-1"></nav>
+      </div>
+
+      <div class="pt-4 border-t border-hairline space-y-2">
+        <button id="btnRegeneratePlan" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-gold hover:bg-surface transition">
+          <span>✦</span><span>Susun Ulang Peta 30 Hari</span>
+        </button>
+        <a href="three-theory.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-muted hover:text-ivory hover:bg-surface transition">
+          <span>↩</span><span>Kembali ke three-theory.html</span>
+        </a>
+        <button id="btnOpenResetDesktop" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-muted hover:text-ivory hover:bg-surface transition">
+          <span>⚙</span><span>Atur Ulang / Panduan</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="flex-1 lg:ml-64 flex flex-col pb-24 lg:pb-12">
+
+      <header class="sticky top-0 z-20 bg-obsidian/90 backdrop-blur-md border-b border-hairline px-4 sm:px-7 py-4">
+        <div class="max-w-6xl mx-auto space-y-3">
+          <div class="flex flex-wrap items-start sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h1 id="hdrGreeting" class="font-serif text-xl sm:text-3xl font-semibold text-ivory truncate">Good morning, Dyandra</h1>
+              <p class="text-xs sm:text-sm text-muted flex flex-wrap items-center gap-x-2.5 gap-y-0.5 mt-0.5">
+                <span id="hdrVisionYear" class="font-serif italic text-gold font-medium">Arah 2027:</span>
+                <span id="hdrVisionText" class="text-ivory/85 truncate max-w-md">—</span>
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <span id="hdrCountdown" class="px-2.5 py-1 rounded-full bg-navy border border-hairline text-[11px] text-muted">— hari menuju 2027</span>
+              <span id="hdrWordYear" class="px-2.5 py-1 rounded-full bg-maroon/30 border border-maroon/70 text-[11px] text-ivory font-serif italic">Intentional</span>
+              <button id="btnOpenResetMobile" class="lg:hidden p-2 rounded-xl bg-navy border border-hairline text-xs" title="Atur Ulang">⚙</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2.5 border-t border-hairline/70">
+            <div class="inline-flex rounded-xl bg-navy p-1 border border-hairline self-start">
+              <button data-mode="sunya" class="mode-btn px-3.5 py-1.5 rounded-lg text-[11px] uppercase tracking-wider font-semibold transition">Sunya</button>
+              <button data-mode="bara" class="mode-btn px-3.5 py-1.5 rounded-lg text-[11px] uppercase tracking-wider font-semibold transition">Bara</button>
+              <button data-mode="karsa" class="mode-btn px-3.5 py-1.5 rounded-lg text-[11px] uppercase tracking-wider font-semibold transition">Karsa</button>
+            </div>
+            <p id="modeSubtitle" class="text-xs font-serif italic text-gold/90"></p>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-6xl w-full mx-auto px-4 sm:px-7 py-6 space-y-6">
+
+        <!-- TAB 1: OVERVIEW -->
+        <section id="tab-overview" class="tab-panel fade-in space-y-6">
+          <div class="card rounded-3xl p-5 sm:p-6">
+            <p class="font-serif italic text-sm text-gold mb-1">Catatan kecil sebelum kamu melangkah</p>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed max-w-4xl">
+              Kamu tidak perlu menyelesaikan seluruh kotak di halaman ini agar hari ini dianggap berhasil. Pilih satu napas yang paling cocok dengan tenagamu sekarang—<strong class="text-ivory">Sunya</strong> untuk menenangkan kepala, <strong class="text-ivory">Bara</strong> untuk tetap menyalakan api lima menit saat lelah, atau <strong class="text-ivory">Karsa</strong> untuk mengunci tiga hal terpenting—lalu biarkan progres tiap hari bergerak pelan tanpa mengulang hal yang sama.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 id="balanceTitle" class="font-serif text-xl text-ivory">2027 Life Balance</h2>
+                  <p class="text-xs text-muted">Ringkasan proporsi progres aktif lintas ranah.</p>
+                </div>
+                <span id="overallPct" class="font-serif text-2xl text-gold font-semibold">0%</span>
+              </div>
+              <div class="flex items-center gap-5">
+                <svg id="lifeDonut" viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 -rotate-90"></svg>
+                <div id="donutLegend" class="space-y-1.5 text-xs flex-1"></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="card rounded-3xl p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <h3 class="font-serif text-lg text-ivory">Energy Check-in</h3>
+                    <span id="ovEnergyLabel" class="font-serif text-lg text-gold">60%</span>
+                  </div>
+                  <input id="ovEnergyRange" type="range" min="1" max="5" step="1" value="3" class="w-full accent-[#c9a86a]" />
+                  <div class="flex justify-between text-[10px] text-muted mt-1">
+                    <span>1 · Tipis</span><span>3 · Cukup</span><span>5 · Penuh</span>
+                  </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-hairline flex justify-between text-xs">
+                  <span class="text-muted">Bintang Menyala</span>
+                  <span id="ovStreakLabel" class="text-gold font-semibold">0 / 30</span>
+                </div>
+              </div>
+
+              <div class="card rounded-3xl p-5">
+                <h3 class="font-serif text-lg text-ivory mb-3">Langkah Terdekat</h3>
+                <ul id="comingUpList" class="space-y-2 text-xs"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="font-serif text-xl sm:text-2xl text-ivory">30-Day Constellation Map</h2>
+                <p class="text-xs text-muted">Setiap hari membawa pijakan berbeda—dari fondasi awal sampai penutupan.</p>
+              </div>
+              <button id="ovGoToday" class="px-3.5 py-2 rounded-xl bg-surface border border-gold/40 text-xs text-gold hover:bg-gold/10 transition">
+                Buka Hari & Kalender →
+              </button>
+            </div>
+            <div id="constellationGrid" class="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-10 gap-2.5"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: TODAY & CALENDAR -->
+        <section id="tab-today" class="tab-panel hidden fade-in space-y-6">
+          <div id="modePanel" class="card rounded-3xl p-5 sm:p-6 border border-gold/30"></div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <div class="xl:col-span-5 card rounded-3xl p-5 sm:p-6 space-y-5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="font-serif text-xl text-ivory">December 2026</h2>
+                  <p class="text-[11px] text-muted">Pilih tanggal 1–30 untuk melihat pijakan harinya.</p>
+                </div>
+                <span id="calSelectedBadge" class="px-2.5 py-1 rounded-full bg-gold/15 border border-gold/40 text-[11px] text-gold font-medium">Hari 1</span>
+              </div>
+
+              <div class="grid grid-cols-7 text-center text-[10px] uppercase tracking-wider text-muted pb-1 border-b border-hairline">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+
+              <div class="flex flex-wrap gap-3 text-[10px] text-muted pt-2 border-t border-hairline">
+                <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Rencana</span>
+                <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> Jurnal</span>
+                <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Catatan Dana</span>
+              </div>
+
+              <div class="pt-4 border-t border-hairline">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-xs uppercase tracking-wider text-gold font-semibold">Daily Essentials</h3>
+                  <span id="essentialsCount" class="text-[11px] text-muted">0 / 6</span>
+                </div>
+                <div id="essentialsGrid" class="grid grid-cols-3 gap-2.5"></div>
+              </div>
+            </div>
+
+            <div class="xl:col-span-7 card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5">
+              <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 id="todayScheduleTitle" class="font-serif text-2xl text-ivory">Day 1 · Schedule</h2>
+                    <p id="todayScheduleSub" class="text-xs text-muted">Selasa, 1 Desember 2026</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex rounded-xl bg-obsidian p-1 border border-hairline">
+                      <button id="btnViewSlots" class="px-3 py-1 rounded-lg text-xs font-medium bg-gold text-obsidian">Slot</button>
+                      <button id="btnViewTimeline" class="px-3 py-1 rounded-lg text-xs font-medium text-muted hover:text-ivory">Jam</button>
+                    </div>
+                    <button id="btnMarkDayDone" class="gold-btn px-3.5 py-2 rounded-xl text-xs font-semibold">Tandai Tuntas ✦</button>
+                  </div>
+                </div>
+
+                <div id="scheduleContent" class="space-y-4 max-h-[420px] overflow-y-auto pr-1"></div>
+              </div>
+
+              <form id="addTaskForm" class="pt-4 border-t border-hairline grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                <select id="newTaskPeriod" class="sm:col-span-3 rounded-xl bg-obsidian border border-hairline px-3 py-2.5 text-xs text-ivory">
+                  <option value="Morning">Pagi</option>
+                  <option value="Afternoon">Siang</option>
+                  <option value="Evening">Malam</option>
+                </select>
+                <select id="newTaskTag" class="sm:col-span-3 rounded-xl bg-obsidian border border-hairline px-3 py-2.5 text-xs text-ivory">
+                  <option value="WORK">WORK</option>
+                  <option value="BUSINESS">BUSINESS</option>
+                  <option value="RELATIONSHIP">RELATIONSHIP</option>
+                  <option value="SELF-CARE">SELF-CARE</option>
+                  <option value="FITNESS">FITNESS</option>
+                  <option value="STUDY">STUDY</option>
+                </select>
+                <input id="newTaskTime" type="text" placeholder="Rentang santai (mis. setelah sarapan)" class="sm:col-span-6 rounded-xl bg-obsidian border border-hairline px-3 py-2.5 text-xs text-ivory" />
+                <input id="newTaskText" type="text" required placeholder="Tambahkan satu langkah kecil untuk hari ini..." class="sm:col-span-9 rounded-xl bg-obsidian border border-hairline px-3 py-2.5 text-xs text-ivory" />
+                <button type="submit" class="sm:col-span-3 gold-btn rounded-xl py-2.5 text-xs font-semibold">+ Tambah</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: MINDFUL MONEY -->
+        <section id="tab-money" class="tab-panel hidden fade-in space-y-6">
+          <div class="card rounded-3xl p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 class="font-serif text-2xl text-ivory">Mindful Money · 50/30/20 Lab</h2>
+                <p class="text-xs text-muted">Menampilkan anggaran bulanan & catatan untuk <span id="moneyDayLabel" class="text-gold">Hari ke-1</span>.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="text-xs text-muted">Anggaran/Bulan (Rp):</label>
+                <input id="budgetInput" type="number" min="100000" step="50000" class="w-36 rounded-xl bg-obsidian border border-hairline px-3 py-2 text-xs text-ivory font-mono" />
+              </div>
+            </div>
+
+            <div id="moneyMindfulBanner" class="rounded-2xl p-4 border border-gold/30 bg-gold/10 text-xs text-ivory leading-relaxed"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="rounded-2xl bg-surface border border-hairline p-4 space-y-2">
+                <div class="flex justify-between text-xs"><span class="font-semibold text-ivory">50% Kebutuhan</span><span id="mAllocNeeds" class="text-muted">Rp 0</span></div>
+                <div class="h-2 rounded-full bg-obsidian overflow-hidden"><div id="mBarNeeds" class="h-full bg-emerald-400 transition-all" style="width:0%"></div></div>
+                <p id="mSpentNeeds" class="text-[11px] text-muted">Rp 0</p>
+              </div>
+              <div class="rounded-2xl bg-surface border border-hairline p-4 space-y-2">
+                <div class="flex justify-between text-xs"><span class="font-semibold text-ivory">30% Ruang Napas</span><span id="mAllocWants" class="text-muted">Rp 0</span></div>
+                <div class="h-2 rounded-full bg-obsidian overflow-hidden"><div id="mBarWants" class="h-full bg-gold transition-all" style="width:0%"></div></div>
+                <p id="mSpentWants" class="text-[11px] text-muted">Rp 0</p>
+              </div>
+              <div class="rounded-2xl bg-surface border border-hairline p-4 space-y-2">
+                <div class="flex justify-between text-xs"><span class="font-semibold text-ivory">20% Tabungan</span><span id="mAllocSavings" class="text-muted">Rp 0</span></div>
+                <div class="h-2 rounded-full bg-obsidian overflow-hidden"><div id="mBarSavings" class="h-full bg-sky-400 transition-all" style="width:0%"></div></div>
+                <p id="mSpentSavings" class="text-[11px] text-muted">Rp 0</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <form id="txForm" class="lg:col-span-5 rounded-2xl bg-surface border border-hairline p-4 space-y-3">
+                <h3 class="font-serif text-lg text-ivory">Catat Pengeluaran (Hari <span id="txDayNum">1</span>)</h3>
+                <select id="txBucket" class="w-full rounded-xl bg-obsidian border border-hairline px-3 py-2.5 text-xs text-ivory">
+                  <option value="Needs">Kebutuhan (50%)</option>
+                  <option value="Wants">Ruang Napas (30%)</option>
+                  <option value="Savings">Tabungan & Masa Depan (20%)</option>
+                </select>
+                <input id="txAmount" type="number" required min="1000" placeholder="Nominal (Rp)" class="w-full rounded-xl bg-obsidian border border-hairline px-3 py-2.5 text-xs text-ivory" />
+                <input id="txNote" type="text" required placeholder="Keterangan..." class="w-full rounded-xl bg-obsidian border border-hairline px-3 py-2.5 text-xs text-ivory" />
+                <select id="txEmotion" class="w-full rounded-xl bg-obsidian border border-hairline px-3 py-2.5 text-xs text-ivory">
+                  <option value="Butuh">Butuh</option>
+                  <option value="Bosan">Bosan</option>
+                  <option value="Stres">Stres</option>
+                  <option value="Perayaan">Perayaan</option>
+                  <option value="Investasi">Investasi</option>
+                </select>
+                <button type="submit" class="gold-btn w-full py-2.5 rounded-xl text-xs font-semibold">Simpan Catatan</button>
+              </form>
+
+              <div class="lg:col-span-7 rounded-2xl bg-surface border border-hairline p-4">
+                <h3 class="font-serif text-lg text-ivory mb-3">Riwayat Bulan Ini</h3>
+                <div id="txList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: REFLECTIVE JOURNAL -->
+        <section id="tab-journal" class="tab-panel hidden fade-in">
+          <div class="card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-serif text-2xl text-ivory">Reflective Journal</h2>
+                <p class="text-xs text-muted">Ruang tulis jujur — <span id="jDayTitle" class="text-gold">Hari ke-1 (1 Des 2026)</span></p>
+              </div>
+              <span id="jSaved" class="text-xs text-emerald-400 hidden">✓ Tersimpan</span>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-ivory mb-1.5">1. Apa yang paling menguras tenagaku hari ini?</label>
+              <textarea id="jInput1" rows="3" class="w-full rounded-2xl bg-obsidian border border-hairline p-3.5 text-sm text-ivory focus:outline-none focus:border-gold resize-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-ivory mb-1.5">2. Satu hal kecil yang tetap kujaga?</label>
+              <textarea id="jInput2" rows="3" class="w-full rounded-2xl bg-obsidian border border-hairline p-3.5 text-sm text-ivory focus:outline-none focus:border-gold resize-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-ivory mb-1.5">3. Apa yang ingin kulonggarkan atau ubah besok?</label>
+              <textarea id="jInput3" rows="3" class="w-full rounded-2xl bg-obsidian border border-hairline p-3.5 text-sm text-ivory focus:outline-none focus:border-gold resize-none"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: HEALTH & FITNESS -->
+        <section id="tab-health" class="tab-panel hidden fade-in">
+          <div class="card rounded-3xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="rounded-2xl bg-surface border border-hairline p-5 space-y-2">
+              <div class="flex justify-between text-sm"><span>Jam Tidur</span><span id="hlSleepVal" class="font-serif text-xl text-gold">7 jam</span></div>
+              <input id="hlSleep" type="range" min="3" max="11" step="0.5" value="7" class="w-full accent-[#c9a86a]" />
+              <p class="text-[11px] text-muted">Target pemulihan yang cukup: 7–9 jam.</p>
+            </div>
+            <div class="rounded-2xl bg-surface border border-hairline p-5 space-y-2">
+              <div class="flex justify-between text-sm"><span>Hidrasi (8 Gelas)</span><span id="hlWaterVal" class="font-serif text-xl text-sky-300">0 / 8</span></div>
+              <div id="hlWaterGrid" class="grid grid-cols-8 gap-1.5"></div>
+            </div>
+            <div class="rounded-2xl bg-surface border border-hairline p-5 space-y-2">
+              <div class="flex justify-between text-sm"><span>Skor Energi (1–5)</span><span id="hlEnergyVal" class="font-serif text-xl text-gold">3 / 5</span></div>
+              <div id="hlEnergyBtns" class="grid grid-cols-5 gap-2"></div>
+            </div>
+            <div class="rounded-2xl bg-surface border border-hairline p-5 flex flex-col justify-between">
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input id="hlMove" type="checkbox" class="w-5 h-5 accent-[#c9a86a]" />
+                <span class="text-sm font-medium text-ivory">Gerak Badan / Jalan Singkat Hari Ini</span>
+              </label>
+              <p class="text-xs text-muted mt-4">Hari bergerak: <strong id="hlMoveStreak" class="text-gold">0 / 30 hari</strong></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: CAREER & BUSINESS -->
+        <section id="tab-career" class="tab-panel hidden fade-in grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-6 card rounded-3xl p-5 sm:p-6 space-y-4">
+            <h2 class="font-serif text-2xl text-ivory">Deep Work & Prioritas Inti</h2>
+            <div class="space-y-2.5" id="careerMitList"></div>
+            <div class="rounded-2xl bg-surface border border-hairline p-4 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-muted">Blok Fokus Tuntas</p>
+                <p id="cbSessions" class="font-serif text-2xl text-gold">0 blok</p>
+              </div>
+              <button id="btnLogDeepWork" class="gold-btn px-4 py-2 rounded-xl text-xs font-semibold">+1 Blok (25m)</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 card rounded-3xl p-5 sm:p-6 space-y-4">
+            <h2 class="font-serif text-2xl text-ivory">Catatan Proyek & Peluang</h2>
+            <form id="pipeForm" class="flex gap-2">
+              <input id="pipeTitle" type="text" required placeholder="Proyek / kolaborasi / naskah..." class="flex-1 rounded-xl bg-obsidian border border-hairline px-3.5 py-2.5 text-xs text-ivory" />
+              <input id="pipeAmt" type="number" min="0" placeholder="Rp" class="w-28 rounded-xl bg-obsidian border border-hairline px-3 py-2.5 text-xs text-ivory" />
+              <button type="submit" class="gold-btn px-4 rounded-xl text-xs font-semibold">+</button>
+            </form>
+            <div id="pipeList" class="space-y-2 max-h-64 overflow-y-auto"></div>
+          </div>
+        </section>
+
+        <!-- TAB 7: RELATIONSHIPS -->
+        <section id="tab-relationships" class="tab-panel hidden fade-in">
+          <div class="card rounded-3xl p-5 sm:p-6 space-y-4">
+            <h2 class="font-serif text-2xl text-ivory">Relationships & Boundaries</h2>
+            <textarea id="relNote" rows="2" placeholder="Batas waktu dan energi yang ingin dijaga minggu ini..." class="w-full rounded-2xl bg-obsidian border border-hairline p-3.5 text-sm text-ivory resize-none"></textarea>
+            <form id="relForm" class="flex gap-2">
+              <input id="relInput" type="text" required placeholder="Siapa yang ingin kamu kabari atau beri apresiasi?" class="flex-1 rounded-xl bg-obsidian border border-hairline px-4 py-2.5 text-sm text-ivory" />
+              <button type="submit" class="gold-btn px-5 rounded-xl text-xs font-semibold">+ Tambah</button>
+            </form>
+            <div id="relList" class="space-y-2"></div>
+          </div>
+        </section>
+
+        <!-- TAB 8: HOBBY & TRAVEL -->
+        <section id="tab-hobby" class="tab-panel hidden fade-in">
+          <div class="card rounded-3xl p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-serif text-2xl text-ivory">Hobby & Travel</h2>
+                <p class="text-xs text-muted">Terhubung otomatis ke sisa <strong class="text-gold">30% Ruang Napas</strong>.</p>
+              </div>
+              <div class="px-4 py-2 rounded-2xl bg-surface border border-gold/30 text-right">
+                <span class="text-[10px] uppercase tracking-wider text-muted block">Sisa Ruang Napas (30%)</span>
+                <span id="hbWantsLeft" class="font-serif text-lg text-gold font-semibold">Rp 0</span>
+              </div>
+            </div>
+            <form id="hbForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <input id="hbName" type="text" required placeholder="Buku / kopi / sudut kota yang ingin dikunjungi..." class="sm:col-span-6 rounded-xl bg-obsidian border border-hairline px-4 py-2.5 text-sm text-ivory" />
+              <input id="hbCost" type="number" min="0" placeholder="Perkiraan biaya (Rp)" class="sm:col-span-4 rounded-xl bg-obsidian border border-hairline px-4 py-2.5 text-sm text-ivory" />
+              <button type="submit" class="sm:col-span-2 gold-btn py-2.5 rounded-xl text-xs font-semibold">+ Tambah</button>
+            </form>
+            <div id="hbList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <nav id="mobileNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-navy/95 backdrop-blur-md border-t border-hairline px-2 py-2 flex items-center gap-1 overflow-x-auto no-scrollbar"></nav>
   </div>
 
   <script>
     (function () {
-      const KEY = 'the_30_theory_workspace_v3';
-      const ESSENTIALS = [
-        { id: 'water', label: 'Minum' },
-        { id: 'move', label: 'Gerak' },
-        { id: 'pray', label: 'Ibadah/Tenang' },
-        { id: 'learn', label: 'Belajar' },
-        { id: 'spend', label: 'Cek Uang' },
-        { id: 'reset', label: 'Tutup Layar' }
+      'use strict';
+
+      const STORE_KEY = 'the30theory_workspace_v3';
+      const NAV_TABS = [
+        { id: 'overview', label: 'Overview', icon: '✦' },
+        { id: 'today', label: 'Hari & Kalender', icon: '◷' },
+        { id: 'money', label: 'Mindful Money', icon: '◈' },
+        { id: 'journal', label: 'Journal', icon: '✎' },
+        { id: 'health', label: 'Health', icon: '♡' },
+        { id: 'career', label: 'Career & Biz', icon: '▣' },
+        { id: 'relationships', label: 'Relationships', icon: '◎' },
+        { id: 'hobby', label: 'Hobby & Travel', icon: '✈' }
       ];
 
-      const WEEK_THEMES = [
-        { name: 'Pekan 1 · Fondasi', focus: 'Merapikan bahan, ritme paling ringan, dan membuang gesekan awal.' },
-        { name: 'Pekan 2 · Bara', focus: 'Menjaga langkah mikro saat semangat mulai turun atau jadwal padat.' },
-        { name: 'Pekan 3 · Pendalaman', focus: 'Menaikkan kualitas latihan inti tanpa mengorbankan tidur.' },
-        { name: 'Pekan 4 · Konsolidasi', focus: 'Menutup loop, mengevaluasi hasil, dan menyiapkan arah bulan depan.' }
+      const PILLARS = [
+        { name: 'Vision', desc: 'Arah tahun depan dan satu komitmen utama yang dijaga 30 hari.' },
+        { name: 'Today', desc: 'Kalender Desember 2026, slot luwes, dan ritme per hari.' },
+        { name: 'Habits', desc: 'Kebiasaan dasar harian dan versi 5 menit saat tenaga menipis.' },
+        { name: 'Goals', desc: 'Konstelasi 30 hari dan keseimbangan ranah hidup.' },
+        { name: 'To-do', desc: 'Tiga prioritas inti dan blok fokus yang terukur.' },
+        { name: 'Journal', desc: 'Tiga pertanyaan refleksi jujur dan kepekaan emosi pada uang.' }
       ];
 
-      const state = Object.assign({
-        mode: 'sunya',
-        timeStyle: 'slots', // 'slots' | 'clock'
-        selectedDay: 1,
-        energy: 65,
-        commitment: 'Fokus IELTS & persiapan studi ke luar negeri',
-        focusArea: 'Growth & Study',
-        budget: 1500000,
-        dailyHours: 1.5,
-        visionSummary: 'Menjaga ketenangan Sunya, ketahanan Bara, dan arah Karsa sepanjang 30 hari.',
-        mit: [
-          'Satu blok latihan inti yang paling menentukan',
-          'Satu langkah kecil merapikan dokumen/catatan',
-          'Satu jeda refleksi singkat sebelum tidur'
-        ],
-        sunyaPrompt: 'Apa satu hal yang bikin kepalamu paling penuh hari ini?',
-        baraMva: 'Buka satu halaman saja selama 5 menit, lalu berhenti tanpa rasa bersalah.',
-        scheduleSample: [
-          { time: '07:00', period: 'Pagi', title: 'Pemanasan ringan & cek niat', tag: 'SELF-CARE' },
-          { time: '15:30', period: 'Sore', title: 'Blok latihan inti', tag: 'WORK' },
-          { time: '21:00', period: 'Malam', title: 'Catatan singkat & tutup layar', tag: 'GROWTH' }
-        ],
-        essentialsDone: [],
-        completedDays: [],
-        diaries: {}
-      }, JSON.parse(localStorage.getItem(KEY) || 'null') || {});
-
-      function save() {
-        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
-      }
-
-      function formatIDR(n) {
-        return 'Rp ' + (Number(n) || 0).toLocaleString('id-ID');
-      }
-
-      function daySlots(day) {
-        const weekIdx = Math.min(3, Math.floor((day - 1) / 7));
-        const base = state.scheduleSample || [];
-        const mit = state.mit || [];
-        const subSteps = [
-          `Petakan kecil hari ke-${day}: ${mit[day % mit.length] || state.commitment}`,
-          `Latihan terukur (${weekIdx === 1 ? 'versi 5 menit Bara' : 'blok fokus'}) untuk ${state.commitment}`,
-          day % 7 === 0 ? 'Evaluasi mingguan: apa yang perlu dikurangi?' : 'Catat 1 kalimat jujur tentang energi hari ini'
-        ];
-        return [
-          { slot: 'Slot Pagi', clock: base[0]?.time || '07:30', title: `${base[0]?.title || 'Orientasi'} · ${WEEK_THEMES[weekIdx].name.split('·')[1].trim()}`, tag: 'SUNYA' },
-          { slot: 'Slot Utama', clock: base[1]?.time || '15:30', title: subSteps[0], tag: state.mode.toUpperCase() },
-          { slot: 'Slot Penutup', clock: base[2]?.time || '21:00', title: subSteps[2], tag: 'REFLEKSI' }
-        ];
-      }
-
-      function render() {
-        document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
-        document.getElementById('slotModeBtn').classList.toggle('active', state.timeStyle === 'slots');
-        document.getElementById('clockModeBtn').classList.toggle('active', state.timeStyle === 'clock');
-
-        document.getElementById('commitmentInput').value = state.commitment;
-        document.getElementById('focusInput').value = state.focusArea;
-        document.getElementById('budgetInput').value = state.budget;
-        document.getElementById('hoursInput').value = state.dailyHours;
-        document.getElementById('energySlider').value = state.energy;
-        document.getElementById('energyVal').textContent = state.energy + '%';
-        document.getElementById('visionQuote').textContent = state.visionSummary;
-        document.getElementById('phaseBadge').textContent = 'Ritme: ' + state.mode.toUpperCase();
-
-        // Essentials
-        const essGrid = document.getElementById('essentialsGrid');
-        document.getElementById('essSummary').textContent = `${state.essentialsDone.length} / ${ESSENTIALS.length} selesai`;
-        essGrid.innerHTML = ESSENTIALS.map(e => {
-          const isDone = state.essentialsDone.includes(e.id);
-          return `<button type="button" class="ess-btn ${isDone ? 'done' : ''}" data-ess="${e.id}"><div class="ess-ring">${isDone ? '✓' : ''}</div>${e.label}</button>`;
-        }).join('');
-        essGrid.querySelectorAll('[data-ess]').forEach(btn => {
-          btn.onclick = () => {
-            const id = btn.dataset.ess;
-            state.essentialsDone = state.essentialsDone.includes(id)
-              ? state.essentialsDone.filter(x => x !== id)
-              : state.essentialsDone.concat(id);
-            save(); render();
-          };
-        });
-
-        // Calendar Dec 2026 (1 Dec = Tuesday -> 1 leading blank for Mon)
-        const cal = document.getElementById('calGrid');
-        let cells = ['<div class="cal-day muted"></div>'];
-        for (let d = 1; d <= 30; d++) {
-          const done = state.completedDays.includes(d);
-          const active = state.selectedDay === d;
-          cells.push(`<button type="button" class="cal-day ${done ? 'done' : ''} ${active ? 'active' : ''}" data-d="${d}"><span>${d}</span><span class="dot"></span></button>`);
-        }
-        cal.innerHTML = cells.join('');
-        cal.querySelectorAll('[data-d]').forEach(btn => {
-          btn.onclick = () => { state.selectedDay = Number(btn.dataset.d); save(); render(); };
-        });
-
-        // Day detail
-        const weekIdx = Math.min(3, Math.floor((state.selectedDay - 1) / 7));
-        document.getElementById('dayHeading').textContent = `Hari ke-${state.selectedDay} · ${WEEK_THEMES[weekIdx].name}`;
-        document.getElementById('phasePrompt').textContent = state.mode === 'bara' ? state.baraMva : state.sunyaPrompt;
-
-        const slots = daySlots(state.selectedDay);
-        document.getElementById('slotList').innerHTML = slots.map(s => `
-          <div class="slot-item">
-            <span class="slot-time">${state.timeStyle === 'clock' ? s.clock : s.slot}</span>
-            <div style="flex:1;font-size:0.88rem;">${s.title}</div>
-            <span class="slot-tag">${s.tag}</span>
-          </div>
-        `).join('');
-
-        document.getElementById('diaryInput').value = state.diaries[state.selectedDay] || '';
-
-        // Folders & budget
-        const b = Number(state.budget) || 0;
-        document.getElementById('budgetBreakdown').textContent =
-          `Kebutuhan ${formatIDR(Math.round(b * 0.5))} · Ruang Napas ${formatIDR(Math.round(b * 0.3))} · Tabungan ${formatIDR(Math.round(b * 0.2))}`;
-        document.getElementById('lifeFolder').innerHTML = `<li>${WEEK_THEMES[weekIdx].focus}</li><li>Jaga batas layar malam</li>`;
-        document.getElementById('studyFolder').innerHTML = (state.mit || []).map(m => `<li>${m}</li>`).join('');
-        document.getElementById('moneyFolder').innerHTML = `<li>Kapasitas: ${state.dailyHours} jam/hari</li><li>Cadangan darurat & tabungan 20%</li>`;
-      }
-
-      document.querySelectorAll('[data-mode]').forEach(b => {
-        b.onclick = () => { state.mode = b.dataset.mode; save(); render(); };
-      });
-      document.getElementById('slotModeBtn').onclick = () => { state.timeStyle = 'slots'; save(); render(); };
-      document.getElementById('clockModeBtn').onclick = () => { state.timeStyle = 'clock'; save(); render(); };
-      document.getElementById('energySlider').oninput = e => { state.energy = Number(e.target.value); save(); render(); };
-      document.getElementById('toggleDoneBtn').onclick = () => {
-        const d = state.selectedDay;
-        state.completedDays = state.completedDays.includes(d)
-          ? state.completedDays.filter(x => x !== d)
-          : state.completedDays.concat(d);
-        save(); render();
+      const ESSENTIALS = ['Air', 'Gerak', 'Makan', 'Jeda', 'Belajar', 'Terhubung'];
+      const TAG_STYLES = {
+        WORK: 'bg-sky-500/15 text-sky-300 border-sky-500/40',
+        BUSINESS: 'bg-gold/15 text-gold border-gold/40',
+        RELATIONSHIP: 'bg-rose-500/15 text-rose-300 border-rose-500/40',
+        'SELF-CARE': 'bg-purple-500/15 text-purple-300 border-purple-500/40',
+        FITNESS: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+        STUDY: 'bg-amber-500/15 text-amber-300 border-amber-500/40'
       };
-      document.getElementById('diaryInput').oninput = e => { state.diaries[state.selectedDay] = e.target.value; save(); };
 
-      document.getElementById('generateBtn').onclick = async () => {
-        const status = document.getElementById('statusText');
-        const payload = {
-          commitment: document.getElementById('commitmentInput').value.trim() || state.commitment,
-          focusArea: document.getElementById('focusInput').value,
-          budget: Number(document.getElementById('budgetInput').value) || 0,
-          dailyHours: Number(document.getElementById('hoursInput').value) || 1.5
+      const MODE_SUBTITLES = {
+        sunya: 'Sunya: Menjernihkan kepala — napas 4-7-8, cek energi, dan kepekaan sebelum belanja.',
+        bara: 'Bara: Menjaga api kecil — versi 5 menit aktif agar hari berat tidak memutus ritme.',
+        karsa: 'Karsa: Melangkah sadar — tiga prioritas inti siap dikunci dan diekspor ke kalender.'
+      };
+
+      const STAGE_PROGRESSION = [
+        {
+          name: 'Fondasi',
+          morning: 'Rapikan satu sudut kerja & baca ulang niat utama hari ini',
+          afternoon: 'Pemanasan ringan untuk komitmen utama (tanpa mengejar sempurna)',
+          evening: 'Tandai satu hambatan kecil yang paling sering mencuri perhatian'
+        },
+        {
+          name: 'Gesekan',
+          morning: 'Cek batas energi sebelum membuka pesan atau linimasa',
+          afternoon: 'Pertahankan satu blok inti meski durasinya dipendekkan',
+          evening: 'Tulis satu kalimat jujur tentang bagian yang terasa berat'
+        },
+        {
+          name: 'Pendalaman',
+          morning: 'Pilih satu detail spesifik yang belum tuntas dari pekan lalu',
+          afternoon: 'Latihan terfokus pada bagian tersulit dari komitmenmu',
+          evening: 'Simpan ringkasan temuan terpenting hari ini'
+        },
+        {
+          name: 'Konsolidasi',
+          morning: 'Tinjau ulang apa yang benar-benar memberi dampak sepanjang bulan',
+          afternoon: 'Selesaikan sisa berkas atau rapikan hasil latihanmu',
+          evening: 'Tutup hari dengan apresiasi singkat untuk dirimu sendiri'
+        }
+      ];
+
+      function createProgressiveDays(commitment = 'Membangun konsistensi 30 hari', aiPlan = null) {
+        const days = {};
+        const aiMap = new Map();
+        if (aiPlan && Array.isArray(aiPlan.days)) {
+          aiPlan.days.forEach(item => aiMap.set(Number(item.day), item));
+        }
+        const mitList = Array.isArray(aiPlan?.mit) && aiPlan.mit.length ? aiPlan.mit : [];
+
+        for (let d = 1; d <= 30; d++) {
+          const st = STAGE_PROGRESSION[Math.min(3, Math.floor((d - 1) / 7.5))];
+          const aiDay = aiMap.get(d);
+          const aiSlots = Array.isArray(aiDay?.slots) ? aiDay.slots : [];
+
+          const morningText = aiSlots[0]?.title || `${st.morning} · D${d}`;
+          const afternoonText = aiSlots[1]?.title || `${commitment} — ${st.afternoon.toLowerCase()} (D${d})`;
+          const eveningText = aiSlots[2]?.title || (d % 7 === 0 ? `Evaluasi mingguan ke-${Math.ceil(d / 7)}: pangkas beban yang tidak perlu` : `${st.evening} (D${d})`);
+
+          days[d] = {
+            completed: d <= 4,
+            stage: aiDay?.stage || st.name,
+            sunyaNote: aiDay?.sunya || aiPlan?.sunyaPrompt || `Hari ke-${d} (${st.name}): beri jeda sebentar sebelum menuntut hasil.`,
+            baraNote: aiDay?.bara || aiPlan?.baraMva || `5 menit saja: buka materi "${commitment}" dan sentuh satu baris pertama.`,
+            karsaNote: aiDay?.karsa || `Kunci satu hasil nyata untuk fase ${st.name} hari ke-${d}.`,
+            essentials: [d <= 4, d <= 3, d <= 4, d <= 2, false, false],
+            tasks: [
+              {
+                id: `t1-${d}`,
+                period: 'Morning',
+                time: aiSlots[0]?.clock || 'setelah bangun',
+                tag: 'SELF-CARE',
+                text: morningText,
+                minText: `1 menit napas tenang & cek niat D${d}`,
+                done: d <= 4
+              },
+              {
+                id: `t2-${d}`,
+                period: 'Afternoon',
+                time: aiSlots[1]?.clock || 'jeda siang/sore',
+                tag: 'WORK',
+                text: afternoonText,
+                minText: `5 menit sentuh "${commitment}" tanpa distraksi`,
+                done: d <= 3
+              },
+              {
+                id: `t3-${d}`,
+                period: 'Evening',
+                time: aiSlots[2]?.clock || 'menjelang tidur',
+                tag: 'STUDY',
+                text: eveningText,
+                minText: `Tulis 1 kalimat jujur untuk D${d}`,
+                done: d <= 2
+              }
+            ],
+            mits: [
+              { text: mitList[0] || (d === 1 ? `Kunci pijakan awal: ${commitment}` : `Langkah inti ${st.name} D${d}`), done: false },
+              { text: mitList[1] || '', done: false },
+              { text: mitList[2] || '', done: false }
+            ],
+            journal: { q1: '', q2: '', q3: '' },
+            health: { sleep: 7, water: d <= 4 ? 5 : 0, energy: 3, movement: d <= 3 }
+          };
+        }
+        return days;
+      }
+
+      function defaultState() {
+        return {
+          onboarded: false,
+          activeTab: 'overview',
+          mode: 'sunya',
+          selectedDay: 19,
+          scheduleView: 'slots', // 'slots' | 'timeline'
+          survivalMode: false,
+          deepWorkBlocks: 2,
+          profile: {
+            name: 'Dyandra',
+            commitment: 'Membangun konsistensi 30 hari dengan ritme Sunya, Bara, dan Karsa.',
+            budget: 4000000,
+            dailyHours: 1.5,
+            wordOfYear: 'Intentional',
+            pillars: ['Vision', 'Today', 'Habits']
+          },
+          days: createProgressiveDays(),
+          expenses: [
+            { id: 'ex-1', day: 19, bucket: 'Needs', amount: 45000, note: 'Makan siang', emotion: 'Butuh' },
+            { id: 'ex-2', day: 19, bucket: 'Wants', amount: 28000, note: 'Kopi sore', emotion: 'Bosan' }
+          ],
+          pipeline: [{ id: 'p-1', title: 'Rencana proyek & naskah Q1', amount: 1500000, stage: 'Active' }],
+          relationships: {
+            note: 'Batasi balas pesan berat setelah malam hari.',
+            items: [{ id: 'r-1', text: 'Hubungi teman lama & tanya kabar', done: false }]
+          },
+          hobbies: [{ id: 'h-1', name: 'Buku fiksi untuk jeda akhir pekan', cost: 135000 }]
         };
-        Object.assign(state, payload);
-        status.textContent = 'Menyusun ritme 30 harimu...';
+      }
+
+      function loadState() {
+        const base = defaultState();
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return base;
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign(base, parsed);
+          merged.profile = Object.assign(base.profile, parsed.profile || {});
+          if (!merged.days || !merged.days[1]) {
+            merged.days = createProgressiveDays(merged.profile.commitment);
+          }
+          return merged;
+        } catch {
+          return base;
+        }
+      }
+
+      let state = loadState();
+      let wizStep = 1;
+      let breathInterval = null;
+      let timerInterval = null;
+      let timerLeft = 25 * 60;
+      let ringFrame = null;
+
+      function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function fmtIDR(n) {
+        return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+      }
+
+      function toast(msg) {
+        const wrap = document.getElementById('toastWrap');
+        const el = document.createElement('div');
+        el.className = 'pointer-events-auto card border border-gold/50 rounded-xl px-4 py-3 text-xs text-ivory shadow-xl fade-in';
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2600);
+      }
+
+      async function requestPersonalizedPlan() {
         try {
           const res = await fetch('/api/generate-plan', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
+            body: JSON.stringify({
+              commitment: state.profile.commitment,
+              focusArea: state.profile.pillars.join(', ') || 'Growth & Study',
+              budget: Number(state.profile.budget) || 0,
+              dailyHours: Number(state.profile.dailyHours) || 1.5
+            })
           });
+          if (!res.ok) return null;
           const data = await res.json();
-          if (res.ok && data.plan) {
-            Object.assign(state, data.plan);
-            status.textContent = 'Peta 30 harimu sudah diperbarui.';
-          } else {
-            status.textContent = 'Peta lokal sudah diperbarui; mulai dari satu langkah kecil hari ini.';
-          }
+          return data?.plan || null;
         } catch {
-          status.textContent = 'Peta lokal sudah diperbarui; mulai dari satu langkah kecil hari ini.';
+          return null;
         }
-        save();
-        render();
-      };
+      }
 
-      document.getElementById('icsBtn').onclick = () => {
-        const day = String(state.selectedDay).padStart(2, '0');
-        const ics = [
-          'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
-          `DTSTART:202612${day}T073000`, `DTEND:202612${day}T080000`,
-          `SUMMARY:The 30 Theory — ${state.commitment}`,
-          'END:VEVENT', 'END:VCALENDAR'
-        ].join('\r\n');
+      // ---------- ONBOARDING ----------
+      function playSunyaRing() {
+        const canvas = document.getElementById('sunyaCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, rect.width * dpr);
+        canvas.height = Math.max(1, rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const cloud = document.getElementById('wordCloud');
+        const wheel = document.getElementById('pillarWheel');
+        cloud.classList.remove('hidden');
+        cloud.style.opacity = '1';
+        wheel.classList.add('hidden');
+        wheel.classList.remove('flex');
+
+        let t = 0;
+        const pts = Array.from({ length: 72 }, (_, i) => ({
+          a: (i / 72) * Math.PI * 2,
+          sx: (Math.random() - 0.5) * rect.width,
+          sy: (Math.random() - 0.5) * rect.height,
+          s: 1.3 + (i % 3) * 0.8
+        }));
+
+        if (ringFrame) cancelAnimationFrame(ringFrame);
+        function loop() {
+          const w = rect.width;
+          const h = rect.height;
+          ctx.clearRect(0, 0, w, h);
+          t = Math.min(1, t + 0.02);
+
+          ctx.beginPath();
+          ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.28, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(201, 168, 106, 0.32)';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          pts.forEach(p => {
+            p.a += 0.005;
+            const tx = w / 2 + Math.cos(p.a) * (Math.min(w, h) * 0.28);
+            const ty = h / 2 + Math.sin(p.a) * (Math.min(w, h) * 0.28);
+            const x = w / 2 + p.sx * (1 - t) + (tx - w / 2) * t;
+            const y = h / 2 + p.sy * (1 - t) + (ty - h / 2) * t;
+            ctx.beginPath();
+            ctx.arc(x, y, p.s, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(201, 168, 106, ${0.3 + 0.65 * t})`;
+            ctx.fill();
+          });
+          ringFrame = requestAnimationFrame(loop);
+        }
+        loop();
+
+        setTimeout(() => {
+          cloud.style.opacity = '0';
+          setTimeout(() => {
+            cloud.classList.add('hidden');
+            wheel.classList.remove('hidden');
+            wheel.classList.add('flex');
+          }, 420);
+        }, 1250);
+      }
+
+      function renderPillarWheel() {
+        const grid = document.getElementById('pillarGrid');
+        const info = document.getElementById('pillarInfo');
+        grid.innerHTML = '';
+        PILLARS.forEach((p, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `rounded-xl px-3 py-2.5 text-xs font-serif border transition ${idx === 0 ? 'border-gold bg-gold/15 text-gold' : 'border-hairline bg-obsidian/80 text-ivory hover:border-gold/50'}`;
+          b.textContent = p.name;
+          b.addEventListener('click', () => {
+            grid.querySelectorAll('button').forEach(x => x.className = 'rounded-xl px-3 py-2.5 text-xs font-serif border border-hairline bg-obsidian/80 text-ivory hover:border-gold/50 transition');
+            b.className = 'rounded-xl px-3 py-2.5 text-xs font-serif border border-gold bg-gold/15 text-gold transition';
+            info.textContent = `${p.name}: ${p.desc}`;
+          });
+          grid.appendChild(b);
+        });
+      }
+
+      function renderWizChips() {
+        const wrap = document.getElementById('wizPillarChips');
+        wrap.innerHTML = '';
+        PILLARS.forEach(p => {
+          const active = state.profile.pillars.includes(p.name);
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `px-3.5 py-2 rounded-xl text-xs border transition ${active ? 'border-gold bg-gold/15 text-gold font-medium' : 'border-hairline bg-obsidian text-muted hover:text-ivory'}`;
+          b.textContent = p.name;
+          b.addEventListener('click', () => {
+            if (active) state.profile.pillars = state.profile.pillars.filter(x => x !== p.name);
+            else state.profile.pillars.push(p.name);
+            renderWizChips();
+          });
+          wrap.appendChild(b);
+        });
+      }
+
+      function updateWizardUI() {
+        const heads = ['Identitas & Komitmen', 'Ranah & Kata Pegangan', 'Siapkan Peta 30 Hari'];
+        document.getElementById('wizStepTag').textContent = `Langkah ${wizStep} dari 3`;
+        document.getElementById('wizStepHeading').textContent = heads[wizStep - 1];
+        document.getElementById('wizBar').style.width = `${(wizStep / 3) * 100}%`;
+        [1, 2, 3].forEach(i => document.getElementById(`wizStep${i}`).classList.toggle('hidden', i !== wizStep));
+        document.getElementById('wizPrev').classList.toggle('hidden', wizStep === 1);
+        document.getElementById('wizNext').textContent = wizStep === 3 ? 'Masuk ke Ruang Komitmen ✦' : 'Lanjut →';
+      }
+
+      // ---------- NAV & HEADER ----------
+      function renderNav() {
+        const dNav = document.getElementById('desktopNav');
+        const mNav = document.getElementById('mobileNav');
+        dNav.innerHTML = '';
+        mNav.innerHTML = '';
+
+        NAV_TABS.forEach(tab => {
+          const active = state.activeTab === tab.id;
+          const db = document.createElement('button');
+          db.className = `w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition ${active ? 'bg-gold/15 border border-gold/40 text-gold font-medium' : 'border border-transparent text-muted hover:text-ivory hover:bg-surface'}`;
+          db.innerHTML = `<span class="w-4 text-center">${tab.icon}</span><span>${tab.label}</span>`;
+          db.addEventListener('click', () => { state.activeTab = tab.id; saveState(); renderWorkspace(); });
+          dNav.appendChild(db);
+
+          const mb = document.createElement('button');
+          mb.className = `flex flex-col items-center shrink-0 min-w-[66px] py-1.5 px-2 rounded-xl text-[10px] ${active ? 'bg-gold/15 text-gold font-medium' : 'text-muted'}`;
+          mb.innerHTML = `<span>${tab.icon}</span><span class="truncate max-w-[62px]">${tab.label.split(' ')[0]}</span>`;
+          mb.addEventListener('click', () => { state.activeTab = tab.id; saveState(); renderWorkspace(); });
+          mNav.appendChild(mb);
+        });
+      }
+
+      function renderHeader() {
+        const now = new Date();
+        const h = now.getHours();
+        const greet = h < 12 ? 'Selamat pagi' : h < 18 ? 'Selamat siang' : 'Selamat malam';
+        const nextYear = now.getFullYear() + 1;
+        const diffDays = Math.max(1, Math.ceil((new Date(nextYear, 0, 1) - now) / 86400000));
+
+        document.getElementById('hdrGreeting').textContent = `${greet}, ${state.profile.name}`;
+        document.getElementById('hdrVisionYear').textContent = `Arah ${nextYear}:`;
+        document.getElementById('hdrVisionText').textContent = state.profile.commitment;
+        document.getElementById('hdrCountdown').textContent = `${diffDays} hari menuju ${nextYear}`;
+        document.getElementById('hdrWordYear').textContent = state.profile.wordOfYear || 'Intentional';
+        document.getElementById('balanceTitle').textContent = `${nextYear} Life Balance`;
+
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+          const active = btn.dataset.mode === state.mode;
+          btn.className = `mode-btn px-3.5 py-1.5 rounded-lg text-[11px] uppercase tracking-wider font-semibold transition ${
+            active
+              ? state.mode === 'bara' ? 'bg-maroon text-ivory shadow' : 'bg-gold text-obsidian shadow'
+              : 'text-muted hover:text-ivory'
+          }`;
+        });
+        document.getElementById('modeSubtitle').textContent = MODE_SUBTITLES[state.mode];
+      }
+
+      // ---------- OVERVIEW ----------
+      function getMoneyTotals() {
+        const budget = Number(state.profile.budget) || 0;
+        const alloc = { Needs: budget * 0.5, Wants: budget * 0.3, Savings: budget * 0.2 };
+        const spent = { Needs: 0, Wants: 0, Savings: 0 };
+        state.expenses.forEach(e => {
+          if (spent[e.bucket] !== undefined) spent[e.bucket] += Number(e.amount) || 0;
+        });
+        return { budget, alloc, spent };
+      }
+
+      function renderOverview() {
+        let completedDays = 0;
+        let streak = 0;
+        let run = 0;
+        let moveDays = 0;
+        let journalsDone = 0;
+
+        for (let d = 1; d <= 30; d++) {
+          const day = state.days[d];
+          if (!day) continue;
+          if (day.completed) {
+            completedDays++;
+            run++;
+            if (run > streak) streak = run;
+          } else {
+            run = 0;
+          }
+          if (day.health?.movement) moveDays++;
+          if ((day.journal?.q1 + day.journal?.q2 + day.journal?.q3).trim().length > 0) journalsDone++;
+        }
+
+        const { alloc, spent } = getMoneyTotals();
+        const moneyScore = alloc.Savings > 0 ? Math.min(100, Math.round((spent.Savings / alloc.Savings) * 100)) : 25;
+        const daysPct = Math.round((completedDays / 30) * 100);
+        const healthPct = Math.round((moveDays / 30) * 100);
+        const journalPct = Math.round((journalsDone / 30) * 100);
+        const overall = Math.round((daysPct + healthPct + journalPct + moneyScore) / 4);
+
+        document.getElementById('overallPct').textContent = `${overall}%`;
+        document.getElementById('ovStreakLabel').textContent = `${streak} / 30`;
+
+        const segments = [
+          { label: 'Ritme Hari', val: Math.max(8, daysPct), color: '#c9a86a' },
+          { label: 'Tubuh', val: Math.max(8, healthPct), color: '#34d399' },
+          { label: 'Tabungan', val: Math.max(8, moneyScore), color: '#60a5fa' },
+          { label: 'Jurnal', val: Math.max(8, journalPct), color: '#a85566' }
+        ];
+        const total = segments.reduce((a, b) => a + b.val, 0);
+        const r = 44;
+        const circ = 2 * Math.PI * r;
+        let offset = 0;
+        const svg = document.getElementById('lifeDonut');
+        svg.innerHTML = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="#1c2435" stroke-width="14"/>`;
+        const legend = document.getElementById('donutLegend');
+        legend.innerHTML = '';
+
+        segments.forEach(s => {
+          const dash = (s.val / total) * circ;
+          svg.innerHTML += `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${s.color}" stroke-width="14" stroke-dasharray="${dash} ${circ}" stroke-dashoffset="${-offset}"/>`;
+          offset += dash;
+          legend.innerHTML += `<div class="flex items-center justify-between"><span class="flex items-center gap-2 text-muted"><span class="w-2 h-2 rounded-full" style="background:${s.color}"></span>${s.label}</span><span class="text-ivory font-medium">${Math.round((s.val / total) * 100)}%</span></div>`;
+        });
+
+        const day = state.days[state.selectedDay];
+        const energy = day?.health?.energy || 3;
+        document.getElementById('ovEnergyRange').value = energy;
+        document.getElementById('ovEnergyLabel').textContent = `${energy * 20}%`;
+
+        const up = document.getElementById('comingUpList');
+        const nextTasks = (day?.tasks || []).slice(0, 3);
+        up.innerHTML = nextTasks.map(t => `<li class="flex items-center justify-between gap-2 p-2 rounded-xl bg-surface border border-hairline"><span class="truncate text-ivory/90">${t.text}</span><span class="text-[10px] px-2 py-0.5 rounded-full border shrink-0 ${TAG_STYLES[t.tag] || ''}">${t.tag}</span></li>`).join('');
+
+        const grid = document.getElementById('constellationGrid');
+        grid.innerHTML = '';
+        for (let d = 1; d <= 30; d++) {
+          const item = state.days[d];
+          const b = document.createElement('button');
+          b.className = `aspect-square rounded-2xl border flex flex-col items-center justify-center text-xs transition ${item?.completed ? 'star-lit' : 'bg-surface border-hairline text-muted hover:border-gold/40'} ${state.selectedDay === d ? 'ring-2 ring-gold ring-offset-2 ring-offset-obsidian' : ''}`;
+          b.innerHTML = `<span class="text-[10px] leading-none mb-0.5">${item?.completed ? '✦' : '·'}</span><span>${d}</span>`;
+          b.addEventListener('click', () => {
+            state.selectedDay = d;
+            state.activeTab = 'today';
+            saveState();
+            renderWorkspace();
+          });
+          grid.appendChild(b);
+        }
+      }
+
+      // ---------- MODE PANEL ----------
+      function renderModePanel() {
+        const panel = document.getElementById('modePanel');
+        const d = state.selectedDay;
+        const day = state.days[d];
+
+        if (state.mode === 'sunya') {
+          panel.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+              <div class="md:col-span-4 flex flex-col items-center text-center">
+                <div id="breathCircle" class="breath-circle w-28 h-28 rounded-full border border-gold/60 bg-gold/10 flex items-center justify-center">
+                  <span id="breathText" class="font-serif italic text-sm text-gold">Siap</span>
+                </div>
+                <button id="btnBreathToggle" class="mt-4 px-4 py-2 rounded-xl bg-surface border border-gold/40 text-xs text-gold hover:bg-gold/10 transition">Mulai Napas 4-7-8</button>
+              </div>
+              <div class="md:col-span-8 space-y-3">
+                <h3 class="font-serif text-xl text-ivory">Sunya · Jeda & Menjernihkan Kepala</h3>
+                <p class="text-xs text-muted">${day.sunyaNote}</p>
+                <textarea id="quickSunyaPrompt" rows="2" placeholder="Tulis satu hal yang sedang memenuhi kepalamu sekarang..." class="w-full rounded-xl bg-obsidian border border-hairline p-3 text-xs text-ivory focus:outline-none focus:border-gold resize-none">${day.journal.q1 || ''}</textarea>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-gold">◈ Kepekaan emosi sebelum belanja aktif di Mindful Money</span>
+                  <span class="text-muted">Fase: ${day.stage || 'Fondasi'}</span>
+                </div>
+              </div>
+            </div>
+          `;
+          document.getElementById('quickSunyaPrompt').addEventListener('input', e => { day.journal.q1 = e.target.value; saveState(); });
+          document.getElementById('btnBreathToggle').addEventListener('click', toggleBreathing);
+        } else if (state.mode === 'bara') {
+          panel.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+              <div class="md:col-span-7 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-serif text-xl text-ivory">Bara · Menjaga Api Kecil</h3>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-maroon/40 border border-maroon text-ivory">Tenaga Terjaga</span>
+                </div>
+                <p class="text-xs text-muted">${day.baraNote}</p>
+                <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-obsidian border border-maroon/60 cursor-pointer">
+                  <input id="toggleSurvival" type="checkbox" ${state.survivalMode ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-[#c9a86a]" />
+                  <div>
+                    <span class="text-sm font-medium text-ivory block">Versi 5 Menit Hari Ini</span>
+                    <span class="text-xs text-muted">Ringkas langkah di bawah menjadi pijakan paling ringan agar tidak putus.</span>
+                  </div>
+                </label>
+              </div>
+              <div class="md:col-span-5 rounded-2xl bg-obsidian border border-hairline p-4 text-center space-y-2.5">
+                <p class="text-[10px] uppercase tracking-widest text-muted">Waktu Fokus Singkat</p>
+                <div id="baraTimerDisplay" class="font-serif text-4xl font-semibold text-gold">${formatTimer(timerLeft)}</div>
+                <div class="flex justify-center gap-1.5 text-[11px]">
+                  <button data-min="25" class="preset-min px-2.5 py-1 rounded-lg bg-surface border border-hairline">25m</button>
+                  <button data-min="15" class="preset-min px-2.5 py-1 rounded-lg bg-surface border border-hairline">15m</button>
+                  <button data-min="5" class="preset-min px-2.5 py-1 rounded-lg bg-surface border border-hairline">5m</button>
+                </div>
+                <div class="flex justify-center gap-2 pt-1">
+                  <button id="baraStart" class="gold-btn px-4 py-1.5 rounded-lg text-xs font-semibold">Mulai</button>
+                  <button id="baraPause" class="px-3 py-1.5 rounded-lg bg-surface border border-hairline text-xs">Jeda</button>
+                  <button id="baraReset" class="px-3 py-1.5 rounded-lg bg-surface border border-hairline text-xs text-muted">Ulang</button>
+                </div>
+              </div>
+            </div>
+          `;
+          document.getElementById('toggleSurvival').addEventListener('change', e => {
+            state.survivalMode = e.target.checked;
+            saveState();
+            renderSchedule();
+            toast(state.survivalMode ? 'Versi 5 menit aktif untuk hari ini.' : 'Menampilkan langkah penuh.');
+          });
+          panel.querySelectorAll('.preset-min').forEach(btn => {
+            btn.addEventListener('click', () => {
+              clearInterval(timerInterval); timerInterval = null;
+              timerLeft = Number(btn.dataset.min) * 60;
+              document.getElementById('baraTimerDisplay').textContent = formatTimer(timerLeft);
+            });
+          });
+          document.getElementById('baraStart').addEventListener('click', () => {
+            if (timerInterval) return;
+            timerInterval = setInterval(() => {
+              if (timerLeft > 0) {
+                timerLeft--;
+                const el = document.getElementById('baraTimerDisplay');
+                if (el) el.textContent = formatTimer(timerLeft);
+              } else {
+                clearInterval(timerInterval); timerInterval = null;
+                state.deepWorkBlocks++;
+                saveState();
+                toast('Satu blok selesai. Ritmemu tetap hidup.');
+              }
+            }, 1000);
+          });
+          document.getElementById('baraPause').addEventListener('click', () => { clearInterval(timerInterval); timerInterval = null; });
+          document.getElementById('baraReset').addEventListener('click', () => {
+            clearInterval(timerInterval); timerInterval = null;
+            timerLeft = 25 * 60;
+            document.getElementById('baraTimerDisplay').textContent = formatTimer(timerLeft);
+          });
+        } else {
+          panel.innerHTML = `
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-serif text-xl text-ivory">Karsa · Tiga Prioritas Inti</h3>
+                  <p class="text-xs text-muted">${day.karsaNote}</p>
+                </div>
+                <button id="btnKarsaIcs" class="gold-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+                  <span>📅</span><span>Simpan ke Kalender (.ics)</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="karsaMitGrid"></div>
+            </div>
+          `;
+          const mitGrid = document.getElementById('karsaMitGrid');
+          day.mits.forEach((m, idx) => {
+            const box = document.createElement('div');
+            box.className = 'flex items-center gap-2.5 p-3 rounded-xl bg-obsidian border border-hairline';
+            box.innerHTML = `<input type="checkbox" ${m.done ? 'checked' : ''} class="w-4 h-4 accent-[#c9a86a] shrink-0" /><input type="text" value="${(m.text || '').replace(/"/g, '"')}" placeholder="Prioritas #${idx + 1} hari ini..." class="flex-1 bg-transparent text-xs text-ivory focus:outline-none" />`;
+            box.querySelector('input[type=checkbox]').addEventListener('change', e => { m.done = e.target.checked; saveState(); });
+            box.querySelector('input[type=text]').addEventListener('input', e => { m.text = e.target.value; saveState(); });
+            mitGrid.appendChild(box);
+          });
+          document.getElementById('btnKarsaIcs').addEventListener('click', exportICS);
+        }
+      }
+
+      function toggleBreathing() {
+        const btn = document.getElementById('btnBreathToggle');
+        const circle = document.getElementById('breathCircle');
+        const label = document.getElementById('breathText');
+        if (breathInterval) {
+          clearInterval(breathInterval); breathInterval = null;
+          circle.className = 'breath-circle w-28 h-28 rounded-full border border-gold/60 bg-gold/10 flex items-center justify-center';
+          label.textContent = 'Siap';
+          btn.textContent = 'Mulai Napas 4-7-8';
+          return;
+        }
+        btn.textContent = 'Hentikan';
+        const phases = [
+          { t: 'Tarik (4d)', c: 'breath-inhale' },
+          { t: 'Tahan (7d)', c: 'breath-hold' },
+          { t: 'Lepas (8d)', c: 'breath-exhale' }
+        ];
+        let i = 0;
+        function step() {
+          const p = phases[i % 3];
+          label.textContent = p.t;
+          circle.className = `breath-circle w-28 h-28 rounded-full border border-gold/60 bg-gold/10 flex items-center justify-center ${p.c}`;
+          i++;
+        }
+        step();
+        breathInterval = setInterval(step, 5000);
+      }
+
+      function formatTimer(s) {
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      // ---------- CALENDAR & SCHEDULE ----------
+      function renderCalendar() {
+        const grid = document.getElementById('calendarGrid');
+        grid.innerHTML = '';
+        for (let pad = 0; pad < 2; pad++) grid.innerHTML += `<div class="h-10"></div>`;
+        for (let d = 1; d <= 30; d++) {
+          const day = state.days[d];
+          const hasTasks = (day?.tasks || []).length > 0;
+          const hasJournal = ((day?.journal?.q1 || '') + (day?.journal?.q2 || '') + (day?.journal?.q3 || '')).trim().length > 0;
+          const hasExp = state.expenses.some(e => e.day === d);
+          const selected = state.selectedDay === d;
+          const isToday = d === 19;
+
+          const btn = document.createElement('button');
+          btn.className = `h-10 rounded-xl border text-xs flex flex-col items-center justify-center relative transition ${
+            selected ? 'bg-gold/20 border-gold text-gold font-semibold' :
+            isToday ? 'bg-surface border-maroon text-ivory' :
+            'bg-obsidian/70 border-hairline text-muted hover:text-ivory hover:border-gold/40'
+          }`;
+          btn.innerHTML = `
+            <span class="leading-none">${d}</span>
+            <span class="flex gap-0.5 mt-1">
+              ${hasTasks ? '<span class="w-1 h-1 rounded-full bg-gold"></span>' : ''}
+              ${hasJournal ? '<span class="w-1 h-1 rounded-full bg-sky-400"></span>' : ''}
+              ${hasExp ? '<span class="w-1 h-1 rounded-full bg-rose-400"></span>' : ''}
+            </span>
+          `;
+          btn.addEventListener('click', () => { state.selectedDay = d; saveState(); renderWorkspace(); });
+          grid.appendChild(btn);
+        }
+        document.getElementById('calSelectedBadge').textContent = `Hari ${state.selectedDay}`;
+      }
+
+      function renderSchedule() {
+        const d = state.selectedDay;
+        const day = state.days[d];
+        const weekdays = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        const wDay = weekdays[new Date(2026, 11, d).getDay()];
+
+        document.getElementById('todayScheduleTitle').textContent = `Day ${d} · ${day.stage || 'Ritme'}`;
+        document.getElementById('todayScheduleSub').textContent = `${wDay}, ${d} Desember 2026`;
+        document.getElementById('btnMarkDayDone').textContent = day.completed ? 'Tuntas ✦' : 'Tandai Tuntas ✦';
+
+        const eGrid = document.getElementById('essentialsGrid');
+        eGrid.innerHTML = '';
+        let doneEss = 0;
+        ESSENTIALS.forEach((lbl, idx) => {
+          const checked = !!day.essentials[idx];
+          if (checked) doneEss++;
+          const b = document.createElement('button');
+          b.className = 'flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-surface transition';
+          b.innerHTML = `<span class="w-9 h-9 rounded-full border flex items-center justify-center text-xs ${checked ? 'gold-btn border-transparent' : 'border-hairline text-muted'}">${checked ? '✓' : idx + 1}</span><span class="text-[10px] text-muted">${lbl}</span>`;
+          b.addEventListener('click', () => { day.essentials[idx] = !day.essentials[idx]; saveState(); renderSchedule(); });
+          eGrid.appendChild(b);
+        });
+        document.getElementById('essentialsCount').textContent = `${doneEss} / 6`;
+
+        const bSlots = document.getElementById('btnViewSlots');
+        const bTime = document.getElementById('btnViewTimeline');
+        bSlots.className = state.scheduleView === 'slots' ? 'px-3 py-1 rounded-lg text-xs font-medium bg-gold text-obsidian' : 'px-3 py-1 rounded-lg text-xs font-medium text-muted hover:text-ivory';
+        bTime.className = state.scheduleView === 'timeline' ? 'px-3 py-1 rounded-lg text-xs font-medium bg-gold text-obsidian' : 'px-3 py-1 rounded-lg text-xs font-medium text-muted hover:text-ivory';
+
+        const periodLabels = { Morning: 'Pagi', Afternoon: 'Siang', Evening: 'Malam' };
+        const content = document.getElementById('scheduleContent');
+        content.innerHTML = '';
+
+        ['Morning', 'Afternoon', 'Evening'].forEach(period => {
+          const tasks = day.tasks.filter(t => t.period === period);
+          const sec = document.createElement('div');
+          sec.className = state.scheduleView === 'timeline' ? 'border-l-2 border-gold/40 pl-4 space-y-2' : 'space-y-2';
+          sec.innerHTML = `<h4 class="text-xs uppercase tracking-widest text-gold font-semibold">${periodLabels[period]}</h4>`;
+
+          if (tasks.length === 0) {
+            sec.innerHTML += `<p class="text-[11px] text-muted italic">Belum ada langkah di bagian ini.</p>`;
+          } else {
+            tasks.forEach(t => {
+              const displayText = state.mode === 'bara' && state.survivalMode ? `[5 menit] ${t.minText || t.text}` : t.text;
+              const row = document.createElement('div');
+              row.className = 'flex items-start gap-3 p-3 rounded-xl bg-obsidian/90 border border-hairline';
+              row.innerHTML = `
+                <input type="checkbox" ${t.done ? 'checked' : ''} class="mt-1 w-4 h-4 accent-[#c9a86a] shrink-0" />
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                    <span class="text-[10px] font-mono text-muted">${state.scheduleView === 'timeline' ? (t.time || '—') : periodLabels[period]}</span>
+                    <span class="text-[9px] px-2 py-0.5 rounded-full border ${TAG_STYLES[t.tag] || ''}">${t.tag}</span>
+                  </div>
+                  <p class="text-xs sm:text-sm ${t.done ? 'line-through text-muted' : 'text-ivory'}">${displayText}</p>
+                </div>
+                <button class="text-xs text-muted hover:text-rose-400">✕</button>
+              `;
+              row.querySelector('input').addEventListener('change', e => { t.done = e.target.checked; saveState(); renderSchedule(); });
+              row.querySelector('button').addEventListener('click', () => { day.tasks = day.tasks.filter(x => x.id !== t.id); saveState(); renderSchedule(); renderCalendar(); });
+              sec.appendChild(row);
+            });
+          }
+          content.appendChild(sec);
+        });
+      }
+
+      // ---------- MONEY / JOURNAL / HEALTH / CAREER / REL / HOBBY ----------
+      function renderMoney() {
+        const { budget, alloc, spent } = getMoneyTotals();
+        document.getElementById('budgetInput').value = budget;
+        document.getElementById('moneyDayLabel').textContent = `Hari ke-${state.selectedDay}`;
+        document.getElementById('txDayNum').textContent = state.selectedDay;
+
+        ['Needs', 'Wants', 'Savings'].forEach(k => {
+          const pct = alloc[k] > 0 ? Math.min(100, Math.round((spent[k] / alloc[k]) * 100)) : 0;
+          document.getElementById(`mAlloc${k}`).textContent = fmtIDR(alloc[k]);
+          document.getElementById(`mBar${k}`).style.width = `${pct}%`;
+          document.getElementById(`mSpent${k}`).textContent = `${fmtIDR(spent[k])} (${pct}%)`;
+        });
+
+        const wantsPct = alloc.Wants > 0 ? (spent.Wants / alloc.Wants) * 100 : 0;
+        const banner = document.getElementById('moneyMindfulBanner');
+        if (wantsPct > 100) {
+          banner.className = 'rounded-2xl p-4 border border-maroon bg-maroon/30 text-xs text-ivory';
+          banner.textContent = 'Ruang Napas (30%) sudah terpakai penuh. Coba tunda pembelian yang tidak mendesak sampai bulan depan.';
+        } else if (state.mode === 'sunya') {
+          banner.className = 'rounded-2xl p-4 border border-gold/40 bg-gold/10 text-xs text-ivory';
+          banner.textContent = 'Jeda sejenak sebelum membayar: apakah ini benar-benar dibutuhkan, atau sekadar pelarian dari penat?';
+        } else {
+          banner.className = 'rounded-2xl p-4 border border-hairline bg-surface text-xs text-muted';
+          banner.textContent = `Proporsi 50/30/20 masih terjaga. Sisa Ruang Napas: ${fmtIDR(Math.max(0, alloc.Wants - spent.Wants))}.`;
+        }
+
+        const list = document.getElementById('txList');
+        list.innerHTML = '';
+        if (state.expenses.length === 0) {
+          list.innerHTML = '<p class="text-xs text-muted text-center py-6">Belum ada catatan bulan ini.</p>';
+          return;
+        }
+        state.expenses.slice().reverse().forEach(ex => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 p-3 rounded-xl bg-obsidian border border-hairline text-xs';
+          row.innerHTML = `
+            <div class="min-w-0">
+              <p class="text-ivory font-medium truncate">${ex.note}</p>
+              <span class="text-[10px] text-muted">Hari ${ex.day} · ${ex.bucket} · ${ex.emotion}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-mono text-ivory">${fmtIDR(ex.amount)}</span>
+              <button class="text-muted hover:text-rose-400">✕</button>
+            </div>
+          `;
+          row.querySelector('button').addEventListener('click', () => {
+            state.expenses = state.expenses.filter(x => x.id !== ex.id);
+            saveState(); renderMoney(); renderHobby(); renderCalendar();
+          });
+          list.appendChild(row);
+        });
+      }
+
+      function renderJournal() {
+        const d = state.selectedDay;
+        document.getElementById('jDayTitle').textContent = `Hari ke-${d} (${d} Des 2026)`;
+        const j = state.days[d].journal;
+        document.getElementById('jInput1').value = j.q1 || '';
+        document.getElementById('jInput2').value = j.q2 || '';
+        document.getElementById('jInput3').value = j.q3 || '';
+      }
+
+      function renderHealth() {
+        const h = state.days[state.selectedDay].health;
+        document.getElementById('hlSleep').value = h.sleep;
+        document.getElementById('hlSleepVal').textContent = `${h.sleep} jam`;
+        document.getElementById('hlWaterVal').textContent = `${h.water} / 8`;
+        document.getElementById('hlEnergyVal').textContent = `${h.energy} / 5`;
+        document.getElementById('hlMove').checked = !!h.movement;
+
+        let mv = 0;
+        for (let i = 1; i <= 30; i++) if (state.days[i]?.health?.movement) mv++;
+        document.getElementById('hlMoveStreak').textContent = `${mv} / 30 hari`;
+
+        const wGrid = document.getElementById('hlWaterGrid');
+        wGrid.innerHTML = '';
+        for (let g = 1; g <= 8; g++) {
+          const b = document.createElement('button');
+          b.className = `h-8 rounded-lg border text-xs ${g <= h.water ? 'bg-sky-500/30 border-sky-400 text-sky-100' : 'bg-obsidian border-hairline text-muted'}`;
+          b.textContent = g;
+          b.addEventListener('click', () => { h.water = h.water === g ? g - 1 : g; saveState(); renderHealth(); });
+          wGrid.appendChild(b);
+        }
+
+        const eGrid = document.getElementById('hlEnergyBtns');
+        eGrid.innerHTML = '';
+        for (let n = 1; n <= 5; n++) {
+          const b = document.createElement('button');
+          b.className = `py-2 rounded-xl border text-xs font-semibold ${h.energy === n ? 'gold-btn border-transparent' : 'bg-obsidian border-hairline text-muted'}`;
+          b.textContent = n;
+          b.addEventListener('click', () => { h.energy = n; saveState(); renderHealth(); renderOverview(); });
+          eGrid.appendChild(b);
+        }
+      }
+
+      function renderCareer() {
+        document.getElementById('cbSessions').textContent = `${state.deepWorkBlocks} blok`;
+        const mitWrap = document.getElementById('careerMitList');
+        mitWrap.innerHTML = '';
+        state.days[state.selectedDay].mits.forEach((m, i) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center gap-2.5 p-3 rounded-xl bg-surface border border-hairline';
+          row.innerHTML = `<input type="checkbox" ${m.done ? 'checked' : ''} class="w-4 h-4 accent-[#c9a86a]" /><input type="text" value="${(m.text || '').replace(/"/g, '"')}" placeholder="Prioritas #${i + 1}..." class="flex-1 bg-transparent text-xs text-ivory focus:outline-none" />`;
+          row.querySelector('input[type=checkbox]').addEventListener('change', e => { m.done = e.target.checked; saveState(); });
+          row.querySelector('input[type=text]').addEventListener('input', e => { m.text = e.target.value; saveState(); });
+          mitWrap.appendChild(row);
+        });
+
+        const pList = document.getElementById('pipeList');
+        pList.innerHTML = '';
+        state.pipeline.forEach(p => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between p-3 rounded-xl bg-surface border border-hairline text-xs';
+          row.innerHTML = `<div><p class="text-ivory font-medium">${p.title}</p><span class="text-gold font-mono">${fmtIDR(p.amount)}</span></div><button class="text-muted hover:text-rose-400">✕</button>`;
+          row.querySelector('button').addEventListener('click', () => { state.pipeline = state.pipeline.filter(x => x.id !== p.id); saveState(); renderCareer(); });
+          pList.appendChild(row);
+        });
+      }
+
+      function renderRelationships() {
+        document.getElementById('relNote').value = state.relationships.note || '';
+        const list = document.getElementById('relList');
+        list.innerHTML = '';
+        state.relationships.items.forEach(r => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between p-3 rounded-xl bg-surface border border-hairline text-xs';
+          row.innerHTML = `<label class="flex items-center gap-2.5 flex-1 cursor-pointer"><input type="checkbox" ${r.done ? 'checked' : ''} class="accent-[#c9a86a]"/><span class="${r.done ? 'line-through text-muted' : 'text-ivory'}">${r.text}</span></label><button class="text-muted hover:text-rose-400">✕</button>`;
+          row.querySelector('input').addEventListener('change', e => { r.done = e.target.checked; saveState(); renderRelationships(); });
+          row.querySelector('button').addEventListener('click', () => { state.relationships.items = state.relationships.items.filter(x => x.id !== r.id); saveState(); renderRelationships(); });
+          list.appendChild(row);
+        });
+      }
+
+      function renderHobby() {
+        const { alloc, spent } = getMoneyTotals();
+        const left = Math.max(0, alloc.Wants - spent.Wants);
+        document.getElementById('hbWantsLeft').textContent = fmtIDR(left);
+        const list = document.getElementById('hbList');
+        list.innerHTML = '';
+        state.hobbies.forEach(h => {
+          const ok = h.cost <= left;
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-2xl bg-surface border border-hairline flex items-start justify-between gap-2';
+          card.innerHTML = `<div><p class="text-sm text-ivory font-medium">${h.name}</p><p class="font-serif text-base text-gold mt-0.5">${fmtIDR(h.cost)}</p><span class="inline-block mt-1 text-[10px] px-2 py-0.5 rounded-full border ${ok ? 'border-emerald-500/40 text-emerald-300' : 'border-maroon text-rose-300'}">${ok ? 'Masuk sisa Ruang Napas' : 'Melebihi sisa Ruang Napas'}</span></div><button class="text-xs text-muted hover:text-rose-400">✕</button>`;
+          card.querySelector('button').addEventListener('click', () => { state.hobbies = state.hobbies.filter(x => x.id !== h.id); saveState(); renderHobby(); });
+          list.appendChild(card);
+        });
+      }
+
+      function exportICS() {
+        const d = state.selectedDay;
+        const day = state.days[d];
+        const stamp = `202612${String(d).padStart(2, '0')}`;
+        const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The 30 Theory//Workspace//ID'];
+        day.tasks.forEach((t, i) => {
+          const hh = t.period === 'Morning' ? '07' : t.period === 'Afternoon' ? '13' : '20';
+          lines.push('BEGIN:VEVENT', `UID:t30-d${d}-${i}@dyandra`, `DTSTART:${stamp}T${hh}0000`, `DTEND:${stamp}T${hh}3000`, `SUMMARY:[${t.tag}] ${t.text}`, 'END:VEVENT');
+        });
+        lines.push('END:VCALENDAR');
+        const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-        a.download = `hari-${state.selectedDay}.ics`;
+        a.href = url;
+        a.download = `the-30-theory-dec-${d}-2026.ics`;
         a.click();
-      };
+        URL.revokeObjectURL(url);
+        toast(`Jadwal ${d} Des 2026 siap diimpor ke kalender.`);
+      }
 
-      render();
+      function renderWorkspace() {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        const active = document.getElementById(`tab-${state.activeTab}`);
+        if (active) active.classList.remove('hidden');
+        renderNav();
+        renderHeader();
+        renderOverview();
+        renderModePanel();
+        renderCalendar();
+        renderSchedule();
+        renderMoney();
+        renderJournal();
+        renderHealth();
+        renderCareer();
+        renderRelationships();
+        renderHobby();
+      }
+
+      function renderRoot() {
+        const ob = document.getElementById('onboardingView');
+        const ws = document.getElementById('workspaceView');
+        if (!state.onboarded) {
+          ob.classList.remove('hidden');
+          ws.classList.add('hidden');
+          renderPillarWheel();
+          playSunyaRing();
+        } else {
+          ob.classList.add('hidden');
+          ws.classList.remove('hidden');
+          ws.classList.add('flex');
+          renderWorkspace();
+        }
+      }
+
+      // ---------- EVENTS ----------
+      document.getElementById('btnReplayCinema').addEventListener('click', playSunyaRing);
+      document.getElementById('btnBeginWizard').addEventListener('click', () => {
+        document.getElementById('cinemaStage').classList.add('hidden');
+        document.getElementById('wizardStage').classList.remove('hidden');
+        wizStep = 1;
+        document.getElementById('inName').value = state.profile.name || '';
+        document.getElementById('inCommitment').value = state.profile.commitment || '';
+        document.getElementById('inBudget').value = state.profile.budget || 4000000;
+        document.getElementById('inHours').value = state.profile.dailyHours || 1.5;
+        document.getElementById('inWordOfYear').value = state.profile.wordOfYear || 'Intentional';
+        document.getElementById('wizStatusMsg').textContent = '';
+        renderWizChips();
+        updateWizardUI();
+      });
+      document.getElementById('btnBackCinema').addEventListener('click', () => {
+        document.getElementById('wizardStage').classList.add('hidden');
+        document.getElementById('cinemaStage').classList.remove('hidden');
+        playSunyaRing();
+      });
+      document.getElementById('wizPrev').addEventListener('click', () => { wizStep = Math.max(1, wizStep - 1); updateWizardUI(); });
+      document.getElementById('wizNext').addEventListener('click', async () => {
+        if (wizStep === 1) {
+          state.profile.name = document.getElementById('inName').value.trim() || 'Dyandra';
+          state.profile.commitment = document.getElementById('inCommitment').value.trim() || state.profile.commitment;
+          state.profile.budget = Math.max(100000, Number(document.getElementById('inBudget').value) || 4000000);
+          state.profile.dailyHours = Math.max(0.5, Number(document.getElementById('inHours').value) || 1.5);
+        }
+        if (wizStep === 2) {
+          state.profile.wordOfYear = document.getElementById('inWordOfYear').value.trim() || 'Intentional';
+        }
+        if (wizStep < 3) {
+          wizStep++;
+          updateWizardUI();
+          return;
+        }
+
+        const btn = document.getElementById('wizNext');
+        const statusMsg = document.getElementById('wizStatusMsg');
+        btn.disabled = true;
+        statusMsg.textContent = 'Merapikan langkah 30 harimu...';
+
+        const aiPlan = await requestPersonalizedPlan();
+        state.days = createProgressiveDays(state.profile.commitment, aiPlan);
+        if (aiPlan?.visionSummary) state.profile.commitment = aiPlan.visionSummary;
+        state.onboarded = true;
+        saveState();
+
+        btn.disabled = false;
+        renderRoot();
+        toast('Ruang Komitmen 30 hari sudah siap.');
+      });
+
+      document.getElementById('btnRegeneratePlan').addEventListener('click', async () => {
+        toast('Menyusun ulang pijakan 30 hari...');
+        const aiPlan = await requestPersonalizedPlan();
+        state.days = createProgressiveDays(state.profile.commitment, aiPlan);
+        saveState();
+        renderWorkspace();
+        toast('Peta 30 hari diperbarui.');
+      });
+
+      const modal = document.getElementById('resetModal');
+      const openM = () => { modal.classList.remove('hidden'); modal.classList.add('flex'); };
+      const closeM = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+      document.getElementById('btnOpenResetDesktop').addEventListener('click', openM);
+      document.getElementById('btnOpenResetMobile').addEventListener('click', openM);
+      document.getElementById('btnCancelModal').addEventListener('click', closeM);
+      document.getElementById('btnRerunWizard').addEventListener('click', () => { closeM(); state.onboarded = false; saveState(); renderRoot(); });
+      document.getElementById('btnHardReset').addEventListener('click', () => { localStorage.removeItem(STORE_KEY); state = defaultState(); closeM(); renderRoot(); toast('Semua catatan sudah dikosongkan.'); });
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode;
+          saveState();
+          renderHeader();
+          renderModePanel();
+          renderSchedule();
+          renderMoney();
+        });
+      });
+
+      document.getElementById('ovEnergyRange').addEventListener('input', e => {
+        state.days[state.selectedDay].health.energy = Number(e.target.value);
+        saveState(); renderOverview(); renderHealth();
+      });
+      document.getElementById('ovGoToday').addEventListener('click', () => { state.activeTab = 'today'; saveState(); renderWorkspace(); });
+
+      document.getElementById('btnViewSlots').addEventListener('click', () => { state.scheduleView = 'slots'; saveState(); renderSchedule(); });
+      document.getElementById('btnViewTimeline').addEventListener('click', () => { state.scheduleView = 'timeline'; saveState(); renderSchedule(); });
+      document.getElementById('btnMarkDayDone').addEventListener('click', () => {
+        state.days[state.selectedDay].completed = !state.days[state.selectedDay].completed;
+        saveState(); renderSchedule(); renderOverview();
+      });
+      document.getElementById('addTaskForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const text = document.getElementById('newTaskText').value.trim();
+        if (!text) return;
+        state.days[state.selectedDay].tasks.push({
+          id: `t-${Date.now()}`,
+          period: document.getElementById('newTaskPeriod').value,
+          tag: document.getElementById('newTaskTag').value,
+          time: document.getElementById('newTaskTime').value.trim() || 'Fleksibel',
+          text,
+          minText: `5 menit: ${text}`,
+          done: false
+        });
+        document.getElementById('newTaskText').value = '';
+        saveState(); renderSchedule(); renderCalendar();
+        toast('Langkah baru ditambahkan.');
+      });
+
+      document.getElementById('budgetInput').addEventListener('change', e => {
+        state.profile.budget = Math.max(100000, Number(e.target.value) || 4000000);
+        saveState(); renderMoney(); renderHobby();
+      });
+      document.getElementById('txForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.expenses.push({
+          id: `ex-${Date.now()}`,
+          day: state.selectedDay,
+          bucket: document.getElementById('txBucket').value,
+          amount: Number(document.getElementById('txAmount').value) || 0,
+          note: document.getElementById('txNote').value.trim(),
+          emotion: document.getElementById('txEmotion').value
+        });
+        document.getElementById('txAmount').value = '';
+        document.getElementById('txNote').value = '';
+        saveState(); renderMoney(); renderHobby(); renderCalendar();
+        toast('Catatan pengeluaran tersimpan.');
+      });
+
+      ['1', '2', '3'].forEach(n => {
+        document.getElementById(`jInput${n}`).addEventListener('input', e => {
+          state.days[state.selectedDay].journal[`q${n}`] = e.target.value;
+          saveState();
+          const b = document.getElementById('jSaved');
+          b.classList.remove('hidden');
+          renderCalendar();
+          clearTimeout(window._jt);
+          window._jt = setTimeout(() => b.classList.add('hidden'), 1200);
+        });
+      });
+
+      document.getElementById('hlSleep').addEventListener('input', e => { state.days[state.selectedDay].health.sleep = Number(e.target.value); saveState(); renderHealth(); });
+      document.getElementById('hlMove').addEventListener('change', e => { state.days[state.selectedDay].health.movement = e.target.checked; saveState(); renderHealth(); renderOverview(); });
+
+      document.getElementById('btnLogDeepWork').addEventListener('click', () => { state.deepWorkBlocks++; saveState(); renderCareer(); toast('+1 Blok fokus dicatat.'); });
+      document.getElementById('pipeForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.pipeline.push({ id: `p-${Date.now()}`, title: document.getElementById('pipeTitle').value.trim(), amount: Number(document.getElementById('pipeAmt').value) || 0, stage: 'Active' });
+        document.getElementById('pipeTitle').value = '';
+        document.getElementById('pipeAmt').value = '';
+        saveState(); renderCareer();
+      });
+
+      document.getElementById('relNote').addEventListener('input', e => { state.relationships.note = e.target.value; saveState(); });
+      document.getElementById('relForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.relationships.items.push({ id: `r-${Date.now()}`, text: document.getElementById('relInput').value.trim(), done: false });
+        document.getElementById('relInput').value = '';
+        saveState(); renderRelationships();
+      });
+
+      document.getElementById('hbForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.hobbies.push({ id: `h-${Date.now()}`, name: document.getElementById('hbName').value.trim(), cost: Number(document.getElementById('hbCost').value) || 0 });
+        document.getElementById('hbName').value = '';
+        document.getElementById('hbCost').value = '';
+        saveState(); renderHobby();
+      });
+
+      window.addEventListener('DOMContentLoaded', renderRoot);
     })();
   </script>
 </body>
