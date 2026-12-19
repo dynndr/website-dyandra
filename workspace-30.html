@@ -235,7 +235,7 @@
         <div class="w-14 h-14 mx-auto rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold text-2xl font-serif">✦</div>
         <h3 class="font-serif text-xl text-ivory">Menyusun Peta 30 Harimu</h3>
         <p class="text-xs sm:text-sm text-muted leading-relaxed">
-          Setiap hari dari Hari 1 sampai 30 akan disusun bertahap—dari fondasi awal, masa rawan turun semangat, sampai penutupan—bersama pembagian <strong class="text-ivory">50/30/20</strong>, kebiasaan harian, dan jurnal.
+          Setiap hari mulai dari tanggal perangkatmu hari ini akan diisi <strong class="text-ivory">5 aktivitas mikro</strong> yang bertahap—dari fondasi awal, masa rawan turun semangat, sampai penutupan—lengkap dengan pembagian 50/30/20 dan jurnal.
         </p>
         <p id="wizStatusMsg" class="text-xs font-serif italic text-gold min-h-[18px]"></p>
       </div>
@@ -283,7 +283,7 @@
         <div class="max-w-6xl mx-auto space-y-3">
           <div class="flex flex-wrap items-start sm:items-center justify-between gap-3">
             <div class="min-w-0">
-              <h1 id="hdrGreeting" class="font-serif text-xl sm:text-3xl font-semibold text-ivory truncate">Good morning, Dyandra</h1>
+              <h1 id="hdrGreeting" class="font-serif text-xl sm:text-3xl font-semibold text-ivory truncate">Selamat malam, Dyandra</h1>
               <p class="text-xs sm:text-sm text-muted flex flex-wrap items-center gap-x-2.5 gap-y-0.5 mt-0.5">
                 <span id="hdrVisionYear" class="font-serif italic text-gold font-medium">Arah 2027:</span>
                 <span id="hdrVisionText" class="text-ivory/85 truncate max-w-md">—</span>
@@ -362,13 +362,13 @@
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
                 <h2 class="font-serif text-xl sm:text-2xl text-ivory">30-Day Constellation Map</h2>
-                <p class="text-xs text-muted">Setiap hari membawa pijakan berbeda—dari fondasi awal sampai penutupan.</p>
+                <p id="constellationSub" class="text-xs text-muted">Kalender pribadi mengikuti tanggal perangkatmu. Bintang menyala saat hari tuntas.</p>
               </div>
               <button id="ovGoToday" class="px-3.5 py-2 rounded-xl bg-surface border border-gold/40 text-xs text-gold hover:bg-gold/10 transition">
                 Buka Hari & Kalender →
               </button>
             </div>
-            <div id="constellationGrid" class="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-10 gap-2.5"></div>
+            <div id="constellationGrid"></div>
           </div>
         </section>
 
@@ -380,14 +380,14 @@
             <div class="xl:col-span-5 card rounded-3xl p-5 sm:p-6 space-y-5">
               <div class="flex items-center justify-between">
                 <div>
-                  <h2 class="font-serif text-xl text-ivory">December 2026</h2>
-                  <p class="text-[11px] text-muted">Pilih tanggal 1–30 untuk melihat pijakan harinya.</p>
+                  <h2 id="calMonthTitle" class="font-serif text-xl text-ivory">Kalender 30 Hari</h2>
+                  <p class="text-[11px] text-muted">Pilih hari 1–30 untuk melihat 5 langkah mikronya.</p>
                 </div>
                 <span id="calSelectedBadge" class="px-2.5 py-1 rounded-full bg-gold/15 border border-gold/40 text-[11px] text-gold font-medium">Hari 1</span>
               </div>
 
               <div class="grid grid-cols-7 text-center text-[10px] uppercase tracking-wider text-muted pb-1 border-b border-hairline">
-                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
               </div>
               <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
 
@@ -410,8 +410,8 @@
               <div class="space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 id="todayScheduleTitle" class="font-serif text-2xl text-ivory">Day 1 · Schedule</h2>
-                    <p id="todayScheduleSub" class="text-xs text-muted">Selasa, 1 Desember 2026</p>
+                    <h2 id="todayScheduleTitle" class="font-serif text-2xl text-ivory">Day 1 · Fondasi</h2>
+                    <p id="todayScheduleSub" class="text-xs text-muted">—</p>
                   </div>
                   <div class="flex flex-wrap items-center gap-2">
                     <div class="inline-flex rounded-xl bg-obsidian p-1 border border-hairline">
@@ -422,7 +422,7 @@
                   </div>
                 </div>
 
-                <div id="scheduleContent" class="space-y-4 max-h-[420px] overflow-y-auto pr-1"></div>
+                <div id="scheduleContent" class="space-y-4 max-h-[460px] overflow-y-auto pr-1"></div>
               </div>
 
               <form id="addTaskForm" class="pt-4 border-t border-hairline grid grid-cols-1 sm:grid-cols-12 gap-2.5">
@@ -439,8 +439,8 @@
                   <option value="FITNESS">FITNESS</option>
                   <option value="STUDY">STUDY</option>
                 </select>
-                <input id="newTaskTime" type="text" placeholder="Rentang santai (mis. setelah sarapan)" class="sm:col-span-6 rounded-xl bg-obsidian border border-hairline px-3 py-2.5 text-xs text-ivory" />
-                <input id="newTaskText" type="text" required placeholder="Tambahkan satu langkah kecil untuk hari ini..." class="sm:col-span-9 rounded-xl bg-obsidian border border-hairline px-3 py-2.5 text-xs text-ivory" />
+                <input id="newTaskTime" type="text" placeholder="Waktu santai (mis. 08:30)" class="sm:col-span-6 rounded-xl bg-obsidian border border-hairline px-3 py-2.5 text-xs text-ivory" />
+                <input id="newTaskText" type="text" required placeholder="Tambahkan satu langkah mikro untuk hari ini..." class="sm:col-span-9 rounded-xl bg-obsidian border border-hairline px-3 py-2.5 text-xs text-ivory" />
                 <button type="submit" class="sm:col-span-3 gold-btn rounded-xl py-2.5 text-xs font-semibold">+ Tambah</button>
               </form>
             </div>
@@ -515,7 +515,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="font-serif text-2xl text-ivory">Reflective Journal</h2>
-                <p class="text-xs text-muted">Ruang tulis jujur — <span id="jDayTitle" class="text-gold">Hari ke-1 (1 Des 2026)</span></p>
+                <p class="text-xs text-muted">Ruang tulis jujur — <span id="jDayTitle" class="text-gold">Hari ke-1</span></p>
               </div>
               <span id="jSaved" class="text-xs text-emerald-400 hidden">✓ Tersimpan</span>
             </div>
@@ -578,7 +578,7 @@
             <h2 class="font-serif text-2xl text-ivory">Catatan Proyek & Peluang</h2>
             <form id="pipeForm" class="flex gap-2">
               <input id="pipeTitle" type="text" required placeholder="Proyek / kolaborasi / naskah..." class="flex-1 rounded-xl bg-obsidian border border-hairline px-3.5 py-2.5 text-xs text-ivory" />
-              <input id="pipeAmt" type="number" min="0" placeholder="Rp" class="w-28 rounded-xl bg-obsidian border border-hairline px-3 py-2.5 text-xs text-ivory" />
+              <input id="pipeAmt" type="number" min="0" placeholder="Rp" class="w-28 rounded-xl bg-obsidian border border-hairline px-3.5 py-2.5 text-xs text-ivory" />
               <button type="submit" class="gold-btn px-4 rounded-xl text-xs font-semibold">+</button>
             </form>
             <div id="pipeList" class="space-y-2 max-h-64 overflow-y-auto"></div>
@@ -629,7 +629,10 @@
     (function () {
       'use strict';
 
-      const STORE_KEY = 'the30theory_workspace_v3';
+      const STORE_KEY = 'the30theory_workspace_v4';
+      const MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const DAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
       const NAV_TABS = [
         { id: 'overview', label: 'Overview', icon: '✦' },
         { id: 'today', label: 'Hari & Kalender', icon: '◷' },
@@ -643,10 +646,10 @@
 
       const PILLARS = [
         { name: 'Vision', desc: 'Arah tahun depan dan satu komitmen utama yang dijaga 30 hari.' },
-        { name: 'Today', desc: 'Kalender Desember 2026, slot luwes, dan ritme per hari.' },
+        { name: 'Today', desc: 'Kalender dinamis 30 hari, 5 langkah mikro, dan slot luwes.' },
         { name: 'Habits', desc: 'Kebiasaan dasar harian dan versi 5 menit saat tenaga menipis.' },
-        { name: 'Goals', desc: 'Konstelasi 30 hari dan keseimbangan ranah hidup.' },
-        { name: 'To-do', desc: 'Tiga prioritas inti dan blok fokus yang terukur.' },
+        { name: 'Goals', desc: 'Kalender mini konstelasi 30 hari dan keseimbangan ranah hidup.' },
+        { name: 'To-do', desc: 'Tiga prioritas inti dan tautan cepat ke Google Calendar.' },
         { name: 'Journal', desc: 'Tiga pertanyaan refleksi jujur dan kepekaan emosi pada uang.' }
       ];
 
@@ -663,35 +666,20 @@
       const MODE_SUBTITLES = {
         sunya: 'Sunya: Menjernihkan kepala — napas 4-7-8, cek energi, dan kepekaan sebelum belanja.',
         bara: 'Bara: Menjaga api kecil — versi 5 menit aktif agar hari berat tidak memutus ritme.',
-        karsa: 'Karsa: Melangkah sadar — tiga prioritas inti siap dikunci dan diekspor ke kalender.'
+        karsa: 'Karsa: Melangkah sadar — tiga prioritas inti siap dikunci dan dikirim ke Google Calendar.'
       };
 
       const STAGE_PROGRESSION = [
-        {
-          name: 'Fondasi',
-          morning: 'Rapikan satu sudut kerja & baca ulang niat utama hari ini',
-          afternoon: 'Pemanasan ringan untuk komitmen utama (tanpa mengejar sempurna)',
-          evening: 'Tandai satu hambatan kecil yang paling sering mencuri perhatian'
-        },
-        {
-          name: 'Gesekan',
-          morning: 'Cek batas energi sebelum membuka pesan atau linimasa',
-          afternoon: 'Pertahankan satu blok inti meski durasinya dipendekkan',
-          evening: 'Tulis satu kalimat jujur tentang bagian yang terasa berat'
-        },
-        {
-          name: 'Pendalaman',
-          morning: 'Pilih satu detail spesifik yang belum tuntas dari pekan lalu',
-          afternoon: 'Latihan terfokus pada bagian tersulit dari komitmenmu',
-          evening: 'Simpan ringkasan temuan terpenting hari ini'
-        },
-        {
-          name: 'Konsolidasi',
-          morning: 'Tinjau ulang apa yang benar-benar memberi dampak sepanjang bulan',
-          afternoon: 'Selesaikan sisa berkas atau rapikan hasil latihanmu',
-          evening: 'Tutup hari dengan apresiasi singkat untuk dirimu sendiri'
-        }
+        { name: 'Fondasi', hint: 'rapikan satu bahan kecil & mulai paling ringan' },
+        { name: 'Gesekan', hint: 'pertahankan langkah mikro saat jadwal padat' },
+        { name: 'Pendalaman', hint: 'tajamkan satu bagian tersulit dengan fokus' },
+        { name: 'Konsolidasi', hint: 'rampungkan sisa detail & kunci hasil akhir' }
       ];
+
+      function getTodayISO() {
+        const n = new Date();
+        return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+      }
 
       function createProgressiveDays(commitment = 'Membangun konsistensi 30 hari', aiPlan = null) {
         const days = {};
@@ -706,53 +694,44 @@
           const aiDay = aiMap.get(d);
           const aiSlots = Array.isArray(aiDay?.slots) ? aiDay.slots : [];
 
-          const morningText = aiSlots[0]?.title || `${st.morning} · D${d}`;
-          const afternoonText = aiSlots[1]?.title || `${commitment} — ${st.afternoon.toLowerCase()} (D${d})`;
-          const eveningText = aiSlots[2]?.title || (d % 7 === 0 ? `Evaluasi mingguan ke-${Math.ceil(d / 7)}: pangkas beban yang tidak perlu` : `${st.evening} (D${d})`);
+          const fallbackSlots = [
+            { period: 'Morning', clock: '07:00', tag: 'SELF-CARE', title: `Minum segelas air & tulis 1 kalimat niat untuk hari ke-${d}`, minText: 'Tarik napas 1 menit & minum air' },
+            { period: 'Morning', clock: '08:30', tag: 'STUDY', title: `Buka catatan "${commitment}" & tandai 1 bagian kecil fase ${st.name}`, minText: `Buka catatan 2 menit untuk D${d}` },
+            { period: 'Afternoon', clock: '13:30', tag: 'WORK', title: `Kerjakan 1 aksi mikro (${st.hint}) pada "${commitment}"`, minText: `5 menit sentuh bagian paling ringan D${d}` },
+            { period: 'Afternoon', clock: '16:00', tag: 'WORK', title: `Cek ulang progres D${d}: rapikan 1 catatan atau tautan yang tercecer`, minText: 'Rapikan 1 file / catatan saja' },
+            { period: 'Evening', clock: '20:30', tag: 'SELF-CARE', title: d % 7 === 0 ? `Evaluasi pekan ke-${Math.ceil(d / 7)}: buang 1 beban yang tidak perlu` : `Tulis 1 kalimat jujur di jurnal tentang energi hari ke-${d}`, minText: 'Tulis 3 kata penutup hari' }
+          ];
+
+          const tasks = [];
+          for (let i = 0; i < 5; i++) {
+            const src = aiSlots[i] || fallbackSlots[i];
+            const fb = fallbackSlots[i];
+            tasks.push({
+              id: `t${i + 1}-${d}`,
+              period: src.period || fb.period,
+              time: src.clock || src.time || fb.clock,
+              tag: TAG_STYLES[src.tag] ? src.tag : fb.tag,
+              text: src.title || fb.title,
+              minText: src.minText || fb.minText,
+              done: false
+            });
+          }
 
           days[d] = {
-            completed: d <= 4,
+            completed: false,
             stage: aiDay?.stage || st.name,
             sunyaNote: aiDay?.sunya || aiPlan?.sunyaPrompt || `Hari ke-${d} (${st.name}): beri jeda sebentar sebelum menuntut hasil.`,
             baraNote: aiDay?.bara || aiPlan?.baraMva || `5 menit saja: buka materi "${commitment}" dan sentuh satu baris pertama.`,
             karsaNote: aiDay?.karsa || `Kunci satu hasil nyata untuk fase ${st.name} hari ke-${d}.`,
-            essentials: [d <= 4, d <= 3, d <= 4, d <= 2, false, false],
-            tasks: [
-              {
-                id: `t1-${d}`,
-                period: 'Morning',
-                time: aiSlots[0]?.clock || 'setelah bangun',
-                tag: 'SELF-CARE',
-                text: morningText,
-                minText: `1 menit napas tenang & cek niat D${d}`,
-                done: d <= 4
-              },
-              {
-                id: `t2-${d}`,
-                period: 'Afternoon',
-                time: aiSlots[1]?.clock || 'jeda siang/sore',
-                tag: 'WORK',
-                text: afternoonText,
-                minText: `5 menit sentuh "${commitment}" tanpa distraksi`,
-                done: d <= 3
-              },
-              {
-                id: `t3-${d}`,
-                period: 'Evening',
-                time: aiSlots[2]?.clock || 'menjelang tidur',
-                tag: 'STUDY',
-                text: eveningText,
-                minText: `Tulis 1 kalimat jujur untuk D${d}`,
-                done: d <= 2
-              }
-            ],
+            essentials: [false, false, false, false, false, false],
+            tasks,
             mits: [
-              { text: mitList[0] || (d === 1 ? `Kunci pijakan awal: ${commitment}` : `Langkah inti ${st.name} D${d}`), done: false },
+              { text: mitList[0] || `Pijakan inti ${st.name} D${d}`, done: false },
               { text: mitList[1] || '', done: false },
               { text: mitList[2] || '', done: false }
             ],
             journal: { q1: '', q2: '', q3: '' },
-            health: { sleep: 7, water: d <= 4 ? 5 : 0, energy: 3, movement: d <= 3 }
+            health: { sleep: 7, water: 0, energy: 3, movement: false }
           };
         }
         return days;
@@ -763,24 +742,22 @@
           onboarded: false,
           activeTab: 'overview',
           mode: 'sunya',
-          selectedDay: 19,
-          scheduleView: 'slots', // 'slots' | 'timeline'
+          startDate: getTodayISO(),
+          selectedDay: 1,
+          scheduleView: 'slots',
           survivalMode: false,
-          deepWorkBlocks: 2,
+          deepWorkBlocks: 0,
           profile: {
             name: 'Dyandra',
-            commitment: 'Membangun konsistensi 30 hari dengan ritme Sunya, Bara, dan Karsa.',
+            commitment: 'Menyiapkan aplikasi studi ke luar negeri dengan ritme tenang dan terukur.',
             budget: 4000000,
             dailyHours: 1.5,
             wordOfYear: 'Intentional',
             pillars: ['Vision', 'Today', 'Habits']
           },
           days: createProgressiveDays(),
-          expenses: [
-            { id: 'ex-1', day: 19, bucket: 'Needs', amount: 45000, note: 'Makan siang', emotion: 'Butuh' },
-            { id: 'ex-2', day: 19, bucket: 'Wants', amount: 28000, note: 'Kopi sore', emotion: 'Bosan' }
-          ],
-          pipeline: [{ id: 'p-1', title: 'Rencana proyek & naskah Q1', amount: 1500000, stage: 'Active' }],
+          expenses: [],
+          pipeline: [],
           relationships: {
             note: 'Batasi balas pesan berat setelah malam hari.',
             items: [{ id: 'r-1', text: 'Hubungi teman lama & tanya kabar', done: false }]
@@ -797,6 +774,7 @@
           const parsed = JSON.parse(raw);
           const merged = Object.assign(base, parsed);
           merged.profile = Object.assign(base.profile, parsed.profile || {});
+          if (!merged.startDate) merged.startDate = getTodayISO();
           if (!merged.days || !merged.days[1]) {
             merged.days = createProgressiveDays(merged.profile.commitment);
           }
@@ -815,6 +793,36 @@
 
       function saveState() {
         try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function getDateForDay(dayNum) {
+        const base = state.startDate ? new Date(state.startDate + 'T00:00:00') : new Date();
+        const dt = new Date(base);
+        dt.setDate(base.getDate() + (Number(dayNum) - 1));
+        return dt;
+      }
+
+      function formatDateID(dt) {
+        return `${DAYS_ID[dt.getDay()]}, ${dt.getDate()} ${MONTHS_ID[dt.getMonth()]} ${dt.getFullYear()}`;
+      }
+
+      function toISODate(dt) {
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      }
+
+      function openInGoogleCalendar(task, dayNum) {
+        const dt = getDateForDay(dayNum);
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, '0');
+        const d = String(dt.getDate()).padStart(2, '0');
+        const hh = (task.time || '').match(/^\d{2}/)?.[0] || (task.period === 'Morning' ? '08' : task.period === 'Afternoon' ? '14' : '20');
+        const start = `${y}${m}${d}T${hh}0000`;
+        const end = `${y}${m}${d}T${hh}3000`;
+        const url = `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+          `&text=${encodeURIComponent(`[${task.tag}] ${task.text}`)}` +
+          `&dates=${start}/${end}` +
+          `&details=${encodeURIComponent(`The 30 Theory · Hari ke-${dayNum}\nKomitmen: ${state.profile.commitment}`)}`;
+        window.open(url, '_blank', 'noopener');
       }
 
       function fmtIDR(n) {
@@ -1012,7 +1020,7 @@
         document.getElementById('modeSubtitle').textContent = MODE_SUBTITLES[state.mode];
       }
 
-      // ---------- OVERVIEW ----------
+      // ---------- OVERVIEW + MINI EDITORIAL CONSTELLATION CALENDAR ----------
       function getMoneyTotals() {
         const budget = Number(state.profile.budget) || 0;
         const alloc = { Needs: budget * 0.5, Wants: budget * 0.3, Savings: budget * 0.2 };
@@ -1085,21 +1093,61 @@
         const nextTasks = (day?.tasks || []).slice(0, 3);
         up.innerHTML = nextTasks.map(t => `<li class="flex items-center justify-between gap-2 p-2 rounded-xl bg-surface border border-hairline"><span class="truncate text-ivory/90">${t.text}</span><span class="text-[10px] px-2 py-0.5 rounded-full border shrink-0 ${TAG_STYLES[t.tag] || ''}">${t.tag}</span></li>`).join('');
 
+        // Mini Editorial Constellation Calendar
+        const startDt = getDateForDay(1);
+        const endDt = getDateForDay(30);
+        document.getElementById('constellationSub').textContent =
+          `${startDt.getDate()} ${MONTHS_ID[startDt.getMonth()]} – ${endDt.getDate()} ${MONTHS_ID[endDt.getMonth()]} ${endDt.getFullYear()} · Klik tanggal untuk membuka 5 langkah mikronya.`;
+
         const grid = document.getElementById('constellationGrid');
-        grid.innerHTML = '';
+        grid.className = 'space-y-2';
+        const leadingBlanks = startDt.getDay();
+        const todayISO = getTodayISO();
+
+        let html = `
+          <div class="grid grid-cols-7 text-center text-[10px] uppercase tracking-[0.18em] text-muted pb-1 border-b border-hairline">
+            <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+          </div>
+          <div class="grid grid-cols-7 gap-1.5 sm:gap-2">
+        `;
+
+        for (let pad = 0; pad < leadingBlanks; pad++) {
+          html += `<div class="h-14 sm:h-16 rounded-xl border border-dashed border-hairline/40 opacity-30"></div>`;
+        }
+
         for (let d = 1; d <= 30; d++) {
           const item = state.days[d];
-          const b = document.createElement('button');
-          b.className = `aspect-square rounded-2xl border flex flex-col items-center justify-center text-xs transition ${item?.completed ? 'star-lit' : 'bg-surface border-hairline text-muted hover:border-gold/40'} ${state.selectedDay === d ? 'ring-2 ring-gold ring-offset-2 ring-offset-obsidian' : ''}`;
-          b.innerHTML = `<span class="text-[10px] leading-none mb-0.5">${item?.completed ? '✦' : '·'}</span><span>${d}</span>`;
-          b.addEventListener('click', () => {
-            state.selectedDay = d;
+          const dt = getDateForDay(d);
+          const isToday = toISODate(dt) === todayISO;
+          const isSelected = state.selectedDay === d;
+          html += `
+            <button data-cday="${d}" class="h-14 sm:h-16 p-1.5 sm:p-2 rounded-xl border text-left flex flex-col justify-between transition ${
+              item?.completed ? 'star-lit' : 'bg-obsidian/70 border-hairline text-muted hover:border-gold/40'
+            } ${isSelected ? 'ring-2 ring-gold ring-offset-2 ring-offset-obsidian' : ''} ${
+              isToday && !isSelected ? 'border-maroon/80' : ''
+            }">
+              <div class="flex items-center justify-between w-full">
+                <span class="font-serif text-xs sm:text-sm ${item?.completed ? 'text-gold' : 'text-ivory'} leading-none">${dt.getDate()}</span>
+                <span class="text-[10px] ${item?.completed ? 'text-gold' : 'text-muted/60'}">${item?.completed ? '✦' : '·'}</span>
+              </div>
+              <div class="flex items-center justify-between w-full">
+                <span class="text-[9px] uppercase tracking-wider text-muted">${MONTHS_ID[dt.getMonth()]}</span>
+                <span class="text-[9px] font-mono ${item?.completed ? 'text-gold/90' : 'text-muted/70'}">D${d}</span>
+              </div>
+            </button>
+          `;
+        }
+        html += `</div>`;
+        grid.innerHTML = html;
+
+        grid.querySelectorAll('[data-cday]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedDay = Number(btn.dataset.cday);
             state.activeTab = 'today';
             saveState();
             renderWorkspace();
           });
-          grid.appendChild(b);
-        }
+        });
       }
 
       // ---------- MODE PANEL ----------
@@ -1206,7 +1254,7 @@
                   <p class="text-xs text-muted">${day.karsaNote}</p>
                 </div>
                 <button id="btnKarsaIcs" class="gold-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
-                  <span>📅</span><span>Simpan ke Kalender (.ics)</span>
+                  <span>📅</span><span>Unduh Semua Hari Ini (.ics)</span>
                 </button>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="karsaMitGrid"></div>
@@ -1259,16 +1307,25 @@
 
       // ---------- CALENDAR & SCHEDULE ----------
       function renderCalendar() {
+        const startDt = getDateForDay(1);
+        const endDt = getDateForDay(30);
+        document.getElementById('calMonthTitle').textContent =
+          `${MONTHS_ID[startDt.getMonth()]} – ${MONTHS_ID[endDt.getMonth()]} ${endDt.getFullYear()}`;
+
         const grid = document.getElementById('calendarGrid');
         grid.innerHTML = '';
-        for (let pad = 0; pad < 2; pad++) grid.innerHTML += `<div class="h-10"></div>`;
+        for (let pad = 0; pad < startDt.getDay(); pad++) {
+          grid.innerHTML += `<div class="h-10"></div>`;
+        }
+        const todayISO = getTodayISO();
         for (let d = 1; d <= 30; d++) {
           const day = state.days[d];
+          const dt = getDateForDay(d);
           const hasTasks = (day?.tasks || []).length > 0;
           const hasJournal = ((day?.journal?.q1 || '') + (day?.journal?.q2 || '') + (day?.journal?.q3 || '')).trim().length > 0;
           const hasExp = state.expenses.some(e => e.day === d);
           const selected = state.selectedDay === d;
-          const isToday = d === 19;
+          const isToday = toISODate(dt) === todayISO;
 
           const btn = document.createElement('button');
           btn.className = `h-10 rounded-xl border text-xs flex flex-col items-center justify-center relative transition ${
@@ -1277,7 +1334,7 @@
             'bg-obsidian/70 border-hairline text-muted hover:text-ivory hover:border-gold/40'
           }`;
           btn.innerHTML = `
-            <span class="leading-none">${d}</span>
+            <span class="leading-none">${dt.getDate()}</span>
             <span class="flex gap-0.5 mt-1">
               ${hasTasks ? '<span class="w-1 h-1 rounded-full bg-gold"></span>' : ''}
               ${hasJournal ? '<span class="w-1 h-1 rounded-full bg-sky-400"></span>' : ''}
@@ -1293,11 +1350,10 @@
       function renderSchedule() {
         const d = state.selectedDay;
         const day = state.days[d];
-        const weekdays = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-        const wDay = weekdays[new Date(2026, 11, d).getDay()];
+        const dt = getDateForDay(d);
 
         document.getElementById('todayScheduleTitle').textContent = `Day ${d} · ${day.stage || 'Ritme'}`;
-        document.getElementById('todayScheduleSub').textContent = `${wDay}, ${d} Desember 2026`;
+        document.getElementById('todayScheduleSub').textContent = formatDateID(dt);
         document.getElementById('btnMarkDayDone').textContent = day.completed ? 'Tuntas ✦' : 'Tandai Tuntas ✦';
 
         const eGrid = document.getElementById('essentialsGrid');
@@ -1345,10 +1401,14 @@
                   </div>
                   <p class="text-xs sm:text-sm ${t.done ? 'line-through text-muted' : 'text-ivory'}">${displayText}</p>
                 </div>
-                <button class="text-xs text-muted hover:text-rose-400">✕</button>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" class="gcal-btn text-[10px] px-2 py-1 rounded-lg border border-gold/40 text-gold hover:bg-gold/10 transition" title="Tambah ke Google Calendar">+ GCal</button>
+                  <button type="button" class="del-btn text-xs text-muted hover:text-rose-400">✕</button>
+                </div>
               `;
               row.querySelector('input').addEventListener('change', e => { t.done = e.target.checked; saveState(); renderSchedule(); });
-              row.querySelector('button').addEventListener('click', () => { day.tasks = day.tasks.filter(x => x.id !== t.id); saveState(); renderSchedule(); renderCalendar(); });
+              row.querySelector('.gcal-btn').addEventListener('click', () => openInGoogleCalendar(t, d));
+              row.querySelector('.del-btn').addEventListener('click', () => { day.tasks = day.tasks.filter(x => x.id !== t.id); saveState(); renderSchedule(); renderCalendar(); });
               sec.appendChild(row);
             });
           }
@@ -1412,7 +1472,8 @@
 
       function renderJournal() {
         const d = state.selectedDay;
-        document.getElementById('jDayTitle').textContent = `Hari ke-${d} (${d} Des 2026)`;
+        const dt = getDateForDay(d);
+        document.getElementById('jDayTitle').textContent = `Hari ke-${d} (${formatDateID(dt)})`;
         const j = state.days[d].journal;
         document.getElementById('jInput1').value = j.q1 || '';
         document.getElementById('jInput2').value = j.q2 || '';
@@ -1509,10 +1570,11 @@
       function exportICS() {
         const d = state.selectedDay;
         const day = state.days[d];
-        const stamp = `202612${String(d).padStart(2, '0')}`;
+        const dt = getDateForDay(d);
+        const stamp = `${dt.getFullYear()}${String(dt.getMonth() + 1).padStart(2, '0')}${String(dt.getDate()).padStart(2, '0')}`;
         const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The 30 Theory//Workspace//ID'];
         day.tasks.forEach((t, i) => {
-          const hh = t.period === 'Morning' ? '07' : t.period === 'Afternoon' ? '13' : '20';
+          const hh = (t.time || '').match(/^\d{2}/)?.[0] || (t.period === 'Morning' ? '08' : t.period === 'Afternoon' ? '14' : '20');
           lines.push('BEGIN:VEVENT', `UID:t30-d${d}-${i}@dyandra`, `DTSTART:${stamp}T${hh}0000`, `DTEND:${stamp}T${hh}3000`, `SUMMARY:[${t.tag}] ${t.text}`, 'END:VEVENT');
         });
         lines.push('END:VCALENDAR');
@@ -1520,10 +1582,10 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `the-30-theory-dec-${d}-2026.ics`;
+        a.download = `the-30-theory-hari-${d}.ics`;
         a.click();
         URL.revokeObjectURL(url);
-        toast(`Jadwal ${d} Des 2026 siap diimpor ke kalender.`);
+        toast(`Seluruh jadwal Hari ke-${d} siap diimpor ke kalender.`);
       }
 
       function renderWorkspace() {
@@ -1600,8 +1662,10 @@
         const btn = document.getElementById('wizNext');
         const statusMsg = document.getElementById('wizStatusMsg');
         btn.disabled = true;
-        statusMsg.textContent = 'Merapikan langkah 30 harimu...';
+        statusMsg.textContent = 'Menyusun 5 langkah mikro untuk 30 harimu...';
 
+        state.startDate = getTodayISO();
+        state.selectedDay = 1;
         const aiPlan = await requestPersonalizedPlan();
         state.days = createProgressiveDays(state.profile.commitment, aiPlan);
         if (aiPlan?.visionSummary) state.profile.commitment = aiPlan.visionSummary;
@@ -1614,7 +1678,7 @@
       });
 
       document.getElementById('btnRegeneratePlan').addEventListener('click', async () => {
-        toast('Menyusun ulang pijakan 30 hari...');
+        toast('Menyusun ulang 5 langkah mikro per hari...');
         const aiPlan = await requestPersonalizedPlan();
         state.days = createProgressiveDays(state.profile.commitment, aiPlan);
         saveState();
