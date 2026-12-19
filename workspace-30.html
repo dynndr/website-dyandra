@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workspace 30 Hari — The 30 Theory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #05070C;
+      --bg-black: #080B12;
+      --bg-navy-deep: #0C1524;
+      --bg-navy-card: #101C30;
+      --bg-navy-elevated: #162640;
+      --border-hairline: rgba(168, 196, 232, 0.15);
+      --border-editorial: rgba(168, 196, 232, 0.30);
+      --text-primary: #F4F7FC;
+      --text-secondary: #BCC9DF;
+      --text-muted: #7F93B3;
+      --accent-ice: #96BEEE;
+      --accent-blue: #3B82F6;
+      --accent-amber: #DFBC83;
+      --accent-emerald: #34D399;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 6%, rgba(30, 58, 110, 0.24), transparent 45%),
+        radial-gradient(circle at 86% 26%, rgba(19, 38, 72, 0.30), transparent 50%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-black) 36%, var(--bg-navy-deep) 100%);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrapper { max-width: 1020px; margin: 0 auto; padding: 26px 22px 88px; }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding-bottom: 18px; margin-bottom: 34px; border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .brand-group { display: flex; align-items: baseline; gap: 12px; }
+    .signature-logo {
+      font-family: 'Caveat', cursive; font-size: 2.05rem; font-weight: 700;
+      color: var(--text-primary); text-decoration: none; transform: rotate(-3deg);
+    }
+    .brand-sub { font-family: 'Newsreader', serif; font-style: italic; color: var(--accent-amber); font-size: 0.98rem; }
+
+    .header-nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .nav-link {
+      text-decoration: none; font-size: 0.84rem; color: var(--text-secondary);
+      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border-hairline);
+      background: rgba(16, 28, 48, 0.65);
+    }
+    .nav-link:hover { color: var(--text-primary); border-color: var(--border-editorial); }
+
+    .hero-bar {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .hero-title { font-family: 'Newsreader', serif; font-size: clamp(2rem, 4vw, 2.7rem); font-weight: 400; line-height: 1.15; }
+    .hero-title em { font-style: italic; color: var(--accent-ice); }
+    .hero-desc { color: var(--text-secondary); font-size: 0.94rem; max-width: 640px; margin-top: 6px; }
+
+    .mode-switcher {
+      display: inline-flex; gap: 6px; padding: 5px; border-radius: 999px;
+      background: rgba(10, 18, 32, 0.92); border: 1px solid var(--border-editorial);
+    }
+    .mode-btn {
+      background: transparent; color: var(--text-secondary); border: none; border-radius: 999px;
+      padding: 8px 16px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
+    }
+    .mode-btn.is-active {
+      background: linear-gradient(135deg, #DFBC83, #96BEEE); color: #070B12;
+      box-shadow: 0 0 18px rgba(150, 190, 238, 0.35);
+    }
+
+    .panel {
+      background: rgba(16, 28, 48, 0.72); border: 1px solid var(--border-hairline);
+      border-radius: 20px; padding: 22px; margin-bottom: 22px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .field-label { display: block; font-size: 0.8rem; color: var(--accent-ice); margin-bottom: 6px; font-weight: 600; }
+    .input, .select, .textarea {
+      width: 100%; background: rgba(6, 10, 18, 0.92); color: var(--text-primary);
+      border: 1px solid var(--border-hairline); border-radius: 12px; padding: 10px 13px;
+      font-family: inherit; font-size: 0.9rem;
+    }
+    .input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--accent-ice); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #DFBC83, #F3DFB6); color: #080B12; border: none;
+      border-radius: 999px; padding: 11px 22px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 0 18px rgba(223, 188, 131, 0.35);
+    }
+    .btn-secondary {
+      background: rgba(12, 21, 36, 0.9); color: var(--text-primary); border: 1px solid var(--border-editorial);
+      border-radius: 999px; padding: 9px 16px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .status-line { margin-top: 10px; font-family: 'Newsreader', serif; font-style: italic; color: var(--accent-amber); min-height: 22px; }
+
+    .phase-box {
+      background: rgba(8, 14, 26, 0.9); border: 1px solid var(--border-editorial);
+      border-radius: 16px; padding: 18px;
+    }
+    .phase-heading { font-family: 'Newsreader', serif; font-size: 1.45rem; color: #FFF; margin-bottom: 6px; }
+    .phase-sub { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px; }
+
+    .breath-circle {
+      width: 96px; height: 96px; border-radius: 50%; margin: 12px auto;
+      display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; color: #080B12;
+      background: radial-gradient(circle, #F3DFB6, #96BEEE);
+      box-shadow: 0 0 28px rgba(150, 190, 238, 0.45);
+      transition: transform 4s ease-in-out;
+    }
+    .breath-circle.is-expand { transform: scale(1.22); }
+
+    .mit-list { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+    .mit-item {
+      background: rgba(16, 28, 48, 0.85); border: 1px solid var(--border-hairline);
+      border-radius: 12px; padding: 10px 13px; font-size: 0.88rem; color: var(--text-primary);
+    }
+
+    .calendar-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
+    .cal-cell {
+      background: rgba(8, 14, 26, 0.86); border: 1px solid var(--border-hairline); border-radius: 12px;
+      padding: 8px; min-height: 70px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .cal-cell.is-muted { opacity: 0.35; cursor: default; }
+    .cal-cell.is-selected { border-color: var(--accent-amber); box-shadow: 0 0 0 1px rgba(223, 188, 131, 0.4); }
+    .cal-num { font-size: 0.82rem; font-weight: 700; }
+    .cal-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-ice); align-self: flex-end; }
+    .cal-cell.is-done .cal-dot { background: var(--accent-emerald); }
+
+    .schedule-list { display: grid; gap: 9px; margin-top: 12px; }
+    .sched-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      background: rgba(8, 14, 26, 0.88); border: 1px solid var(--border-hairline);
+      border-radius: 12px; padding: 11px 14px; font-size: 0.88rem;
+    }
+    .tag-pill {
+      font-size: 0.72rem; font-weight: 700; color: var(--accent-amber);
+      border: 1px solid rgba(223, 188, 131, 0.35); border-radius: 999px; padding: 2px 9px;
+    }
+
+    .donut-wrap { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .money-stat { font-size: 0.88rem; color: var(--text-secondary); margin-top: 6px; }
+    .money-stat strong { color: var(--text-primary); }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <div class="brand-group">
+        <a href="three-theory.html" class="signature-logo">dyandra</a>
+        <span class="brand-sub">The 30 Theory · Workspace</span>
+      </div>
+      <nav class="header-nav">
+        <a href="three-theory.html" class="nav-link">← Beranda Three Theory</a>
+        <a href="index.html" class="nav-link">Beranda Utama</a>
+      </nav>
+    </header>
+
+    <section class="hero-bar">
+      <div>
+        <h1 class="hero-title">Ruang Komitmen <em>30 Hari</em></h1>
+        <p class="hero-desc">
+          Dipersonalisasi lewat <code>/api/generate-plan</code> (Gemini) dengan <em>fallback</em> otomatis ke template lokal, sinkron ke kalender Desember 2026 &amp; <code>localStorage</code>.
+        </p>
+      </div>
+      <div class="mode-switcher" role="group" aria-label="Mode Fase">
+        <button type="button" class="mode-btn is-active" data-mode="sunya">SUNYA</button>
+        <button type="button" class="mode-btn" data-mode="bara">BARA</button>
+        <button type="button" class="mode-btn" data-mode="karsa">KARSA</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="grid-2">
+        <div>
+          <label for="commitmentInput" class="field-label">Komitmen utama 30 hari</label>
+          <input id="commitmentInput" class="input" type="text" placeholder="Contoh: Konsisten latihan speaking Inggris & riset PKM" />
+        </div>
+        <div>
+          <label for="focusInput" class="field-label">Fokus area</label>
+          <select id="focusInput" class="select">
+            <option value="Growth & Study">Growth &amp; Study</option>
+            <option value="Career & Leadership">Career &amp; Leadership</option>
+            <option value="Health & Rhythm">Health &amp; Rhythm</option>
+            <option value="Writing & Creative">Writing &amp; Creative</option>
+          </select>
+        </div>
+        <div>
+          <label for="budgetInput" class="field-label">Budget bulanan (IDR)</label>
+          <input id="budgetInput" class="input" type="number" min="0" step="50000" value="1500000" />
+        </div>
+        <div>
+          <label for="hoursInput" class="field-label">Waktu luang per hari (jam)</label>
+          <input id="hoursInput" class="input" type="number" min="0.5" max="12" step="0.5" value="1.5" />
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <button type="button" class="btn-primary" id="generateAiBtn">Generate 30 Days with AI</button>
+        <button type="button" class="btn-secondary" id="exportIcsBtn">Export Day .ics</button>
+      </div>
+      <p class="status-line" id="aiStatus" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <div class="grid-2">
+        <div class="phase-box" id="phasePanel"></div>
+        <div class="phase-box">
+          <div class="phase-heading">2027 Life Balance (50 / 30 / 20)</div>
+          <p class="phase-sub" id="visionText">Visi tahun depan akan diperbarui saat rencana di-generate.</p>
+          <div class="donut-wrap">
+            <svg width="118" height="118" viewBox="0 0 118 118" aria-label="Donut chart 50 30 20">
+              <circle cx="59" cy="59" r="42" fill="none" stroke="#3B82F6" stroke-width="18" stroke-dasharray="132 264" transform="rotate(-90 59 59)" />
+              <circle cx="59" cy="59" r="42" fill="none" stroke="#DFBC83" stroke-width="18" stroke-dasharray="79 264" stroke-dashoffset="-132" transform="rotate(-90 59 59)" />
+              <circle cx="59" cy="59" r="42" fill="none" stroke="#34D399" stroke-width="18" stroke-dasharray="53 264" stroke-dashoffset="-211" transform="rotate(-90 59 59)" />
+            </svg>
+            <div>
+              <div class="money-stat">Needs (50%): <strong id="needVal">Rp 750.000</strong></div>
+              <div class="money-stat">Wants (30%): <strong id="wantVal">Rp 450.000</strong></div>
+              <div class="money-stat">Saving/Growth (20%): <strong id="saveVal">Rp 300.000</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="grid-2">
+        <div>
+          <div class="calendar-head">
+            <h2 class="phase-heading" style="margin:0;">Desember 2026 · Hari 1–30</h2>
+            <button type="button" class="btn-secondary" id="toggleDayDoneBtn">Tandai Hari Ini Selesai</button>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+        <div>
+          <div class="calendar-head">
+            <h2 class="phase-heading" style="margin:0;" id="selectedDayHeading">Jadwal Hari ke-1</h2>
+            <div class="mode-switcher">
+              <button type="button" class="mode-btn is-active" id="viewListBtn">List</button>
+              <button type="button" class="mode-btn" id="viewTimelineBtn">Timeline</button>
+            </div>
+          </div>
+          <div class="schedule-list" id="scheduleList"></div>
+          <div style="margin-top:16px;">
+            <label for="journalInput" class="field-label">Jurnal Refleksi Hari Ini</label>
+            <textarea id="journalInput" class="textarea" rows="3" placeholder="Tulis satu catatan jujur tentang ritme harimu..."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'the_30_theory_workspace_v1';
+      const defaultState = {
+        mode: 'sunya',
+        selectedDay: 1,
+        viewMode: 'list',
+        commitment: 'Konsisten membangun ritme belajar & karya',
+        focusArea: 'Growth & Study',
+        budget: 1500000,
+        dailyHours: 1.5,
+        visionSummary: 'Menjaga ketenangan Sunya, ketahanan Bara, dan arah Karsa sepanjang 30 hari.',
+        mit: [
+          'Selesaikan 1 blok inti komitmen sebelum sore',
+          'Catat 1 hambatan kecil & respons tenangnya',
+          'Tutup hari dengan 3 baris refleksi'
+        ],
+        sunyaPrompt: 'Bagian mana dari harimu yang paling butuh jeda sebelum direspons?',
+        baraMva: 'Mode Bertahan 5 menit: baca atau tulis 1 paragraf saja tanpa menuntut sempurna.',
+        scheduleSample: [
+          { time: '07:00', period: 'Morning', title: 'Jeda Sunya & cek 3 MIT', tag: 'SELF-CARE' },
+          { time: '14:00', period: 'Afternoon', title: 'Eksekusi inti komitmen', tag: 'WORK' },
+          { time: '20:00', period: 'Evening', title: 'Evaluasi singkat & jurnal', tag: 'GROWTH' }
+        ],
+        completedDays: [],
+        journals: {}
+      };
+
+      let state = loadState();
+      let breathTimer = null;
+
+      function loadState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          return saved ? { ...defaultState, ...saved } : { ...defaultState };
+        } catch {
+          return { ...defaultState };
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function formatIDR(num) {
+        return 'Rp ' + (Number(num) || 0).toLocaleString('id-ID');
+      }
+
+      function buildFallbackPlan(payload) {
+        return {
+          visionSummary: `Mengarahkan ${payload.commitment} dengan ritme ${payload.dailyHours} jam/hari di ranah ${payload.focusArea}.`,
+          mit: [
+            `Kerjakan pijakan paling ringan untuk: ${payload.commitment}`,
+            'Lindungi 1 blok waktu tanpa notifikasi',
+            'Tinjau ulang 1 pelajaran sebelum tidur'
+          ],
+          sunyaPrompt: `Apa satu hal yang paling bikin ${payload.commitment} terasa berat hari ini?`,
+          baraMva: `Versi 5 menit: buka materi ${payload.commitment} dan selesaikan 1 langkah mikro saja.`,
+          scheduleSample: [
+            { time: '07:00', period: 'Morning', title: `Orientasi ${payload.focusArea}`, tag: 'SELF-CARE' },
+            { time: '15:00', period: 'Afternoon', title: payload.commitment, tag: 'WORK' },
+            { time: '21:00', period: 'Evening', title: 'Refleksi Sunya & tutup layar', tag: 'GROWTH' }
+          ]
+        };
+      }
+
+      async function generateAIPlan(userData) {
+        try {
+          const res = await fetch('/api/generate-plan', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(userData)
+          });
+          if (!res.ok) throw new Error('Endpoint belum merespons 200');
+          const data = await res.json();
+          if (!data || !data.plan) throw new Error('Format JSON tidak lengkap');
+          return { plan: data.plan, fromAI: true };
+        } catch (err) {
+          return { plan: buildFallbackPlan(userData), fromAI: false, reason: err.message };
+        }
+      }
+
+      function renderPhasePanel() {
+        const panel = document.getElementById('phasePanel');
+        if (state.mode === 'sunya') {
+          panel.innerHTML = `
+            <div class="phase-heading">Mode SUNYA · Jeda &amp; Observasi</div>
+            <p class="phase-sub">${state.sunyaPrompt}</p>
+            <div class="breath-circle" id="breathCircle">4-7-8</div>
+            <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);">Napaskan perlahan sebelum mengeksekusi target.</p>
+          `;
+          clearInterval(breathTimer);
+          let expand = false;
+          breathTimer = setInterval(() => {
+            const el = document.getElementById('breathCircle');
+            if (!el) return;
+            expand = !expand;
+            el.classList.toggle('is-expand', expand);
+            el.textContent = expand ? 'Tarik' : 'Lepas';
+          }, 4000);
+        } else if (state.mode === 'bara') {
+          clearInterval(breathTimer);
+          panel.innerHTML = `
+            <div class="phase-heading">Mode BARA · Gesekan &amp; Bertahan</div>
+            <p class="phase-sub">Saat energi turun, pangkas target menjadi versi minimum yang tetap menjaga identitas.</p>
+            <div class="mit-list"><div class="mit-item"><strong>Minimum Viable Action (5 mnt):</strong> ${state.baraMva}</div></div>
+          `;
+        } else {
+          clearInterval(breathTimer);
+          const items = (state.mit || []).map((m, i) => `<li class="mit-item"><strong>MIT ${i + 1}:</strong> ${m}</li>`).join('');
+          panel.innerHTML = `
+            <div class="phase-heading">Mode KARSA · Eksekusi Sadar</div>
+            <p class="phase-sub">Tiga prioritas utama hari ini untuk menggerakkan komitmen.</p>
+            <ul class="mit-list">${items}</ul>
+          `;
+        }
+      }
+
+      function renderCalendar() {
+        const grid = document.getElementById('calendarGrid');
+        // Desember 2026 dimulai hari Selasa (index 1 pada grid Senin-Minggu)
+        const leadingBlanks = 1;
+        const cells = [];
+        for (let i = 0; i < leadingBlanks; i++) {
+          cells.push('<div class="cal-cell is-muted"></div>');
+        }
+        for (let day = 1; day <= 30; day++) {
+          const done = state.completedDays.includes(day);
+          const selected = state.selectedDay === day;
+          cells.push(`
+            <button type="button" class="cal-cell ${done ? 'is-done' : ''} ${selected ? 'is-selected' : ''}" data-day="${day}">
+              <span class="cal-num">${day} Des</span>
+              <span class="cal-dot"></span>
+            </button>
+          `);
+        }
+        grid.innerHTML = cells.join('');
+        grid.querySelectorAll('[data-day]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedDay = Number(btn.dataset.day);
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      function renderScheduleAndJournal() {
+        document.getElementById('selectedDayHeading').textContent = `Jadwal Hari ke-${state.selectedDay} (Des 2026)`;
+        const listEl = document.getElementById('scheduleList');
+        const rows = state.scheduleSample || defaultState.scheduleSample;
+        listEl.innerHTML = rows.map(r => `
+          <div class="sched-row">
+            <div>
+              <strong>${state.viewMode === 'timeline' ? `${r.time} · ` : ''}${r.title}</strong>
+              <div style="font-size:0.78rem;color:var(--text-muted);">${r.period}</div>
+            </div>
+            <span class="tag-pill">${r.tag}</span>
+          </div>
+        `).join('');
+
+        const journalEl = document.getElementById('journalInput');
+        journalEl.value = state.journals[state.selectedDay] || '';
+      }
+
+      function renderMoney() {
+        const b = Number(state.budget) || 0;
+        document.getElementById('needVal').textContent = formatIDR(Math.round(b * 0.5));
+        document.getElementById('wantVal').textContent = formatIDR(Math.round(b * 0.3));
+        document.getElementById('saveVal').textContent = formatIDR(Math.round(b * 0.2));
+        document.getElementById('visionText').textContent = state.visionSummary;
+      }
+
+      function renderAll() {
+        document.querySelectorAll('.mode-btn[data-mode]').forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.mode === state.mode);
+        });
+        document.getElementById('viewListBtn').classList.toggle('is-active', state.viewMode === 'list');
+        document.getElementById('viewTimelineBtn').classList.toggle('is-active', state.viewMode === 'timeline');
+        document.getElementById('commitmentInput').value = state.commitment;
+        document.getElementById('focusInput').value = state.focusArea;
+        document.getElementById('budgetInput').value = state.budget;
+        document.getElementById('hoursInput').value = state.dailyHours;
+
+        renderPhasePanel();
+        renderMoney();
+        renderCalendar();
+        renderScheduleAndJournal();
+      }
+
+      document.querySelectorAll('.mode-btn[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode;
+          saveState();
+          renderPhasePanel();
+          document.querySelectorAll('.mode-btn[data-mode]').forEach(b => b.classList.toggle('is-active', b === btn));
+        });
+      });
+
+      document.getElementById('viewListBtn').addEventListener('click', () => {
+        state.viewMode = 'list'; saveState(); renderAll();
+      });
+      document.getElementById('viewTimelineBtn').addEventListener('click', () => {
+        state.viewMode = 'timeline'; saveState(); renderAll();
+      });
+
+      document.getElementById('toggleDayDoneBtn').addEventListener('click', () => {
+        const d = state.selectedDay;
+        if (state.completedDays.includes(d)) {
+          state.completedDays = state.completedDays.filter(x => x !== d);
+        } else {
+          state.completedDays.push(d);
+        }
+        saveState();
+        renderCalendar();
+      });
+
+      document.getElementById('journalInput').addEventListener('input', (e) => {
+        state.journals[state.selectedDay] = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('generateAiBtn').addEventListener('click', async () => {
+        const statusEl = document.getElementById('aiStatus');
+        const payload = {
+          commitment: document.getElementById('commitmentInput').value.trim() || defaultState.commitment,
+          focusArea: document.getElementById('focusInput').value,
+          budget: Number(document.getElementById('budgetInput').value) || 0,
+          dailyHours: Number(document.getElementById('hoursInput').value) || 1
+        };
+        state = { ...state, ...payload };
+        statusEl.textContent = 'Menyusun rencana personal via /api/generate-plan...';
+
+        const result = await generateAIPlan(payload);
+        state = { ...state, ...result.plan };
+        saveState();
+        renderAll();
+
+        statusEl.textContent = result.fromAI
+          ? 'Rencana 30 hari berhasil dipersonalisasi oleh AI.'
+          : 'Endpoint AI belum aktif/gagal; memakai fallback template lokal.';
+      });
+
+      document.getElementById('exportIcsBtn').addEventListener('click', () => {
+        const day = String(state.selectedDay).padStart(2, '0');
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//The 30 Theory//Workspace//ID',
+          'BEGIN:VEVENT',
+          `DTSTART:202612${day}T070000`,
+          `DTEND:202612${day}T073000`,
+          `SUMMARY:The 30 Theory — ${state.commitment.replace(/,/g, ' ')}`,
+          `DESCRIPTION:Mode ${state.mode.toUpperCase()} · ${state.visionSummary.replace(/,/g, ' ')}`,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `the-30-theory-day-${state.selectedDay}.ics`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
