@@ -21,17 +21,12 @@ Data user:
 - Budget bulanan (IDR): ${budget || 0}
 - Kapasitas per hari (jam): ${dailyHours || 1.5}
 
-Buat JSON valid SAJA (tanpa markdown) dengan struktur:
+Buat JSON valid SAJA (tanpa markdown) dengan struktur persis:
 {
   "visionSummary": "1 kalimat visi singkat",
   "mit": ["MIT 1", "MIT 2", "MIT 3"],
   "sunyaPrompt": "1 pertanyaan refleksi harian",
   "baraMva": "aksi versi 5 menit saat energi rendah",
-  "scheduleSample": [
-    { "time": "08:00", "period": "Pagi", "title": "...", "tag": "SUNYA" },
-    { "time": "14:00", "period": "Siang", "title": "...", "tag": "KARSA" },
-    { "time": "20:30", "period": "Malam", "title": "...", "tag": "BARA" }
-  ],
   "days": [
     {
       "day": 1,
@@ -40,14 +35,25 @@ Buat JSON valid SAJA (tanpa markdown) dengan struktur:
       "bara": "Versi 5 menit hari 1",
       "karsa": "Target utama hari 1",
       "slots": [
-        { "slot": "Pagi", "clock": "08:00", "title": "..." },
-        { "slot": "Siang", "clock": "13:30", "title": "..." },
-        { "slot": "Malam", "clock": "20:00", "title": "..." }
+        { "period": "Morning", "clock": "07:00", "tag": "SELF-CARE", "title": "Aktivitas mikro konkret 1...", "minText": "Versi 2 menit..." },
+        { "period": "Morning", "clock": "08:30", "tag": "STUDY", "title": "Aktivitas mikro konkret 2...", "minText": "Versi 5 menit..." },
+        { "period": "Afternoon", "clock": "13:30", "tag": "WORK", "title": "Aktivitas mikro konkret 3...", "minText": "Versi 5 menit..." },
+        { "period": "Afternoon", "clock": "16:00", "tag": "WORK", "title": "Aktivitas mikro konkret 4...", "minText": "Versi 5 menit..." },
+        { "period": "Evening", "clock": "20:30", "tag": "SELF-CARE", "title": "Aktivitas mikro konkret 5...", "minText": "Versi 2 menit..." }
       ]
     }
   ]
 }
-Wajib isi "days" lengkap dari day 1 sampai day 30 dengan progres bertahap (Minggu 1 fondasi, Minggu 2 konsistensi & hambatan, Minggu 3 pendalaman, Minggu 4 evaluasi & penguncian). Setiap hari harus berbeda, spesifik, dan realistis untuk ${dailyHours || 1.5} jam/hari.
+
+ATURAN WAJIB:
+1. Isi "days" lengkap dari day 1 sampai day 30 dengan progres bertahap:
+   - Day 1-7: Fondasi
+   - Day 8-15: Gesekan (Bara)
+   - Day 16-23: Pendalaman
+   - Day 24-30: Konsolidasi & Penguncian
+2. Setiap hari WAJIB punya tepat 5 item di "slots" (2 Morning, 2 Afternoon, 1 Evening).
+3. Setiap "title" harus aktivitas terkecil yang langsung bisa dikerjakan (contoh: "Buka 1 PDF silabus & catat 3 kata kunci", BUKAN "Belajar IELTS").
+4. Setiap hari harus berbeda dan spesifik sesuai "${commitment}".
 `;
 
   try {
