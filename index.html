@@ -54,7 +54,6 @@
       padding: 28px 24px 72px;
     }
 
-    /* Header & Account Menu */
     header {
       display: flex;
       justify-content: space-between;
@@ -289,7 +288,6 @@
       color: var(--accent-blue);
     }
 
-    /* Hero */
     .hero-top {
       margin-bottom: 32px;
       padding-bottom: 8px;
@@ -431,7 +429,6 @@
       color: var(--accent-blue);
     }
 
-    /* Dream Maps */
     .dream-maps-wrap {
       margin: 28px 0 68px;
     }
@@ -584,37 +581,18 @@
     }
 
     @keyframes originPulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.8);
-      }
-      70% {
-        box-shadow: 0 0 0 10px rgba(79, 70, 229, 0);
-      }
-      100% {
-        box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
-      }
+      0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.8); }
+      70% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
     }
 
     @media (max-width: 640px) {
-      .dotted-map-stage {
-        height: 420px;
-      }
-
-      .editorial-polaroid {
-        width: 68px;
-        padding: 3px 3px 5px;
-      }
-
-      .editorial-polaroid-city {
-        font-size: 0.78rem;
-      }
-
-      .editorial-polaroid-country {
-        font-size: 0.48rem;
-      }
+      .dotted-map-stage { height: 420px; }
+      .editorial-polaroid { width: 68px; padding: 3px 3px 5px; }
+      .editorial-polaroid-city { font-size: 0.78rem; }
+      .editorial-polaroid-country { font-size: 0.48rem; }
     }
 
-    /* Polaroid Strip */
     .polaroid-section {
       margin: 24px 0 68px;
     }
@@ -760,7 +738,6 @@
       color: var(--text-muted);
     }
 
-    /* Sections */
     .section-block {
       margin-bottom: 78px;
     }
@@ -783,7 +760,6 @@
       margin-bottom: 18px;
     }
 
-    /* Interactive Passport Book */
     .novel-book-section {
       margin-bottom: 74px;
     }
@@ -917,14 +893,8 @@
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
 
-    .diary-open-book.is-open {
-      display: block;
-    }
-
-    .diary-open-book.is-visible {
-      transform: scale(1);
-      opacity: 1;
-    }
+    .diary-open-book.is-open { display: block; }
+    .diary-open-book.is-visible { transform: scale(1); opacity: 1; }
 
     .diary-pages-grid {
       display: grid;
@@ -955,9 +925,7 @@
     }
 
     @media (max-width: 680px) {
-      .diary-pages-grid {
-        grid-template-columns: 1fr;
-      }
+      .diary-pages-grid { grid-template-columns: 1fr; }
     }
 
     .diary-page-left {
@@ -1087,9 +1055,7 @@
       padding-bottom: 6px;
     }
 
-    .diary-entry-item.is-wide {
-      grid-column: 1 / -1;
-    }
+    .diary-entry-item.is-wide { grid-column: 1 / -1; }
 
     .diary-entry-label {
       font-family: 'Space Mono', monospace;
@@ -1157,7 +1123,6 @@
       transform: rotate(-2.5deg);
     }
 
-    /* Bio */
     .bio-box {
       color: var(--text-muted);
       max-width: 680px;
@@ -1166,14 +1131,8 @@
       text-align: justify;
     }
 
-    .bio-box p {
-      margin-bottom: 18px;
-    }
-
-    .bio-box strong {
-      color: var(--text-ink);
-      font-weight: 600;
-    }
+    .bio-box p { margin-bottom: 18px; }
+    .bio-box strong { color: var(--text-ink); font-weight: 600; }
 
     .bio-punchline {
       color: var(--text-ink);
@@ -1182,15 +1141,12 @@
       margin-bottom: 0 !important;
     }
 
-    /* Jalan yang jauh jangan lupa pulang & Departure Board */
     .jjjlp-intro {
       max-width: 700px;
       margin-bottom: 26px;
     }
 
-    .jjjlp-artwork-wrap {
-      margin-bottom: 14px;
-    }
+    .jjjlp-artwork-wrap { margin-bottom: 14px; }
 
     .jjjlp-handwritten-title {
       display: inline-flex;
@@ -1213,9 +1169,7 @@
       color: var(--accent-blue);
     }
 
-    .jjjlp-handwritten-title span.sub-line {
-      color: var(--accent-blue);
-    }
+    .jjjlp-handwritten-title span.sub-line { color: var(--accent-blue); }
 
     .aurora-quote {
       font-family: 'Newsreader', serif;
@@ -1292,7 +1246,6 @@
       border-radius: 999px;
     }
 
-    /* Tabel Departure Board — Font Sans-Serif Jelas & Logo Maskapai Beragam */
     .board-table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -1327,9 +1280,7 @@
       vertical-align: middle;
     }
 
-    .departure-table tr:last-child td {
-      border-bottom: none;
-    }
+    .departure-table tr:last-child td { border-bottom: none; }
 
     .dep-time {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -1395,37 +1346,12 @@
       border: 1px solid transparent;
     }
 
-    .rem-arrived {
-      color: #2E6F40;
-      background: #EAF5EE;
-      border-color: #C7E3D0;
-    }
+    .rem-arrived { color: #2E6F40; background: #EAF5EE; border-color: #C7E3D0; }
+    .rem-departed { color: #57534E; background: #F3F1EC; border-color: #DFDBD2; }
+    .rem-boarding { color: #1D4ED8; background: #EFF6FF; border-color: #BFDBFE; }
+    .rem-scheduled { color: #926018; background: #FEF7EA; border-color: #F3DEC0; }
+    .rem-final { color: #7F1D2D; background: #FDF0F2; border-color: #F4C7CE; }
 
-    .rem-departed {
-      color: #57534E;
-      background: #F3F1EC;
-      border-color: #DFDBD2;
-    }
-
-    .rem-boarding {
-      color: #1D4ED8;
-      background: #EFF6FF;
-      border-color: #BFDBFE;
-    }
-
-    .rem-scheduled {
-      color: #926018;
-      background: #FEF7EA;
-      border-color: #F3DEC0;
-    }
-
-    .rem-final {
-      color: #7F1D2D;
-      background: #FDF0F2;
-      border-color: #F4C7CE;
-    }
-
-    /* Field Notes Twine Cards */
     .cafe-twine-stage {
       position: relative;
       padding: 28px 18px 20px;
@@ -1473,17 +1399,9 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .cafe-slip-card:nth-child(1) {
-      transform: rotate(-1.6deg);
-    }
-
-    .cafe-slip-card:nth-child(2) {
-      transform: rotate(1.3deg);
-    }
-
-    .cafe-slip-card:nth-child(3) {
-      transform: rotate(-1.1deg);
-    }
+    .cafe-slip-card:nth-child(1) { transform: rotate(-1.6deg); }
+    .cafe-slip-card:nth-child(2) { transform: rotate(1.3deg); }
+    .cafe-slip-card:nth-child(3) { transform: rotate(-1.1deg); }
 
     .cafe-slip-card:hover {
       transform: rotate(0deg) translateY(2px);
@@ -1540,7 +1458,6 @@
       line-height: 1.65;
     }
 
-    /* The Three Theory */
     .three-theory-card {
       background:
         radial-gradient(circle at 20% 20%, rgba(125, 168, 224, 0.14), transparent 48%),
@@ -1638,7 +1555,6 @@
       background: #E8F0FA;
     }
 
-    /* Cards & Grids */
     .three-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -1660,9 +1576,7 @@
       text-align: justify;
     }
 
-    .letter-card p strong {
-      color: var(--text-ink);
-    }
+    .letter-card p strong { color: var(--text-ink); }
 
     .letter-sign {
       font-family: 'Newsreader', serif;
@@ -1696,7 +1610,6 @@
       color: var(--text-ink);
     }
 
-    /* English Class Tickets */
     .ticket-pair-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1714,9 +1627,7 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .flight-ticket:hover {
-      transform: translateY(-4px);
-    }
+    .flight-ticket:hover { transform: translateY(-4px); }
 
     .flight-ticket--light {
       background: linear-gradient(150deg, #FFFFFF 0%, #F5F7FA 100%);
@@ -1751,13 +1662,8 @@
       display: inline-block;
     }
 
-    .flight-ticket--light .ticket-eyebrow {
-      color: #52799E;
-    }
-
-    .flight-ticket--dark .ticket-eyebrow {
-      color: #93C5FD;
-    }
+    .flight-ticket--light .ticket-eyebrow { color: #52799E; }
+    .flight-ticket--dark .ticket-eyebrow { color: #93C5FD; }
 
     .ticket-title {
       font-family: 'Newsreader', serif;
@@ -1778,13 +1684,8 @@
       line-height: 1.55;
     }
 
-    .flight-ticket--light .ticket-desc {
-      color: var(--text-muted);
-    }
-
-    .flight-ticket--dark .ticket-desc {
-      color: #CBD5E1;
-    }
+    .flight-ticket--light .ticket-desc { color: var(--text-muted); }
+    .flight-ticket--dark .ticket-desc { color: #CBD5E1; }
 
     .ticket-perks {
       list-style: none;
@@ -1810,14 +1711,8 @@
       border-top: 1px dashed rgba(120, 130, 145, 0.25);
     }
 
-    .route-point {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .route-point.right {
-      text-align: right;
-    }
+    .route-point { display: flex; flex-direction: column; }
+    .route-point.right { text-align: right; }
 
     .route-label {
       font-size: 0.6rem;
@@ -1855,15 +1750,8 @@
       line-height: 1;
     }
 
-    .flight-ticket--light .route-plane {
-      background: #F7F9FB;
-      color: var(--accent-blue);
-    }
-
-    .flight-ticket--dark .route-plane {
-      background: #12151B;
-      color: #93C5FD;
-    }
+    .flight-ticket--light .route-plane { background: #F7F9FB; color: var(--accent-blue); }
+    .flight-ticket--dark .route-plane { background: #12151B; color: #93C5FD; }
 
     .ticket-cta-row {
       display: flex;
@@ -1883,15 +1771,8 @@
       font-weight: 600;
     }
 
-    .flight-ticket--light .ticket-pill {
-      background: var(--text-ink);
-      color: #FFFFFF;
-    }
-
-    .flight-ticket--dark .ticket-pill {
-      background: #2563EB;
-      color: #FFFFFF;
-    }
+    .flight-ticket--light .ticket-pill { background: var(--text-ink); color: #FFFFFF; }
+    .flight-ticket--dark .ticket-pill { background: #2563EB; color: #FFFFFF; }
 
     .ticket-quota-note {
       font-size: 0.72rem;
@@ -1921,15 +1802,8 @@
       text-align: center;
     }
 
-    .flight-ticket--light .ticket-stub {
-      background: rgba(226, 234, 244, 0.34);
-      color: var(--text-ink);
-    }
-
-    .flight-ticket--dark .ticket-stub {
-      background: rgba(255, 255, 255, 0.03);
-      color: #F8FAFC;
-    }
+    .flight-ticket--light .ticket-stub { background: rgba(226, 234, 244, 0.34); color: var(--text-ink); }
+    .flight-ticket--dark .ticket-stub { background: rgba(255, 255, 255, 0.03); color: #F8FAFC; }
 
     .stub-label {
       font-size: 0.62rem;
@@ -1946,13 +1820,8 @@
       line-height: 1;
     }
 
-    .flight-ticket--light .stub-price {
-      color: var(--accent-blue);
-    }
-
-    .flight-ticket--dark .stub-price {
-      color: #93C5FD;
-    }
+    .flight-ticket--light .stub-price { color: var(--accent-blue); }
+    .flight-ticket--dark .stub-price { color: #93C5FD; }
 
     .stub-unit {
       font-size: 0.64rem;
@@ -1973,63 +1842,26 @@
       opacity: 0.62;
     }
 
-    .stub-barcode span {
-      display: block;
-      width: 2px;
-      border-radius: 2px;
-    }
-
-    .flight-ticket--light .stub-barcode span {
-      background: #6482A1;
-    }
-
-    .flight-ticket--dark .stub-barcode span {
-      background: #93C5FD;
-    }
-
-    .stub-barcode span:nth-child(odd) {
-      height: 26px;
-    }
-
-    .stub-barcode span:nth-child(even) {
-      height: 18px;
-    }
-
-    .stub-barcode span:nth-child(3n) {
-      width: 3px;
-      height: 23px;
-    }
+    .stub-barcode span { display: block; width: 2px; border-radius: 2px; }
+    .flight-ticket--light .stub-barcode span { background: #6482A1; }
+    .flight-ticket--dark .stub-barcode span { background: #93C5FD; }
+    .stub-barcode span:nth-child(odd) { height: 26px; }
+    .stub-barcode span:nth-child(even) { height: 18px; }
+    .stub-barcode span:nth-child(3n) { width: 3px; height: 23px; }
 
     @media (max-width: 780px) {
-      .ticket-pair-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .flight-ticket {
-        grid-template-columns: 1fr;
-      }
-
-      .ticket-divider {
-        height: 18px;
-        width: 100%;
-        align-items: center;
-      }
-
+      .ticket-pair-grid { grid-template-columns: 1fr; }
+      .flight-ticket { grid-template-columns: 1fr; }
+      .ticket-divider { height: 18px; width: 100%; align-items: center; }
       .ticket-divider::before {
         border-left: none;
         border-top: 2px dashed rgba(130, 140, 155, 0.35);
         width: 100%;
         height: 0;
       }
-
-      .ticket-stub {
-        flex-direction: row;
-        padding: 14px 20px 18px;
-        text-align: left;
-      }
+      .ticket-stub { flex-direction: row; padding: 14px 20px 18px; text-align: left; }
     }
 
-    /* Section Khusus Ruang Belajar */
     .ruang-belajar-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2038,9 +1870,7 @@
     }
 
     @media (max-width: 740px) {
-      .ruang-belajar-grid {
-        grid-template-columns: 1fr;
-      }
+      .ruang-belajar-grid { grid-template-columns: 1fr; }
     }
 
     .study-hub-card {
@@ -2099,10 +1929,7 @@
       margin-bottom: 8px;
     }
 
-    .study-hub-title em {
-      font-style: italic;
-      color: var(--accent-blue);
-    }
+    .study-hub-title em { font-style: italic; color: var(--accent-blue); }
 
     .study-hub-desc {
       font-size: 0.91rem;
@@ -2137,7 +1964,6 @@
       border-top: 1px dashed var(--border-soft);
     }
 
-    /* Notes & Substack */
     .notes-editorial-header {
       border-bottom: 1.5px solid var(--text-ink);
       padding-bottom: 22px;
@@ -2154,9 +1980,7 @@
       margin-bottom: 12px;
     }
 
-    .notes-hero-heading span {
-      color: #E5A93B;
-    }
+    .notes-hero-heading span { color: #E5A93B; }
 
     .notes-subcopy {
       font-family: 'Newsreader', serif;
@@ -2201,10 +2025,7 @@
     }
 
     @media (max-width: 760px) {
-      .notes-editorial-showcase {
-        grid-template-columns: 1fr;
-        gap: 22px;
-      }
+      .notes-editorial-showcase { grid-template-columns: 1fr; gap: 22px; }
     }
 
     .note-featured-card {
@@ -2242,9 +2063,7 @@
       transition: transform 0.35s ease;
     }
 
-    .note-featured-card:hover .note-featured-cover img {
-      transform: scale(1.03);
-    }
+    .note-featured-card:hover .note-featured-cover img { transform: scale(1.03); }
 
     .note-featured-overlay {
       position: absolute;
@@ -2276,9 +2095,7 @@
       transition: color 0.18s ease;
     }
 
-    .note-featured-card:hover .note-featured-title {
-      color: var(--accent-blue);
-    }
+    .note-featured-card:hover .note-featured-title { color: var(--accent-blue); }
 
     .note-featured-excerpt {
       font-size: 0.9rem;
@@ -2293,10 +2110,7 @@
       color: var(--text-muted);
     }
 
-    .notes-side-stack {
-      display: flex;
-      flex-direction: column;
-    }
+    .notes-side-stack { display: flex; flex-direction: column; }
 
     .note-side-item {
       display: grid;
@@ -2309,13 +2123,8 @@
       color: inherit;
     }
 
-    .note-side-item:first-child {
-      padding-top: 2px;
-    }
-
-    .note-side-item:last-child {
-      border-bottom: none;
-    }
+    .note-side-item:first-child { padding-top: 2px; }
+    .note-side-item:last-child { border-bottom: none; }
 
     .note-side-title {
       font-family: 'Newsreader', serif;
@@ -2394,10 +2203,7 @@
       transform: translateY(-1px);
     }
 
-    /* Rak Cerita Dyandra */
-    .novel-rack-section {
-      margin: 64px 0;
-    }
+    .novel-rack-section { margin: 64px 0; }
 
     .novel-rack-heading {
       font-family: 'Newsreader', serif;
@@ -2408,10 +2214,7 @@
       margin-bottom: 10px;
     }
 
-    .novel-rack-heading em {
-      font-style: italic;
-      color: var(--accent-blue);
-    }
+    .novel-rack-heading em { font-style: italic; color: var(--accent-blue); }
 
     .novel-rack-sub {
       font-size: 0.96rem;
@@ -2433,11 +2236,7 @@
     }
 
     @media (max-width: 720px) {
-      .novel-rack-sheet {
-        grid-template-columns: 1fr;
-        padding: 22px 18px;
-        gap: 22px;
-      }
+      .novel-rack-sheet { grid-template-columns: 1fr; padding: 22px 18px; gap: 22px; }
     }
 
     .novel-swipe-column {
@@ -2463,13 +2262,8 @@
       position: relative;
     }
 
-    .novel-cover-stage:hover {
-      transform: rotate(0deg);
-    }
-
-    .novel-cover-stage:active {
-      cursor: grabbing;
-    }
+    .novel-cover-stage:hover { transform: rotate(0deg); }
+    .novel-cover-stage:active { cursor: grabbing; }
 
     .novel-cover-img {
       width: 100%;
@@ -2534,15 +2328,9 @@
       justify-content: center;
     }
 
-    .novel-arrow-btn:hover {
-      border-color: var(--text-ink);
-    }
+    .novel-arrow-btn:hover { border-color: var(--text-ink); }
 
-    .novel-dots {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .novel-dots { display: flex; align-items: center; gap: 6px; }
 
     .novel-dot-btn {
       width: 6px;
@@ -2554,10 +2342,7 @@
       padding: 0;
     }
 
-    .novel-dot-btn.is-active {
-      background: var(--text-ink);
-      transform: scale(1.25);
-    }
+    .novel-dot-btn.is-active { background: var(--text-ink); transform: scale(1.25); }
 
     .novel-swipe-hint {
       font-family: 'Newsreader', serif;
@@ -2567,11 +2352,7 @@
       text-align: center;
     }
 
-    .novel-info-column {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .novel-info-column { display: flex; flex-direction: column; gap: 8px; }
 
     .novel-book-title {
       font-family: 'Newsreader', serif;
@@ -2596,9 +2377,7 @@
       max-width: 520px;
     }
 
-    .novel-action-row {
-      margin-top: 10px;
-    }
+    .novel-action-row { margin-top: 10px; }
 
     .novel-read-link {
       display: inline-flex;
@@ -2618,7 +2397,6 @@
       border-bottom-color: var(--accent-blue);
     }
 
-    /* Wall Dreams & Pohon Harapan */
     .dream-paper-intro {
       display: grid;
       grid-template-columns: 0.96fr 1.14fr;
@@ -2628,9 +2406,7 @@
     }
 
     @media (max-width: 740px) {
-      .dream-paper-intro {
-        grid-template-columns: 1fr;
-      }
+      .dream-paper-intro { grid-template-columns: 1fr; }
     }
 
     .wall-dreams-sheet {
@@ -2658,15 +2434,8 @@
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     }
 
-    .sheet-tape-left {
-      left: 26px;
-      transform: rotate(-4deg);
-    }
-
-    .sheet-tape-right {
-      right: 26px;
-      transform: rotate(3.5deg);
-    }
+    .sheet-tape-left { left: 26px; transform: rotate(-4deg); }
+    .sheet-tape-right { right: 26px; transform: rotate(3.5deg); }
 
     .wall-dreams-heading {
       font-family: 'Caveat', cursive;
@@ -2685,21 +2454,9 @@
       color: var(--text-ink);
     }
 
-    .wall-dreams-list li {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .dream-check-done {
-      color: var(--accent-leaf);
-      font-weight: 700;
-    }
-
-    .dream-box-pending {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-    }
+    .wall-dreams-list li { display: flex; align-items: center; gap: 8px; }
+    .dream-check-done { color: var(--accent-leaf); font-weight: 700; }
+    .dream-box-pending { color: var(--text-muted); font-size: 1.05rem; }
 
     .dream-crossed {
       text-decoration: line-through;
@@ -2708,9 +2465,7 @@
       color: var(--text-muted);
     }
 
-    .dream-next-item {
-      color: var(--accent-blue);
-    }
+    .dream-next-item { color: var(--accent-blue); }
 
     .sheet-sign {
       margin-top: 12px;
@@ -2739,10 +2494,7 @@
       margin-bottom: 12px;
     }
 
-    .dream-narrative-box h3 em {
-      font-style: italic;
-      color: var(--accent-blue);
-    }
+    .dream-narrative-box h3 em { font-style: italic; color: var(--accent-blue); }
 
     .dream-narrative-box p {
       font-size: 0.94rem;
@@ -2759,7 +2511,6 @@
       margin-top: 16px;
     }
 
-    /* Ruang Aman */
     .safe-cover-card {
       background-color: var(--safe-bg);
       border: 1px solid var(--border-soft);
@@ -2788,10 +2539,7 @@
       margin-bottom: 10px;
     }
 
-    .safe-cover-title em {
-      font-style: italic;
-      color: var(--accent-blue);
-    }
+    .safe-cover-title em { font-style: italic; color: var(--accent-blue); }
 
     .safe-cover-desc {
       max-width: 640px;
@@ -2822,13 +2570,8 @@
     }
 
     @keyframes glideAlongPath {
-      0% {
-        offset-distance: 0%;
-      }
-
-      100% {
-        offset-distance: 100%;
-      }
+      0% { offset-distance: 0%; }
+      100% { offset-distance: 100%; }
     }
 
     .safe-phases-grid {
@@ -2839,9 +2582,7 @@
     }
 
     @media (max-width: 700px) {
-      .safe-phases-grid {
-        grid-template-columns: 1fr;
-      }
+      .safe-phases-grid { grid-template-columns: 1fr; }
     }
 
     .safe-phase-item {
@@ -2875,7 +2616,6 @@
       line-height: 1.58;
     }
 
-    /* Footer */
     .editorial-footer {
       border-top: 1px solid var(--border-soft);
       padding-top: 52px;
@@ -2890,15 +2630,11 @@
     }
 
     @media (max-width: 720px) {
-      .footer-top-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+      .footer-top-grid { grid-template-columns: 1fr 1fr; }
     }
 
     @media (max-width: 480px) {
-      .footer-top-grid {
-        grid-template-columns: 1fr;
-      }
+      .footer-top-grid { grid-template-columns: 1fr; }
     }
 
     .footer-brand-name {
@@ -2975,9 +2711,7 @@
       transition: color 0.2s;
     }
 
-    .footer-bottom-actions a:hover {
-      color: var(--text-ink);
-    }
+    .footer-bottom-actions a:hover { color: var(--text-ink); }
   </style>
 </head>
 <body id="top">
@@ -3294,13 +3028,13 @@
                   <span>NO. DY-030108</span>
                 </div>
                 <div class="diary-photo-frame">
-                  <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta" onerror="this.outerHTML='<div style='padding:16px;font-size:0.78rem;color:#5C5B57'>Unggah fotomu ke folder situs sebagai <strong>Dyandra Image.jpeg</strong></div>'">
+                  <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta" onerror="this.outerHTML='<div style=\'padding:16px;font-size:0.78rem;color:#5C5B57\'>Unggah fotomu ke folder situs sebagai <strong>Dyandra Image.jpeg</strong></div>'">
                 </div>
                 <div class="diary-photo-cap">STAMPED IN TRANSIT · STILL BECOMING</div>
               </div>
               <div class="passport-mrz-footer" aria-hidden="true">
-                P&lt;IDNWYDETA&lt;&lt;DYANDRA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
-                DY0301089IDN0801036M3012314&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;08
+                P<IDNWYDETA<<DYANDRA<<<<<<<<<<<<<<<<<<<<br>
+                DY0301089IDN0801036M3012314<<<<<<<<<<<<08
               </div>
             </div>
 
@@ -3640,7 +3374,7 @@
     </section>
 
     <section class="section-block" id="corner-tulisan">
-      <span class="section-label">09 — CATATAN & SUBSTACK</span>
+      <span class="section-label">09 — CATATAN & RENUNGAN</span>
       <div class="notes-editorial-header">
         <h2 class="notes-hero-heading">Catatan<span>.</span></h2>
         <p class="notes-subcopy">
@@ -3658,8 +3392,8 @@
       <div id="editorialList"></div>
 
       <div class="notes-more-row">
-        <a href="catatan.html" class="btn-editorial-square">Semua catatan →</a>
-        <span style="font-size: 0.82rem; color: var(--text-muted);">Arsip lengkap refleksi, esai & Substack</span>
+        <a href="catatan.html" class="btn-editorial-square">Semua catatan & renungan →</a>
+        <span style="font-size: 0.82rem; color: var(--text-muted);">Arsip lengkap catatan & renungan</span>
       </div>
     </section>
 
@@ -3822,7 +3556,7 @@
         <div>
           <div class="footer-col-title">TULISAN & KELAS</div>
           <ul class="footer-links">
-            <li><a href="catatan.html">Semua Catatan & Substack</a></li>
+            <li><a href="catatan.html">Semua Catatan & Renungan</a></li>
             <li><a href="#ruang-belajar">Ruang Belajar & Webinar</a></li>
             <li><a href="grammar-intensive.html">Kelas Grammar</a></li>
             <li><a href="kelas-speaking.html">Kelas Speaking</a></li>
@@ -3865,17 +3599,17 @@
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">' +
         '<rect width="800" height="500" fill="#232220"/>' +
         '<circle cx="640" cy="110" r="160" fill="#3B5B78" opacity="0.35"/>' +
-        '<text x="56" y="425" font-family="monospace" font-size="16" fill="#D4C9B8">ESSAYS · REFLECTIONS · SUBSTACK</text>' +
+        '<text x="56" y="425" font-family="monospace" font-size="16" fill="#D4C9B8">ESSAYS · REFLECTIONS · NOTES</text>' +
         '</svg>'
       );
 
     function esc(s) {
       return String(s ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
     }
 
     function slugify(str) {
@@ -3902,15 +3636,36 @@
       }
     }
 
-    function stripMarkdownPreview(md) {
-      return String(md || '')
-        .replace(/[#>*_`~-]/g, ' ')
+    function stripMarkdownPreview(raw) {
+      let text = String(raw || '');
+
+      // Tangani fragmen HTML rusak seperti `<p dir="ltr" data path to node="4">`
+      text = text.replace(/<\/?[a-zA-Z0-9-]+(?:\s+[^<>]*)?>/g, ' ');
+      text = text.replace(/<[^>]+/g, ' ');
+
+      if (typeof DOMParser !== 'undefined') {
+        try {
+          const doc = new DOMParser().parseFromString(text, 'text/html');
+          text = doc.body ? doc.body.textContent || '' : text;
+        } catch {
+          // Fallback ke pembersihan string di bawah
+        }
+      }
+
+      return text
+        .replace(/ /gi, ' ')
+        .replace(/&/gi, '&')
+        .replace(/</gi, '<')
+        .replace(/>/gi, '>')
+        .replace(/"/gi, '"')
+        .replace(/'/gi, "'")
         .replace(/\[(.*?)\]\(.*?\)/g, '$1')
+        .replace(/[#>*_`~-]/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
     }
 
-    /* 1. Peta Titik Dunia — Kontur Benua Organik & Aksen Biru Keunguan Bercahaya */
+    /* 1. Peta Titik Dunia */
     (function initDottedWorldStage() {
       const canvas = document.getElementById('dottedWorldCanvas');
       const stage = document.querySelector('.dotted-map-stage');
@@ -4205,7 +3960,7 @@
       requestAnimationFrame(render);
     })();
 
-    /* 2. Departure Board — Font Sans-Serif Jelas & Variasi Logo Maskapai Seimbang (Tanpa Ketergantungan File Gambar Luar) */
+    /* 2. Departure Board */
     (function initDepartureBoard() {
       const tbody = document.getElementById('departureBoardBody');
       const clockEl = document.getElementById('departureBoardClock');
@@ -4487,7 +4242,7 @@
       renderNovel();
     })();
 
-    /* 5. Catatan & Substack */
+    /* 5. Catatan & Renungan */
     (function initArticlesSection() {
       const defaultArticles = [
         {
@@ -4886,7 +4641,7 @@
   </script>
   <script src="pohon-harapan-data.js" defer></script>
   <script>
-    /* 7. Pemancing / Kaitan Eksternal Pohon Harapan (tanpa perlu edit index.html lagi) */
+    /* 7. Pemancing / Kaitan Eksternal Pohon Harapan */
     (function initPohonHarapanHook() {
       function applyPohonHarapanHook() {
         const cfg = window.POHON_HARAPAN_CONFIG;
@@ -4900,7 +4655,7 @@
         const listEl = document.getElementById('wallDreamsList');
         if (listEl && Array.isArray(cfg.wallDreams) && cfg.wallDreams.length) {
           listEl.innerHTML = cfg.wallDreams.map((item) => {
-            const text = String(item?.text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const text = String(item?.text || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
             if (item?.done) {
               return `<li><span class="dream-check-done">✓</span> <span class="dream-crossed">${text}</span></li>`;
             }
