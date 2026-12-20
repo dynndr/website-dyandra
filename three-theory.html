@@ -25,15 +25,8 @@
       --accent-emerald: #34D399;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       background:
@@ -47,752 +40,136 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .wrapper {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 28px 24px 88px;
-    }
+    .wrapper { max-width: 920px; margin: 0 auto; padding: 28px 24px 88px; }
 
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-bottom: 20px;
-      margin-bottom: 52px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap; padding-bottom: 20px; margin-bottom: 52px;
       border-bottom: 1px solid var(--border-hairline);
     }
 
     .signature-logo {
-      font-family: 'Caveat', cursive;
-      font-size: 2.15rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      text-decoration: none;
-      transform: rotate(-3deg);
+      font-family: 'Caveat', cursive; font-size: 2.15rem; font-weight: 700;
+      color: var(--text-primary); text-decoration: none; transform: rotate(-3deg);
       display: inline-block;
     }
 
-    .header-nav {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
+    .header-nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .nav-link {
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding-bottom: 3px;
-      border-bottom: 1px solid transparent;
+      text-decoration: none; font-size: 0.84rem; font-weight: 500;
+      color: var(--text-secondary); padding-bottom: 3px; border-bottom: 1px solid transparent;
       transition: color 0.2s, border-color 0.2s;
     }
-
-    .nav-link:hover {
-      color: var(--text-primary);
-      border-bottom-color: var(--accent-ice);
-    }
-
+    .nav-link:hover { color: var(--text-primary); border-bottom-color: var(--accent-ice); }
     .nav-link--back {
-      color: var(--text-primary);
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-editorial);
-      background: rgba(16, 28, 48, 0.72);
+      color: var(--text-primary); padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--border-editorial); background: rgba(16, 28, 48, 0.72);
     }
 
-    .editorial-mast {
-      padding: 18px 4px 48px;
-      margin-bottom: 64px;
-      border-bottom: 1px solid var(--border-hairline);
-    }
+    .editorial-mast { padding: 18px 4px 48px; margin-bottom: 64px; border-bottom: 1px solid var(--border-hairline); }
+    .mast-dateline { font-family: 'Newsreader', serif; font-style: italic; font-size: 0.98rem; color: var(--accent-amber); margin-bottom: 18px; display: block; }
+    .tt-bridge-stage { display: inline-grid; grid-template-columns: auto auto auto; align-items: center; gap: 8px; margin-bottom: 22px; }
+    .tt-the-slot { align-self: start; padding-top: 8px; }
+    .tt-title-italic { font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(2.1rem, 4.4vw, 2.9rem); line-height: 1; color: var(--text-primary); }
+    .tt-digit { font-family: 'Newsreader', serif; font-size: clamp(5rem, 11vw, 7.6rem); line-height: 0.85; color: #FFFFFF; padding: 0 6px; }
+    .tt-theory-slot { align-self: end; padding-bottom: 6px; }
+    .tt-word-right { font-family: 'Newsreader', serif; font-size: clamp(2.1rem, 4.4vw, 2.9rem); line-height: 1; color: var(--text-primary); }
+    .mast-lead { max-width: 680px; font-family: 'Newsreader', serif; font-size: clamp(1.3rem, 2.5vw, 1.62rem); line-height: 1.5; color: var(--text-primary); margin-bottom: 22px; }
+    .mast-lead em { font-style: italic; color: var(--accent-ice); }
+    .mast-trilogy-line { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-family: 'Newsreader', serif; font-style: italic; font-size: 1.06rem; color: var(--text-secondary); }
+    .mast-trilogy-line span.dot { color: var(--text-muted); font-style: normal; }
 
-    .mast-dateline {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 0.98rem;
-      color: var(--accent-amber);
-      margin-bottom: 18px;
-      display: block;
-    }
+    .section-block { margin-bottom: 76px; }
+    .section-label { font-family: 'Newsreader', serif; font-style: italic; font-size: 0.98rem; color: var(--accent-amber); margin-bottom: 6px; display: block; }
+    .section-title { font-family: 'Newsreader', serif; font-size: clamp(1.9rem, 3.8vw, 2.45rem); font-weight: 400; line-height: 1.18; color: var(--text-primary); margin-bottom: 22px; }
+    .section-title em { font-style: italic; color: var(--accent-ice); }
 
-    .tt-bridge-stage {
-      display: inline-grid;
-      grid-template-columns: auto auto auto;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
+    .origin-sheet { background: rgba(16, 28, 48, 0.56); border-top: 1px solid var(--border-editorial); border-bottom: 1px solid var(--border-hairline); padding: 32px 28px; border-radius: 16px; }
+    .origin-prose { max-width: 700px; color: var(--text-secondary); font-size: 1rem; line-height: 1.92; }
+    .origin-prose p { margin-bottom: 18px; }
+    .origin-prose p:last-child { margin-bottom: 0; }
+    .origin-prose strong { color: var(--text-primary); font-weight: 600; }
+    .origin-quote { margin: 24px 0; padding: 14px 20px; border-left: 2px solid var(--accent-amber); font-family: 'Newsreader', serif; font-style: italic; font-size: 1.24rem; line-height: 1.55; color: var(--text-primary); }
 
-    .tt-the-slot {
-      align-self: start;
-      padding-top: 8px;
-    }
+    .pillars-editorial-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 820px) { .pillars-editorial-list { grid-template-columns: 1fr; } }
 
-    .tt-title-italic {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: clamp(2.1rem, 4.4vw, 2.9rem);
-      line-height: 1;
-      color: var(--text-primary);
-    }
+    .pillar-card { background: rgba(16, 28, 48, 0.62); border: 1px solid var(--border-hairline); border-radius: 18px; padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.22s ease, transform 0.22s ease; }
+    .pillar-card:hover { border-color: var(--border-editorial); transform: translateY(-3px); }
+    .pillar-num { font-family: 'Newsreader', serif; font-style: italic; font-size: 0.94rem; color: var(--accent-ice); margin-bottom: 4px; display: block; }
+    .pillar-name { font-family: 'Newsreader', serif; font-size: 2.05rem; font-weight: 400; color: #FFFFFF; line-height: 1.08; margin-bottom: 4px; }
+    .pillar-sub { font-family: 'Newsreader', serif; font-style: italic; font-size: 0.95rem; color: var(--accent-amber); margin-bottom: 14px; display: block; }
+    .pillar-desc { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.78; margin-bottom: 16px; }
+    .pillar-note { padding-top: 12px; border-top: 1px solid var(--border-hairline); font-family: 'Newsreader', serif; font-style: italic; font-size: 0.94rem; color: var(--text-muted); }
 
-    .tt-digit {
-      font-family: 'Newsreader', serif;
-      font-size: clamp(5rem, 11vw, 7.6rem);
-      line-height: 0.85;
-      color: #FFFFFF;
-      padding: 0 6px;
-    }
+    .lens-lab { background: linear-gradient(165deg, rgba(16, 28, 48, 0.86) 0%, rgba(8, 12, 22, 0.95) 100%); border: 1px solid var(--border-editorial); border-radius: 22px; padding: 34px 30px; margin-bottom: 36px; }
+    .commitment-question { font-family: 'Newsreader', serif; font-size: clamp(1.75rem, 3.5vw, 2.3rem); font-weight: 400; line-height: 1.18; color: var(--text-primary); margin-bottom: 10px; }
+    .commitment-question em { font-style: italic; color: var(--accent-ice); }
+    .commitment-lead { max-width: 680px; font-size: 0.96rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 22px; }
 
-    .tt-theory-slot {
-      align-self: end;
-      padding-bottom: 6px;
-    }
-
-    .tt-word-right {
-      font-family: 'Newsreader', serif;
-      font-size: clamp(2.1rem, 4.4vw, 2.9rem);
-      line-height: 1;
-      color: var(--text-primary);
-    }
-
-    .mast-lead {
-      max-width: 680px;
-      font-family: 'Newsreader', serif;
-      font-size: clamp(1.3rem, 2.5vw, 1.62rem);
-      line-height: 1.5;
-      color: var(--text-primary);
-      margin-bottom: 22px;
-    }
-
-    .mast-lead em {
-      font-style: italic;
-      color: var(--accent-ice);
-    }
-
-    .mast-trilogy-line {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 1.06rem;
-      color: var(--text-secondary);
-    }
-
-    .mast-trilogy-line span.dot {
-      color: var(--text-muted);
-      font-style: normal;
-    }
-
-    .section-block {
-      margin-bottom: 76px;
-    }
-
-    .section-label {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 0.98rem;
-      color: var(--accent-amber);
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .section-title {
-      font-family: 'Newsreader', serif;
-      font-size: clamp(1.9rem, 3.8vw, 2.45rem);
-      font-weight: 400;
-      line-height: 1.18;
-      color: var(--text-primary);
-      margin-bottom: 22px;
-    }
-
-    .section-title em {
-      font-style: italic;
-      color: var(--accent-ice);
-    }
-
-    .origin-sheet {
-      background: rgba(16, 28, 48, 0.56);
-      border-top: 1px solid var(--border-editorial);
-      border-bottom: 1px solid var(--border-hairline);
-      padding: 32px 28px;
-      border-radius: 16px;
-    }
-
-    .origin-prose {
-      max-width: 700px;
-      color: var(--text-secondary);
-      font-size: 1rem;
-      line-height: 1.92;
-    }
-
-    .origin-prose p {
-      margin-bottom: 18px;
-    }
-
-    .origin-prose p:last-child {
-      margin-bottom: 0;
-    }
-
-    .origin-prose strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .origin-quote {
-      margin: 24px 0;
-      padding: 14px 20px;
-      border-left: 2px solid var(--accent-amber);
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 1.24rem;
-      line-height: 1.55;
-      color: var(--text-primary);
-    }
-
-    .pillars-editorial-list {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    @media (max-width: 820px) {
-      .pillars-editorial-list {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .pillar-card {
-      background: rgba(16, 28, 48, 0.62);
-      border: 1px solid var(--border-hairline);
-      border-radius: 18px;
-      padding: 26px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.22s ease, transform 0.22s ease;
-    }
-
-    .pillar-card:hover {
-      border-color: var(--border-editorial);
-      transform: translateY(-3px);
-    }
-
-    .pillar-num {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 0.94rem;
-      color: var(--accent-ice);
-      margin-bottom: 4px;
-      display: block;
-    }
-
-    .pillar-name {
-      font-family: 'Newsreader', serif;
-      font-size: 2.05rem;
-      font-weight: 400;
-      color: #FFFFFF;
-      line-height: 1.08;
-      margin-bottom: 4px;
-    }
-
-    .pillar-sub {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 0.95rem;
-      color: var(--accent-amber);
-      margin-bottom: 14px;
-      display: block;
-    }
-
-    .pillar-desc {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.78;
-      margin-bottom: 16px;
-    }
-
-    .pillar-note {
-      padding-top: 12px;
-      border-top: 1px solid var(--border-hairline);
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 0.94rem;
-      color: var(--text-muted);
-    }
-
-    /* ============================================================ */
-    /* ALUR PETA VISUAL: SATU KALIMAT, TIGA LENSA                   */
-    /* ============================================================ */
-    .lens-lab {
-      background: linear-gradient(165deg, rgba(16, 28, 48, 0.86) 0%, rgba(8, 12, 22, 0.95) 100%);
-      border: 1px solid var(--border-editorial);
-      border-radius: 22px;
-      padding: 34px 30px;
-      margin-bottom: 36px;
-    }
-
-    .commitment-question {
-      font-family: 'Newsreader', serif;
-      font-size: clamp(1.75rem, 3.5vw, 2.3rem);
-      font-weight: 400;
-      line-height: 1.18;
-      color: var(--text-primary);
-      margin-bottom: 10px;
-    }
-
-    .commitment-question em {
-      font-style: italic;
-      color: var(--accent-ice);
-    }
-
-    .commitment-lead {
-      max-width: 680px;
-      font-size: 0.96rem;
-      color: var(--text-secondary);
-      line-height: 1.8;
-      margin-bottom: 22px;
-    }
-
-    .cta-sync-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding: 16px 20px;
-      border-radius: 16px;
-      background: rgba(8, 14, 26, 0.72);
-      border: 1px solid var(--border-hairline);
-      margin-bottom: 28px;
-    }
-
-    .cta-sync-meta {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .cta-sync-meta strong {
-      color: var(--accent-amber);
-      font-weight: 600;
-    }
+    .cta-sync-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding: 16px 20px; border-radius: 16px; background: rgba(8, 14, 26, 0.72); border: 1px solid var(--border-hairline); margin-bottom: 28px; }
+    .cta-sync-meta { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.5; }
+    .cta-sync-meta strong { color: var(--accent-amber); font-weight: 600; }
 
     .btn-commit-primary {
-      display: inline-block;
-      text-decoration: none;
-      background: #F4F7FC;
-      color: #080B12;
-      border: none;
-      border-radius: 999px;
-      padding: 11px 22px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      display: inline-block; text-decoration: none; background: #F4F7FC; color: #080B12;
+      border: none; border-radius: 999px; padding: 11px 22px; font-family: inherit;
+      font-size: 0.86rem; font-weight: 700; cursor: pointer; white-space: nowrap;
       box-shadow: 0 0 18px rgba(150, 190, 238, 0.42), 0 0 32px rgba(223, 188, 131, 0.25);
       transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
     }
+    .btn-commit-primary:hover:not(:disabled) { transform: translateY(-2px); background: #FFFFFF; }
+    .btn-commit-primary:disabled { opacity: 0.6; cursor: wait; }
 
-    .btn-commit-primary:hover {
-      transform: translateY(-2px);
-      background: #FFFFFF;
-      box-shadow: 0 0 26px rgba(150, 190, 238, 0.7), 0 0 42px rgba(223, 188, 131, 0.42);
-    }
+    .lens-divider { height: 1px; background: var(--border-hairline); margin-bottom: 26px; }
+    .lens-label { font-family: 'Newsreader', serif; font-style: italic; font-size: 1rem; color: var(--accent-ice); margin-bottom: 10px; display: block; }
+    .lens-input-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .lens-input { flex: 1 1 280px; background: rgba(6, 10, 18, 0.9); color: var(--text-primary); border: 1px solid var(--border-hairline); border-radius: 13px; padding: 12px 15px; font-family: inherit; font-size: 0.92rem; }
+    .lens-input:focus { outline: none; border-color: var(--accent-ice); }
 
-    .lens-divider {
-      height: 1px;
-      background: var(--border-hairline);
-      margin-bottom: 26px;
-    }
+    .lens-pressure-wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .pressure-group { display: inline-flex; background: rgba(6, 10, 18, 0.8); border: 1px solid var(--border-hairline); border-radius: 999px; padding: 4px; gap: 4px; }
+    .pressure-btn { background: transparent; color: var(--text-muted); border: none; border-radius: 999px; padding: 5px 12px; font-family: inherit; font-size: 0.77rem; font-weight: 600; cursor: pointer; }
+    .pressure-btn.is-active { background: rgba(223, 188, 131, 0.2); color: var(--accent-amber); }
 
-    .lens-label {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 1rem;
-      color: var(--accent-ice);
-      margin-bottom: 10px;
-      display: block;
-    }
+    .lens-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 640px) { .lens-track { grid-template-columns: 1fr; } }
 
-    .scenario-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .lens-step { text-align: left; background: rgba(8, 14, 26, 0.8); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 13px 16px; cursor: pointer; transition: all 0.22s ease; }
+    .lens-step.is-active { background: rgba(22, 38, 64, 0.85); border-color: var(--accent-amber); }
+    .lens-step-num { display: block; font-family: 'Newsreader', serif; font-style: italic; font-size: 0.8rem; color: var(--text-muted); }
+    .lens-step.is-active .lens-step-num { color: var(--accent-amber); }
+    .lens-step-name { display: block; font-family: 'Newsreader', serif; font-size: 1.35rem; color: var(--text-primary); line-height: 1.15; }
+    .lens-step-tag { display: block; font-size: 0.72rem; color: var(--accent-ice); margin-top: 2px; }
 
-    .scenario-chip {
-      background: rgba(12, 21, 36, 0.85);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-hairline);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-family: inherit;
-      font-size: 0.81rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
+    .lens-output-card { background: rgba(8, 14, 26, 0.92); border: 1px solid var(--border-editorial); border-radius: 18px; padding: 24px 22px; }
+    .lens-output-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .lens-badge { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-amber); background: rgba(223, 188, 131, 0.12); border: 1px solid rgba(223, 188, 131, 0.3); padding: 3px 10px; border-radius: 999px; }
+    .lens-question { font-family: 'Newsreader', serif; font-style: italic; font-size: 0.96rem; color: var(--accent-ice); }
+    .lens-text { font-family: 'Newsreader', serif; font-size: 1.24rem; line-height: 1.6; color: var(--text-primary); margin-bottom: 14px; }
+    .lens-action-line { font-size: 0.88rem; color: var(--text-secondary); padding-top: 12px; border-top: 1px dashed rgba(150, 190, 238, 0.2); }
+    .lens-action-line strong { color: var(--accent-emerald); font-weight: 600; }
 
-    .scenario-chip:hover {
-      color: var(--text-primary);
-      border-color: var(--border-editorial);
-    }
+    .lens-compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+    @media (max-width: 760px) { .lens-compare-grid { grid-template-columns: 1fr; } }
+    .compare-card { background: rgba(8, 14, 26, 0.9); border: 1px solid var(--border-hairline); border-radius: 15px; padding: 18px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .compare-card h4 { font-family: 'Newsreader', serif; font-size: 1.25rem; color: var(--accent-amber); }
+    .compare-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; }
+    .compare-card .c-step { margin-top: auto; padding-top: 8px; border-top: 1px dashed rgba(150, 190, 238, 0.16); font-size: 0.78rem; color: var(--accent-emerald); }
 
-    .scenario-chip.is-active {
-      background: rgba(150, 190, 238, 0.16);
-      color: #FFFFFF;
-      border-color: var(--accent-ice);
-    }
+    .lens-footer-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn-ghost { background: transparent; color: var(--text-primary); border: 1px solid var(--border-editorial); border-radius: 999px; padding: 8px 16px; font-family: inherit; font-size: 0.8rem; font-weight: 500; cursor: pointer; text-decoration: none; }
+    .btn-ghost:hover { background: rgba(150, 190, 238, 0.12); border-color: var(--accent-ice); }
+    .btn-ghost--amber { border-color: rgba(223, 188, 131, 0.45); color: var(--accent-amber); }
+    .copy-feedback { font-family: 'Newsreader', serif; font-style: italic; font-size: 0.9rem; color: var(--accent-emerald); }
 
-    .lens-input-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
+    .closing-banner { background: rgba(16, 28, 48, 0.62); border: 1px solid var(--border-hairline); border-radius: 18px; padding: 24px 26px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .closing-title { font-family: 'Newsreader', serif; font-size: 1.4rem; font-weight: 400; color: var(--text-primary); margin-bottom: 4px; }
+    .closing-desc { font-size: 0.89rem; color: var(--text-secondary); }
+    .btn-outline-navy { text-decoration: none; background: transparent; color: var(--text-primary); border: 1px solid var(--border-editorial); padding: 10px 18px; border-radius: 999px; font-size: 0.84rem; font-weight: 500; }
 
-    .lens-input {
-      flex: 1 1 280px;
-      background: rgba(6, 10, 18, 0.9);
-      color: var(--text-primary);
-      border: 1px solid var(--border-hairline);
-      border-radius: 13px;
-      padding: 12px 15px;
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-
-    .lens-input:focus {
-      outline: none;
-      border-color: var(--accent-ice);
-    }
-
-    .lens-pressure-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .pressure-group {
-      display: inline-flex;
-      background: rgba(6, 10, 18, 0.8);
-      border: 1px solid var(--border-hairline);
-      border-radius: 999px;
-      padding: 4px;
-      gap: 4px;
-    }
-
-    .pressure-btn {
-      background: transparent;
-      color: var(--text-muted);
-      border: none;
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-family: inherit;
-      font-size: 0.77rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .pressure-btn.is-active {
-      background: rgba(223, 188, 131, 0.2);
-      color: var(--accent-amber);
-    }
-
-    .compare-toggle {
-      background: transparent;
-      color: var(--accent-ice);
-      border: 1px solid rgba(150, 190, 238, 0.28);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .compare-toggle:hover,
-    .compare-toggle.is-active {
-      background: rgba(150, 190, 238, 0.15);
-      color: #FFFFFF;
-    }
-
-    .lens-track {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      position: relative;
-      margin-bottom: 18px;
-    }
-
-    .lens-step {
-      position: relative;
-      text-align: left;
-      background: rgba(8, 14, 26, 0.8);
-      border: 1px solid var(--border-hairline);
-      border-radius: 14px;
-      padding: 13px 16px;
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-
-    .lens-step:hover {
-      border-color: var(--border-editorial);
-    }
-
-    .lens-step.is-active {
-      background: rgba(22, 38, 64, 0.85);
-      border-color: var(--accent-amber);
-      box-shadow: 0 0 18px rgba(223, 188, 131, 0.14);
-    }
-
-    .lens-step-num {
-      display: block;
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .lens-step.is-active .lens-step-num {
-      color: var(--accent-amber);
-    }
-
-    .lens-step-name {
-      display: block;
-      font-family: 'Newsreader', serif;
-      font-size: 1.35rem;
-      color: var(--text-primary);
-      line-height: 1.15;
-    }
-
-    .lens-step-tag {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--accent-ice);
-      margin-top: 2px;
-    }
-
-    @media (max-width: 640px) {
-      .lens-track {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .lens-output-card {
-      background: rgba(8, 14, 26, 0.92);
-      border: 1px solid var(--border-editorial);
-      border-radius: 18px;
-      padding: 24px 22px;
-      transition: opacity 0.22s ease;
-    }
-
-    .lens-output-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .lens-badge {
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent-amber);
-      background: rgba(223, 188, 131, 0.12);
-      border: 1px solid rgba(223, 188, 131, 0.3);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .lens-question {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 0.96rem;
-      color: var(--accent-ice);
-    }
-
-    .lens-text {
-      font-family: 'Newsreader', serif;
-      font-size: 1.28rem;
-      line-height: 1.55;
-      color: var(--text-primary);
-      margin-bottom: 14px;
-    }
-
-    .lens-action-line {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      padding-top: 12px;
-      border-top: 1px dashed rgba(150, 190, 238, 0.2);
-      margin-bottom: 16px;
-    }
-
-    .lens-action-line strong {
-      color: var(--accent-emerald);
-      font-weight: 600;
-    }
-
-    .lens-compare-grid {
-      display: none;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .lens-compare-grid.is-open {
-      display: grid;
-    }
-
-    @media (max-width: 760px) {
-      .lens-compare-grid.is-open {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .compare-card {
-      background: rgba(8, 14, 26, 0.9);
-      border: 1px solid var(--border-hairline);
-      border-radius: 15px;
-      padding: 18px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .compare-card h4 {
-      font-family: 'Newsreader', serif;
-      font-size: 1.25rem;
-      color: var(--accent-amber);
-    }
-
-    .compare-card p {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    .compare-card .c-step {
-      margin-top: auto;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(150, 190, 238, 0.16);
-      font-size: 0.78rem;
-      color: var(--accent-emerald);
-    }
-
-    .lens-footer-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-primary);
-      border: 1px solid var(--border-editorial);
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.18s ease, border-color 0.18s ease;
-    }
-
-    .btn-ghost:hover {
-      background: rgba(150, 190, 238, 0.12);
-      border-color: var(--accent-ice);
-    }
-
-    .btn-ghost--amber {
-      border-color: rgba(223, 188, 131, 0.45);
-      color: var(--accent-amber);
-    }
-
-    .btn-ghost--amber:hover {
-      background: rgba(223, 188, 131, 0.12);
-    }
-
-    .copy-feedback {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 0.9rem;
-      color: var(--accent-emerald);
-      margin-left: 4px;
-    }
-
-    .closing-banner {
-      background: rgba(16, 28, 48, 0.62);
-      border: 1px solid var(--border-hairline);
-      border-radius: 18px;
-      padding: 24px 26px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .closing-title {
-      font-family: 'Newsreader', serif;
-      font-size: 1.4rem;
-      font-weight: 400;
-      color: var(--text-primary);
-      margin-bottom: 4px;
-    }
-
-    .closing-desc {
-      font-size: 0.89rem;
-      color: var(--text-secondary);
-    }
-
-    .btn-outline-navy {
-      text-decoration: none;
-      background: transparent;
-      color: var(--text-primary);
-      border: 1px solid var(--border-editorial);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 500;
-    }
-
-    footer {
-      margin-top: 64px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border-hairline);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    footer a {
-      color: var(--text-secondary);
-      text-decoration: none;
-    }
+    footer { margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--border-hairline); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: var(--text-muted); }
+    footer a { color: var(--text-secondary); text-decoration: none; }
   </style>
 </head>
 <body id="top">
@@ -807,48 +184,30 @@
       </nav>
     </header>
 
-    <section class="editorial-mast" aria-label="The Three Theory">
+    <section class="editorial-mast">
       <span class="mast-dateline">Catatan pemikiran · Dyandra Wydeta</span>
-
       <div class="tt-bridge-stage" aria-label="The 3 Theory">
         <div class="tt-the-slot"><span class="tt-title-italic">The</span></div>
         <div class="tt-digit">3</div>
         <div class="tt-theory-slot"><span class="tt-word-right">Theory</span></div>
       </div>
-
       <p class="mast-lead">
         Hidup jarang sesederhana menang atau kalah. Di antara diam dan langkah besar, selalu ada <em>titik ketiga</em> tempat kita menenangkan napas, membaca ulang keadaan, lalu memilih arah yang paling masuk akal.
       </p>
-
       <div class="mast-trilogy-line">
-        <span>I. Sunya</span>
-        <span class="dot">·</span>
-        <span>II. Bara</span>
-        <span class="dot">·</span>
-        <span>III. Karsa</span>
+        <span>I. Sunya</span><span class="dot">·</span><span>II. Bara</span><span class="dot">·</span><span>III. Karsa</span>
       </div>
     </section>
 
     <section class="section-block" id="asal-usul">
       <span class="section-label">bagian pertama · asal-usul gagasan</span>
       <h2 class="section-title">Kenapa Aku Menemukan <em>The Three Theory</em>.</h2>
-
       <div class="origin-sheet">
         <div class="origin-prose">
-          <p>
-            Jujur saja, gagasan ini nggak lahir di ruang kelas atau dari buku panduan yang rapi. Ia muncul dari rasa gerah melihat betapa seringnya kita menilai hidup cuma pakai dua kotak sempit: <strong>berhasil atau gagal</strong>, <strong>maju atau mundur</strong>, <strong>kuat atau tumbang</strong>. Padahal di kenyataan, proses manusia jauh lebih berlapis dari itu.
-          </p>
-          <p>
-            Ada masa ketika langkah terasa seret, rencana meleset dari bayangan awal, atau pintu yang kita harapkan belum juga terbuka. Kalau kita memaksakan cara pandang hitam-putih, fase seperti itu gampang sekali terasa kayak jalan buntu. Padahal di balik diam yang kelihatan tenang, sering kali ada <strong>mata yang lagi baca pola</strong>; dan di balik tekanan yang bikin sesak, ada bagian diri yang lagi ditempa biar nggak gampang retak.
-          </p>
-
-          <blockquote class="origin-quote">
-            “Nggak semua jeda berarti berhenti—kadang kita cuma butuh ruang ketiga buat melihat lebih jernih sebelum melangkah lagi.”
-          </blockquote>
-
-          <p>
-            Dari situlah aku merangkai <strong>The Three Theory</strong>: tiga titik yang saling menyambung—<strong>Sunya</strong> (keheningan yang mengamati), <strong>Bara</strong> (gesekan yang menempa), dan <strong>Karsa</strong> (kehendak sadar yang menggerakkan). Buatku, ini bukan rumus baku, cuma kompas kecil biar tetap waras pas keadaan lagi nggak sesuai rencana.
-          </p>
+          <p>Jujur saja, gagasan ini nggak lahir di ruang kelas atau dari buku panduan yang rapi. Ia muncul dari rasa gerah melihat betapa seringnya kita menilai hidup cuma pakai dua kotak sempit: <strong>berhasil atau gagal</strong>, <strong>maju atau mundur</strong>, <strong>kuat atau tumbang</strong>.</p>
+          <p>Ada masa ketika langkah terasa seret, rencana meleset dari bayangan awal, atau pintu yang kita harapkan belum juga terbuka. Di balik diam yang kelihatan tenang, sering kali ada <strong>mata yang lagi baca pola</strong>; dan di balik tekanan yang bikin sesak, ada bagian diri yang lagi ditempa.</p>
+          <blockquote class="origin-quote">“Nggak semua jeda berarti berhenti—kadang kita cuma butuh ruang ketiga buat melihat lebih jernih sebelum melangkah lagi.”</blockquote>
+          <p>Dari situlah aku merangkai <strong>The Three Theory</strong>: <strong>Sunya</strong>, <strong>Bara</strong>, dan <strong>Karsa</strong>.</p>
         </div>
       </div>
     </section>
@@ -856,40 +215,31 @@
     <section class="section-block" id="tiga-titik">
       <span class="section-label">bagian kedua · tiga titik utama</span>
       <h2 class="section-title">Sunya, Bara, dan <em>Karsa</em>.</h2>
-
       <div class="pillars-editorial-list">
         <article class="pillar-card">
           <div>
             <span class="pillar-num">Titik I</span>
             <h3 class="pillar-name">Sunya</h3>
             <span class="pillar-sub">Jeda yang jernih, bukan kosong</span>
-            <p class="pillar-desc">
-              Pas kepala lagi penuh dan gampang reaktif, <strong>Sunya</strong> ngajak kita berhenti sebentar. Diam di sini bukan nyerah—cuma ngasih jarak biar kita bisa lihat situasi apa adanya.
-            </p>
+            <p class="pillar-desc">Pas kepala lagi penuh dan gampang reaktif, <strong>Sunya</strong> ngajak kita berhenti sebentar untuk membaca situasi apa adanya.</p>
           </div>
           <div class="pillar-note">“Sebenarnya apa yang lagi terjadi di balik rasa ini?”</div>
         </article>
-
         <article class="pillar-card">
           <div>
             <span class="pillar-num">Titik II</span>
             <h3 class="pillar-name">Bara</h3>
             <span class="pillar-sub">Gesekan yang menguji sekaligus menguatkan</span>
-            <p class="pillar-desc">
-              Begitu mulai gerak, pasti ketemu gesekan: capek, ragu, atau rencana yang molor. Di <strong>Bara</strong>, kita diuji buat bertahan secukupnya—biar ketahuan mana yang cuma capek lewat dan mana yang sungguhan penting.
-            </p>
+            <p class="pillar-desc">Di <strong>Bara</strong>, kita diuji buat bertahan secukupnya—biar ketahuan mana yang cuma capek lewat dan mana yang sungguhan penting.</p>
           </div>
           <div class="pillar-note">“Bagian mana dari diriku yang lagi dibentuk lewat proses ini?”</div>
         </article>
-
         <article class="pillar-card">
           <div>
             <span class="pillar-num">Titik III</span>
             <h3 class="pillar-name">Karsa</h3>
             <span class="pillar-sub">Kehendak sadar yang mengarahkan langkah</span>
-            <p class="pillar-desc">
-              Setelah diam dan teruji, <strong>Karsa</strong> megang kendali. Bukan sekadar ikut arus atau asal gerak, tapi milih langkah kecil yang sadar, terukur, dan bisa kamu pertanggungjawabkan.
-            </p>
+            <p class="pillar-desc">Setelah diam dan teruji, <strong>Karsa</strong> memilih langkah kecil yang sadar, terukur, dan bisa dipertanggungjawabkan.</p>
           </div>
           <div class="pillar-note">“Langkah kecil apa yang mau kupilih hari ini dengan kepala dingin?”</div>
         </article>
@@ -898,11 +248,9 @@
 
     <section class="lens-lab" id="eksperimen-lensa" aria-label="Satu Kalimat, Tiga Lensa">
       <span class="section-label">bagian ketiga · ruang uji cara pandang</span>
-      <h2 class="commitment-question">
-        Satu Kalimat, <em>Tiga Lensa</em>.
-      </h2>
+      <h2 class="commitment-question">Satu Kalimat, <em>Tiga Lensa</em>.</h2>
       <p class="commitment-lead">
-        Seluruh pencatatan harian, kalender pribadi 30 hari, dan 5 langkah mikro per hari sekarang tinggal di <strong>Workspace</strong> khusus agar halaman ini tetap jernih. Sebelum masuk ke sana, coba uji satu situasi atau dilemamu lewat tiga lensa di bawah ini.
+        Kalender 30 hari dan 5 langkah mikro harian berada di <strong>Workspace</strong>. Di sini, tulis satu kegelisahan lalu picu pembacaannya—hasilnya baru muncul setelah kamu menekan tombol.
       </p>
 
       <div class="cta-sync-row">
@@ -912,21 +260,11 @@
 
       <div class="lens-divider" aria-hidden="true"></div>
 
-      <span class="lens-label">Pilih situasi siap pakai atau tulis kalimatmu sendiri:</span>
-      <div class="scenario-chips" id="scenarioChips" role="group" aria-label="Contoh skenario">
-        <button type="button" class="scenario-chip is-active" data-scenario="molor">Rencana molor</button>
-        <button type="button" class="scenario-chip" data-scenario="penuh">Kepala penuh</button>
-        <button type="button" class="scenario-chip" data-scenario="capek">Lelah tapi ada tenggat</button>
-        <button type="button" class="scenario-chip" data-scenario="ragu">Ragu memulai</button>
-      </div>
-
+      <label for="customSentenceInput" class="lens-label">Kalimat yang ingin kamu uji:</label>
       <div class="lens-input-row">
-        <input
-          type="text"
-          id="customSentenceInput"
-          class="lens-input"
-          placeholder="Atau tulis dilemamu sendiri di sini (contoh: Aku takut hasil esai ini tidak cukup baik)"
-        />
+        <input type="text" id="customSentenceInput" class="lens-input" placeholder="Contoh: Aku takut gagal dan ngga konsisten pas mulai ngerjain skripsi" />
+        <button type="button" class="btn-commit-primary" id="btnTriggerLens">Uraikan Lewat Tiga Lensa</button>
+        <button type="button" class="btn-ghost" id="btnShuffleSeed">Acak Sudut</button>
       </div>
 
       <div class="lens-pressure-wrap">
@@ -935,42 +273,38 @@
           <button type="button" class="pressure-btn is-active" data-pressure="padat">Padat</button>
           <button type="button" class="pressure-btn" data-pressure="kritis">Kritis</button>
         </div>
-        <button type="button" class="compare-toggle" id="btnCompareToggle">Bandingkan 3 Lensa</button>
+        <span class="copy-feedback" id="lensStatusNote" aria-live="polite"></span>
       </div>
 
-      <div class="lens-track" role="tablist" aria-label="Pilih titik lensa">
-        <button type="button" class="lens-step is-active" data-lens="Sunya" role="tab" aria-selected="true">
-          <span class="lens-step-num">Titik I</span>
-          <span class="lens-step-name">Sunya</span>
-          <span class="lens-step-tag">Jarak amati</span>
-        </button>
-        <button type="button" class="lens-step" data-lens="Bara" role="tab" aria-selected="false">
-          <span class="lens-step-num">Titik II</span>
-          <span class="lens-step-name">Bara</span>
-          <span class="lens-step-tag">Uji gesekan</span>
-        </button>
-        <button type="button" class="lens-step" data-lens="Karsa" role="tab" aria-selected="false">
-          <span class="lens-step-num">Titik III</span>
-          <span class="lens-step-name">Karsa</span>
-          <span class="lens-step-tag">Kehendak terukur</span>
-        </button>
-      </div>
-
-      <div class="lens-output-card" id="singleLensCard">
-        <div class="lens-output-meta">
-          <span class="lens-badge" id="lensBadge">Titik I · Sunya</span>
-          <span class="lens-question" id="lensQuestion">“Sebenarnya apa yang lagi terjadi di balik rasa ini?”</span>
+      <div id="lensResultStage" style="display: none;">
+        <div class="lens-track" role="tablist" aria-label="Pilih titik lensa">
+          <button type="button" class="lens-step is-active" data-lens="Sunya" role="tab" aria-selected="true">
+            <span class="lens-step-num">Titik I</span><span class="lens-step-name">Sunya</span><span class="lens-step-tag">Jarak amati</span>
+          </button>
+          <button type="button" class="lens-step" data-lens="Bara" role="tab" aria-selected="false">
+            <span class="lens-step-num">Titik II</span><span class="lens-step-name">Bara</span><span class="lens-step-tag">Uji gesekan</span>
+          </button>
+          <button type="button" class="lens-step" data-lens="Karsa" role="tab" aria-selected="false">
+            <span class="lens-step-num">Titik III</span><span class="lens-step-name">Karsa</span><span class="lens-step-tag">Kehendak terukur</span>
+          </button>
         </div>
-        <p class="lens-text" id="lensOutputText"></p>
-        <p class="lens-action-line" id="lensActionLine"></p>
-      </div>
 
-      <div class="lens-compare-grid" id="compareLensGrid"></div>
+        <div class="lens-output-card">
+          <div class="lens-output-meta">
+            <span class="lens-badge" id="lensBadge">Titik I · Sunya</span>
+            <span class="lens-question" id="lensQuestion"></span>
+          </div>
+          <p class="lens-text" id="lensOutputText"></p>
+          <p class="lens-action-line" id="lensActionLine"></p>
+        </div>
 
-      <div class="lens-footer-actions">
-        <button type="button" class="btn-ghost" id="btnCopyLens">Salin Lensa Ini</button>
-        <button type="button" class="btn-ghost btn-ghost--amber" id="btnSendToWorkspace">Bawa ke Workspace →</button>
-        <span class="copy-feedback" id="copyFeedback" aria-live="polite"></span>
+        <div class="lens-compare-grid" id="compareLensGrid"></div>
+
+        <div class="lens-footer-actions">
+          <button type="button" class="btn-ghost" id="btnCopyLens">Salin Pembacaan</button>
+          <button type="button" class="btn-ghost btn-ghost--amber" id="btnSendToWorkspace">Bawa ke Workspace →</button>
+          <span class="copy-feedback" id="copyFeedback" aria-live="polite"></span>
+        </div>
       </div>
     </section>
 
@@ -993,8 +327,6 @@
       'use strict';
 
       const WORKSPACE_KEY = 'the30theory_workspace_v4';
-
-      // ---------- 1. SINKRONISASI CTA KE WORKSPACE-30.HTML ----------
       const statusEl = document.getElementById('ctaSyncStatus');
       const startBtn = document.getElementById('startCommitBtn');
 
@@ -1002,130 +334,150 @@
         const raw = localStorage.getItem(WORKSPACE_KEY);
         const state = raw ? JSON.parse(raw) : null;
         if (state && state.onboarded) {
-          const days = state.days || {};
-          const litCount = Object.values(days).filter(d => d && d.completed).length;
+          const litCount = Object.values(state.days || {}).filter(d => d && d.completed).length;
           const activeDay = Number(state.selectedDay) || 1;
-          const text = state.profile?.commitment || 'Komitmen 30 hari aktif';
-          statusEl.innerHTML = `Komitmen aktif: <strong>${litCount}/30 bintang</strong> · Fokus Hari ke-${activeDay}<br>${text}`;
+          statusEl.innerHTML = `Komitmen aktif: <strong>${litCount}/30 bintang</strong> · Fokus Hari ke-${activeDay}<br>${state.profile?.commitment || 'Komitmen 30 hari aktif'}`;
           startBtn.textContent = 'Lanjutkan Komitmen →';
           startBtn.href = `workspace-30.html?day=${activeDay}`;
         } else {
           statusEl.textContent = 'Belum ada komitmen aktif. Kalender 30 harimu akan dimulai otomatis dari tanggal perangkat hari ini.';
         }
-      } catch (err) {
+      } catch {
         statusEl.textContent = 'Mulai ruang komitmen 30 harimu di halaman khusus Workspace.';
       }
 
-      // ---------- 2. ALUR PETA VISUAL: SATU KALIMAT, TIGA LENSA ----------
-      const SCENARIOS = {
-        molor: 'Rencanaku minggu ini molor dari jadwal awal.',
-        penuh: 'Kepalaku penuh dan susah memutuskan harus mulai dari mana.',
-        capek: 'Badanku sudah lelah, tapi masih ada tenggat yang harus selesai.',
-        ragu: 'Aku tahu arahnya, tapi masih ragu untuk benar-benar memulai.'
-      };
-
-      const LENS_META = {
-        Sunya: { badge: 'Titik I · Sunya', question: '“Sebenarnya apa yang lagi terjadi di balik rasa ini?”' },
-        Bara: { badge: 'Titik II · Bara', question: '“Bagian mana dari diriku yang lagi dibentuk lewat proses ini?”' },
-        Karsa: { badge: 'Titik III · Karsa', question: '“Langkah kecil apa yang mau kupilih hari ini dengan kepala dingin?”' }
-      };
+      const inputEl = document.getElementById('customSentenceInput');
+      const triggerBtn = document.getElementById('btnTriggerLens');
+      const shuffleBtn = document.getElementById('btnShuffleSeed');
+      const stageEl = document.getElementById('lensResultStage');
+      const lensStatus = document.getElementById('lensStatusNote');
+      const pressureBtns = document.querySelectorAll('.pressure-btn');
+      const lensSteps = document.querySelectorAll('.lens-step');
+      const compareGrid = document.getElementById('compareLensGrid');
+      const badgeEl = document.getElementById('lensBadge');
+      const qEl = document.getElementById('lensQuestion');
+      const outEl = document.getElementById('lensOutputText');
+      const actEl = document.getElementById('lensActionLine');
+      const copyFeedback = document.getElementById('copyFeedback');
 
       let activeLens = 'Sunya';
       let activePressure = 'padat';
-      let compareMode = false;
-      let currentSentence = SCENARIOS.molor;
+      let seed = 0;
+      let lastBundle = null;
+      let lastSentence = '';
 
-      const customInput = document.getElementById('customSentenceInput');
-      const scenarioChips = document.querySelectorAll('.scenario-chip');
-      const pressureBtns = document.querySelectorAll('.pressure-btn');
-      const lensSteps = document.querySelectorAll('.lens-step');
-      const compareToggle = document.getElementById('btnCompareToggle');
-      const singleCard = document.getElementById('singleLensCard');
-      const compareGrid = document.getElementById('compareLensGrid');
-      const lensBadge = document.getElementById('lensBadge');
-      const lensQuestion = document.getElementById('lensQuestion');
-      const lensOutputText = document.getElementById('lensOutputText');
-      const lensActionLine = document.getElementById('lensActionLine');
-      const copyFeedback = document.getElementById('copyFeedback');
-
-      function cleanPhrase(str) {
-        return (str || '').trim().replace(/[.!?]+$/, '');
-      }
-
-      function buildLensContent(sentence, lens, pressure) {
-        const s = cleanPhrase(sentence) || SCENARIOS.molor;
-        const pNote = {
-          tenang: { bara: 'gesekan ringan', karsa: 'satu blok fokus tenang (20–30 menit)' },
-          padat: { bara: 'tekanan jadwal', karsa: 'satu aksi mikro berbatas waktu (10–15 menit)' },
-          kritis: { bara: 'titik jenuh paling rapat', karsa: 'versi penyelamat 5 menit agar ritme tidak putus' }
-        }[pressure];
-
-        if (lens === 'Sunya') {
-          return {
-            text: `Saat kamu menghadapi “${s}”, ini belum menjadi vonis gagal. Beri jarak sebentar dari rasa panik—bedakan mana fakta yang memang harus diurus, dan mana suara khawatir yang sedang berisik.`,
-            action: `Aksi mikro Sunya: Tarik napas 4-7-8 dua kali, lalu tulis satu kalimat jujur tentang apa yang paling kamu rasakan sekarang.`
-          };
+      const BANK = {
+        fear_consistency: {
+          Sunya: [
+            'Takut gagal sering kali bukan ramalan masa depan, melainkan alarm lama yang menyala sebelum kamu sempat melihat ukuran tugasnya.',
+            'Ketakutan akan inkonsistensi biasanya muncul saat standar di kepala terlalu kaku untuk hari-hari yang tidak seragam.'
+          ],
+          Bara: [
+            'Konsistensi tidak lahir dari garis lurus; ia bertahan lewat selisih hari ketika semangat turun tetapi kamu tetap menyentuh satu bagian kecil.',
+            'Gesekan di awal justru menguji apakah target itu sungguh kamu inginkan atau sekadar tuntutan gengsi.'
+          ],
+          Karsa: [
+            'Turunkan ambang batas "berhasil" untuk 24 jam ke depan menjadi satu output yang mustahil ditawar lagi.',
+            'Ganti janji maraton 30 hari dengan satu blok kerja yang bisa selesai sebelum kepala sempat mencari alasan.'
+          ]
+        },
+        general: {
+          Sunya: [
+            'Sebelum buru-buru mencari solusi, tarik jarak satu langkah: emosi apa yang paling dominan di balik kalimat itu?',
+            'Tidak semua tekanan perlu dibalas dengan reaksi cepat; mengamati pola sering menghemat separuh energi.'
+          ],
+          Bara: [
+            'Bagian yang terasa berat itu sedang menunjukkan batas kapasitasmu saat ini—bukan bukti bahwa kamu tidak mampu.',
+            'Bertahan secukupnya di tengah ketidakpastian lebih berharga daripada memaksakan lompatan yang bikin tumbang.'
+          ],
+          Karsa: [
+            'Pilih satu keputusan kecil yang bisa kamu pertanggungjawabkan malam ini, lalu tutup opsi lain sementara.',
+            'Ubah kegelisahan itu menjadi satu tindakan terukur berdurasi singkat.'
+          ]
         }
-        if (lens === 'Bara') {
-          return {
-            text: `Di tengah “${s}”, ada ${pNote.bara} yang sedang menguji daya tahanmu. Tidak semua hari harus terasa ringan; bertahan secukupnya tanpa menghancurkan ritme sudah termasuk progres yang nyata.`,
-            action: `Aksi mikro Bara: Pilih satu bagian paling kecil yang tetap bisa disentuh hari ini—sisanya boleh menunggu.`
-          };
-        }
+      };
+
+      const QUESTIONS = {
+        Sunya: '“Sebenarnya apa yang sedang bekerja di balik rasa ini?”',
+        Bara: '“Bagian mana yang tetap bisa bertahan saat gesekan memuncak?”',
+        Karsa: '“Keputusan terkecil apa yang paling masuk akal dikunci sekarang?”'
+      };
+
+      function fallbackBundle(text, currentSeed) {
+        const theme = /(gagal|konsisten|rutin|bolong|jebol)/.test(text.toLowerCase()) ? 'fear_consistency' : 'general';
+        const pick = (lens, offset) => BANK[theme][lens][(currentSeed + offset) % BANK[theme][lens].length];
+        const actMap = {
+          tenang: ['Duduk 90 detik tanpa layar, lalu catat satu fakta.', 'Pertahankan ritme tanpa menambah target.', 'Ambil satu blok fokus 25 menit.'],
+          padat: ['Napas 4-7-8 dua siklus sebelum buka tugas.', 'Sentuh satu sub-tugas paling ringan 10 menit.', 'Kunci satu hasil selesai sebelum pindah konteks.'],
+          kritis: ['Turunkan ekspektasi sesaat ke titik aman.', 'Versi darurat 5 menit agar ritme tidak putus.', 'Eksekusi satu tindakan terkecil yang paling menentukan.']
+        }[activePressure];
+
         return {
-          text: `Setelah melihat “${s}” dengan kepala lebih dingin, kendali kembali ke tanganmu. Daripada memikirkan hasil akhir sekaligus, kunci satu keputusan yang sanggup kamu jalankan sekarang.`,
-          action: `Aksi mikro Karsa: Ambil ${pNote.karsa} dan selesaikan sampai tuntas sebelum membuka hal lain.`
+          Sunya: { question: QUESTIONS.Sunya, body: pick('Sunya', 0), action: actMap[0] },
+          Bara: { question: QUESTIONS.Bara, body: pick('Bara', 1), action: actMap[1] },
+          Karsa: { question: QUESTIONS.Karsa, body: pick('Karsa', 2), action: actMap[2] }
         };
       }
 
-      function renderLens() {
-        const meta = LENS_META[activeLens];
-        const data = buildLensContent(currentSentence, activeLens, activePressure);
-
-        lensBadge.textContent = `${meta.badge} · ${activePressure}`;
-        lensQuestion.textContent = meta.question;
-        lensOutputText.textContent = data.text;
-        lensActionLine.innerHTML = `<strong>→ ${data.action}</strong>`;
-
-        singleCard.style.display = compareMode ? 'none' : 'block';
-        compareGrid.classList.toggle('is-open', compareMode);
-        compareToggle.classList.toggle('is-active', compareMode);
-        compareToggle.textContent = compareMode ? 'Tampilan Satu Lensa' : 'Bandingkan 3 Lensa';
-
-        if (compareMode) {
-          compareGrid.innerHTML = ['Sunya', 'Bara', 'Karsa'].map(name => {
-            const c = buildLensContent(currentSentence, name, activePressure);
-            return `
-              <div class="compare-card">
-                <h4>${name}</h4>
-                <p>${c.text}</p>
-                <div class="c-step">${c.action}</div>
-              </div>
-            `;
-          }).join('');
+      async function generateLenses(text) {
+        triggerBtn.disabled = true;
+        lensStatus.textContent = 'Merangkai tiga lensa...';
+        try {
+          const res = await fetch('/api/three-lens', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sentence: text, pressure: activePressure, seed })
+          });
+          if (!res.ok) throw new Error('API unavailable');
+          const data = await res.json();
+          if (!data?.lenses?.Sunya || !data?.lenses?.Bara || !data?.lenses?.Karsa) throw new Error('Invalid payload');
+          lastBundle = data.lenses;
+          lensStatus.textContent = '';
+        } catch {
+          lastBundle = fallbackBundle(text, seed);
+          lensStatus.textContent = 'Mode lokal aktif';
+        } finally {
+          triggerBtn.disabled = false;
         }
+        renderBundle();
+        stageEl.style.display = 'block';
       }
 
-      scenarioChips.forEach(chip => {
-        chip.addEventListener('click', () => {
-          scenarioChips.forEach(c => c.classList.remove('is-active'));
-          chip.classList.add('is-active');
-          currentSentence = SCENARIOS[chip.dataset.scenario] || SCENARIOS.molor;
-          customInput.value = '';
-          renderLens();
-        });
+      function renderBundle() {
+        if (!lastBundle) return;
+        const item = lastBundle[activeLens];
+        badgeEl.textContent = `Titik ${activeLens === 'Sunya' ? 'I' : activeLens === 'Bara' ? 'II' : 'III'} · ${activeLens} · ${activePressure}`;
+        qEl.textContent = item.question || QUESTIONS[activeLens];
+        outEl.textContent = item.body;
+        actEl.innerHTML = `<strong>→ ${item.action}</strong>`;
+
+        compareGrid.innerHTML = ['Sunya', 'Bara', 'Karsa'].map(name => `
+          <div class="compare-card">
+            <h4>${name}</h4>
+            <p>${lastBundle[name].body}</p>
+            <div class="c-step">${lastBundle[name].action}</div>
+          </div>
+        `).join('');
+      }
+
+      triggerBtn.addEventListener('click', () => {
+        const val = (inputEl.value || '').trim();
+        if (!val) {
+          lensStatus.textContent = 'Tulis dulu satu kalimat kegelisahan.';
+          inputEl.focus();
+          return;
+        }
+        lastSentence = val;
+        generateLenses(val);
       });
 
-      customInput.addEventListener('input', () => {
-        const val = customInput.value.trim();
-        if (val) {
-          scenarioChips.forEach(c => c.classList.remove('is-active'));
-          currentSentence = val;
-        } else {
-          const activeChip = document.querySelector('.scenario-chip.is-active');
-          currentSentence = activeChip ? SCENARIOS[activeChip.dataset.scenario] : SCENARIOS.molor;
+      shuffleBtn.addEventListener('click', () => {
+        seed += 1;
+        if (!lastSentence) {
+          lensStatus.textContent = 'Sudut baca digeser. Masukkan kalimat lalu klik Uraikan Lewat Tiga Lensa.';
+          return;
         }
-        renderLens();
+        generateLenses(lastSentence);
       });
 
       pressureBtns.forEach(btn => {
@@ -1133,54 +485,43 @@
           pressureBtns.forEach(b => b.classList.remove('is-active'));
           btn.classList.add('is-active');
           activePressure = btn.dataset.pressure;
-          renderLens();
+          if (lastSentence) generateLenses(lastSentence);
         });
       });
 
       lensSteps.forEach(step => {
         step.addEventListener('click', () => {
-          lensSteps.forEach(s => {
-            s.classList.remove('is-active');
-            s.setAttribute('aria-selected', 'false');
-          });
+          lensSteps.forEach(s => { s.classList.remove('is-active'); s.setAttribute('aria-selected', 'false'); });
           step.classList.add('is-active');
           step.setAttribute('aria-selected', 'true');
           activeLens = step.dataset.lens;
-          compareMode = false;
-          renderLens();
+          renderBundle();
         });
       });
 
-      compareToggle.addEventListener('click', () => {
-        compareMode = !compareMode;
-        renderLens();
-      });
-
       document.getElementById('btnCopyLens').addEventListener('click', async () => {
-        const data = buildLensContent(currentSentence, activeLens, activePressure);
-        const clipText = `[The Three Theory · ${activeLens}]\nKalimat: ${cleanPhrase(currentSentence)}\n${data.text}\n${data.action}`;
+        if (!lastBundle) return;
+        const item = lastBundle[activeLens];
         try {
-          await navigator.clipboard.writeText(clipText);
-          copyFeedback.textContent = 'Tersalin ke clipboard.';
+          await navigator.clipboard.writeText(`[${activeLens} · ${activePressure}]\n${item.body}\n→ ${item.action}`);
+          copyFeedback.textContent = 'Tersalin.';
         } catch {
-          copyFeedback.textContent = 'Gagal menyalin otomatis.';
+          copyFeedback.textContent = 'Gagal menyalin.';
         }
-        setTimeout(() => { copyFeedback.textContent = ''; }, 2400);
+        setTimeout(() => { copyFeedback.textContent = ''; }, 2000);
       });
 
       document.getElementById('btnSendToWorkspace').addEventListener('click', () => {
+        if (!lastSentence) return;
         try {
           const raw = localStorage.getItem(WORKSPACE_KEY);
           const existing = raw ? JSON.parse(raw) : {};
           existing.mode = activeLens.toLowerCase();
-          if (!existing.profile) existing.profile = {};
-          existing.profile.commitment = cleanPhrase(currentSentence);
+          existing.profile = Object.assign({}, existing.profile, { commitment: lastSentence });
           localStorage.setItem(WORKSPACE_KEY, JSON.stringify(existing));
         } catch {}
         window.location.href = 'workspace-30.html';
       });
-
-      renderLens();
     })();
   </script>
 </body>
