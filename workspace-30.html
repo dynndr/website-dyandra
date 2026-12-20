@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The 30 Theory — Special Commitment Workspace</title>
+  <title>The Three Theory — Special Commitment Workspace</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -168,7 +168,7 @@
 
       <div class="space-y-3">
         <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory tracking-tight">
-          The 30 Theory <span class="italic font-normal text-gold">Workspace</span>
+          The Three Theory <span class="italic font-normal text-gold">Workspace</span>
         </h1>
         <p class="text-sm text-muted max-w-2xl mx-auto leading-relaxed">
           Ruang ini kubuat bukan untuk menuntutmu sempurna selama 30 hari, melainkan untuk memberi rumah pada niat yang sering buyar di tengah jalan. Kita merawatnya lewat tiga napas: <em class="font-serif text-ivory/90">Sunya</em> saat kamu butuh menenangkan kepala, <em class="font-serif text-ivory/90">Bara</em> saat tenaga turun tapi kamu tetap mau menjaga satu langkah kecil, dan <em class="font-serif text-ivory/90">Karsa</em> saat kamu siap bergerak terarah.
@@ -257,7 +257,7 @@
         <div class="flex items-center gap-2.5 px-2 mb-7">
           <div class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold font-serif text-lg">✦</div>
           <div>
-            <p class="font-serif text-lg font-semibold leading-none text-ivory">The 30 Theory</p>
+            <p class="font-serif text-lg font-semibold leading-none text-ivory">The Three Theory</p>
             <p class="text-[10px] uppercase tracking-[0.2em] text-muted mt-0.5">Ruang Komitmen</p>
           </div>
         </div>
@@ -269,7 +269,7 @@
           <span>✦</span><span>Susun Ulang Peta 30 Hari</span>
         </button>
         <a href="three-theory.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-muted hover:text-ivory hover:bg-surface transition">
-          <span>↩</span><span>Kembali ke three-theory.html</span>
+          <span>↩</span><span>Kembali ke ruang utama</span>
         </a>
         <button id="btnOpenResetDesktop" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-muted hover:text-ivory hover:bg-surface transition">
           <span>⚙</span><span>Atur Ulang / Panduan</span>
@@ -821,7 +821,7 @@
         const url = `https://calendar.google.com/calendar/render?action=TEMPLATE` +
           `&text=${encodeURIComponent(`[${task.tag}] ${task.text}`)}` +
           `&dates=${start}/${end}` +
-          `&details=${encodeURIComponent(`The 30 Theory · Hari ke-${dayNum}\nKomitmen: ${state.profile.commitment}`)}`;
+          `&details=${encodeURIComponent(`The Three Theory · Hari ke-${dayNum}\nKomitmen: ${state.profile.commitment}`)}`;
         window.open(url, '_blank', 'noopener');
       }
 
@@ -1572,7 +1572,7 @@
         const day = state.days[d];
         const dt = getDateForDay(d);
         const stamp = `${dt.getFullYear()}${String(dt.getMonth() + 1).padStart(2, '0')}${String(dt.getDate()).padStart(2, '0')}`;
-        const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The 30 Theory//Workspace//ID'];
+        const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Three Theory//Workspace//ID'];
         day.tasks.forEach((t, i) => {
           const hh = (t.time || '').match(/^\d{2}/)?.[0] || (t.period === 'Morning' ? '08' : t.period === 'Afternoon' ? '14' : '20');
           lines.push('BEGIN:VEVENT', `UID:t30-d${d}-${i}@dyandra`, `DTSTART:${stamp}T${hh}0000`, `DTEND:${stamp}T${hh}3000`, `SUMMARY:[${t.tag}] ${t.text}`, 'END:VEVENT');
@@ -1582,7 +1582,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `the-30-theory-hari-${d}.ics`;
+        a.download = `the-three-theory-hari-${d}.ics`;
         a.click();
         URL.revokeObjectURL(url);
         toast(`Seluruh jadwal Hari ke-${d} siap diimpor ke kalender.`);
