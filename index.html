@@ -3176,7 +3176,7 @@
         <span class="strip-caption">arsip langkah & jejak pilihan ↗</span>
         <span class="scroll-hint">Geser ke samping · 6 sorotan & lainnya →</span>
       </div>
-      <div class="polaroid-track" id="polaroidTrack">
+      <div class="polaroid-track">
         <div class="polaroid-card">
           <div class="tape"></div>
           <div class="polaroid-photo"><img src="foto1.jpg" alt="Duta Siswa Pendidikan" onerror="this.outerHTML='<span>foto1.jpg</span>'"></div>
@@ -3294,13 +3294,13 @@
                   <span>NO. DY-030108</span>
                 </div>
                 <div class="diary-photo-frame">
-                  <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta" onerror="this.outerHTML='<div style="padding:16px;font-size:0.78rem;color:#5C5B57">Unggah fotomu ke folder situs sebagai <strong>Dyandra Image.jpeg</strong></div>'">
+                  <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta" onerror="this.outerHTML='<div style='padding:16px;font-size:0.78rem;color:#5C5B57'>Unggah fotomu ke folder situs sebagai <strong>Dyandra Image.jpeg</strong></div>'">
                 </div>
                 <div class="diary-photo-cap">STAMPED IN TRANSIT · STILL BECOMING</div>
               </div>
               <div class="passport-mrz-footer" aria-hidden="true">
-                P<IDNWYDETA<<DYANDRA<<<<<<<<<<<<<<<<<<<<br>
-                DY0301089IDN0801036M3012314<<<<<<<<<<<<08
+                P&lt;IDNWYDETA&lt;&lt;DYANDRA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+                DY0301089IDN0801036M3012314&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;08
               </div>
             </div>
 
@@ -3855,7 +3855,6 @@
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
     const ARTICLES_KEY = 'dyandra_admin_articles_v1';
     const FLIGHTS_KEY = 'dyandra_admin_flights_v1';
-    const POLAROIDS_KEY = 'dyandra_admin_polaroids_v1';
     const VISITOR_KEY = 'dyandra_visitor_profile_v1';
     const DESK_STORE_KEY = 'dyandra_member_desks_v1';
     const LEADERBOARD_KEY = 'dyandra_leaderboard_scores_v1';
@@ -3872,11 +3871,11 @@
 
     function esc(s) {
       return String(s ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function slugify(str) {
@@ -3910,65 +3909,6 @@
         .replace(/\s+/g, ' ')
         .trim();
     }
-
-    /* 0. Silent Page View Tracker (Supabase page_views) */
-    (function trackSilentPageView() {
-      if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return;
-      try {
-        const VID_KEY = 'dyandra_vid_v1';
-        let visitorId = localStorage.getItem(VID_KEY);
-        if (!visitorId) {
-          visitorId = (crypto?.randomUUID ? crypto.randomUUID() : `v-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
-          localStorage.setItem(VID_KEY, visitorId);
-        }
-        const path = window.location.pathname || '/index.html';
-        fetch(`${SUPABASE_URL}/rest/v1/page_views`, {
-          method: 'POST',
-          headers: {
-            apikey: SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-            'Content-Type': 'application/json',
-            Prefer: 'return=minimal'
-          },
-          body: JSON.stringify({ path, visitor_id: visitorId }),
-          keepalive: true
-        }).catch(() => {});
-      } catch {
-        // Silent fail
-      }
-    })();
-
-    /* 0b. Sinkronisasi Polaroid dari Admin Desk (jika ada perubahan) */
-    (function syncPolaroidsFromAdmin() {
-      const track = document.getElementById('polaroidTrack');
-      const saved = loadStorageJson(POLAROIDS_KEY, null);
-      if (!track || !Array.isArray(saved) || !saved.length) return;
-
-      const cardsHtml = saved.map((p) => `
-        <div class="polaroid-card">
-          <div class="tape"></div>
-          <div class="polaroid-photo"><img src="${esc(p.src)}" alt="${esc(p.place)}" onerror="this.outerHTML='<span>${esc(p.src)}</span>'"></div>
-          <div class="polaroid-tag">${esc(p.tag)}</div>
-          <div class="polaroid-place">${esc(p.place)}</div>
-          <span class="archive-stamp">${esc(p.stamp || 'ARC')}</span>
-        </div>
-      `).join('');
-
-      const moreCardHtml = `
-        <div class="polaroid-card polaroid-card--more">
-          <div class="tape"></div>
-          <div class="polaroid-more-visual">
-            <span class="polaroid-more-count">+6</span>
-            <span class="polaroid-more-sub">JEJAK & PERAN</span>
-          </div>
-          <div class="polaroid-tag">ARSIP LAINNYA</div>
-          <div class="polaroid-place">& lainnya di balik layar</div>
-          <span class="archive-stamp">ETC</span>
-        </div>
-      `;
-
-      track.innerHTML = cardsHtml + moreCardHtml;
-    })();
 
     /* 1. Peta Titik Dunia — Kontur Benua Organik & Aksen Biru Keunguan Bercahaya */
     (function initDottedWorldStage() {
@@ -4265,7 +4205,7 @@
       requestAnimationFrame(render);
     })();
 
-    /* 2. Departure Board — Font Sans-Serif Jelas & Variasi Logo Maskapai Seimbang */
+    /* 2. Departure Board — Font Sans-Serif Jelas & Variasi Logo Maskapai Seimbang (Tanpa Ketergantungan File Gambar Luar) */
     (function initDepartureBoard() {
       const tbody = document.getElementById('departureBoardBody');
       const clockEl = document.getElementById('departureBoardClock');
@@ -4946,7 +4886,7 @@
   </script>
   <script src="pohon-harapan-data.js" defer></script>
   <script>
-    /* 7. Pemancing / Kaitan Eksternal Pohon Harapan */
+    /* 7. Pemancing / Kaitan Eksternal Pohon Harapan (tanpa perlu edit index.html lagi) */
     (function initPohonHarapanHook() {
       function applyPohonHarapanHook() {
         const cfg = window.POHON_HARAPAN_CONFIG;
@@ -4960,7 +4900,7 @@
         const listEl = document.getElementById('wallDreamsList');
         if (listEl && Array.isArray(cfg.wallDreams) && cfg.wallDreams.length) {
           listEl.innerHTML = cfg.wallDreams.map((item) => {
-            const text = String(item?.text || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
+            const text = String(item?.text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
             if (item?.done) {
               return `<li><span class="dream-check-done">✓</span> <span class="dream-crossed">${text}</span></li>`;
             }
@@ -4975,46 +4915,6 @@
       } else {
         applyPohonHarapanHook();
       }
-    })();
-  </script>
-  <script>
-    /* 8. Sinkronisasi Hero dari Admin Desk */
-    (function initHeroAdminSync() {
-      const HERO_KEY = 'dyandra_site_hero_v1';
-
-      function applyHero() {
-        let hero = null;
-        try {
-          const raw = localStorage.getItem(HERO_KEY);
-          hero = raw ? JSON.parse(raw) : null;
-        } catch {
-          hero = null;
-        }
-        if (!hero) return;
-
-        const pillEl = document.querySelector('.hero-top .location-pill');
-        if (pillEl && hero.pill) {
-          pillEl.innerHTML = '<span class="location-dot"></span> ' +
-            String(hero.pill).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
-        }
-
-        const titleEl = document.querySelector('.hero-top .hero-title');
-        if (titleEl && (hero.titleTop || hero.titleSpan)) {
-          const top = String(hero.titleTop || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
-          const sub = String(hero.titleSpan || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
-          titleEl.innerHTML = `${top}<span>${sub}</span>`;
-        }
-
-        const descEl = document.querySelector('.hero-top .hero-desc');
-        if (descEl && hero.desc) {
-          descEl.textContent = hero.desc;
-        }
-      }
-
-      applyHero();
-      window.addEventListener('storage', (e) => {
-        if (e.key === HERO_KEY) applyHero();
-      });
     })();
   </script>
 </body>
