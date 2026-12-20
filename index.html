@@ -1292,7 +1292,7 @@
       border-radius: 999px;
     }
 
-    /* Tabel Departure Board — Font Sans-Serif Jelas & Logo Maskapai Beragam */
+    /* Tabel Departure Board */
     .board-table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -3299,8 +3299,8 @@
                 <div class="diary-photo-cap">STAMPED IN TRANSIT · STILL BECOMING</div>
               </div>
               <div class="passport-mrz-footer" aria-hidden="true">
-                P&lt;IDNWYDETA&lt;&lt;DYANDRA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
-                DY0301089IDN0801036M3012314&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;08
+                P<IDNWYDETA<<DYANDRA<<<<<<<<<<<<<<<<<<<<br>
+                DY0301089IDN0801036M3012314<<<<<<<<<<<<08
               </div>
             </div>
 
@@ -3871,11 +3871,11 @@
 
     function esc(s) {
       return String(s ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
     }
 
     function slugify(str) {
@@ -3910,7 +3910,7 @@
         .trim();
     }
 
-    /* 1. Peta Titik Dunia — Kontur Benua Organik & Aksen Biru Keunguan Bercahaya */
+    /* 1. Peta Titik Dunia */
     (function initDottedWorldStage() {
       const canvas = document.getElementById('dottedWorldCanvas');
       const stage = document.querySelector('.dotted-map-stage');
@@ -4205,7 +4205,7 @@
       requestAnimationFrame(render);
     })();
 
-    /* 2. Departure Board — Font Sans-Serif Jelas & Variasi Logo Maskapai Seimbang (Tanpa Ketergantungan File Gambar Luar) */
+    /* 2. Departure Board */
     (function initDepartureBoard() {
       const tbody = document.getElementById('departureBoardBody');
       const clockEl = document.getElementById('departureBoardClock');
@@ -4886,7 +4886,7 @@
   </script>
   <script src="pohon-harapan-data.js" defer></script>
   <script>
-    /* 7. Pemancing / Kaitan Eksternal Pohon Harapan (tanpa perlu edit index.html lagi) */
+    /* 7. Pemancing / Kaitan Eksternal Pohon Harapan */
     (function initPohonHarapanHook() {
       function applyPohonHarapanHook() {
         const cfg = window.POHON_HARAPAN_CONFIG;
@@ -4900,7 +4900,7 @@
         const listEl = document.getElementById('wallDreamsList');
         if (listEl && Array.isArray(cfg.wallDreams) && cfg.wallDreams.length) {
           listEl.innerHTML = cfg.wallDreams.map((item) => {
-            const text = String(item?.text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const text = String(item?.text || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
             if (item?.done) {
               return `<li><span class="dream-check-done">✓</span> <span class="dream-crossed">${text}</span></li>`;
             }
@@ -4915,6 +4915,46 @@
       } else {
         applyPohonHarapanHook();
       }
+    })();
+  </script>
+  <script>
+    /* 8. Sinkronisasi Hero dari Admin Desk */
+    (function initHeroAdminSync() {
+      const HERO_KEY = 'dyandra_site_hero_v1';
+
+      function applyHero() {
+        let hero = null;
+        try {
+          const raw = localStorage.getItem(HERO_KEY);
+          hero = raw ? JSON.parse(raw) : null;
+        } catch {
+          hero = null;
+        }
+        if (!hero) return;
+
+        const pillEl = document.querySelector('.hero-top .location-pill');
+        if (pillEl && hero.pill) {
+          pillEl.innerHTML = '<span class="location-dot"></span> ' +
+            String(hero.pill).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
+        }
+
+        const titleEl = document.querySelector('.hero-top .hero-title');
+        if (titleEl && (hero.titleTop || hero.titleSpan)) {
+          const top = String(hero.titleTop || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
+          const sub = String(hero.titleSpan || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
+          titleEl.innerHTML = `${top}<span>${sub}</span>`;
+        }
+
+        const descEl = document.querySelector('.hero-top .hero-desc');
+        if (descEl && hero.desc) {
+          descEl.textContent = hero.desc;
+        }
+      }
+
+      applyHero();
+      window.addEventListener('storage', (e) => {
+        if (e.key === HERO_KEY) applyHero();
+      });
     })();
   </script>
 </body>
