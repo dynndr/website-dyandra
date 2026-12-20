@@ -545,6 +545,71 @@
       padding: 14px 16px;
       margin-bottom: 22px;
     }
+    .music-search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .music-search-results {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 230px;
+      overflow-y: auto;
+    }
+    .music-result-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .music-result-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .music-result-art {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--safe-bg);
+    }
+    .music-result-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .music-result-artist {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .music-result-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .music-preview-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent-blue);
+      margin-bottom: 4px;
+    }
     .audio-preview { margin-top: 10px; }
     .audio-preview iframe { border-radius: 12px; border: 0; width: 100%; }
     .audio-preview audio { width: 100%; margin-top: 6px; }
@@ -864,6 +929,11 @@
           </label>
           <button type="button" class="btn btn-sm" id="studioClearMusicBtn">Hapus</button>
         </div>
+        <div class="music-search-row">
+          <input type="text" id="studioMusicSearch" class="control" style="flex:1;min-width:200px;" placeholder="Cari judul lagu untuk preview 30 detik..." />
+          <button type="button" class="btn btn-sm" id="studioMusicSearchBtn">Cari</button>
+        </div>
+        <div class="music-search-results" id="studioMusicSearchResults"></div>
         <div class="audio-preview" id="studioMusicPreview"></div>
       </div>
 
@@ -1080,8 +1150,9 @@
     function buildMusicPreviewHtml(url) {
       const u = String(url || '').trim();
       if (!u) return '';
-      if (u.startsWith('data:audio') || /\.(mp3|wav|ogg|m4a)(\?|$)/i.test(u)) {
-        return `<audio controls src="${esc(u)}"></audio>`;
+      if (u.startsWith('data:audio') || /\.(mp3|wav|ogg|m4a|aac)(\?|$)/i.test(u)) {
+        const label = studioState.musicLabel ? `<div class="music-preview-badge">PREVIEW 30s · ${esc(studioState.musicLabel)}</div>` : '';
+        return `${label}<audio controls src="${esc(u)}"></audio>`;
       }
       const spMatch = u.match(/open\.spotify\.com\/(track|album|playlist|episode)\/([a-zA-Z0-9]+)/);
       if (spMatch) {
@@ -1169,9 +1240,22 @@
     });
 
     // FULLSCREEN STUDIO EDITOR STATE
-    let studioState = { mode: 'article', articleIdx: -1, storyIdx: -1, chapterIdx: -1, coverUrl: '', musicUrl: '' };
+    let studioState = { mode: 'article', articleIdx: -1, storyIdx: -1, chapterIdx: -1, coverUrl: '', musicUrl: '', musicLabel: '' };
     const studioOverlay = document.getElementById('studioOverlay');
     const studioBody = document.getElementById('studioBody');
+    let previewAudio = null;
+    let previewPlayingUrl = '';
+
+    function stopPreviewAudio() {
+      if (previewAudio) {
+        previewAudio.pause();
+        previewAudio.currentTime = 0;
+      }
+      previewPlayingUrl = '';
+      document.querySelectorAll('[data-preview-track]').forEach(btn => {
+        btn.textContent = 'Preview';
+      });
+    }
 
     function updateStudioWordCount() {
       const text = (studioBody.innerText || '').trim();
@@ -1193,14 +1277,16 @@
       }
     }
 
-    function setStudioMusic(url) {
+    function setStudioMusic(url, label = '') {
+      stopPreviewAudio();
       studioState.musicUrl = url || '';
+      studioState.musicLabel = label || '';
       document.getElementById('studioMusicUrl').value = url && !url.startsWith('data:') ? url : '';
       document.getElementById('studioMusicPreview').innerHTML = buildMusicPreviewHtml(studioState.musicUrl);
     }
 
     function openArticleStudio(idx = -1) {
-      studioState = { mode: 'article', articleIdx: idx, storyIdx: -1, chapterIdx: -1, coverUrl: '', musicUrl: '' };
+      studioState = { mode: 'article', articleIdx: idx, storyIdx: -1, chapterIdx: -1, coverUrl: '', musicUrl: '', musicLabel: '' };
       document.getElementById('studioModeLabel').textContent = 'EDITOR SUBSTACK · CATATAN';
       document.getElementById('studioMetaRow').style.display = 'flex';
       const a = idx >= 0 ? articles[idx] : null;
@@ -1208,24 +1294,28 @@
       document.getElementById('studioSubtitle').value = a?.subtitle || '';
       document.getElementById('studioCategory').value = a?.category || 'Refleksi & Esai';
       document.getElementById('studioReadTime').value = a?.read_time || '5 menit baca';
+      document.getElementById('studioMusicSearch').value = '';
+      document.getElementById('studioMusicSearchResults').innerHTML = '';
       studioBody.innerHTML = a?.body || '';
       setStudioCover(a?.cover_url || '');
-      setStudioMusic(a?.music_url || '');
+      setStudioMusic(a?.music_url || '', a?.music_label || '');
       updateStudioWordCount();
       studioOverlay.classList.add('is-open');
     }
 
     function openChapterStudio(storyIdx, chapterIdx = -1) {
-      studioState = { mode: 'chapter', articleIdx: -1, storyIdx, chapterIdx, coverUrl: '', musicUrl: '' };
+      studioState = { mode: 'chapter', articleIdx: -1, storyIdx, chapterIdx, coverUrl: '', musicUrl: '', musicLabel: '' };
       const st = stories[storyIdx];
       document.getElementById('studioModeLabel').textContent = `EDITOR WATTPAD · ${st.title.toUpperCase()}`;
       document.getElementById('studioMetaRow').style.display = 'none';
       const ch = chapterIdx >= 0 ? st.chapters[chapterIdx] : null;
       document.getElementById('studioTitle').value = ch?.title || `Bab ${(st.chapters?.length || 0) + 1} — `;
       document.getElementById('studioSubtitle').value = ch?.subtitle || '';
+      document.getElementById('studioMusicSearch').value = '';
+      document.getElementById('studioMusicSearchResults').innerHTML = '';
       studioBody.innerHTML = ch?.body || '';
       setStudioCover(ch?.cover_url || '');
-      setStudioMusic(ch?.music_url || '');
+      setStudioMusic(ch?.music_url || '', ch?.music_label || '');
       updateStudioWordCount();
       studioOverlay.classList.add('is-open');
     }
@@ -1245,6 +1335,7 @@
           read_time: document.getElementById('studioReadTime').value.trim() || '5 menit baca',
           cover_url: studioState.coverUrl,
           music_url: studioState.musicUrl,
+          music_label: studioState.musicLabel,
           body,
           status,
           date_label: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
@@ -1262,6 +1353,7 @@
           subtitle,
           cover_url: studioState.coverUrl,
           music_url: studioState.musicUrl,
+          music_label: studioState.musicLabel,
           body,
           status,
           updated_at: new Date().toISOString().slice(0, 10)
@@ -1272,11 +1364,15 @@
         renderAdminStories();
       }
       updateCounts();
+      stopPreviewAudio();
       studioOverlay.classList.remove('is-open');
       showToast(status === 'published' ? 'Berhasil dipublish' : 'Draft disimpan');
     }
 
-    document.getElementById('studioCloseBtn').addEventListener('click', () => studioOverlay.classList.remove('is-open'));
+    document.getElementById('studioCloseBtn').addEventListener('click', () => {
+      stopPreviewAudio();
+      studioOverlay.classList.remove('is-open');
+    });
     document.getElementById('studioSaveDraftBtn').addEventListener('click', () => saveFromStudio('draft'));
     document.getElementById('studioPublishBtn').addEventListener('click', () => saveFromStudio('published'));
     studioBody.addEventListener('input', updateStudioWordCount);
@@ -1307,6 +1403,7 @@
 
     document.getElementById('studioMusicUrl').addEventListener('input', (e) => {
       studioState.musicUrl = e.target.value.trim();
+      studioState.musicLabel = '';
       document.getElementById('studioMusicPreview').innerHTML = buildMusicPreviewHtml(studioState.musicUrl);
     });
 
@@ -1314,12 +1411,87 @@
       const f = e.target.files[0];
       if (!f) return;
       const reader = new FileReader();
-      reader.onload = () => setStudioMusic(reader.result);
+      reader.onload = () => setStudioMusic(reader.result, f.name);
       reader.readAsDataURL(f);
       e.target.value = '';
     });
 
-    document.getElementById('studioClearMusicBtn').addEventListener('click', () => setStudioMusic(''));
+    document.getElementById('studioClearMusicBtn').addEventListener('click', () => setStudioMusic('', ''));
+
+    // Search box preview 30 detik (iTunes Search API)
+    let musicSearchResultsCache = [];
+    async function searchMusicPreview() {
+      const term = document.getElementById('studioMusicSearch').value.trim();
+      const box = document.getElementById('studioMusicSearchResults');
+      if (!term) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = '<div class="row-meta">Mencari preview lagu...</div>';
+      try {
+        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=6`);
+        if (!res.ok) throw new Error('Search failed');
+        const json = await res.json();
+        const items = (json.results || []).filter(r => r.previewUrl);
+        musicSearchResultsCache = items;
+        if (!items.length) {
+          box.innerHTML = '<div class="row-meta">Tidak ada preview lagu yang cocok.</div>';
+          return;
+        }
+        box.innerHTML = items.map((item, i) => `
+          <div class="music-result-item">
+            <div class="music-result-meta">
+              <img src="${esc(item.artworkUrl60 || '')}" class="music-result-art" alt="">
+              <div style="min-width:0;">
+                <div class="music-result-title">${esc(item.trackName || '')}</div>
+                <div class="music-result-artist">${esc(item.artistName || '')}</div>
+              </div>
+            </div>
+            <div class="music-result-actions">
+              <button type="button" class="btn btn-sm" data-preview-track="${i}">${previewPlayingUrl === item.previewUrl ? 'Stop' : 'Preview'}</button>
+              <button type="button" class="btn btn-primary btn-sm" data-select-track="${i}">Pilih</button>
+            </div>
+          </div>
+        `).join('');
+
+        box.querySelectorAll('[data-preview-track]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const track = musicSearchResultsCache[Number(btn.dataset.previewTrack)];
+            if (!track?.previewUrl) return;
+            if (previewPlayingUrl === track.previewUrl) {
+              stopPreviewAudio();
+              return;
+            }
+            stopPreviewAudio();
+            previewAudio = new Audio(track.previewUrl);
+            previewPlayingUrl = track.previewUrl;
+            btn.textContent = 'Stop';
+            previewAudio.play().catch(() => showToast('Gagal memutar preview'));
+            previewAudio.addEventListener('ended', stopPreviewAudio, { once: true });
+          });
+        });
+
+        box.querySelectorAll('[data-select-track]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const track = musicSearchResultsCache[Number(btn.dataset.selectTrack)];
+            if (!track?.previewUrl) return;
+            const label = `${track.trackName || 'Track'} — ${track.artistName || ''}`.trim();
+            setStudioMusic(track.previewUrl, label);
+            showToast('Preview 30s dipilih');
+          });
+        });
+      } catch {
+        box.innerHTML = '<div class="row-meta">Gagal memuat hasil pencarian preview.</div>';
+      }
+    }
+
+    document.getElementById('studioMusicSearchBtn').addEventListener('click', searchMusicPreview);
+    document.getElementById('studioMusicSearch').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        searchMusicPreview();
+      }
+    });
 
     // Render Articles
     function renderAdminArticles() {
