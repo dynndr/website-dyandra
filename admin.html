@@ -20,9 +20,9 @@
       --glow-blue: #2563EB;
       --accent-gold: #8C6D3F;
       --accent-leaf: #4A6B53;
-      --navy-deep: #132238;
       --border-soft: #E6E3DC;
       --safe-bg: #F3F1EC;
+      --danger: #991B1B;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -48,6 +48,7 @@
       position: sticky;
       top: 0;
       height: 100vh;
+      overflow-y: auto;
     }
     .brand-row {
       display: flex;
@@ -58,7 +59,7 @@
     }
     .signature-logo {
       font-family: 'Caveat', cursive;
-      font-size: 2.15rem;
+      font-size: 2.1rem;
       font-weight: 700;
       color: var(--text-ink);
       text-decoration: none;
@@ -67,7 +68,7 @@
     }
     .admin-badge {
       font-family: 'Space Mono', monospace;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -84,7 +85,7 @@
       text-transform: uppercase;
       color: var(--text-muted);
       padding: 0 10px;
-      margin: 10px 0 6px;
+      margin: 12px 0 6px;
     }
     .nav-list { display: flex; flex-direction: column; gap: 4px; }
     .nav-btn {
@@ -113,7 +114,7 @@
     .nav-count {
       font-family: 'Space Mono', monospace;
       font-size: 0.66rem;
-      opacity: 0.78;
+      opacity: 0.8;
     }
     .sidebar-foot {
       border-top: 1px solid var(--border-soft);
@@ -122,6 +123,8 @@
       flex-direction: column;
       gap: 8px;
     }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -151,9 +154,11 @@
       color: #FFFFFF;
       border-color: var(--accent-leaf);
     }
+    .btn-leaf:hover { opacity: 0.92; color: #FFFFFF; }
+    .btn-sm { padding: 6px 12px; font-size: 0.74rem; }
     .btn-danger {
       background: transparent;
-      color: #991B1B;
+      color: var(--danger);
       border: 1px solid #FECACA;
       padding: 5px 11px;
       border-radius: 999px;
@@ -163,11 +168,11 @@
     }
     .btn-danger:hover { background: #FEF2F2; }
 
-    /* Main Area */
+    /* Main Layout */
     .main {
       flex: 1;
       padding: 32px 36px 80px;
-      max-width: 1020px;
+      max-width: 1080px;
       width: 100%;
     }
     .topbar {
@@ -177,7 +182,7 @@
       gap: 16px;
       flex-wrap: wrap;
       padding-bottom: 20px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       border-bottom: 1px solid var(--border-soft);
     }
     .topbar-kicker {
@@ -198,7 +203,7 @@
     .topbar p { font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; }
     .status-pill {
       font-family: 'Space Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--accent-leaf);
       background: #EFF5F1;
       border: 1px solid #C8DDD0;
@@ -206,10 +211,10 @@
       border-radius: 999px;
     }
 
-    /* Summary Cards */
+    /* Analytics Cards */
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 14px;
       margin-bottom: 24px;
     }
@@ -230,8 +235,14 @@
     }
     .stat-val {
       font-family: 'Newsreader', serif;
-      font-size: 1.5rem;
+      font-size: 1.85rem;
+      line-height: 1.1;
       color: var(--text-ink);
+    }
+    .stat-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
     }
 
     /* Panels & Cards */
@@ -250,22 +261,29 @@
       padding: 24px;
       margin-bottom: 20px;
     }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
     .card-title {
       font-family: 'Newsreader', serif;
       font-size: 1.45rem;
       font-weight: 400;
-      margin-bottom: 4px;
     }
     .card-sub {
       font-size: 0.84rem;
       color: var(--text-muted);
-      margin-bottom: 18px;
+      margin-top: 2px;
     }
     .field { margin-bottom: 13px; }
     .field label {
       display: block;
       font-family: 'Space Mono', monospace;
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -293,11 +311,17 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: 14px;
+    }
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
     .row-cat {
       font-family: 'Space Mono', monospace;
-      font-size: 0.64rem;
+      font-size: 0.63rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--accent-blue);
@@ -305,11 +329,20 @@
     }
     .row-title {
       font-family: 'Newsreader', serif;
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       color: var(--text-ink);
       margin-bottom: 3px;
     }
     .row-meta { font-size: 0.78rem; color: var(--text-muted); }
+    .thumb-mini {
+      width: 64px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-soft);
+      background: #ECE9E1;
+      flex-shrink: 0;
+    }
     .flight-select {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -319,6 +352,224 @@
       font-size: 0.7rem;
       font-weight: 700;
       color: var(--text-ink);
+    }
+
+    /* Polaroid Grid */
+    .polaroid-admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .pol-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .pol-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #ECE9E1;
+      display: block;
+    }
+    .pol-body { padding: 12px 14px; flex: 1; }
+    .pol-foot {
+      padding: 0 14px 12px;
+      display: flex;
+      gap: 6px;
+      justify-content: space-between;
+    }
+
+    /* Fullscreen Substack / Wattpad Studio Overlay */
+    .studio-overlay {
+      position: fixed;
+      inset: 0;
+      background: #FFFFFF;
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .studio-overlay.is-open { display: flex; }
+    .studio-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .studio-top-left, .studio-top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .studio-status {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+    .studio-toolbar {
+      position: sticky;
+      top: 61px;
+      z-index: 9;
+      background: #FAF9F6;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 8px 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tb-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      color: var(--text-ink);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tb-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+    .studio-canvas {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 36px 24px 120px;
+    }
+    .cover-drop {
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      border: 1.5px dashed #CFCAC0;
+      border-radius: 14px;
+      background: #FAF9F6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .cover-drop img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cover-drop-label {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-ink);
+    }
+    .studio-meta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .studio-title-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      line-height: 1.15;
+      color: var(--text-ink);
+      margin-bottom: 10px;
+    }
+    .studio-subtitle-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .studio-body-editor {
+      min-height: 360px;
+      outline: none;
+      font-family: 'Newsreader', serif;
+      font-size: 1.16rem;
+      line-height: 1.85;
+      color: #1F1F1D;
+    }
+    .studio-body-editor:empty::before {
+      content: attr(data-placeholder);
+      color: #9C9A93;
+    }
+    .studio-body-editor blockquote {
+      border-left: 3px solid var(--accent-blue);
+      padding-left: 16px;
+      margin: 16px 0;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+    .studio-body-editor img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin: 16px 0;
+      display: block;
+    }
+    .audio-embed-box {
+      background: #FAF9F6;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+    }
+    .audio-preview { margin-top: 10px; }
+    .audio-preview iframe { border-radius: 12px; border: 0; width: 100%; }
+    .audio-preview audio { width: 100%; margin-top: 6px; }
+
+    /* Modal Polaroid / Story */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.45);
+      z-index: 950;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 480px;
+      padding: 24px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .toast-banner {
@@ -335,7 +586,7 @@
       pointer-events: none;
       transform: translateY(8px);
       transition: opacity 0.25s, transform 0.25s;
-      z-index: 999;
+      z-index: 1200;
     }
     .toast-banner.show { opacity: 1; transform: translateY(0); }
 
@@ -362,14 +613,22 @@
         <span class="admin-badge">ADMIN DESK</span>
       </div>
 
-      <div class="sidebar-section-label">NAVIGASI BERANDA</div>
+      <div class="sidebar-section-label">NAVIGASI CMS</div>
       <nav class="nav-list" id="adminNav">
         <button type="button" class="nav-btn is-active" data-panel="hero">
-          <span>Beranda & Hero</span>
+          <span>Beranda & Analitik</span>
         </button>
         <button type="button" class="nav-btn" data-panel="tulisan">
           <span>Catatan & Substack</span>
           <span class="nav-count" id="navCountArticles">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-panel="cerita">
+          <span>Rak Cerita (Wattpad)</span>
+          <span class="nav-count" id="navCountStories">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-panel="polaroid">
+          <span>Polaroid & Jabatan</span>
+          <span class="nav-count" id="navCountPolaroids">0</span>
         </button>
         <button type="button" class="nav-btn" data-panel="departure">
           <span>Departure Board</span>
@@ -396,49 +655,59 @@
     <header class="topbar">
       <div>
         <span class="topbar-kicker">ARCHITECT'S DESK · DASHBOARD ADMIN</span>
-        <h1 id="panelTitle">Beranda & Hero</h1>
-        <p id="panelSub">Semua perubahan langsung tersimpan dan sinkron ke beranda di browser ini.</p>
+        <h1 id="panelTitle">Beranda & Analitik</h1>
+        <p id="panelSub">Pantau statistik pengunjung real-time dan kelola teks utama beranda.</p>
       </div>
-      <span class="status-pill" id="syncStatus">Siap dikelola</span>
+      <span class="status-pill" id="syncStatus">Tersinkron</span>
     </header>
 
-    <section class="summary-grid">
+    <!-- ANALYTICS SUMMARY -->
+    <section class="summary-grid" id="analyticsGrid">
       <div class="stat-card">
-        <span class="stat-label">EDITOR AKTIF</span>
-        <div class="stat-val" id="editorDisplay">Dyandra Wydeta</div>
+        <span class="stat-label">TOTAL KUNJUNGAN</span>
+        <div class="stat-val" id="statTotalViews">—</div>
+        <div class="stat-sub" id="statViewsToday">Hari ini: —</div>
       </div>
       <div class="stat-card">
-        <span class="stat-label">TOTAL TULISAN</span>
-        <div class="stat-val" id="articleCount">0</div>
+        <span class="stat-label">PENGUNJUNG UNIK</span>
+        <div class="stat-val" id="statUniqueVisitors">—</div>
+        <div class="stat-sub">Perangkat berbeda</div>
       </div>
       <div class="stat-card">
-        <span class="stat-label">DAUN POHON HARAPAN</span>
-        <div class="stat-val" id="wishCount">0</div>
+        <span class="stat-label">AKUN TERDAFTAR</span>
+        <div class="stat-val" id="statTotalUsers">—</div>
+        <div class="stat-sub">Supabase Auth</div>
       </div>
       <div class="stat-card">
-        <span class="stat-label">RUTE KEBERANGKATAN</span>
-        <div class="stat-val" id="flightCount">8 Flights</div>
+        <span class="stat-label">LOGIN HARI INI</span>
+        <div class="stat-val" id="statLoginsToday">—</div>
+        <div class="stat-sub">Sesi aktif hari ini</div>
       </div>
     </section>
 
-    <!-- PANEL: HERO & BERANDA -->
+    <!-- PANEL: HERO & ANALITIK -->
     <section class="panel is-active" id="panel-hero">
       <div class="card">
-        <h2 class="card-title">Teks Utama Beranda</h2>
-        <p class="card-sub">Ubah teks pembuka di bagian atas <code>index.html</code>.</p>
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Teks Utama Beranda</h2>
+            <p class="card-sub">Perubahan langsung tersimpan ke beranda di browser ini.</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="refreshStatsBtn">↻ Muat Ulang Analitik</button>
+        </div>
         <form id="heroForm">
           <div class="field">
             <label for="heroPill">Location Pill</label>
-            <input type="text" id="heroPill" class="control" placeholder="DELI SERDANG → BEYOND THE HORIZON" />
+            <input type="text" id="heroPill" class="control" />
           </div>
           <div class="grid-2">
             <div class="field">
               <label for="heroTitleTop">Judul Baris 1</label>
-              <input type="text" id="heroTitleTop" class="control" placeholder="dyandra's" />
+              <input type="text" id="heroTitleTop" class="control" />
             </div>
             <div class="field">
               <label for="heroTitleSpan">Judul Baris 2 (Italic)</label>
-              <input type="text" id="heroTitleSpan" class="control" placeholder="journey" />
+              <input type="text" id="heroTitleSpan" class="control" />
             </div>
           </div>
           <div class="field">
@@ -452,46 +721,43 @@
 
     <!-- PANEL: CATATAN & SUBSTACK -->
     <section class="panel" id="panel-tulisan">
-      <div class="grid-2">
-        <div class="card">
-          <h2 class="card-title">Tambah Tulisan Baru</h2>
-          <p class="card-sub">Otomatis muncul di bagian 09 Catatan & Substack.</p>
-          <form id="articleForm">
-            <div class="field">
-              <label for="artTitle">Judul Tulisan</label>
-              <input type="text" id="artTitle" class="control" placeholder="Contoh: Catatan Kecil tentang Konsistensi" required />
-            </div>
-            <div class="grid-2">
-              <div class="field">
-                <label for="artCategory">Kategori</label>
-                <select id="artCategory" class="control">
-                  <option value="English Corner">English Corner</option>
-                  <option value="Psychology Notes">Psychology Notes</option>
-                  <option value="Refleksi & Esai">Refleksi & Esai</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="artReadTime">Estimasi Baca</label>
-                <input type="text" id="artReadTime" class="control" value="5 menit baca" required />
-              </div>
-            </div>
-            <div class="field">
-              <label for="artCover">URL Cover (opsional)</label>
-              <input type="url" id="artCover" class="control" placeholder="https://..." />
-            </div>
-            <div class="field">
-              <label for="artBody">Isi Tulisan (Mendukung Markdown)</label>
-              <textarea id="artBody" class="control" placeholder="Tulis paragraf refleksi atau catatanmu di sini..." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Simpan Tulisan</button>
-          </form>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Catatan & Substack</h2>
+            <p class="card-sub">Edit tulisan yang sudah rilis (termasuk 3 catatan bawaan beranda) atau tulis baru di editor ala Substack.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="newArticleBtn">+ Tulis Catatan Baru</button>
         </div>
+        <div class="item-stack" id="adminArticleList"></div>
+      </div>
+    </section>
 
-        <div class="card">
-          <h2 class="card-title">Daftar Tulisan Tersimpan</h2>
-          <p class="card-sub">Kelola atau hapus entri tulisan yang sudah tercatat.</p>
-          <div class="item-stack" id="adminArticleList"></div>
+    <!-- PANEL: RAK CERITA (WATTPAD) -->
+    <section class="panel" id="panel-cerita">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Rak Cerita & Pojok Membaca</h2>
+            <p class="card-sub">Buat cerita baru, atur sampul & sinopsis, lalu kelola bab di editor ala Wattpad.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="newStoryBtn">+ Buat Cerita Baru</button>
         </div>
+        <div class="item-stack" id="adminStoryList"></div>
+      </div>
+    </section>
+
+    <!-- PANEL: POLAROID & JABATAN -->
+    <section class="panel" id="panel-polaroid">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Arsip Polaroid & Jabatan Beranda</h2>
+            <p class="card-sub">Edit foto (upload langsung dari perangkat), jabatan/tag, organisasi, dan kode arsip.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="newPolaroidBtn">+ Tambah Polaroid</button>
+        </div>
+        <div class="polaroid-admin-grid" id="adminPolaroidGrid"></div>
       </div>
     </section>
 
@@ -499,7 +765,7 @@
     <section class="panel" id="panel-departure">
       <div class="card">
         <h2 class="card-title">Status Papan Keberangkatan</h2>
-        <p class="card-sub">Perbarui status setiap rute di <code>#departure-board</code> beranda.</p>
+        <p class="card-sub" style="margin-bottom:16px;">Perbarui status setiap rute di <code>#departure-board</code> beranda.</p>
         <div class="item-stack" id="departureStatusList"></div>
       </div>
     </section>
@@ -509,35 +775,19 @@
       <div class="grid-2">
         <div class="card">
           <h2 class="card-title">Gantung Daun Harapan</h2>
-          <p class="card-sub">Tambahkan target 1 tahun baru ke Pohon Harapan.</p>
+          <p class="card-sub" style="margin-bottom:14px;">Tambahkan target 1 tahun baru ke Pohon Harapan.</p>
           <form id="adminWishForm">
-            <div class="field">
-              <label for="admWishName">Nama / Inisial</label>
-              <input type="text" id="admWishName" class="control" placeholder="Dyandra" />
-            </div>
-            <div class="field">
-              <label for="admWishPeriod">Periode</label>
-              <input type="text" id="admWishPeriod" class="control" value="2026–2027" required />
-            </div>
-            <div class="field">
-              <label for="admWishGoal">Target Utama</label>
-              <input type="text" id="admWishGoal" class="control" placeholder="Persiapan studi & riset psikologi" required />
-            </div>
-            <div class="field">
-              <label for="admWishHabit">Kebiasaan Baru</label>
-              <input type="text" id="admWishHabit" class="control" placeholder="Menulis & membaca rutin" required />
-            </div>
-            <div class="field">
-              <label for="admWishRelease">Dilepaskan</label>
-              <input type="text" id="admWishRelease" class="control" placeholder="Ragu berlebihan" required />
-            </div>
+            <div class="field"><label for="admWishName">Nama / Inisial</label><input type="text" id="admWishName" class="control" placeholder="Dyandra" /></div>
+            <div class="field"><label for="admWishPeriod">Periode</label><input type="text" id="admWishPeriod" class="control" value="2026–2027" required /></div>
+            <div class="field"><label for="admWishGoal">Target Utama</label><input type="text" id="admWishGoal" class="control" required /></div>
+            <div class="field"><label for="admWishHabit">Kebiasaan Baru</label><input type="text" id="admWishHabit" class="control" required /></div>
+            <div class="field"><label for="admWishRelease">Dilepaskan</label><input type="text" id="admWishRelease" class="control" required /></div>
             <button type="submit" class="btn btn-leaf">Tempelkan Daun</button>
           </form>
         </div>
-
         <div class="card">
           <h2 class="card-title">Daftar Daun Harapan</h2>
-          <p class="card-sub">Pantau atau bersihkan daun yang sudah terpasang.</p>
+          <p class="card-sub" style="margin-bottom:14px;">Pantau atau bersihkan daun yang sudah terpasang.</p>
           <div class="item-stack" id="adminWishList"></div>
         </div>
       </div>
@@ -548,36 +798,138 @@
       <div class="grid-2">
         <div class="card">
           <h2 class="card-title">Ubah Kode Akses Login</h2>
-          <p class="card-sub">Ganti PIN akses masuk halaman <code>login.html</code> di browser ini.</p>
+          <p class="card-sub" style="margin-bottom:14px;">Ganti PIN akses masuk halaman <code>login.html</code>.</p>
           <form id="pinChangeForm">
-            <div class="field">
-              <label for="newPinInput">Kode Akses Baru</label>
-              <input type="password" id="newPinInput" class="control" minlength="6" placeholder="Minimal 6 karakter" required />
-            </div>
+            <div class="field"><label for="newPinInput">Kode Akses Baru</label><input type="password" id="newPinInput" class="control" minlength="6" placeholder="Minimal 6 karakter" required /></div>
             <button type="submit" class="btn btn-primary">Perbarui Kode Akses</button>
           </form>
         </div>
-
         <div class="card">
           <h2 class="card-title">Impor Cadangan JSON</h2>
-          <p class="card-sub">Pulihkan data dari file JSON hasil ekspor sebelumnya.</p>
-          <div class="field">
-            <label for="importJsonInput">Pilih File JSON</label>
-            <input type="file" id="importJsonInput" accept="application/json" class="control" />
-          </div>
+          <p class="card-sub" style="margin-bottom:14px;">Pulihkan data dari file JSON hasil ekspor sebelumnya.</p>
+          <div class="field"><label for="importJsonInput">Pilih File JSON</label><input type="file" id="importJsonInput" accept="application/json" class="control" /></div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- FULLSCREEN STUDIO EDITOR (SUBSTACK / WATTPAD) -->
+  <div class="studio-overlay" id="studioOverlay" role="dialog" aria-modal="true">
+    <div class="studio-topbar">
+      <div class="studio-top-left">
+        <button type="button" class="btn btn-sm" id="studioCloseBtn">← Kembali</button>
+        <span class="studio-status" id="studioModeLabel">EDITOR SUBSTACK</span>
+        <span class="studio-status" id="studioWordCount">0 kata</span>
+      </div>
+      <div class="studio-top-right">
+        <button type="button" class="btn btn-sm" id="studioSaveDraftBtn">Simpan Draft</button>
+        <button type="button" class="btn btn-primary btn-sm" id="studioPublishBtn">Publish</button>
+      </div>
+    </div>
+
+    <div class="studio-toolbar">
+      <button type="button" class="tb-btn" data-cmd="bold"><strong>B</strong></button>
+      <button type="button" class="tb-btn" data-cmd="italic"><em>I</em></button>
+      <button type="button" class="tb-btn" data-cmd="formatBlock" data-val="H2">H2</button>
+      <button type="button" class="tb-btn" data-cmd="formatBlock" data-val="BLOCKQUOTE">“ Quote</button>
+      <button type="button" class="tb-btn" data-cmd="insertUnorderedList">• List</button>
+      <button type="button" class="tb-btn" data-cmd="insertHorizontalRule">— Divider</button>
+      <button type="button" class="tb-btn" id="tbInsertImageBtn">📷 Sisip Foto</button>
+      <input type="file" id="tbInlineImageInput" accept="image/*" hidden />
+    </div>
+
+    <div class="studio-canvas">
+      <label class="cover-drop" id="studioCoverDrop">
+        <img id="studioCoverPreview" alt="" style="display:none;" />
+        <span class="cover-drop-label" id="studioCoverLabel">+ Upload Foto Cover dari File</span>
+        <input type="file" id="studioCoverInput" accept="image/*" hidden />
+      </label>
+
+      <div class="studio-meta-row" id="studioMetaRow">
+        <select id="studioCategory" class="control" style="max-width:210px;">
+          <option value="English Corner">English Corner</option>
+          <option value="Psychology Notes">Psychology Notes</option>
+          <option value="Refleksi & Esai">Refleksi & Esai</option>
+        </select>
+        <input type="text" id="studioReadTime" class="control" style="max-width:160px;" placeholder="5 menit baca" value="5 menit baca" />
+      </div>
+
+      <div class="audio-embed-box">
+        <label style="display:block;font-family:'Space Mono',monospace;font-size:0.64rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-blue);margin-bottom:6px;">🎵 Backsound / Musik (Spotify, Apple Music, atau Upload MP3)</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="text" id="studioMusicUrl" class="control" style="flex:1;min-width:220px;" placeholder="Tempel link Spotify / Apple Music..." />
+          <label class="btn btn-sm" style="cursor:pointer;">
+            Upload MP3
+            <input type="file" id="studioAudioFileInput" accept="audio/*" hidden />
+          </label>
+          <button type="button" class="btn btn-sm" id="studioClearMusicBtn">Hapus</button>
+        </div>
+        <div class="audio-preview" id="studioMusicPreview"></div>
+      </div>
+
+      <input type="text" id="studioTitle" class="studio-title-input" placeholder="Judul tulisan atau bab..." />
+      <input type="text" id="studioSubtitle" class="studio-subtitle-input" placeholder="Subjudul singkat atau catatan pembuka (opsional)..." />
+      <div
+        id="studioBody"
+        class="studio-body-editor"
+        contenteditable="true"
+        data-placeholder="Mulai menulis di sini..."
+      ></div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT POLAROID -->
+  <div class="modal-backdrop" id="polaroidModal">
+    <div class="modal-box">
+      <h3 class="card-title" style="margin-bottom:14px;">Edit Kartu Polaroid</h3>
+      <form id="polaroidForm">
+        <div class="field"><label>Foto Polaroid (Upload File atau URL)</label>
+          <input type="file" id="polFileInput" accept="image/*" class="control" style="margin-bottom:6px;" />
+          <input type="text" id="polSrcInput" class="control" placeholder="foto1.jpg atau https://..." />
+        </div>
+        <div class="field"><label>Tag / Jabatan</label><input type="text" id="polTagInput" class="control" placeholder="DUTA PENDIDIKAN" required /></div>
+        <div class="field"><label>Nama Tempat / Organisasi</label><input type="text" id="polPlaceInput" class="control" placeholder="Duta Siswa Pendidikan Deli Serdang" required /></div>
+        <div class="field"><label>Kode Arsip</label><input type="text" id="polStampInput" class="control" placeholder="ARC-01" required /></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+          <button type="button" class="btn" id="polCancelBtn">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Polaroid</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT / BUAT CERITA -->
+  <div class="modal-backdrop" id="storyModal">
+    <div class="modal-box">
+      <h3 class="card-title" id="storyModalTitle" style="margin-bottom:14px;">Buat Cerita Baru</h3>
+      <form id="storyForm">
+        <div class="field"><label>Sampul Cerita (Upload File atau URL)</label>
+          <input type="file" id="storyFileInput" accept="image/*" class="control" style="margin-bottom:6px;" />
+          <input type="text" id="storyCoverInput" class="control" placeholder="https://... (opsional)" />
+        </div>
+        <div class="field"><label>Judul Cerita</label><input type="text" id="storyTitleInput" class="control" required /></div>
+        <div class="field"><label>Genre</label><input type="text" id="storyGenreInput" class="control" placeholder="Fiksi Relasi · Drama Keseharian" required /></div>
+        <div class="field"><label>Sinopsis</label><textarea id="storySynopsisInput" class="control" required></textarea></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+          <button type="button" class="btn" id="storyCancelBtn">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Cerita</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div class="toast-banner" id="toastBanner">Tersimpan</div>
 
   <script>
+    const SUPABASE_URL = 'https://qeqtadzwlscbfpworefp.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+
     const SESSION_KEY = 'dyandra_admin_auth_v1';
     const PIN_KEY = 'dyandra_admin_pin_v1';
-    const EDITOR_KEY = 'dyandra_admin_editor_v1';
     const HERO_KEY = 'dyandra_site_hero_v1';
     const ARTICLES_KEY = 'dyandra_admin_articles_v1';
+    const STORIES_KEY = 'dyandra_admin_stories_v1';
+    const POLAROIDS_KEY = 'dyandra_admin_polaroids_v1';
     const WISHES_KEY = 'dyandra_admin_wishes_v1';
     const FLIGHTS_KEY = 'dyandra_admin_flights_v1';
 
@@ -591,6 +943,84 @@
       titleSpan: 'journey',
       desc: 'Seorang pemimpi yang merancang masa depan lewat strategi, kata-kata, dan pemahaman akan jiwa manusia. Di ruang ini kamu bisa belajar bahasa Inggris, membaca catatan psikologi, menumbuhkan target mingguan, merancang mimpi setahun, dan menitipkan ceritamu di ruang aman tanpa takut dihakimi.'
     };
+
+    const defaultArticles = [
+      {
+        id: 'berhenti-menerjemahkan',
+        title: 'Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris',
+        subtitle: 'Latihan chunking sederhana agar bicara lebih mengalir.',
+        category: 'English Corner',
+        date_label: '12 Des 2026',
+        read_time: '5 menit baca',
+        cover_url: '',
+        music_url: '',
+        status: 'published',
+        body: '<p>Mulailah dengan melatih chunking—mengingat frasa utuh seperti <em>"From my perspective..."</em> agar otak tidak perlu menyusun ulang struktur kalimat dari nol setiap kali hendak berbicara.</p>'
+      },
+      {
+        id: 'takut-gagal-mencoba',
+        title: 'Mengapa Kita Sering Takut Gagal Sebelum Benar-Benar Mencoba?',
+        subtitle: 'Membaca ulang rasa takut sebagai data umpan balik.',
+        category: 'Psychology Notes',
+        date_label: '4 Des 2026',
+        read_time: '6 menit baca',
+        cover_url: '',
+        music_url: '',
+        status: 'published',
+        body: '<p>Kegagalan bukanlah vonis atas nilai dirimu, melainkan data umpan balik untuk menyusun strategi berikutnya dengan kepala yang lebih jernih.</p>'
+      },
+      {
+        id: 'seni-berpikir-lambat',
+        title: 'Seni Berpikir Lambat di Tengah Dunia yang Serba Terburu-buru',
+        subtitle: 'Memberi jeda sebelum mengambil keputusan penting.',
+        category: 'Refleksi & Esai',
+        date_label: '24 Nov 2026',
+        read_time: '5 menit baca',
+        cover_url: '',
+        music_url: '',
+        status: 'published',
+        body: '<p>Keputusan paling jernih lahir ketika kita memberi jeda antara stimulus dan respons—mengamati pola sebelum ikut tergesa.</p>'
+      }
+    ];
+
+    const defaultStories = [
+      {
+        id: 'am-i-your-backburner',
+        title: 'Am I Your Backburner',
+        genre: 'Fiksi Relasi · Drama Keseharian',
+        cover: '',
+        synopsis: 'Cerita tentang orang yang selalu ada di jam-jam sisa—saat obrolan lain sudah selesai atau hari mulai larut—tapi tidak pernah benar-benar diajak duduk di kursi utama.',
+        chapters: [
+          {
+            id: 'bab-1',
+            title: 'Bab 1 — Jam-Jam Sisa',
+            subtitle: '',
+            body: '<p>Ponselnya selalu berbunyi lewat pukul sepuluh malam.</p>',
+            cover_url: '',
+            music_url: '',
+            status: 'published',
+            updated_at: '2026-12-10'
+          }
+        ]
+      },
+      {
+        id: 'halaman-di-balik-jendela',
+        title: 'Halaman di Balik Jendela',
+        genre: 'Prosa Reflektif · Catatan Pindah Ruang',
+        cover: '',
+        synopsis: 'Potongan kisah tentang kardus yang belum sempat dibongkar semua, suara jalanan yang pelan-pelan jadi biasa, dan hari-hari saat harus menyesuaikan diri dengan tempat baru.',
+        chapters: []
+      }
+    ];
+
+    const defaultPolaroids = [
+      { src: 'foto1.jpg', tag: 'DUTA PENDIDIKAN', place: 'Duta Siswa Pendidikan Deli Serdang', stamp: 'ARC-01' },
+      { src: 'foto4.jpg', tag: 'RUNNER-UP · INASO', place: 'Olimpiade Nasional Sosiologi', stamp: 'ARC-02' },
+      { src: 'foto9.jpg', tag: 'MENTAL HEALTH CAMPAIGNER', place: 'Cerita by SoCo', stamp: 'ARC-03' },
+      { src: 'foto8.jpg', tag: 'FOUNDER', place: 'Phoenix Aurora & EduCreators', stamp: 'ARC-04' },
+      { src: 'foto10.jpg', tag: 'BMKT DEPT', place: 'AIESEC in Universitas Sumatera Utara', stamp: 'ARC-05' },
+      { src: 'foto11.jpg', tag: 'D3 ENGLISH', place: 'Universitas Sumatera Utara (USU)', stamp: 'ARC-06' }
+    ];
 
     const defaultFlights = [
       { time: '06:10', airline: 'Garuda Indonesia', flight: 'GA 0103', to: 'BENIH MIMPI DI KEPALA', gate: 'A1', remark: 'ARRIVED' },
@@ -607,31 +1037,107 @@
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
+      } catch { return fallback; }
     }
-
     function saveJson(key, val) {
-      localStorage.setItem(key, JSON.stringify(val));
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
     }
-
     function esc(s) {
       return String(s ?? '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
     }
-
+    function slugify(s) {
+      return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
     function showToast(msg) {
-      const toast = document.getElementById('toastBanner');
-      toast.textContent = msg;
-      toast.classList.add('show');
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.add('show');
       document.getElementById('syncStatus').textContent = `${msg} · ${new Date().toLocaleTimeString('id-ID')}`;
-      setTimeout(() => toast.classList.remove('show'), 2200);
+      setTimeout(() => el.classList.remove('show'), 2300);
     }
 
+    function readImageAsCompressedDataUrl(file, maxW = 1000, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function buildMusicPreviewHtml(url) {
+      const u = String(url || '').trim();
+      if (!u) return '';
+      if (u.startsWith('data:audio') || /\.(mp3|wav|ogg|m4a)(\?|$)/i.test(u)) {
+        return `<audio controls src="${esc(u)}"></audio>`;
+      }
+      const spMatch = u.match(/open\.spotify\.com\/(track|album|playlist|episode)\/([a-zA-Z0-9]+)/);
+      if (spMatch) {
+        return `<iframe src="https://open.spotify.com/embed/${spMatch[1]}/${spMatch[2]}" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+      }
+      if (u.includes('music.apple.com')) {
+        const embedUrl = u.replace('music.apple.com', 'embed.music.apple.com');
+        return `<iframe src="${esc(embedUrl)}" height="150" allow="autoplay *; encrypted-media *;"></iframe>`;
+      }
+      return `<div class="row-meta">Link musik tersimpan: ${esc(u)}</div>`;
+    }
+
+    // Load State (merge default articles so user can edit all 3)
     let hero = loadJson(HERO_KEY, defaultHero);
-    let articles = loadJson(ARTICLES_KEY, []);
+    let storedArticles = loadJson(ARTICLES_KEY, []);
+    let articles = storedArticles.length ? storedArticles : defaultArticles.map(a => ({ ...a }));
+    let stories = loadJson(STORIES_KEY, defaultStories);
+    let polaroids = loadJson(POLAROIDS_KEY, defaultPolaroids);
     let wishes = loadJson(WISHES_KEY, []);
     let flights = loadJson(FLIGHTS_KEY, defaultFlights);
+
+    // Fetch Real-time Analytics from Supabase RPC
+    async function loadAnalytics() {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_admin_stats`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+            'Content-Type': 'application/json'
+          },
+          body: '{}'
+        });
+        if (!res.ok) throw new Error('RPC failed');
+        const data = await res.json();
+        document.getElementById('statTotalViews').textContent = data.total_views ?? 0;
+        document.getElementById('statViewsToday').textContent = `Hari ini: ${data.views_today ?? 0}`;
+        document.getElementById('statUniqueVisitors').textContent = data.unique_visitors ?? 0;
+        document.getElementById('statTotalUsers').textContent = data.total_users ?? 0;
+        document.getElementById('statLoginsToday').textContent = data.logins_today ?? 0;
+      } catch {
+        document.getElementById('statTotalViews').textContent = '0';
+        document.getElementById('statViewsToday').textContent = 'Menunggu data';
+        document.getElementById('statUniqueVisitors').textContent = '0';
+        document.getElementById('statTotalUsers').textContent = '0';
+        document.getElementById('statLoginsToday').textContent = '0';
+      }
+    }
+
+    function updateCounts() {
+      document.getElementById('navCountArticles').textContent = articles.length;
+      document.getElementById('navCountStories').textContent = stories.length;
+      document.getElementById('navCountPolaroids').textContent = polaroids.length;
+      document.getElementById('navCountFlights').textContent = flights.length;
+      document.getElementById('navCountWishes').textContent = wishes.length;
+    }
 
     function hydrateHero() {
       document.getElementById('heroPill').value = hero.pill || '';
@@ -640,113 +1146,16 @@
       document.getElementById('heroDesc').value = hero.desc || '';
     }
 
-    function updateStats() {
-      document.getElementById('editorDisplay').textContent = localStorage.getItem(EDITOR_KEY) || 'Dyandra Wydeta';
-      document.getElementById('articleCount').textContent = articles.length;
-      document.getElementById('wishCount').textContent = wishes.length;
-      document.getElementById('flightCount').textContent = `${flights.length} Flights`;
-      document.getElementById('navCountArticles').textContent = articles.length;
-      document.getElementById('navCountWishes').textContent = wishes.length;
-      document.getElementById('navCountFlights').textContent = flights.length;
-    }
-
-    function renderAdminArticles() {
-      const box = document.getElementById('adminArticleList');
-      box.innerHTML = '';
-      if (!articles.length) {
-        box.innerHTML = '<p class="row-meta">Belum ada tulisan tersimpan.</p>';
-        return;
-      }
-      articles.forEach((a, idx) => {
-        const row = document.createElement('div');
-        row.className = 'list-row';
-        row.innerHTML = `
-          <div>
-            <div class="row-cat">${esc(a.category)} · ${esc(a.read_time)}</div>
-            <div class="row-title">${esc(a.title)}</div>
-            <div class="row-meta">${esc(String(a.body || '').slice(0, 95))}${String(a.body || '').length > 95 ? '...' : ''}</div>
-          </div>
-          <button type="button" class="btn-danger" data-del-art="${idx}">Hapus</button>
-        `;
-        box.appendChild(row);
-      });
-      box.querySelectorAll('[data-del-art]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          articles.splice(Number(btn.dataset.delArt), 1);
-          saveJson(ARTICLES_KEY, articles);
-          renderAdminArticles();
-          updateStats();
-          showToast('Tulisan dihapus');
-        });
-      });
-    }
-
-    function renderFlights() {
-      const box = document.getElementById('departureStatusList');
-      box.innerHTML = '';
-      const statuses = ['DEPARTED', 'ARRIVED', 'BOARDING', 'SCHEDULED', 'FINAL DEST'];
-      flights.forEach((f, idx) => {
-        const row = document.createElement('div');
-        row.className = 'list-row';
-        const options = statuses.map(st => `<option value="${st}" ${f.remark === st ? 'selected' : ''}>${st}</option>`).join('');
-        row.innerHTML = `
-          <div>
-            <div class="row-cat">${esc(f.time)} · ${esc(f.flight)} · ${esc(f.airline)}</div>
-            <div class="row-title">${esc(f.to)}</div>
-          </div>
-          <select class="flight-select" data-flight-idx="${idx}">${options}</select>
-        `;
-        box.appendChild(row);
-      });
-      box.querySelectorAll('[data-flight-idx]').forEach(sel => {
-        sel.addEventListener('change', () => {
-          flights[Number(sel.dataset.flightIdx)].remark = sel.value;
-          saveJson(FLIGHTS_KEY, flights);
-          showToast('Status keberangkatan diperbarui');
-        });
-      });
-    }
-
-    function renderAdminWishes() {
-      const box = document.getElementById('adminWishList');
-      box.innerHTML = '';
-      if (!wishes.length) {
-        box.innerHTML = '<p class="row-meta">Belum ada daun harapan.</p>';
-        return;
-      }
-      wishes.forEach((w, idx) => {
-        const row = document.createElement('div');
-        row.className = 'list-row';
-        row.innerHTML = `
-          <div>
-            <div class="row-cat">${esc(w.title)} · ${esc(w.period)}</div>
-            <div class="row-title">${esc(w.goal)}</div>
-            <div class="row-meta">Kebiasaan: ${esc(w.habit)} · Dilepaskan: ${esc(w.release)}</div>
-          </div>
-          <button type="button" class="btn-danger" data-del-wish="${idx}">Hapus</button>
-        `;
-        box.appendChild(row);
-      });
-      box.querySelectorAll('[data-del-wish]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          wishes.splice(Number(btn.dataset.delWish), 1);
-          saveJson(WISHES_KEY, wishes);
-          renderAdminWishes();
-          updateStats();
-          showToast('Daun harapan dihapus');
-        });
-      });
-    }
-
-    // Sidebar navigation
+    // Sidebar Nav
     const panelMeta = {
-      hero: ['Beranda & Hero', 'Ubah teks utama dan deskripsi pembuka di halaman beranda.'],
-      tulisan: ['Catatan & Substack', 'Tambah atau hapus tulisan yang tampil di Corner Tulisan.'],
+      hero: ['Beranda & Analitik', 'Pantau statistik pengunjung real-time dan kelola teks utama beranda.'],
+      tulisan: ['Catatan & Substack', 'Edit tulisan yang sudah rilis atau tulis baru di editor ala Substack.'],
+      cerita: ['Rak Cerita (Wattpad)', 'Buat cerita baru dan tulis bab dengan editor ala Wattpad.'],
+      polaroid: ['Polaroid & Jabatan', 'Kelola foto dan daftar jabatan/pencapaian di beranda.'],
       departure: ['Departure Board', 'Perbarui status setiap rute perjalanan di beranda.'],
       harapan: ['Pohon Harapan', 'Kelola daun harapan dan target tahunan.'],
       pengaturan: ['Keamanan & Cadangan', 'Ganti kode akses login atau impor cadangan JSON.']
     };
-
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const target = btn.dataset.panel;
@@ -754,14 +1163,396 @@
         document.querySelectorAll('.panel').forEach(p => p.classList.remove('is-active'));
         btn.classList.add('is-active');
         document.getElementById(`panel-${target}`).classList.add('is-active');
-        if (panelMeta[target]) {
-          document.getElementById('panelTitle').textContent = panelMeta[target][0];
-          document.getElementById('panelSub').textContent = panelMeta[target][1];
-        }
+        document.getElementById('panelTitle').textContent = panelMeta[target][0];
+        document.getElementById('panelSub').textContent = panelMeta[target][1];
       });
     });
 
-    // Save Hero
+    // FULLSCREEN STUDIO EDITOR STATE
+    let studioState = { mode: 'article', articleIdx: -1, storyIdx: -1, chapterIdx: -1, coverUrl: '', musicUrl: '' };
+    const studioOverlay = document.getElementById('studioOverlay');
+    const studioBody = document.getElementById('studioBody');
+
+    function updateStudioWordCount() {
+      const text = (studioBody.innerText || '').trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      document.getElementById('studioWordCount').textContent = `${words} kata`;
+    }
+
+    function setStudioCover(src) {
+      studioState.coverUrl = src || '';
+      const img = document.getElementById('studioCoverPreview');
+      const lbl = document.getElementById('studioCoverLabel');
+      if (src) {
+        img.src = src;
+        img.style.display = 'block';
+        lbl.textContent = 'Ganti Foto Cover';
+      } else {
+        img.style.display = 'none';
+        lbl.textContent = '+ Upload Foto Cover dari File';
+      }
+    }
+
+    function setStudioMusic(url) {
+      studioState.musicUrl = url || '';
+      document.getElementById('studioMusicUrl').value = url && !url.startsWith('data:') ? url : '';
+      document.getElementById('studioMusicPreview').innerHTML = buildMusicPreviewHtml(studioState.musicUrl);
+    }
+
+    function openArticleStudio(idx = -1) {
+      studioState = { mode: 'article', articleIdx: idx, storyIdx: -1, chapterIdx: -1, coverUrl: '', musicUrl: '' };
+      document.getElementById('studioModeLabel').textContent = 'EDITOR SUBSTACK · CATATAN';
+      document.getElementById('studioMetaRow').style.display = 'flex';
+      const a = idx >= 0 ? articles[idx] : null;
+      document.getElementById('studioTitle').value = a?.title || '';
+      document.getElementById('studioSubtitle').value = a?.subtitle || '';
+      document.getElementById('studioCategory').value = a?.category || 'Refleksi & Esai';
+      document.getElementById('studioReadTime').value = a?.read_time || '5 menit baca';
+      studioBody.innerHTML = a?.body || '';
+      setStudioCover(a?.cover_url || '');
+      setStudioMusic(a?.music_url || '');
+      updateStudioWordCount();
+      studioOverlay.classList.add('is-open');
+    }
+
+    function openChapterStudio(storyIdx, chapterIdx = -1) {
+      studioState = { mode: 'chapter', articleIdx: -1, storyIdx, chapterIdx, coverUrl: '', musicUrl: '' };
+      const st = stories[storyIdx];
+      document.getElementById('studioModeLabel').textContent = `EDITOR WATTPAD · ${st.title.toUpperCase()}`;
+      document.getElementById('studioMetaRow').style.display = 'none';
+      const ch = chapterIdx >= 0 ? st.chapters[chapterIdx] : null;
+      document.getElementById('studioTitle').value = ch?.title || `Bab ${(st.chapters?.length || 0) + 1} — `;
+      document.getElementById('studioSubtitle').value = ch?.subtitle || '';
+      studioBody.innerHTML = ch?.body || '';
+      setStudioCover(ch?.cover_url || '');
+      setStudioMusic(ch?.music_url || '');
+      updateStudioWordCount();
+      studioOverlay.classList.add('is-open');
+    }
+
+    function saveFromStudio(status) {
+      const title = document.getElementById('studioTitle').value.trim();
+      const subtitle = document.getElementById('studioSubtitle').value.trim();
+      const body = studioBody.innerHTML.trim();
+      if (!title) { showToast('Judul belum diisi'); return; }
+
+      if (studioState.mode === 'article') {
+        const entry = {
+          id: studioState.articleIdx >= 0 ? articles[studioState.articleIdx].id : `${slugify(title)}-${Date.now().toString().slice(-4)}`,
+          title,
+          subtitle,
+          category: document.getElementById('studioCategory').value,
+          read_time: document.getElementById('studioReadTime').value.trim() || '5 menit baca',
+          cover_url: studioState.coverUrl,
+          music_url: studioState.musicUrl,
+          body,
+          status,
+          date_label: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+        };
+        if (studioState.articleIdx >= 0) articles[studioState.articleIdx] = entry;
+        else articles.unshift(entry);
+        saveJson(ARTICLES_KEY, articles);
+        renderAdminArticles();
+      } else {
+        const st = stories[studioState.storyIdx];
+        if (!Array.isArray(st.chapters)) st.chapters = [];
+        const ch = {
+          id: studioState.chapterIdx >= 0 ? st.chapters[studioState.chapterIdx].id : `bab-${Date.now().toString().slice(-5)}`,
+          title,
+          subtitle,
+          cover_url: studioState.coverUrl,
+          music_url: studioState.musicUrl,
+          body,
+          status,
+          updated_at: new Date().toISOString().slice(0, 10)
+        };
+        if (studioState.chapterIdx >= 0) st.chapters[studioState.chapterIdx] = ch;
+        else st.chapters.push(ch);
+        saveJson(STORIES_KEY, stories);
+        renderAdminStories();
+      }
+      updateCounts();
+      studioOverlay.classList.remove('is-open');
+      showToast(status === 'published' ? 'Berhasil dipublish' : 'Draft disimpan');
+    }
+
+    document.getElementById('studioCloseBtn').addEventListener('click', () => studioOverlay.classList.remove('is-open'));
+    document.getElementById('studioSaveDraftBtn').addEventListener('click', () => saveFromStudio('draft'));
+    document.getElementById('studioPublishBtn').addEventListener('click', () => saveFromStudio('published'));
+    studioBody.addEventListener('input', updateStudioWordCount);
+
+    document.querySelectorAll('.tb-btn[data-cmd]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        studioBody.focus();
+        document.execCommand(btn.dataset.cmd, false, btn.dataset.val || null);
+      });
+    });
+
+    document.getElementById('tbInsertImageBtn').addEventListener('click', () => document.getElementById('tbInlineImageInput').click());
+    document.getElementById('tbInlineImageInput').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const dataUrl = await readImageAsCompressedDataUrl(f, 900, 0.78);
+      studioBody.focus();
+      document.execCommand('insertHTML', false, `<img src="${dataUrl}" alt="Ilustrasi" /><p><br></p>`);
+      e.target.value = '';
+    });
+
+    document.getElementById('studioCoverInput').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      setStudioCover(await readImageAsCompressedDataUrl(f, 1100, 0.8));
+      e.target.value = '';
+    });
+
+    document.getElementById('studioMusicUrl').addEventListener('input', (e) => {
+      studioState.musicUrl = e.target.value.trim();
+      document.getElementById('studioMusicPreview').innerHTML = buildMusicPreviewHtml(studioState.musicUrl);
+    });
+
+    document.getElementById('studioAudioFileInput').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => setStudioMusic(reader.result);
+      reader.readAsDataURL(f);
+      e.target.value = '';
+    });
+
+    document.getElementById('studioClearMusicBtn').addEventListener('click', () => setStudioMusic(''));
+
+    // Render Articles
+    function renderAdminArticles() {
+      const box = document.getElementById('adminArticleList');
+      box.innerHTML = '';
+      articles.forEach((a, idx) => {
+        const row = document.createElement('div');
+        row.className = 'list-row';
+        row.innerHTML = `
+          <div style="display:flex;gap:12px;align-items:center;">
+            ${a.cover_url ? `<img src="${esc(a.cover_url)}" class="thumb-mini" alt="">` : ''}
+            <div>
+              <div class="row-cat">${esc(a.category)} · ${esc(a.read_time)} · ${a.status === 'draft' ? 'DRAFT' : 'PUBLISHED'}</div>
+              <div class="row-title">${esc(a.title)}</div>
+              <div class="row-meta">${esc(a.date_label || '')}${a.music_url ? ' · 🎵 Ada musik' : ''}</div>
+            </div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn btn-sm" data-edit-art="${idx}">Edit</button>
+            <button type="button" class="btn-danger" data-del-art="${idx}">Hapus</button>
+          </div>
+        `;
+        box.appendChild(row);
+      });
+      box.querySelectorAll('[data-edit-art]').forEach(b => b.addEventListener('click', () => openArticleStudio(Number(b.dataset.editArt))));
+      box.querySelectorAll('[data-del-art]').forEach(b => b.addEventListener('click', () => {
+        articles.splice(Number(b.dataset.delArt), 1);
+        saveJson(ARTICLES_KEY, articles);
+        renderAdminArticles();
+        updateCounts();
+        showToast('Catatan dihapus');
+      }));
+    }
+    document.getElementById('newArticleBtn').addEventListener('click', () => openArticleStudio(-1));
+
+    // Render Stories & Chapters (Wattpad)
+    function renderAdminStories() {
+      const box = document.getElementById('adminStoryList');
+      box.innerHTML = '';
+      stories.forEach((st, sIdx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'list-row';
+        wrap.style.flexDirection = 'column';
+        const chHtml = (st.chapters || []).map((ch, cIdx) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#FFFFFF;border:1px solid var(--border-soft);border-radius:10px;margin-top:6px;gap:8px;">
+            <span style="font-size:0.86rem;"><strong>${esc(ch.title)}</strong> <span class="row-meta">(${ch.status === 'draft' ? 'Draft' : 'Published'})</span></span>
+            <span class="row-actions">
+              <button type="button" class="btn btn-sm" data-edit-ch="${sIdx}:${cIdx}">Edit Bab</button>
+              <button type="button" class="btn-danger" data-del-ch="${sIdx}:${cIdx}">Hapus</button>
+            </span>
+          </div>
+        `).join('');
+        wrap.innerHTML = `
+          <div style="width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div class="row-cat">${esc(st.genre)} · ${(st.chapters || []).length} BAB</div>
+              <div class="row-title">${esc(st.title)}</div>
+              <div class="row-meta">${esc(st.synopsis)}</div>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-add-ch="${sIdx}">+ Tambah Bab</button>
+              <button type="button" class="btn btn-sm" data-edit-st="${sIdx}">Edit Info</button>
+              <button type="button" class="btn-danger" data-del-st="${sIdx}">Hapus</button>
+            </div>
+          </div>
+          <div style="width:100%;margin-top:8px;">${chHtml || '<span class="row-meta">Belum ada bab. Klik + Tambah Bab untuk mulai menulis.</span>'}</div>
+        `;
+        box.appendChild(wrap);
+      });
+      box.querySelectorAll('[data-add-ch]').forEach(b => b.addEventListener('click', () => openChapterStudio(Number(b.dataset.addCh), -1)));
+      box.querySelectorAll('[data-edit-ch]').forEach(b => b.addEventListener('click', () => {
+        const [s, c] = b.dataset.editCh.split(':').map(Number);
+        openChapterStudio(s, c);
+      }));
+      box.querySelectorAll('[data-del-ch]').forEach(b => b.addEventListener('click', () => {
+        const [s, c] = b.dataset.delCh.split(':').map(Number);
+        stories[s].chapters.splice(c, 1);
+        saveJson(STORIES_KEY, stories);
+        renderAdminStories();
+        showToast('Bab dihapus');
+      }));
+      box.querySelectorAll('[data-edit-st]').forEach(b => b.addEventListener('click', () => openStoryModal(Number(b.dataset.editSt))));
+      box.querySelectorAll('[data-del-st]').forEach(b => b.addEventListener('click', () => {
+        stories.splice(Number(b.dataset.delSt), 1);
+        saveJson(STORIES_KEY, stories);
+        renderAdminStories();
+        updateCounts();
+        showToast('Cerita dihapus');
+      }));
+    }
+
+    let editingStoryIdx = -1;
+    function openStoryModal(idx = -1) {
+      editingStoryIdx = idx;
+      const st = idx >= 0 ? stories[idx] : null;
+      document.getElementById('storyModalTitle').textContent = idx >= 0 ? 'Edit Info Cerita' : 'Buat Cerita Baru';
+      document.getElementById('storyTitleInput').value = st?.title || '';
+      document.getElementById('storyGenreInput').value = st?.genre || '';
+      document.getElementById('storySynopsisInput').value = st?.synopsis || '';
+      document.getElementById('storyCoverInput').value = st?.cover || '';
+      document.getElementById('storyModal').classList.add('is-open');
+    }
+    document.getElementById('newStoryBtn').addEventListener('click', () => openStoryModal(-1));
+    document.getElementById('storyCancelBtn').addEventListener('click', () => document.getElementById('storyModal').classList.remove('is-open'));
+    document.getElementById('storyFileInput').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (f) document.getElementById('storyCoverInput').value = await readImageAsCompressedDataUrl(f, 800, 0.78);
+    });
+    document.getElementById('storyForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('storyTitleInput').value.trim();
+      const data = {
+        id: editingStoryIdx >= 0 ? stories[editingStoryIdx].id : `${slugify(title)}-${Date.now().toString().slice(-3)}`,
+        title,
+        genre: document.getElementById('storyGenreInput').value.trim(),
+        synopsis: document.getElementById('storySynopsisInput').value.trim(),
+        cover: document.getElementById('storyCoverInput').value.trim(),
+        chapters: editingStoryIdx >= 0 ? (stories[editingStoryIdx].chapters || []) : []
+      };
+      if (editingStoryIdx >= 0) stories[editingStoryIdx] = data;
+      else stories.unshift(data);
+      saveJson(STORIES_KEY, stories);
+      renderAdminStories();
+      updateCounts();
+      document.getElementById('storyModal').classList.remove('is-open');
+      showToast('Info cerita disimpan');
+    });
+
+    // Render Polaroids
+    let editingPolIdx = -1;
+    function renderAdminPolaroids() {
+      const grid = document.getElementById('adminPolaroidGrid');
+      grid.innerHTML = '';
+      polaroids.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'pol-card';
+        card.innerHTML = `
+          <img src="${esc(p.src)}" class="pol-img" alt="${esc(p.place)}" onerror="this.style.opacity='0.25'">
+          <div class="pol-body">
+            <div class="row-cat">${esc(p.stamp)} · ${esc(p.tag)}</div>
+            <div class="row-title" style="font-size:1rem;">${esc(p.place)}</div>
+          </div>
+          <div class="pol-foot">
+            <button type="button" class="btn btn-sm" data-edit-pol="${idx}">Edit</button>
+            <button type="button" class="btn-danger" data-del-pol="${idx}">Hapus</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      grid.querySelectorAll('[data-edit-pol]').forEach(b => b.addEventListener('click', () => openPolaroidModal(Number(b.dataset.editPol))));
+      grid.querySelectorAll('[data-del-pol]').forEach(b => b.addEventListener('click', () => {
+        polaroids.splice(Number(b.dataset.delPol), 1);
+        saveJson(POLAROIDS_KEY, polaroids);
+        renderAdminPolaroids();
+        updateCounts();
+        showToast('Polaroid dihapus');
+      }));
+    }
+    function openPolaroidModal(idx = -1) {
+      editingPolIdx = idx;
+      const p = idx >= 0 ? polaroids[idx] : null;
+      document.getElementById('polSrcInput').value = p?.src || '';
+      document.getElementById('polTagInput').value = p?.tag || '';
+      document.getElementById('polPlaceInput').value = p?.place || '';
+      document.getElementById('polStampInput').value = p?.stamp || `ARC-0${polaroids.length + 1}`;
+      document.getElementById('polaroidModal').classList.add('is-open');
+    }
+    document.getElementById('newPolaroidBtn').addEventListener('click', () => openPolaroidModal(-1));
+    document.getElementById('polCancelBtn').addEventListener('click', () => document.getElementById('polaroidModal').classList.remove('is-open'));
+    document.getElementById('polFileInput').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (f) document.getElementById('polSrcInput').value = await readImageAsCompressedDataUrl(f, 800, 0.78);
+    });
+    document.getElementById('polaroidForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const item = {
+        src: document.getElementById('polSrcInput').value.trim(),
+        tag: document.getElementById('polTagInput').value.trim(),
+        place: document.getElementById('polPlaceInput').value.trim(),
+        stamp: document.getElementById('polStampInput').value.trim()
+      };
+      if (editingPolIdx >= 0) polaroids[editingPolIdx] = item;
+      else polaroids.push(item);
+      saveJson(POLAROIDS_KEY, polaroids);
+      renderAdminPolaroids();
+      updateCounts();
+      document.getElementById('polaroidModal').classList.remove('is-open');
+      showToast('Kartu polaroid diperbarui');
+    });
+
+    // Flights & Wishes
+    function renderFlights() {
+      const box = document.getElementById('departureStatusList');
+      box.innerHTML = '';
+      const statuses = ['DEPARTED', 'ARRIVED', 'BOARDING', 'SCHEDULED', 'FINAL DEST'];
+      flights.forEach((f, idx) => {
+        const row = document.createElement('div');
+        row.className = 'list-row';
+        row.innerHTML = `
+          <div><div class="row-cat">${esc(f.time)} · ${esc(f.flight)} · ${esc(f.airline)}</div><div class="row-title">${esc(f.to)}</div></div>
+          <select class="flight-select" data-flight-idx="${idx}">${statuses.map(st => `<option value="${st}" ${f.remark === st ? 'selected' : ''}>${st}</option>`).join('')}</select>
+        `;
+        box.appendChild(row);
+      });
+      box.querySelectorAll('[data-flight-idx]').forEach(sel => sel.addEventListener('change', () => {
+        flights[Number(sel.dataset.flightIdx)].remark = sel.value;
+        saveJson(FLIGHTS_KEY, flights);
+        showToast('Status keberangkatan diperbarui');
+      }));
+    }
+
+    function renderAdminWishes() {
+      const box = document.getElementById('adminWishList');
+      box.innerHTML = wishes.length ? '' : '<p class="row-meta">Belum ada daun harapan.</p>';
+      wishes.forEach((w, idx) => {
+        const row = document.createElement('div');
+        row.className = 'list-row';
+        row.innerHTML = `
+          <div><div class="row-cat">${esc(w.title)} · ${esc(w.period)}</div><div class="row-title">${esc(w.goal)}</div><div class="row-meta">Kebiasaan: ${esc(w.habit)} · Dilepaskan: ${esc(w.release)}</div></div>
+          <button type="button" class="btn-danger" data-del-wish="${idx}">Hapus</button>
+        `;
+        box.appendChild(row);
+      });
+      box.querySelectorAll('[data-del-wish]').forEach(btn => btn.addEventListener('click', () => {
+        wishes.splice(Number(btn.dataset.delWish), 1);
+        saveJson(WISHES_KEY, wishes);
+        renderAdminWishes();
+        updateCounts();
+        showToast('Daun harapan dihapus');
+      }));
+    }
+
+    // Forms & Actions
     document.getElementById('heroForm').addEventListener('submit', (e) => {
       e.preventDefault();
       hero = {
@@ -774,107 +1565,79 @@
       showToast('Teks beranda diperbarui');
     });
 
-    // Add Article
-    document.getElementById('articleForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const title = document.getElementById('artTitle').value.trim();
-      const category = document.getElementById('artCategory').value;
-      const read_time = document.getElementById('artReadTime').value.trim() || '5 menit baca';
-      const cover_url = document.getElementById('artCover').value.trim();
-      const body = document.getElementById('artBody').value.trim();
-      if (!title || !body) return;
-      articles.unshift({
-        id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString().slice(-4),
-        title,
-        category,
-        read_time,
-        cover_url,
-        body,
-        date_label: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
-      });
-      saveJson(ARTICLES_KEY, articles);
-      renderAdminArticles();
-      updateStats();
-      e.target.reset();
-      document.getElementById('artReadTime').value = '5 menit baca';
-      showToast('Tulisan baru disimpan');
-    });
-
-    // Add Wish
     document.getElementById('adminWishForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const title = document.getElementById('admWishName').value.trim() || 'Dyandra';
-      const period = document.getElementById('admWishPeriod').value.trim() || '2026–2027';
-      const goal = document.getElementById('admWishGoal').value.trim();
-      const habit = document.getElementById('admWishHabit').value.trim();
-      const release = document.getElementById('admWishRelease').value.trim();
-      if (!goal || !habit || !release) return;
-      wishes.unshift({ title, period, goal, habit, release });
+      wishes.unshift({
+        title: document.getElementById('admWishName').value.trim() || 'Dyandra',
+        period: document.getElementById('admWishPeriod').value.trim() || '2026–2027',
+        goal: document.getElementById('admWishGoal').value.trim(),
+        habit: document.getElementById('admWishHabit').value.trim(),
+        release: document.getElementById('admWishRelease').value.trim()
+      });
       saveJson(WISHES_KEY, wishes);
       renderAdminWishes();
-      updateStats();
+      updateCounts();
       e.target.reset();
       document.getElementById('admWishPeriod').value = '2026–2027';
       showToast('Daun harapan ditempelkan');
     });
 
-    // Change PIN
     document.getElementById('pinChangeForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const pin = document.getElementById('newPinInput').value.trim();
       if (pin.length < 6) return;
       localStorage.setItem(PIN_KEY, pin);
       e.target.reset();
-      showToast('Kode akses berhasil diperbarui');
+      showToast('Kode akses diperbarui');
     });
 
-    // Export JSON
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      const payload = { exportedAt: new Date().toISOString(), hero, articles, wishes, flights };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const payload = { exportedAt: new Date().toISOString(), hero, articles, stories, polaroids, wishes, flights };
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
       a.download = 'dyandra-journey-backup.json';
       a.click();
-      URL.revokeObjectURL(a.href);
       showToast('Cadangan JSON diunduh');
     });
 
-    // Import JSON
     document.getElementById('importJsonInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
         try {
-          const data = JSON.parse(reader.result);
-          if (data.hero) { hero = data.hero; saveJson(HERO_KEY, hero); hydrateHero(); }
-          if (Array.isArray(data.articles)) { articles = data.articles; saveJson(ARTICLES_KEY, articles); }
-          if (Array.isArray(data.wishes)) { wishes = data.wishes; saveJson(WISHES_KEY, wishes); }
-          if (Array.isArray(data.flights)) { flights = data.flights; saveJson(FLIGHTS_KEY, flights); }
-          renderAdminArticles();
-          renderFlights();
-          renderAdminWishes();
-          updateStats();
+          const d = JSON.parse(r.result);
+          if (d.hero) { hero = d.hero; saveJson(HERO_KEY, hero); hydrateHero(); }
+          if (Array.isArray(d.articles)) { articles = d.articles; saveJson(ARTICLES_KEY, articles); }
+          if (Array.isArray(d.stories)) { stories = d.stories; saveJson(STORIES_KEY, stories); }
+          if (Array.isArray(d.polaroids)) { polaroids = d.polaroids; saveJson(POLAROIDS_KEY, polaroids); }
+          if (Array.isArray(d.wishes)) { wishes = d.wishes; saveJson(WISHES_KEY, wishes); }
+          if (Array.isArray(d.flights)) { flights = d.flights; saveJson(FLIGHTS_KEY, flights); }
+          renderAdminArticles(); renderAdminStories(); renderAdminPolaroids(); renderFlights(); renderAdminWishes(); updateCounts();
           showToast('Data JSON berhasil dipulihkan');
-        } catch {
-          showToast('Format file JSON tidak valid');
-        }
+        } catch { showToast('Format JSON tidak valid'); }
       };
-      reader.readAsText(file);
+      r.readAsText(f);
     });
 
-    // Logout
+    document.getElementById('refreshStatsBtn').addEventListener('click', () => {
+      loadAnalytics();
+      showToast('Analitik dimuat ulang');
+    });
+
     document.getElementById('logoutBtn').addEventListener('click', () => {
       sessionStorage.removeItem(SESSION_KEY);
       window.location.href = 'login.html';
     });
 
     hydrateHero();
-    updateStats();
+    updateCounts();
     renderAdminArticles();
+    renderAdminStories();
+    renderAdminPolaroids();
     renderFlights();
     renderAdminWishes();
+    loadAnalytics();
   </script>
 </body>
 </html>
