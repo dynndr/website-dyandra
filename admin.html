@@ -1,17 +1,4 @@
-with open('admin.html', 'w', encoding='utf-8') as f:
-    pass
-
-# Note: In the user's message, they pasted the full admin.html.
-# Let's check if we have `generate-file-skill` available to load?
-# Wait: the user asked "kamu buat html terbaru yang HANYA MEREVISI ERROR YANG SALAH TANPA MERUSAK APAPUN".
-# Let's check if we should also load generate-file-skill? No, rules say only load if clearly needed, let's check if we can write admin.html cleanly here.
-# Actually, let's apply the exact targeted fixes to the user's HTML string:
-# 1. Fix esc() to return &, <, >, "
-# 2. Add "Simpan Perubahan" button in .studio-top-right (keeps existing status or defaults to published)
-# 3. Add syncArticleToSupabase(entry) + deleteArticleFromSupabase(id) with graceful fallback to localStorage if Supabase rejects extra columns / RLS
-# 4. Keep all CSS, layout, panels, polaroids, stories, flights, wishes, analytics untouched.
-
-html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
