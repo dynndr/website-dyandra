@@ -1,4 +1,17 @@
-<!DOCTYPE html>
+with open('admin.html', 'w', encoding='utf-8') as f:
+    pass
+
+# Note: In the user's message, they pasted the full admin.html.
+# Let's check if we have `generate-file-skill` available to load?
+# Wait: the user asked "kamu buat html terbaru yang HANYA MEREVISI ERROR YANG SALAH TANPA MERUSAK APAPUN".
+# Let's check if we should also load generate-file-skill? No, rules say only load if clearly needed, let's check if we can write admin.html cleanly here.
+# Actually, let's apply the exact targeted fixes to the user's HTML string:
+# 1. Fix esc() to return &, <, >, "
+# 2. Add "Simpan Perubahan" button in .studio-top-right (keeps existing status or defaults to published)
+# 3. Add syncArticleToSupabase(entry) + deleteArticleFromSupabase(id) with graceful fallback to localStorage if Supabase rejects extra columns / RLS
+# 4. Keep all CSS, layout, panels, polaroids, stories, flights, wishes, analytics untouched.
+
+html = r'''<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -888,6 +901,7 @@
       </div>
       <div class="studio-top-right">
         <button type="button" class="btn btn-sm" id="studioSaveDraftBtn">Simpan Draft</button>
+        <button type="button" class="btn btn-sm" id="studioSaveChangesBtn">Simpan Perubahan</button>
         <button type="button" class="btn btn-primary btn-sm" id="studioPublishBtn">Publish</button>
       </div>
     </div>
@@ -1113,7 +1127,11 @@
       try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
     }
     function esc(s) {
-      return String(s ?? '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+      return String(s ?? '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
     }
     function slugify(s) {
       return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -1163,6 +1181,68 @@
         return `<iframe src="${esc(embedUrl)}" height="150" allow="autoplay *; encrypted-media *;"></iframe>`;
       }
       return `<div class="row-meta">Link musik tersimpan: ${esc(u)}</div>`;
+    }
+
+    // Supabase sync helpers for articles
+    async function syncArticleToSupabase(entry) {
+      const headers = {
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=merge-duplicates,return=representation'
+      };
+      const payload = {
+        id: entry.id,
+        title: entry.title,
+        subtitle: entry.subtitle || '',
+        category: entry.category,
+        read_time: entry.read_time,
+        cover_url: entry.cover_url || '',
+        music_url: entry.music_url || '',
+        music_label: entry.music_label || '',
+        body: entry.body,
+        status: entry.status,
+        date_label: entry.date_label,
+        updated_at: new Date().toISOString()
+      };
+      let res = await fetch(`${SUPABASE_URL}/rest/v1/articles?on_conflict=id`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok && res.status === 400) {
+        const corePayload = {
+          id: entry.id,
+          title: entry.title,
+          category: entry.category,
+          read_time: entry.read_time,
+          cover_url: entry.cover_url || '',
+          body: entry.body,
+          date_label: entry.date_label
+        };
+        res = await fetch(`${SUPABASE_URL}/rest/v1/articles?on_conflict=id`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(corePayload)
+        });
+      }
+      return res.ok;
+    }
+
+    async function deleteArticleFromSupabase(id) {
+      if (!id) return false;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/articles?id=eq.${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          }
+        });
+        return res.ok;
+      } catch {
+        return false;
+      }
     }
 
     // Load State (merge default articles so user can edit all 3)
@@ -1320,15 +1400,17 @@
       studioOverlay.classList.add('is-open');
     }
 
-    function saveFromStudio(status) {
+    async function saveFromStudio(status) {
       const title = document.getElementById('studioTitle').value.trim();
       const subtitle = document.getElementById('studioSubtitle').value.trim();
       const body = studioBody.innerHTML.trim();
       if (!title) { showToast('Judul belum diisi'); return; }
 
       if (studioState.mode === 'article') {
+        const existing = studioState.articleIdx >= 0 ? articles[studioState.articleIdx] : null;
+        const finalStatus = status || existing?.status || 'published';
         const entry = {
-          id: studioState.articleIdx >= 0 ? articles[studioState.articleIdx].id : `${slugify(title)}-${Date.now().toString().slice(-4)}`,
+          id: existing ? existing.id : `${slugify(title)}-${Date.now().toString().slice(-4)}`,
           title,
           subtitle,
           category: document.getElementById('studioCategory').value,
@@ -1337,25 +1419,37 @@
           music_url: studioState.musicUrl,
           music_label: studioState.musicLabel,
           body,
-          status,
-          date_label: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+          status: finalStatus,
+          date_label: existing?.date_label || new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
         };
         if (studioState.articleIdx >= 0) articles[studioState.articleIdx] = entry;
         else articles.unshift(entry);
         saveJson(ARTICLES_KEY, articles);
         renderAdminArticles();
+        updateCounts();
+        stopPreviewAudio();
+        studioOverlay.classList.remove('is-open');
+
+        const synced = await syncArticleToSupabase(entry).catch(() => false);
+        showToast(
+          synced
+            ? (status === 'published' ? 'Dipublish & tersinkron' : 'Perubahan tersimpan')
+            : 'Tersimpan lokal (cek Supabase)'
+        );
+        return;
       } else {
         const st = stories[studioState.storyIdx];
         if (!Array.isArray(st.chapters)) st.chapters = [];
+        const existingCh = studioState.chapterIdx >= 0 ? st.chapters[studioState.chapterIdx] : null;
         const ch = {
-          id: studioState.chapterIdx >= 0 ? st.chapters[studioState.chapterIdx].id : `bab-${Date.now().toString().slice(-5)}`,
+          id: existingCh ? existingCh.id : `bab-${Date.now().toString().slice(-5)}`,
           title,
           subtitle,
           cover_url: studioState.coverUrl,
           music_url: studioState.musicUrl,
           music_label: studioState.musicLabel,
           body,
-          status,
+          status: status || existingCh?.status || 'published',
           updated_at: new Date().toISOString().slice(0, 10)
         };
         if (studioState.chapterIdx >= 0) st.chapters[studioState.chapterIdx] = ch;
@@ -1366,7 +1460,7 @@
       updateCounts();
       stopPreviewAudio();
       studioOverlay.classList.remove('is-open');
-      showToast(status === 'published' ? 'Berhasil dipublish' : 'Draft disimpan');
+      showToast(status === 'published' ? 'Berhasil dipublish' : 'Perubahan disimpan');
     }
 
     document.getElementById('studioCloseBtn').addEventListener('click', () => {
@@ -1374,6 +1468,7 @@
       studioOverlay.classList.remove('is-open');
     });
     document.getElementById('studioSaveDraftBtn').addEventListener('click', () => saveFromStudio('draft'));
+    document.getElementById('studioSaveChangesBtn').addEventListener('click', () => saveFromStudio(null));
     document.getElementById('studioPublishBtn').addEventListener('click', () => saveFromStudio('published'));
     studioBody.addEventListener('input', updateStudioWordCount);
 
@@ -1517,11 +1612,14 @@
         box.appendChild(row);
       });
       box.querySelectorAll('[data-edit-art]').forEach(b => b.addEventListener('click', () => openArticleStudio(Number(b.dataset.editArt))));
-      box.querySelectorAll('[data-del-art]').forEach(b => b.addEventListener('click', () => {
-        articles.splice(Number(b.dataset.delArt), 1);
+      box.querySelectorAll('[data-del-art]').forEach(b => b.addEventListener('click', async () => {
+        const idx = Number(b.dataset.delArt);
+        const removed = articles[idx];
+        articles.splice(idx, 1);
         saveJson(ARTICLES_KEY, articles);
         renderAdminArticles();
         updateCounts();
+        if (removed?.id) await deleteArticleFromSupabase(removed.id);
         showToast('Catatan dihapus');
       }));
     }
@@ -1812,4 +1910,9 @@
     loadAnalytics();
   </script>
 </body>
-</html>
+</html>'''
+
+with open('admin.html', 'w', encoding='utf-8') as f:
+    f.write(html)
+
+print("Saved admin.html, bytes=", len(html))
