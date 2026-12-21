@@ -1,0 +1,5094 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dyandra's Journey — Vision, Notes & Safe Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --text-ink: #141414;
+      --text-muted: #5C5B57;
+      --accent-blue: #3B5B78;
+      --glow-blue: #2563EB;
+      --accent-gold: #8C6D3F;
+      --accent-leaf: #4A6B53;
+      --navy-deep: #132238;
+      --navy-soft: #DCE5F2;
+      --maroon-deep: #4A1C26;
+      --maroon-rich: #692634;
+      --border-soft: #E6E3DC;
+      --tape-color: rgba(235, 224, 195, 0.92);
+      --safe-bg: #F3F1EC;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrapper {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    /* Header & Account Menu */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 16px;
+      position: relative;
+    }
+
+    .signature-logo {
+      font-family: 'Caveat', cursive;
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      transform: rotate(-3deg);
+      display: inline-block;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .header-account-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .profile-menu-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .profile-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px 4px 5px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-ink);
+      cursor: pointer;
+    }
+
+    .profile-pill:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .profile-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-leaf);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-caret {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .profile-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 205px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 14px 30px rgba(20, 20, 20, 0.1);
+      z-index: 120;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .profile-menu-wrap.open .profile-dropdown-menu {
+      display: flex;
+    }
+
+    .profile-dropdown-header {
+      padding: 7px 10px 8px;
+      border-bottom: 1px dashed var(--border-soft);
+      margin-bottom: 4px;
+    }
+
+    .profile-dropdown-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      line-height: 1.25;
+    }
+
+    .profile-dropdown-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-family: 'Space Mono', monospace;
+    }
+
+    .profile-menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-ink);
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .profile-menu-item:hover {
+      background: var(--safe-bg);
+      color: var(--accent-blue);
+    }
+
+    .profile-menu-item span.menu-arrow {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .profile-menu-divider {
+      height: 1px;
+      background: var(--border-soft);
+      margin: 4px 6px;
+    }
+
+    .profile-menu-item.is-danger {
+      color: var(--accent-gold);
+    }
+
+    .hamburger-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-ink);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3.5px;
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+
+    .hamburger-btn:hover {
+      border-color: var(--accent-blue);
+      background: var(--safe-bg);
+    }
+
+    .hamburger-line {
+      width: 14px;
+      height: 1.6px;
+      border-radius: 2px;
+      background: currentColor;
+      display: block;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(1) {
+      transform: translateY(5.1px) rotate(45deg);
+    }
+
+    .hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(3) {
+      transform: translateY(-5.1px) rotate(-45deg);
+    }
+
+    .hamburger-drawer {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 215px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 14px 30px rgba(20, 20, 20, 0.1);
+      z-index: 125;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .header-account-group.drawer-open .hamburger-drawer {
+      display: flex;
+    }
+
+    .hamburger-drawer a {
+      text-decoration: none;
+      color: var(--text-ink);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 8px 11px;
+      border-radius: 9px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .hamburger-drawer a:hover {
+      background: var(--safe-bg);
+      color: var(--accent-blue);
+    }
+
+    /* Hero */
+    .hero-top {
+      margin-bottom: 32px;
+      padding-bottom: 8px;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .location-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--glow-blue);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(37, 99, 235, 0.8);
+    }
+
+    .hero-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2.9rem, 6.5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero-title span {
+      display: block;
+      font-style: italic;
+      color: var(--accent-blue);
+    }
+
+    .hero-desc {
+      max-width: 720px;
+      font-size: 1.02rem;
+      line-height: 1.78;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      text-align: justify;
+    }
+
+    .hero-desc strong {
+      color: var(--text-ink);
+      font-weight: 600;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background-color: var(--text-ink);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-ink);
+      border: 1px solid var(--border-soft);
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .follow-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .follow-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .follow-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: transform 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .social-icon-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    /* Dream Maps */
+    .dream-maps-wrap {
+      margin: 28px 0 68px;
+    }
+
+    .dream-maps-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .dream-maps-kicker {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #4F46E5;
+      margin-bottom: 4px;
+    }
+
+    .dream-maps-heading {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2.35rem, 5.2vw, 3.35rem);
+      font-weight: 400;
+      color: var(--text-ink);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+
+    .dream-maps-heading em {
+      font-style: italic;
+      background: linear-gradient(120deg, #3B5B78 0%, #4F46E5 55%, #7C3AED 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding-right: 4px;
+    }
+
+    .dotted-map-stage {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      border-radius: 22px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(99, 102, 241, 0.08), transparent 68%),
+        linear-gradient(180deg, #F8F7FC 0%, #FAF9F6 100%);
+      border: 1px solid #DFDCF0;
+      box-shadow: 0 14px 34px rgba(79, 70, 229, 0.06);
+    }
+
+    #dottedWorldCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    .editorial-polaroid {
+      position: absolute;
+      z-index: 2;
+      width: 90px;
+      background: var(--bg-card);
+      padding: 4px 4px 6px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 6px 16px rgba(30, 27, 75, 0.08);
+      transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+      transition: transform 0.22s ease, z-index 0.2s;
+    }
+
+    .editorial-polaroid:hover {
+      transform: translate(-50%, -50%) rotate(0deg) scale(1.08);
+      z-index: 6;
+    }
+
+    .mini-tape {
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 26px;
+      height: 8px;
+      background: var(--tape-color);
+    }
+
+    .editorial-polaroid-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #ECE9E1;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+
+    .editorial-polaroid-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .editorial-polaroid-city {
+      font-family: 'Caveat', cursive;
+      font-size: 0.94rem;
+      line-height: 1.05;
+      color: var(--text-ink);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .editorial-polaroid-country {
+      font-size: 0.54rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.15;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .map-origin-tag {
+      position: absolute;
+      right: 18px;
+      bottom: 14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.18rem;
+      color: var(--text-ink);
+      background: rgba(255, 255, 255, 0.92);
+      padding: 2px 11px;
+      border-radius: 999px;
+      border: 1px solid #DCD8F2;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08);
+    }
+
+    .map-origin-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4F46E5;
+      box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.8);
+      animation: originPulse 2s infinite;
+    }
+
+    @keyframes originPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.8);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(79, 70, 229, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .dotted-map-stage {
+        height: 420px;
+      }
+
+      .editorial-polaroid {
+        width: 68px;
+        padding: 3px 3px 5px;
+      }
+
+      .editorial-polaroid-city {
+        font-size: 0.78rem;
+      }
+
+      .editorial-polaroid-country {
+        font-size: 0.48rem;
+      }
+    }
+
+    /* Polaroid Strip */
+    .polaroid-section {
+      margin: 24px 0 68px;
+    }
+
+    .strip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .strip-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      color: var(--text-muted);
+    }
+
+    .scroll-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .polaroid-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 18px 6px 22px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .polaroid-card {
+      flex: 0 0 212px;
+      scroll-snap-align: start;
+      background: var(--bg-card);
+      padding: 10px 10px 14px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      position: relative;
+      transition: transform 0.22s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 60px;
+      height: 18px;
+      background-color: var(--tape-color);
+    }
+
+    .archive-stamp {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--accent-gold);
+      border: 1px solid rgba(140, 109, 63, 0.35);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .polaroid-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #ECE9E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      margin-bottom: 10px;
+      overflow: hidden;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .polaroid-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .polaroid-tag {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 2px;
+    }
+
+    .polaroid-place {
+      font-family: 'Newsreader', serif;
+      font-size: 0.98rem;
+      line-height: 1.25;
+      color: var(--text-ink);
+      padding-right: 36px;
+    }
+
+    .polaroid-card--more {
+      background: linear-gradient(160deg, #FFFDF9 0%, #F4F1EA 100%);
+      border: 1px dashed #CFC9BC;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .polaroid-more-visual {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 4px;
+      background: rgba(59, 91, 120, 0.06);
+      border: 1px dashed rgba(59, 91, 120, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      gap: 2px;
+    }
+
+    .polaroid-more-count {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.7rem;
+      line-height: 1;
+      color: var(--accent-blue);
+    }
+
+    .polaroid-more-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    .section-block {
+      margin-bottom: 78px;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Newsreader', serif;
+      font-size: 2.1rem;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    /* Interactive Passport Book */
+    .novel-book-section {
+      margin-bottom: 74px;
+    }
+
+    .novel-perspective {
+      perspective: 1600px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .novel-closed-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .novel-passport-cover {
+      width: 100%;
+      max-width: 310px;
+      min-height: 430px;
+      margin: 0 auto;
+      background:
+        radial-gradient(circle at 75% 18%, rgba(122, 162, 206, 0.18), transparent 48%),
+        linear-gradient(155deg, #162844 0%, #24223B 46%, var(--maroon-deep) 100%);
+      border: 1px solid rgba(235, 214, 196, 0.34);
+      border-left: 14px solid #101C30;
+      border-radius: 6px 18px 18px 6px;
+      padding: 20px;
+      color: #F6EFE9;
+      cursor: pointer;
+      position: relative;
+      text-align: center;
+      box-shadow:
+        inset 3px 0 10px rgba(255, 240, 224, 0.1),
+        0 18px 36px rgba(20, 20, 28, 0.18);
+      transform-origin: center center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .novel-passport-cover:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow:
+        inset 3px 0 12px rgba(255, 240, 224, 0.16),
+        0 22px 42px rgba(20, 20, 28, 0.24);
+    }
+
+    .novel-cover-frame {
+      flex: 1;
+      border: 1px solid rgba(236, 218, 201, 0.28);
+      border-radius: 4px 12px 12px 4px;
+      padding: 22px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .novel-passport-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #D7C5CE;
+    }
+
+    .novel-passport-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      line-height: 1.15;
+      color: #FFFDFB;
+      margin-top: 8px;
+    }
+
+    .novel-passport-title em {
+      font-style: italic;
+      color: #E7C9C3;
+    }
+
+    .novel-dandelion-wrap {
+      width: 112px;
+      height: 112px;
+      margin: 8px auto;
+    }
+
+    .novel-cover-bottom {
+      width: 100%;
+      border-top: 1px solid rgba(236, 218, 201, 0.22);
+      padding-top: 10px;
+    }
+
+    .novel-cover-author {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.06rem;
+      color: #F7ECE8;
+    }
+
+    .novel-cover-open-cta {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #DFC7C6;
+    }
+
+    .novel-open-clue {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .diary-open-book {
+      display: none;
+      width: 100%;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #192B47 0%, #3E1C28 100%);
+      border: 1px solid rgba(235, 214, 196, 0.35);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 20px 42px rgba(20, 20, 28, 0.2);
+      transform-origin: center center;
+      transform: scale(0.97);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .diary-open-book.is-open {
+      display: block;
+    }
+
+    .diary-open-book.is-visible {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .diary-pages-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      background: #FCF9F2;
+      border: 1px solid #DFD4BF;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 22% 28%, rgba(59, 91, 120, 0.04) 0%, transparent 45%),
+        repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(140, 109, 63, 0.05) 24px);
+    }
+
+    @media (min-width: 681px) {
+      .diary-pages-grid::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 48.07%;
+        transform: translateX(-50%);
+        width: 16px;
+        background: linear-gradient(90deg, rgba(40, 26, 16, 0.03), rgba(40, 26, 16, 0.16) 50%, rgba(40, 26, 16, 0.03));
+        pointer-events: none;
+        z-index: 3;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .diary-pages-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .diary-page-left {
+      background: rgba(248, 243, 232, 0.85);
+      border-right: 1px dashed #D6C9B1;
+      padding: 20px 20px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    @media (max-width: 680px) {
+      .diary-page-left {
+        border-right: none;
+        border-bottom: 1px dashed #D6C9B1;
+      }
+    }
+
+    .passport-doc-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--maroon-rich);
+      border-bottom: 1px solid rgba(140, 109, 63, 0.25);
+      padding-bottom: 7px;
+      margin-bottom: 12px;
+    }
+
+    .diary-photo-frame {
+      width: 100%;
+      max-width: 215px;
+      aspect-ratio: 3 / 4;
+      margin: 0 auto 10px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 3px solid #FFFFFF;
+      outline: 1px solid #D8CCB6;
+      box-shadow: 0 6px 16px rgba(20, 20, 20, 0.08);
+      background: #ECE9E1;
+      position: relative;
+    }
+
+    .diary-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .diary-photo-cap {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--maroon-deep);
+      margin-top: 2px;
+    }
+
+    .passport-mrz-footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(140, 109, 63, 0.32);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      color: rgba(20, 20, 20, 0.55);
+      line-height: 1.45;
+      text-align: left;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .diary-page-right {
+      background: rgba(255, 253, 248, 0.92);
+      padding: 20px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+    }
+
+    .diary-page-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(140, 109, 63, 0.25);
+      padding-bottom: 8px;
+    }
+
+    .diary-page-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+    }
+
+    .diary-close-btn {
+      background: #F4EDE0;
+      border: 1px solid #D8CCB6;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.72rem;
+      color: var(--text-ink);
+      cursor: pointer;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+    }
+
+    .passport-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px 14px;
+    }
+
+    .diary-entry-item {
+      border-bottom: 1px dashed rgba(140, 109, 63, 0.25);
+      padding-bottom: 6px;
+    }
+
+    .diary-entry-item.is-wide {
+      grid-column: 1 / -1;
+    }
+
+    .diary-entry-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .diary-entry-val {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-ink);
+    }
+
+    .passport-stamps-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      margin-top: 2px;
+    }
+
+    .visa-stamp {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      padding: 5px 8px;
+      opacity: 0.84;
+      user-select: none;
+    }
+
+    .visa-stamp--uk {
+      color: #254E7A;
+      border: 1.6px solid rgba(37, 78, 122, 0.65);
+      border-radius: 5px;
+      transform: rotate(-5deg);
+      box-shadow: inset 0 0 0 1px rgba(37, 78, 122, 0.2);
+    }
+
+    .visa-stamp--tr {
+      color: #8A2432;
+      border: 1.6px double rgba(138, 36, 50, 0.68);
+      border-radius: 999px;
+      padding: 6px 10px;
+      transform: rotate(4deg);
+      text-align: center;
+    }
+
+    .visa-stamp--hu {
+      color: #3D6349;
+      border: 1.6px solid rgba(61, 99, 73, 0.65);
+      border-radius: 4px;
+      transform: rotate(-2.5deg);
+    }
+
+    /* Bio */
+    .bio-box {
+      color: var(--text-muted);
+      max-width: 680px;
+      font-size: 1.02rem;
+      line-height: 1.85;
+      text-align: justify;
+    }
+
+    .bio-box p {
+      margin-bottom: 18px;
+    }
+
+    .bio-box strong {
+      color: var(--text-ink);
+      font-weight: 600;
+    }
+
+    .bio-punchline {
+      color: var(--text-ink);
+      font-weight: 600;
+      margin-top: 6px;
+      margin-bottom: 0 !important;
+    }
+
+    /* Jalan yang jauh jangan lupa pulang & Departure Board */
+    .jjjlp-intro {
+      max-width: 700px;
+      margin-bottom: 26px;
+    }
+
+    .jjjlp-artwork-wrap {
+      margin-bottom: 14px;
+    }
+
+    .jjjlp-handwritten-title {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      font-size: clamp(2.25rem, 4.8vw, 3.05rem);
+      line-height: 0.94;
+      color: var(--text-ink);
+      transform: rotate(-1.5deg);
+      margin-bottom: 6px;
+    }
+
+    .jjjlp-handwritten-title .plane-doodle {
+      align-self: flex-end;
+      width: 62px;
+      height: 28px;
+      margin-bottom: -4px;
+      color: var(--accent-blue);
+    }
+
+    .jjjlp-handwritten-title span.sub-line {
+      color: var(--accent-blue);
+    }
+
+    .aurora-quote {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.16rem;
+      line-height: 1.62;
+      color: var(--text-ink);
+      padding-left: 14px;
+      border-left: 2.5px solid var(--accent-gold);
+      margin: 14px 0 16px;
+    }
+
+    .jjjlp-narrative p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.82;
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    .jjjlp-narrative .jjjlp-punchline {
+      color: var(--text-ink);
+      font-weight: 600;
+      margin-bottom: 0;
+      text-align: left;
+    }
+
+    .departure-board {
+      background: #FFFDF9;
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(20, 20, 28, 0.06);
+    }
+
+    .board-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 15px 22px;
+      background:
+        radial-gradient(circle at 82% 25%, rgba(122, 162, 206, 0.2), transparent 52%),
+        linear-gradient(135deg, #162844 0%, #24223B 52%, var(--maroon-deep) 100%);
+      color: #F6EFE9;
+      border-bottom: 1px solid rgba(235, 214, 196, 0.24);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .board-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFFDFB;
+    }
+
+    .board-terminal-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .board-terminal {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #F6EFE9;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(236, 218, 201, 0.28);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    /* Tabel Departure Board */
+    .board-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding: 4px 22px 16px;
+      background: #FFFDF9;
+    }
+
+    .departure-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.88rem;
+      min-width: 720px;
+    }
+
+    .departure-table th {
+      text-align: left;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5C5B57;
+      padding: 13px 10px;
+      border-bottom: 1px solid #EAE4D7;
+    }
+
+    .departure-table td {
+      padding: 13px 10px;
+      border-bottom: 1px solid #EFEAE0;
+      vertical-align: middle;
+    }
+
+    .departure-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .dep-time {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.01em;
+      color: var(--text-ink);
+      white-space: nowrap;
+    }
+
+    .airline-logo-slot {
+      width: 118px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .airline-logo-svg {
+      width: 114px;
+      height: 26px;
+      display: block;
+      overflow: visible;
+    }
+
+    .dep-flight {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.02em;
+      color: var(--text-ink);
+      white-space: nowrap;
+    }
+
+    .dep-dest {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-ink);
+    }
+
+    .dep-gate {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-ink);
+    }
+
+    .remark-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .rem-arrived {
+      color: #2E6F40;
+      background: #EAF5EE;
+      border-color: #C7E3D0;
+    }
+
+    .rem-departed {
+      color: #57534E;
+      background: #F3F1EC;
+      border-color: #DFDBD2;
+    }
+
+    .rem-boarding {
+      color: #1D4ED8;
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+    }
+
+    .rem-scheduled {
+      color: #926018;
+      background: #FEF7EA;
+      border-color: #F3DEC0;
+    }
+
+    .rem-final {
+      color: #7F1D2D;
+      background: #FDF0F2;
+      border-color: #F4C7CE;
+    }
+
+    /* Field Notes Twine Cards */
+    .cafe-twine-stage {
+      position: relative;
+      padding: 28px 18px 20px;
+      border-radius: 20px;
+      background: var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+
+    .twine-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 30px;
+      height: 2.5px;
+      background: repeating-linear-gradient(
+        90deg,
+        #8C6D3F 0px,
+        #8C6D3F 9px,
+        #B59A72 9px,
+        #B59A72 13px
+      );
+      opacity: 0.72;
+      z-index: 1;
+    }
+
+    .twine-cards-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+      padding-top: 12px;
+    }
+
+    .cafe-slip-card {
+      position: relative;
+      background: #FFFDF9;
+      border: 1px solid #DFD8C8;
+      border-top: 3px solid #D5C8AE;
+      border-radius: 3px 3px 10px 10px;
+      padding: 24px 18px 18px;
+      box-shadow: 0 8px 18px rgba(20, 20, 20, 0.05);
+      transform-origin: top center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cafe-slip-card:nth-child(1) {
+      transform: rotate(-1.6deg);
+    }
+
+    .cafe-slip-card:nth-child(2) {
+      transform: rotate(1.3deg);
+    }
+
+    .cafe-slip-card:nth-child(3) {
+      transform: rotate(-1.1deg);
+    }
+
+    .cafe-slip-card:hover {
+      transform: rotate(0deg) translateY(2px);
+      box-shadow: 0 12px 24px rgba(20, 20, 20, 0.08);
+    }
+
+    .wooden-clip {
+      position: absolute;
+      top: -19px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 26px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #C49A6C, #9C7248);
+      border: 1px solid #7D5935;
+      box-shadow: 0 3px 6px rgba(20, 20, 20, 0.14);
+    }
+
+    .wooden-clip::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      top: 13px;
+      height: 2px;
+      background: rgba(20, 20, 20, 0.28);
+    }
+
+    .slip-ticket-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--accent-gold);
+      border-bottom: 1px dashed #DFD8C8;
+      padding-bottom: 7px;
+      margin-bottom: 10px;
+    }
+
+    .note-heading {
+      font-family: 'Newsreader', serif;
+      font-size: 1.24rem;
+      margin-bottom: 8px;
+      color: var(--text-ink);
+    }
+
+    .note-copy {
+      font-family: 'Newsreader', serif;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* The Three Theory */
+    .three-theory-card {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(125, 168, 224, 0.14), transparent 48%),
+        linear-gradient(155deg, #162842 0%, var(--navy-deep) 60%, #0D1829 100%);
+      color: var(--navy-soft);
+      border-radius: 24px;
+      padding: 34px 36px;
+      border: 1px solid rgba(186, 208, 238, 0.22);
+      box-shadow: 0 18px 38px rgba(13, 24, 41, 0.18);
+    }
+
+    .tt-bridge-stage {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      max-width: 470px;
+      margin: 0 auto 20px;
+      gap: 4px;
+    }
+
+    .tt-the-slot {
+      align-self: start;
+      justify-self: end;
+      padding-top: 10px;
+      padding-right: 4px;
+    }
+
+    .tt-title-italic {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: clamp(2rem, 4.2vw, 2.85rem);
+      line-height: 1;
+      color: #F4F7FC;
+    }
+
+    .tt-digit {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(4.8rem, 11vw, 7.6rem);
+      line-height: 0.88;
+      color: #FFFFFF;
+      text-align: center;
+      padding: 0 6px;
+    }
+
+    .tt-theory-slot {
+      align-self: end;
+      justify-self: start;
+      padding-bottom: 6px;
+      padding-left: 4px;
+    }
+
+    .tt-word-right {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2rem, 4.2vw, 2.85rem);
+      line-height: 1;
+      color: #F4F7FC;
+    }
+
+    .tt-center {
+      text-align: center;
+      padding-bottom: 22px;
+    }
+
+    .tt-desc {
+      max-width: 570px;
+      margin: 0 auto;
+      font-size: 0.96rem;
+      line-height: 1.78;
+      color: #D2DEEE;
+    }
+
+    .tt-foot {
+      display: flex;
+      justify-content: center;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(186, 208, 238, 0.22);
+    }
+
+    .tt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--navy-deep);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .tt-btn:hover {
+      transform: translateY(-1px);
+      background: #E8F0FA;
+    }
+
+    /* Cards & Grids */
+    .three-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .letter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 28px 26px;
+    }
+
+    .letter-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.8;
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    .letter-card p strong {
+      color: var(--text-ink);
+    }
+
+    .letter-sign {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--text-ink);
+      margin-bottom: 0 !important;
+      text-align: left !important;
+    }
+
+    .desk-card {
+      background: var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .desk-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .desk-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.12rem;
+      color: var(--text-ink);
+    }
+
+    /* English Class Tickets */
+    .ticket-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .flight-ticket {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.42fr 18px 0.68fr;
+      border-radius: 22px;
+      overflow: hidden;
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .flight-ticket:hover {
+      transform: translateY(-4px);
+    }
+
+    .flight-ticket--light {
+      background: linear-gradient(150deg, #FFFFFF 0%, #F5F7FA 100%);
+      color: var(--text-ink);
+      border: 1px solid #E2E6EC;
+      box-shadow: 0 14px 30px rgba(20, 20, 20, 0.06);
+    }
+
+    .flight-ticket--dark {
+      background:
+        radial-gradient(circle at 18% 18%, rgba(59, 130, 246, 0.18), transparent 48%),
+        linear-gradient(155deg, #181C22 0%, #0E1014 100%);
+      color: #F8FAFC;
+      border: 1px solid #262B34;
+      box-shadow: 0 16px 34px rgba(10, 13, 18, 0.2);
+    }
+
+    .ticket-main {
+      padding: 22px 20px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .ticket-eyebrow {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .flight-ticket--light .ticket-eyebrow {
+      color: #52799E;
+    }
+
+    .flight-ticket--dark .ticket-eyebrow {
+      color: #93C5FD;
+    }
+
+    .ticket-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.62rem;
+      line-height: 1.12;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .flight-ticket--dark .ticket-title em {
+      font-style: italic;
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+
+    .ticket-desc {
+      font-size: 0.83rem;
+      line-height: 1.55;
+    }
+
+    .flight-ticket--light .ticket-desc {
+      color: var(--text-muted);
+    }
+
+    .flight-ticket--dark .ticket-desc {
+      color: #CBD5E1;
+    }
+
+    .ticket-perks {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+      font-size: 0.78rem;
+      color: #E2E8F0;
+      margin-top: 8px;
+    }
+
+    .ticket-perks li::before {
+      content: "✓ ";
+      color: #60A5FA;
+      font-weight: 700;
+    }
+
+    .ticket-route {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(120, 130, 145, 0.25);
+    }
+
+    .route-point {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .route-point.right {
+      text-align: right;
+    }
+
+    .route-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.65;
+    }
+
+    .route-code {
+      font-family: 'Newsreader', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .route-line {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .route-line::before {
+      content: "";
+      width: 100%;
+      border-top: 1.5px dashed rgba(120, 130, 145, 0.45);
+    }
+
+    .route-plane {
+      position: relative;
+      z-index: 2;
+      padding: 0 6px;
+      font-size: 0.86rem;
+      line-height: 1;
+    }
+
+    .flight-ticket--light .route-plane {
+      background: #F7F9FB;
+      color: var(--accent-blue);
+    }
+
+    .flight-ticket--dark .route-plane {
+      background: #12151B;
+      color: #93C5FD;
+    }
+
+    .ticket-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ticket-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .flight-ticket--light .ticket-pill {
+      background: var(--text-ink);
+      color: #FFFFFF;
+    }
+
+    .flight-ticket--dark .ticket-pill {
+      background: #2563EB;
+      color: #FFFFFF;
+    }
+
+    .ticket-quota-note {
+      font-size: 0.72rem;
+      font-family: 'Space Mono', monospace;
+      opacity: 0.75;
+    }
+
+    .ticket-divider {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .ticket-divider::before {
+      content: "";
+      border-left: 2px dashed rgba(130, 140, 155, 0.35);
+      height: 100%;
+    }
+
+    .ticket-stub {
+      padding: 22px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    .flight-ticket--light .ticket-stub {
+      background: rgba(226, 234, 244, 0.34);
+      color: var(--text-ink);
+    }
+
+    .flight-ticket--dark .ticket-stub {
+      background: rgba(255, 255, 255, 0.03);
+      color: #F8FAFC;
+    }
+
+    .stub-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.7;
+    }
+
+    .stub-price {
+      font-family: 'Newsreader', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .flight-ticket--light .stub-price {
+      color: var(--accent-blue);
+    }
+
+    .flight-ticket--dark .stub-price {
+      color: #93C5FD;
+    }
+
+    .stub-unit {
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.72;
+    }
+
+    .stub-barcode {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2.5px;
+      height: 28px;
+      width: 100%;
+      max-width: 72px;
+      opacity: 0.62;
+    }
+
+    .stub-barcode span {
+      display: block;
+      width: 2px;
+      border-radius: 2px;
+    }
+
+    .flight-ticket--light .stub-barcode span {
+      background: #6482A1;
+    }
+
+    .flight-ticket--dark .stub-barcode span {
+      background: #93C5FD;
+    }
+
+    .stub-barcode span:nth-child(odd) {
+      height: 26px;
+    }
+
+    .stub-barcode span:nth-child(even) {
+      height: 18px;
+    }
+
+    .stub-barcode span:nth-child(3n) {
+      width: 3px;
+      height: 23px;
+    }
+
+    @media (max-width: 780px) {
+      .ticket-pair-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flight-ticket {
+        grid-template-columns: 1fr;
+      }
+
+      .ticket-divider {
+        height: 18px;
+        width: 100%;
+        align-items: center;
+      }
+
+      .ticket-divider::before {
+        border-left: none;
+        border-top: 2px dashed rgba(130, 140, 155, 0.35);
+        width: 100%;
+        height: 0;
+      }
+
+      .ticket-stub {
+        flex-direction: row;
+        padding: 14px 20px 18px;
+        text-align: left;
+      }
+    }
+
+    /* Section Khusus Ruang Belajar */
+    .ruang-belajar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 740px) {
+      .ruang-belajar-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .study-hub-card {
+      background: linear-gradient(155deg, #FFFDF9 0%, #F4F7FB 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 26px 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 10px 26px rgba(20, 20, 20, 0.035);
+    }
+
+    .study-hub-card--zoom {
+      background: linear-gradient(155deg, #FFFDF9 0%, #F6F3EC 100%);
+    }
+
+    .study-hub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .study-hub-kicker {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+    }
+
+    .study-hub-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(74, 107, 83, 0.12);
+      color: var(--accent-leaf);
+      border: 1px solid rgba(74, 107, 83, 0.26);
+    }
+
+    .study-hub-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.56rem;
+      font-weight: 400;
+      line-height: 1.18;
+      color: var(--text-ink);
+      margin-top: 8px;
+      margin-bottom: 8px;
+    }
+
+    .study-hub-title em {
+      font-style: italic;
+      color: var(--accent-blue);
+    }
+
+    .study-hub-desc {
+      font-size: 0.91rem;
+      line-height: 1.68;
+      color: var(--text-muted);
+    }
+
+    .study-hub-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    .study-hub-meta span {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .study-hub-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    /* Notes & Renungan */
+    .notes-editorial-header {
+      border-bottom: 1.5px solid var(--text-ink);
+      padding-bottom: 22px;
+      margin-bottom: 20px;
+    }
+
+    .notes-hero-heading {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2.85rem, 6vw, 4.1rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      color: var(--text-ink);
+      margin-bottom: 12px;
+    }
+
+    .notes-hero-heading span {
+      color: #E5A93B;
+    }
+
+    .notes-subcopy {
+      font-family: 'Newsreader', serif;
+      color: var(--text-muted);
+      max-width: 670px;
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 22px;
+    }
+
+    .filter-pill {
+      background: transparent;
+      border: 1px solid var(--border-soft);
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-family: inherit;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      background: var(--text-ink);
+      color: #FFFFFF;
+      border-color: var(--text-ink);
+    }
+
+    .notes-editorial-showcase {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 28px;
+      align-items: start;
+      padding-bottom: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .notes-editorial-showcase {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+    }
+
+    .note-featured-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      padding-right: 12px;
+      border-right: 1px solid var(--border-soft);
+    }
+
+    @media (max-width: 760px) {
+      .note-featured-card {
+        padding-right: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border-soft);
+        padding-bottom: 20px;
+      }
+    }
+
+    .note-featured-cover {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #232220;
+      margin-bottom: 14px;
+    }
+
+    .note-featured-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .note-featured-card:hover .note-featured-cover img {
+      transform: scale(1.03);
+    }
+
+    .note-featured-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 20, 20, 0.12) 0%, rgba(20, 20, 20, 0.68) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .note-featured-overlay-title {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 2.5vw, 1.72rem);
+      line-height: 1.22;
+      color: #F6D365;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .note-featured-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.48rem;
+      font-weight: 400;
+      line-height: 1.24;
+      color: var(--text-ink);
+      margin-bottom: 4px;
+      transition: color 0.18s ease;
+    }
+
+    .note-featured-card:hover .note-featured-title {
+      color: var(--accent-blue);
+    }
+
+    .note-subtitle {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.4;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .note-side-subtitle {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      line-height: 1.35;
+      color: var(--accent-blue);
+      margin-top: 4px;
+      margin-bottom: 2px;
+    }
+
+    .note-read-more {
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+    }
+
+    .note-featured-excerpt {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .note-meta-line {
+      font-family: 'Newsreader', serif;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .notes-side-stack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .note-side-item {
+      display: grid;
+      grid-template-columns: 1fr 94px;
+      gap: 16px;
+      align-items: start;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-soft);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .note-side-item:first-child {
+      padding-top: 2px;
+    }
+
+    .note-side-item:last-child {
+      border-bottom: none;
+    }
+
+    .note-side-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.38rem;
+      font-weight: 400;
+      line-height: 1.22;
+      color: var(--text-ink);
+      margin-bottom: 6px;
+      display: inline;
+      background-image: linear-gradient(#E5A93B, #E5A93B);
+      background-size: 0% 2px;
+      background-repeat: no-repeat;
+      background-position: left bottom;
+      transition: background-size 0.25s ease, color 0.18s ease;
+    }
+
+    .note-side-item:hover .note-side-title {
+      background-size: 100% 2px;
+      color: var(--text-ink);
+    }
+
+    .note-side-excerpt {
+      font-size: 0.84rem;
+      line-height: 1.56;
+      color: var(--text-muted);
+      margin-top: 6px;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .note-side-thumb {
+      width: 94px;
+      height: 108px;
+      border-radius: 3px;
+      overflow: hidden;
+      background: var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    .note-side-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .notes-more-row {
+      margin-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-editorial-square {
+      background-color: #1A1A1A;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 11px 22px;
+      border-radius: 2px;
+      font-family: 'Newsreader', serif;
+      font-size: 0.94rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-editorial-square:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* Rak Cerita Dyandra */
+    .novel-rack-section {
+      margin: 64px 0;
+    }
+
+    .novel-rack-heading {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.45rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text-ink);
+      margin-bottom: 10px;
+    }
+
+    .novel-rack-heading em {
+      font-style: italic;
+      color: var(--accent-blue);
+    }
+
+    .novel-rack-sub {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 590px;
+      line-height: 1.78;
+      margin-bottom: 26px;
+    }
+
+    .novel-rack-sheet {
+      background: #FFFDF9;
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      padding: 28px 26px;
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .novel-rack-sheet {
+        grid-template-columns: 1fr;
+        padding: 22px 18px;
+        gap: 22px;
+      }
+    }
+
+    .novel-swipe-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .novel-cover-stage {
+      width: 100%;
+      max-width: 196px;
+      aspect-ratio: 2 / 3;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid #DDD5C5;
+      background: #F4F1EA;
+      transform: rotate(-1.2deg);
+      transition: transform 0.25s ease;
+      touch-action: pan-y;
+      user-select: none;
+      cursor: grab;
+      position: relative;
+    }
+
+    .novel-cover-stage:hover {
+      transform: rotate(0deg);
+    }
+
+    .novel-cover-stage:active {
+      cursor: grabbing;
+    }
+
+    .novel-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .novel-cover-paper {
+      width: 100%;
+      height: 100%;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(170deg, #FBF9F4 0%, #EFEAE0 100%);
+      color: #171716;
+      border-left: 3px solid rgba(59, 91, 120, 0.35);
+    }
+
+    .novel-cover-paper__top {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: #615F5A;
+    }
+
+    .novel-cover-paper__title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.38rem;
+      line-height: 1.18;
+      font-weight: 400;
+      color: #171716;
+    }
+
+    .novel-cover-paper__foot {
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      color: #3B5B78;
+    }
+
+    .novel-swipe-controls {
+      width: 100%;
+      max-width: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .novel-arrow-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: transparent;
+      color: var(--text-ink);
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .novel-arrow-btn:hover {
+      border-color: var(--text-ink);
+    }
+
+    .novel-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .novel-dot-btn {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: none;
+      background: #CFC9BC;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .novel-dot-btn.is-active {
+      background: var(--text-ink);
+      transform: scale(1.25);
+    }
+
+    .novel-swipe-hint {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .novel-info-column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .novel-book-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.6rem, 3.1vw, 2.1rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text-ink);
+    }
+
+    .novel-genre-line {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .novel-synopsis-text {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      max-width: 520px;
+    }
+
+    .novel-action-row {
+      margin-top: 10px;
+    }
+
+    .novel-read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-ink);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid var(--text-ink);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .novel-read-link:hover {
+      color: var(--accent-blue);
+      border-bottom-color: var(--accent-blue);
+    }
+
+    /* Wall Dreams & Pohon Harapan */
+    .dream-paper-intro {
+      display: grid;
+      grid-template-columns: 0.96fr 1.14fr;
+      gap: 28px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 740px) {
+      .dream-paper-intro {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wall-dreams-sheet {
+      position: relative;
+      background: #FFFDF8;
+      border: 1px solid #E5DEC9;
+      border-radius: 6px 6px 14px 14px;
+      padding: 28px 22px 22px;
+      box-shadow: 0 10px 24px rgba(20, 20, 20, 0.05);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 29px,
+        rgba(59, 91, 120, 0.11) 30px
+      );
+    }
+
+    .sheet-tape-left,
+    .sheet-tape-right {
+      position: absolute;
+      top: -9px;
+      width: 54px;
+      height: 16px;
+      background: var(--tape-color);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .sheet-tape-left {
+      left: 26px;
+      transform: rotate(-4deg);
+    }
+
+    .sheet-tape-right {
+      right: 26px;
+      transform: rotate(3.5deg);
+    }
+
+    .wall-dreams-heading {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      color: var(--text-ink);
+      margin-bottom: 10px;
+    }
+
+    .wall-dreams-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.32rem;
+      color: var(--text-ink);
+    }
+
+    .wall-dreams-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dream-check-done {
+      color: var(--accent-leaf);
+      font-weight: 700;
+    }
+
+    .dream-box-pending {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .dream-crossed {
+      text-decoration: line-through;
+      text-decoration-color: #C25959;
+      text-decoration-thickness: 1.5px;
+      color: var(--text-muted);
+    }
+
+    .dream-next-item {
+      color: var(--accent-blue);
+    }
+
+    .sheet-sign {
+      margin-top: 12px;
+      text-align: right;
+      font-family: 'Caveat', cursive;
+      font-size: 1.18rem;
+      color: var(--text-muted);
+    }
+
+    .dream-narrative-box .narrative-kicker {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .dream-narrative-box h3 {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.75rem, 3.4vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1.14;
+      color: var(--text-ink);
+      margin-bottom: 12px;
+    }
+
+    .dream-narrative-box h3 em {
+      font-style: italic;
+      color: var(--accent-blue);
+    }
+
+    .dream-narrative-box p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.72;
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    .dream-narrative-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    /* Ruang Aman */
+    .safe-cover-card {
+      background-color: var(--safe-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: 0 10px 26px rgba(20, 20, 20, 0.03);
+    }
+
+    .safe-cover-kicker {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .safe-cover-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.75rem, 3.4vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text-ink);
+      margin-bottom: 10px;
+    }
+
+    .safe-cover-title em {
+      font-style: italic;
+      color: var(--accent-blue);
+    }
+
+    .safe-cover-desc {
+      max-width: 640px;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.72;
+      margin-bottom: 18px;
+    }
+
+    .flight-path-stage {
+      position: relative;
+      width: 100%;
+      height: 92px;
+      margin-bottom: 6px;
+    }
+
+    .flight-path-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    .paper-plane-mover {
+      offset-path: path("M 36 58 C 175 10, 275 86, 470 36 C 635 -4, 735 76, 904 28");
+      offset-rotate: auto;
+      animation: glideAlongPath 7.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glideAlongPath {
+      0% {
+        offset-distance: 0%;
+      }
+
+      100% {
+        offset-distance: 100%;
+      }
+    }
+
+    .safe-phases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 700px) {
+      .safe-phases-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .safe-phase-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px 18px 20px;
+    }
+
+    .safe-phase-step {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .safe-phase-name {
+      font-family: 'Newsreader', serif;
+      font-size: 1.24rem;
+      color: var(--text-ink);
+      margin-bottom: 6px;
+    }
+
+    .safe-phase-copy {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.58;
+    }
+
+    /* Footer */
+    .editorial-footer {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 52px;
+      margin-top: 80px;
+    }
+
+    .footer-top-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 44px;
+    }
+
+    @media (max-width: 720px) {
+      .footer-top-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-brand-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-ink);
+      margin-bottom: 6px;
+    }
+
+    .footer-brand-italic {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-ink);
+      margin-bottom: 8px;
+    }
+
+    .footer-brand-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .footer-col-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-ink);
+      font-size: 0.9rem;
+      opacity: 0.85;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+      color: var(--accent-blue);
+    }
+
+    .footer-bottom-bar {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-bottom-actions {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .footer-bottom-actions a {
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-bottom-actions a:hover {
+      color: var(--text-ink);
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="wrapper">
+    <header>
+      <a href="index.html" class="signature-logo">dyandra</a>
+      <nav aria-label="Utama">
+        <div class="header-account-group" id="headerAccountGroup">
+          <div class="profile-menu-wrap" id="profileMenuWrap">
+            <a href="member-login.html" id="headerProfileBtn" class="profile-pill" title="Menu Member" aria-haspopup="menu" aria-expanded="false">
+              <span class="profile-avatar" id="headerProfileAvatar">M</span>
+              <span id="headerProfileName">Masuk</span>
+              <span class="profile-caret" id="headerProfileCaret" aria-hidden="true">▾</span>
+            </a>
+            <div class="profile-dropdown-menu" id="profileDropdownMenu" role="menu">
+              <div class="profile-dropdown-header">
+                <div class="profile-dropdown-name" id="dropdownMemberName">Member</div>
+                <div class="profile-dropdown-sub" id="dropdownMemberSub">MEMBER SPACE</div>
+              </div>
+              <a href="member.html?tab=desk" class="profile-menu-item" role="menuitem">
+                <span>Member Desk</span>
+                <span class="menu-arrow">→</span>
+              </a>
+              <a href="member.html?tab=wishlist" class="profile-menu-item" role="menuitem">
+                <span>Wishlist</span>
+                <span class="menu-arrow">→</span>
+              </a>
+              <a href="member.html?tab=weekly" class="profile-menu-item" role="menuitem">
+                <span>Weekly Target</span>
+                <span class="menu-arrow">→</span>
+              </a>
+              <a href="member.html?tab=progress" class="profile-menu-item" role="menuitem">
+                <span>Progress</span>
+                <span class="menu-arrow">→</span>
+              </a>
+              <a href="leaderboard.html" class="profile-menu-item" role="menuitem">
+                <span>Leaderboard</span>
+                <span class="menu-arrow">→</span>
+              </a>
+              <div class="profile-menu-divider"></div>
+              <button type="button" class="profile-menu-item is-danger" id="switchMemberAccountBtn" role="menuitem">
+                <span>Ganti / Keluar Akun</span>
+                <span class="menu-arrow">↺</span>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="hamburger-btn"
+            id="hamburgerBtn"
+            aria-label="Menu bagian halaman"
+            aria-expanded="false"
+            aria-controls="hamburgerDrawer"
+          >
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+
+          <div class="hamburger-drawer" id="hamburgerDrawer" role="menu">
+            <a href="#tentang" role="menuitem">Tentang</a>
+            <a href="#departure-board" role="menuitem">Departure</a>
+            <a href="#the-three-theory" role="menuitem">Three Theory</a>
+            <a href="#kelas-bahasa" role="menuitem">Kelas</a>
+            <a href="#ruang-belajar" role="menuitem">Ruang Belajar</a>
+            <a href="#corner-tulisan" role="menuitem">Catatan & Renungan</a>
+            <a href="#rak-cerita-dyandra" role="menuitem">Rak Cerita</a>
+            <a href="#pohon-harapan" role="menuitem">Mimpi & Harapan</a>
+            <a href="#ruang-aman" role="menuitem">Ruang Aman</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero-top">
+      <div class="location-pill">
+        <span class="location-dot"></span>
+        DELI SERDANG → BEYOND THE HORIZON
+      </div>
+      <h1 class="hero-title">
+        dyandra's
+        <span>journey</span>
+      </h1>
+      <p class="hero-desc">
+        Seorang pemimpi yang merancang masa depan lewat <strong>strategi</strong>, <strong>kata-kata</strong>, dan pemahaman akan <strong>jiwa manusia</strong>. Di ruang ini kamu bisa belajar <strong>bahasa Inggris</strong>, membaca <strong>catatan psikologi</strong>, menumbuhkan target mingguan, merancang mimpi setahun, dan menitipkan ceritamu di <strong>ruang aman</strong> tanpa takut dihakimi.
+      </p>
+      <div class="cta-group">
+        <a href="#corner-tulisan" class="btn-primary">Baca catatan & renungan →</a>
+        <a href="#departure-board" class="btn-secondary">Lihat rute perjalanan</a>
+      </div>
+
+      <div class="follow-strip">
+        <span class="follow-label">IKUTIN PERJALANANKU</span>
+        <div class="follow-icons">
+          <a href="https://www.instagram.com/dynndr_" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn" title="LinkedIn">
+            in
+          </a>
+          <a href="https://substack.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Substack" title="Substack">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 2H2v2.8h20V2zm0 5.6H2v2.8h20V7.6zM2 13.2V22l10-5.4L22 22v-8.8H2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dream-maps-wrap" aria-label="My dream maps">
+      <div class="dream-maps-header">
+        <span class="dream-maps-kicker">HORIZON ATLAS · COORDINATES</span>
+        <h2 class="dream-maps-heading">my <em>dream</em> maps.</h2>
+      </div>
+      <div class="dotted-map-stage">
+        <canvas id="dottedWorldCanvas"></canvas>
+
+        <div class="editorial-polaroid" style="left: 44%; top: 18%; --rot: -3deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/2206473200/photo/aerial-view-of-tower-bridge-and-the-city-of-london-at-sunrise-uk.jpg?s=612x612&w=0&k=20&c=a-2u_WE8pGR-d1Ff5PKYujKNvk7-Zvv8LHQq3cBwkRo=" alt="London, UK"></div>
+          <div class="editorial-polaroid-city">London</div>
+          <div class="editorial-polaroid-country">UK</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 58%; top: 24%; --rot: 2.5deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://cambridgealumnitours.co.uk/wp-content/uploads/sites/1674/2021/11/Oxford-icnoic-arhitecture-pic-.jpg?w=1000&h=1000&zoom=2" alt="Oxford, UK"></div>
+          <div class="editorial-polaroid-city">Oxford</div>
+          <div class="editorial-polaroid-country">UK</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 69%; top: 17%; --rot: -2deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Bridge_of_Sighs%2C_St_John%27s_College%2C_Cambridge%2C_UK_-_Diliff.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Cambridge, UK"></div>
+          <div class="editorial-polaroid-city">Cambridge</div>
+          <div class="editorial-polaroid-country">UK</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 34%; top: 34%; --rot: 3deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://www.grayline.com/wp-content/uploads/2026/09/shutterstock_2717490271-scaled.jpg" alt="Edinburgh, UK"></div>
+          <div class="editorial-polaroid-city">Edinburgh</div>
+          <div class="editorial-polaroid-country">UK</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 81%; top: 31%; --rot: -2.5deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/1137568153/photo/cherry-blossoms-in-spring-seoul-in-korea.jpg?s=612x612&w=0&k=20&c=SP8py_0WQrn4mMFdrd0bvk7-MfRWxJl6C3AsHxJq8ck=" alt="Seoul, South Korea"></div>
+          <div class="editorial-polaroid-city">Seoul</div>
+          <div class="editorial-polaroid-country">South Korea</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 50%; top: 45%; --rot: 2deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://nordivatours.com/wp-content/uploads/2025/05/13-best-fjords-in-Norway-to-see-and-visit-2.jpg" alt="Oslo, Norwegia"></div>
+          <div class="editorial-polaroid-city">Oslo</div>
+          <div class="editorial-polaroid-country">Norwegia</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 22%; top: 53%; --rot: -2deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://www.germanymagazine.de/wp-content/uploads/2021/06/Berlin-Landmarks-Foto-5.jpg" alt="Berlin, Jerman"></div>
+          <div class="editorial-polaroid-city">Berlin</div>
+          <div class="editorial-polaroid-country">Jerman</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 63%; top: 56%; --rot: 2.5deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/623930840/photo/switzerland-alps-panorama-at-sunset-from-lake-geneva.jpg?s=612x612&w=0&k=20&c=YnZIdXYauhsGUMrHuSF2A3omu0ahGADDxzWRcunwOBM=" alt="Zurich, Swiss"></div>
+          <div class="editorial-polaroid-city">Zurich</div>
+          <div class="editorial-polaroid-country">Swiss</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 36%; top: 72%; --rot: -1.8deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://www.royalcaribbean.com/media-assets/pmc/content/dam/shore-x/paris-le-havre-leh/lh05-a-taste-of-paris/stock-photo-paris-street-at-night-with-the-arc-de-triomphe-in-paris-france-315886463.jpg?w=1920" alt="Paris, Prancis"></div>
+          <div class="editorial-polaroid-city">Paris</div>
+          <div class="editorial-polaroid-country">Prancis</div>
+        </div>
+
+        <div class="editorial-polaroid" style="left: 56%; top: 76%; --rot: 2.2deg;">
+          <div class="mini-tape"></div>
+          <div class="editorial-polaroid-photo"><img src="https://wp.internationaltraveller.com/wp-content/uploads/2023/07/LittleIslandNYC.jpg?quality=80&w=640" alt="New York, USA"></div>
+          <div class="editorial-polaroid-city">New York</div>
+          <div class="editorial-polaroid-country">USA</div>
+        </div>
+
+        <div class="map-origin-tag">
+          <span class="map-origin-pulse" aria-hidden="true"></span>
+          Deli Serdang ✈
+        </div>
+      </div>
+    </section>
+
+    <section class="polaroid-section" id="jejak">
+      <div class="strip-header">
+        <span class="strip-caption">arsip langkah & jejak pilihan ↗</span>
+        <span class="scroll-hint">Geser ke samping · 6 sorotan & lainnya →</span>
+      </div>
+      <div class="polaroid-track">
+        <div class="polaroid-card">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto1.jpg" alt="Duta Siswa Pendidikan" onerror="this.outerHTML='<span>foto1.jpg</span>'"></div>
+          <div class="polaroid-tag">DUTA PENDIDIKAN</div>
+          <div class="polaroid-place">Duta Siswa Pendidikan Deli Serdang</div>
+          <span class="archive-stamp">ARC-01</span>
+        </div>
+        <div class="polaroid-card">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto4.jpg" alt="Olimpiade Sosiologi" onerror="this.outerHTML='<span>foto4.jpg</span>'"></div>
+          <div class="polaroid-tag">RUNNER-UP · INASO</div>
+          <div class="polaroid-place">Olimpiade Nasional Sosiologi</div>
+          <span class="archive-stamp">ARC-02</span>
+        </div>
+        <div class="polaroid-card">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto9.jpg" alt="Mental Health Campaigner Cerita by SoCo" onerror="this.outerHTML='<span>foto9.jpg</span>'"></div>
+          <div class="polaroid-tag">MENTAL HEALTH CAMPAIGNER</div>
+          <div class="polaroid-place">Cerita by SoCo</div>
+          <span class="archive-stamp">ARC-03</span>
+        </div>
+        <div class="polaroid-card">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto8.jpg" alt="Founder Komunitas" onerror="this.outerHTML='<span>foto8.jpg</span>'"></div>
+          <div class="polaroid-tag">FOUNDER</div>
+          <div class="polaroid-place">Phoenix Aurora & EduCreators</div>
+          <span class="archive-stamp">ARC-04</span>
+        </div>
+        <div class="polaroid-card">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto10.jpg" alt="AIESEC in USU" onerror="this.outerHTML='<span>foto10.jpg</span>'"></div>
+          <div class="polaroid-tag">BMKT DEPT</div>
+          <div class="polaroid-place">AIESEC in Universitas Sumatera Utara</div>
+          <span class="archive-stamp">ARC-05</span>
+        </div>
+        <div class="polaroid-card">
+          <div class="tape"></div>
+          <div class="polaroid-photo"><img src="foto11.jpg" alt="Universitas Sumatera Utara" onerror="this.outerHTML='<span>foto11.jpg</span>'"></div>
+          <div class="polaroid-tag">D3 ENGLISH</div>
+          <div class="polaroid-place">Universitas Sumatera Utara (USU)</div>
+          <span class="archive-stamp">ARC-06</span>
+        </div>
+        <div class="polaroid-card polaroid-card--more">
+          <div class="tape"></div>
+          <div class="polaroid-more-visual">
+            <span class="polaroid-more-count">+6</span>
+            <span class="polaroid-more-sub">JEJAK & PERAN</span>
+          </div>
+          <div class="polaroid-tag">ARSIP LAINNYA</div>
+          <div class="polaroid-place">& lainnya di balik layar</div>
+          <span class="archive-stamp">ETC</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="novel-book-section" id="buku-paspor" aria-label="Buku paspor biru maroon di tengah halaman">
+      <div class="novel-perspective">
+        <div class="novel-closed-wrap" id="diaryClosedWrap">
+          <div class="novel-passport-cover" id="diaryCoverBtn" role="button" tabindex="0" aria-expanded="false" aria-controls="diaryOpenBook" aria-label="Buka buku paspor Notes to My Future Self">
+            <div class="novel-cover-frame">
+              <div>
+                <div class="novel-passport-tag">PASPOR / PASSPORT</div>
+                <h2 class="novel-passport-title">Notes to My<br><em>Future Self</em></h2>
+              </div>
+
+              <svg class="novel-dandelion-wrap" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <path d="M60 108 C59 84, 61 66, 60 52" stroke="#ECD8D4" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M60 88 C51 82, 45 84, 41 89" stroke="#C5D5E8" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M60 82 C69 76, 75 78, 79 84" stroke="#C5D5E8" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="60" cy="48" r="2.8" fill="#FFF7F5"/>
+                <circle cx="60" cy="48" r="16" stroke="#ECD8D4" stroke-width="0.7" stroke-dasharray="1.8 2.6" opacity="0.65"/>
+                <line x1="60" y1="48" x2="60" y2="21" stroke="#ECD8D4" stroke-width="0.8"/>
+                <circle cx="60" cy="20" r="1.5" fill="#FFF7F5"/>
+                <line x1="60" y1="48" x2="74" y2="25" stroke="#ECD8D4" stroke-width="0.8"/>
+                <circle cx="74.5" cy="24.5" r="1.4" fill="#FFF7F5"/>
+                <line x1="60" y1="48" x2="84" y2="35" stroke="#ECD8D4" stroke-width="0.8"/>
+                <circle cx="84.5" cy="34.5" r="1.4" fill="#FFF7F5"/>
+                <line x1="60" y1="48" x2="87" y2="48" stroke="#ECD8D4" stroke-width="0.8"/>
+                <circle cx="87.5" cy="48" r="1.4" fill="#FFF7F5"/>
+                <line x1="60" y1="48" x2="83" y2="62" stroke="#ECD8D4" stroke-width="0.8"/>
+                <circle cx="83.5" cy="62.5" r="1.4" fill="#FFF7F5"/>
+                <line x1="60" y1="48" x2="72" y2="71" stroke="#ECD8D4" stroke-width="0.8"/>
+                <circle cx="72.5" cy="71.5" r="1.4" fill="#FFF7F5"/>
+                <line x1="60" y1="48" x2="46" y2="25" stroke="#ECD8D4" stroke-width="0.8"/>
+                <circle cx="45.5" cy="24.5" r="1.4" fill="#FFF7F5"/>
+                <line x1="60" y1="48" x2="36" y2="35" stroke="#ECD8D4" stroke-width="0.8"/>
+                <circle cx="35.5" cy="34.5" r="1.4" fill="#FFF7F5"/>
+                <line x1="60" y1="48" x2="33" y2="48" stroke="#ECD8D4" stroke-width="0.8"/>
+                <circle cx="32.5" cy="48" r="1.4" fill="#FFF7F5"/>
+                <line x1="60" y1="48" x2="37" y2="62" stroke="#ECD8D4" stroke-width="0.8"/>
+                <circle cx="36.5" cy="62.5" r="1.4" fill="#FFF7F5"/>
+                <line x1="60" y1="48" x2="48" y2="71" stroke="#ECD8D4" stroke-width="0.8"/>
+                <circle cx="47.5" cy="71.5" r="1.4" fill="#FFF7F5"/>
+                <path d="M89 41 Q99 36 107 31" stroke="#C5D5E8" stroke-width="0.75" stroke-dasharray="1.5 2"/>
+                <circle cx="107.5" cy="30.5" r="1.3" fill="#FFF7F5"/>
+                <path d="M91 48 Q101 46 109 44" stroke="#C5D5E8" stroke-width="0.75" stroke-dasharray="1.5 2"/>
+                <circle cx="109.5" cy="43.8" r="1.2" fill="#FFF7F5"/>
+              </svg>
+
+              <div class="novel-cover-bottom">
+                <div class="novel-cover-author">Dyandra Wydeta</div>
+                <span class="novel-cover-open-cta">Buka halaman →</span>
+              </div>
+            </div>
+          </div>
+          <div class="novel-open-clue">ketuk sampul buku untuk membuka halaman</div>
+        </div>
+
+        <div class="diary-open-book" id="diaryOpenBook" role="region" aria-label="Halaman buku terbuka">
+          <div class="diary-pages-grid">
+            <div class="diary-page-left">
+              <div>
+                <div class="passport-doc-strip">
+                  <span>PASSPORT · IDN</span>
+                  <span>NO. DY-030108</span>
+                </div>
+                <div class="diary-photo-frame">
+                  <img src="Dyandra Image.jpeg" alt="Foto Dyandra Wydeta" onerror="this.outerHTML='<div style=\'padding:16px;font-size:0.78rem;color:#5C5B57\'>Unggah fotomu ke folder situs sebagai <strong>Dyandra Image.jpeg</strong></div>'">
+                </div>
+                <div class="diary-photo-cap">STAMPED IN TRANSIT · STILL BECOMING</div>
+              </div>
+              <div class="passport-mrz-footer" aria-hidden="true">
+                P&lt;IDNWYDETA&lt;&lt;DYANDRA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+                DY0301089IDN0801036M3012314&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;08
+              </div>
+            </div>
+
+            <div class="diary-page-right">
+              <div>
+                <div class="diary-page-top">
+                  <span class="diary-page-tag">IDENTITY & VISA ENDORSEMENTS</span>
+                  <button type="button" class="diary-close-btn" id="diaryCloseBtn">TUTUP</button>
+                </div>
+
+                <div class="passport-fields-grid" style="margin-top: 10px;">
+                  <div class="diary-entry-item is-wide">
+                    <span class="diary-entry-label">SURNAME & GIVEN NAMES / NAMA LENGKAP</span>
+                    <span class="diary-entry-val">WYDETA, DYANDRA</span>
+                  </div>
+                  <div class="diary-entry-item">
+                    <span class="diary-entry-label">NATIONALITY / ASAL</span>
+                    <span class="diary-entry-val">DELI SERDANG, IDN</span>
+                  </div>
+                  <div class="diary-entry-item">
+                    <span class="diary-entry-label">FIELD / STUDI</span>
+                    <span class="diary-entry-val">ENGLISH & PSYCHOLOGY</span>
+                  </div>
+                  <div class="diary-entry-item is-wide">
+                    <span class="diary-entry-label">AUTHORITY & HORIZON / TUJUAN</span>
+                    <span class="diary-entry-val">USU → BEYOND THE HORIZON</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <span class="diary-entry-label" style="margin-bottom: 6px;">TARGET COUNTRY STAMPS / STEMPEL TUJUAN</span>
+                <div class="passport-stamps-row">
+                  <div class="visa-stamp visa-stamp--uk">
+                    UNITED KINGDOM<br>LONDON · CAMBRIDGE
+                  </div>
+                  <div class="visa-stamp visa-stamp--tr">
+                    TÜRKİYE<br>ANKARA · METU
+                  </div>
+                  <div class="visa-stamp visa-stamp--hu">
+                    HUNGARY<br>BUDAPEST · ENTRY
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="tentang">
+      <span class="section-label">01 — TENTANG & BENANG MERAH</span>
+      <h2 class="section-title">Tentang Dyandra.</h2>
+      <div class="bio-box">
+        <p>
+          Aku sering lebih dulu mendengarkan dan <strong>membaca pola di balik diam</strong> sebelum ikut bersuara. Bukan karena tidak punya arah, melainkan karena aku percaya memahami <strong>cara manusia berpikir, merasa, dan bertahan</strong> adalah kunci sebelum melangkah terlalu jauh.
+        </p>
+        <p>
+          Dari bangku studi <strong>Bahasa Inggris di Universitas Sumatera Utara</strong>, ruang-ruang mengajar, tulisan-tulisan yang lahir dari perenungan, hingga inisiatif literasi dan organisasi yang kujalani di <strong>Sumatra Utara</strong>—semuanya tersambung oleh satu benang merah yang sama: keinginan untuk mengubah gagasan menjadi sesuatu yang <strong>hidup, terarah, dan bermakna</strong>. Bagiku, bahasa bukan sekadar susunan kata, dan mimpi bukan sekadar bayangan yang disimpan sendirian; keduanya adalah jembatan untuk mengerti orang lain sekaligus mengasah <strong>ketajaman diri</strong>.
+        </p>
+        <p>
+          Langkahku mungkin masih berawal di sini, dengan segala keterbatasan dan proses yang tidak selalu mulus, tetapi mataku tertuju jauh ke depan—pada <strong>studi psikologi</strong>, ruang-ruang diskusi yang lebih luas, hingga cakrawala <strong>United Kingdom</strong> yang sedang kusiapkan dari hari ke hari. Aku ingin bertumbuh bukan sekadar untuk sampai di satu titik, melainkan untuk menjadi pribadi yang cukup <strong>matang, jernih, dan berani menghadirkan dampak nyata</strong>.
+        </p>
+        <p class="bio-punchline">
+          <strong>Dari diam yang mengamati, menjadi langkah yang menggerakkan.</strong>
+        </p>
+      </div>
+    </section>
+
+    <section class="section-block" id="departure-board">
+      <span class="section-label">02 — CATATAN PERJALANAN</span>
+
+      <div class="jjjlp-intro">
+        <div class="jjjlp-artwork-wrap">
+          <h2 class="jjjlp-handwritten-title">
+            <svg class="plane-doodle" viewBox="0 0 80 36" fill="none" aria-hidden="true">
+              <path d="M4 26 L44 10 L32 28 L26 21 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              <path d="M48 10 C58 5, 68 7, 76 3" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round" />
+            </svg>
+            <span>Jalan yang Jauh</span>
+            <span class="sub-line">Jangan Lupa Pulang</span>
+          </h2>
+        </div>
+
+        <blockquote class="aurora-quote">
+          “Seiring tumbuh, kita akan bertemu dengan banyak hal untuk pertama kalinya, melihat dunia dengan cara yang tak pernah terbayangkan sebelumnya.”
+        </blockquote>
+
+        <div class="jjjlp-narrative">
+          <p>
+            Papan keberangkatan ini seperti catatan waktu di sela perjalanan—tempat aku menandai fase-fase yang sedang dan akan kujalani, saat langit yang dulu terasa dekat perlahan menjauh dan membuka ruang-ruang baru yang belum sempat kupahami. Ada yang singgah lalu berlalu, ada yang menetap sebagai ingatan, dan ada yang pelan-pelan mengubah cara mataku membaca dunia.
+          </p>
+          <p class="jjjlp-punchline">
+            Yang jauh sering kali mengajarkan kita cara melihat lebih luas; yang pulang menjaga agar hati tetap punya rumah.
+          </p>
+        </div>
+      </div>
+
+      <div class="departure-board">
+        <div class="board-head">
+          <span class="board-title">DEPARTURE · TERMINAL DY</span>
+          <div class="board-terminal-group">
+            <span class="board-terminal">DELI SERDANG → HORIZON</span>
+            <span class="board-terminal" id="departureBoardClock">--:--</span>
+          </div>
+        </div>
+        <div class="board-table-wrap">
+          <table class="departure-table">
+            <thead>
+              <tr>
+                <th>TIME</th>
+                <th>AIRLINE</th>
+                <th>FLIGHT</th>
+                <th>TO</th>
+                <th>GATE</th>
+                <th>REMARK</th>
+              </tr>
+            </thead>
+            <tbody id="departureBoardBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="field-notes">
+      <span class="section-label">03 — FIELD NOTES ON HUMAN BEHAVIOR</span>
+      <h2 class="section-title">Catatan Pola Pikiran & Perilaku.</h2>
+      <div class="cafe-twine-stage">
+        <div class="twine-line" aria-hidden="true"></div>
+        <div class="twine-cards-grid">
+          <article class="cafe-slip-card">
+            <div class="wooden-clip" aria-hidden="true"></div>
+            <div class="slip-ticket-row"><span>MEMO #01</span><span>CAFE ORDER</span></div>
+            <h3 class="note-heading">Diam yang Bukan Pasrah</h3>
+            <p class="note-copy">Orang yang memilih diam sering kali sedang membaca pola dan menyusun strategi sebelum mengambil keputusan yang tepat.</p>
+          </article>
+          <article class="cafe-slip-card">
+            <div class="wooden-clip" aria-hidden="true"></div>
+            <div class="slip-ticket-row"><span>MEMO #02</span><span>CAFE ORDER</span></div>
+            <h3 class="note-heading">Luka yang Diolah Jadi Arah</h3>
+            <p class="note-copy">Rasa diremehkan atau patah tidak harus menghapus masa depan—ia bisa menjadi kompas tentang apa yang harus diperjuangkan.</p>
+          </article>
+          <article class="cafe-slip-card">
+            <div class="wooden-clip" aria-hidden="true"></div>
+            <div class="slip-ticket-row"><span>MEMO #03</span><span>CAFE ORDER</span></div>
+            <h3 class="note-heading">Bahasa & Ruang Aman</h3>
+            <p class="note-copy">Kata-kata yang tepat mampu menenangkan pikiran yang kalut sekaligus membuka pintu kesempatan yang lebih luas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="the-three-theory">
+      <span class="section-label">04 — THE THREE THEORY</span>
+      <h2 class="section-title">Jembatan Makna di Titik Ketiga.</h2>
+      <div class="three-theory-card">
+        <div class="tt-bridge-stage" aria-label="The 3 Theory">
+          <div class="tt-the-slot">
+            <span class="tt-title-italic">The</span>
+          </div>
+          <div class="tt-digit">3</div>
+          <div class="tt-theory-slot">
+            <span class="tt-word-right">Theory</span>
+          </div>
+        </div>
+        <div class="tt-center">
+          <p class="tt-desc">
+            The Three Theory adalah cara membaca perjalanan hidup di luar garis menang-kalah yang kaku: bahwa setiap hasil selalu melahirkan pelajaran, dan setiap jeda di tengah proses menyimpan arah baru untuk bertumbuh lebih utuh.
+          </p>
+        </div>
+        <div class="tt-foot">
+          <a href="three-theory.html" class="tt-btn">Buka Halaman The Three Theory →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="letter-self">
+      <span class="section-label">05 — LETTER TO YOUNGER & FUTURE SELF</span>
+      <h2 class="section-title">Surat Kapsul Waktu untuk Diri Sendiri.</h2>
+      <div class="letter-card">
+        <p>
+          <strong>Untuk diriku yang dulu diremehkan, patah, dan menghadapi tekanan:</strong> kamu tidak pernah salah karena punya mimpi besar di tengah situasi yang berat. Anak kecil yang dulu terluka dan sendirian di dalam dirimu layak mendapatkan perlindungan, pengertian, dan masa depan yang lebih hangat.
+        </p>
+        <p>
+          <strong>Untuk diriku yang melangkah ke psikologi, United Kingdom, dan panggung diplomasi:</strong> kejar setinggi apa pun cakrawalamu, tetapi jangan pernah lupa merawat anak kecil di dalam dirimu sendiri—dan ulurkan tangan bagi siapa pun yang sedang berjuang menyelamatkan dirinya.
+        </p>
+        <p class="letter-sign">— Dari Dyandra, untuk masa lalu yang pulih dan masa depan yang terus dibangun.</p>
+      </div>
+    </section>
+
+    <section class="section-block" id="current-desk">
+      <span class="section-label">06 — CURRENT DESK</span>
+      <h2 class="section-title">Fokus yang Sedang Berjalan.</h2>
+      <div class="three-grid">
+        <div class="desk-card">
+          <span class="desk-tag">LANGUAGE & STUDY</span>
+          <div class="desk-title">Bahasa Inggris, IELTS & Fondasi Psikologi</div>
+        </div>
+        <div class="desk-card">
+          <span class="desk-tag">WRITING & MENTORING</span>
+          <div class="desk-title">Esai Reflektif, Mengajar & Ruang Literasi</div>
+        </div>
+        <div class="desk-card">
+          <span class="desk-tag">NEXT HORIZON</span>
+          <div class="desk-title">Persiapan Study Abroad · UK & Global Voice</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="kelas-bahasa">
+      <span class="section-label">07 — ENGLISH LEARNING STUDIO</span>
+      <h2 class="section-title">Dua Tiket Kelas Bahasa Inggris.</h2>
+      <div class="ticket-pair-grid">
+        <a href="grammar-intensive.html" class="flight-ticket flight-ticket--light">
+          <div class="ticket-main">
+            <div>
+              <div class="ticket-eyebrow">SMALL GROUP · 90 MENIT / SESI</div>
+              <h3 class="ticket-title">Grammar Intensive</h3>
+              <p class="ticket-desc">
+                Bedah struktur kalimat, pola tenses, dan latihan aplikasi praktis dalam kelompok kecil agar menyusun kalimat bahasa Inggris terasa lebih rapi dan yakin.
+              </p>
+            </div>
+            <div>
+              <div class="ticket-route">
+                <div class="route-point">
+                  <span class="route-label">FROM</span>
+                  <span class="route-code">A1/A2</span>
+                </div>
+                <div class="route-line">
+                  <span class="route-plane" aria-hidden="true">✈</span>
+                </div>
+                <div class="route-point right">
+                  <span class="route-label">TO</span>
+                  <span class="route-code">B1+</span>
+                </div>
+              </div>
+            </div>
+            <div class="ticket-cta-row">
+              <span class="ticket-pill">Lihat Info Kelas →</span>
+              <span class="ticket-quota-note">4x / bln · 6–10 org</span>
+            </div>
+          </div>
+          <div class="ticket-divider" aria-hidden="true"></div>
+          <div class="ticket-stub">
+            <span class="stub-label">TARIF</span>
+            <div>
+              <div class="stub-price">75rb</div>
+              <div class="stub-unit">PER BULAN</div>
+            </div>
+            <div class="stub-barcode" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </a>
+
+        <a href="kelas-speaking.html" class="flight-ticket flight-ticket--dark">
+          <div class="ticket-main">
+            <div>
+              <div class="ticket-eyebrow">✦ FLUENCY STUDIO · 6–10 PESERTA</div>
+              <h3 class="ticket-title">Conversational & <em>Spoken Fluency</em></h3>
+              <p class="ticket-desc">
+                Ruang praktik berbicara aktif setiap pekan dengan durasi 90 menit per pertemuan untuk melatih kelancaran, pelafalan, dan spontanitas.
+              </p>
+              <ul class="ticket-perks">
+                <li>4x pertemuan per bulan (90 menit / sesi)</li>
+                <li>Kelompok kecil 6–10 orang agar giliran bicara lega</li>
+                <li>Feedback pengucapan, kosakata & alur kalimat</li>
+              </ul>
+            </div>
+            <div class="ticket-cta-row">
+              <span class="ticket-pill">Lihat Info Kelas →</span>
+              <span class="ticket-quota-note">Kuota Terbatas</span>
+            </div>
+          </div>
+          <div class="ticket-divider" aria-hidden="true"></div>
+          <div class="ticket-stub">
+            <span class="stub-label">HARGA</span>
+            <div>
+              <div class="stub-price">75rb</div>
+              <div class="stub-unit">PER BULAN</div>
+            </div>
+            <div class="stub-barcode" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section-block" id="ruang-belajar">
+      <span class="section-label">08 — RUANG BELAJAR</span>
+      <h2 class="section-title">Materi Mandiri & Sesi Berbagi Terbuka.</h2>
+
+      <div class="ruang-belajar-grid">
+        <article class="study-hub-card">
+          <div>
+            <div class="study-hub-top">
+              <span class="study-hub-kicker">ARSIP MATERI · BAHASA INGGRIS</span>
+              <span class="study-hub-badge">Akses Terbuka</span>
+            </div>
+            <h3 class="study-hub-title">Belajar pelan-pelan, <em>nyambung</em> ke percakapan nyata.</h3>
+            <p class="study-hub-desc">
+              Ringkasan pola kalimat, frasa sehari-hari, pelafalan, dan latihan praktis bahasa Inggris yang dirangkum ringkas supaya mudah dibaca ulang kapan pun tanpa bikin kepala penuh.
+            </p>
+            <div class="study-hub-meta">
+              <span>Grammar & Chunking</span>
+              <span>Daily Expressions</span>
+              <span>Self-Paced</span>
+            </div>
+          </div>
+          <div class="study-hub-actions">
+            <a href="materi-bahasa-inggris.html" class="btn-primary">Buka materi bahasa Inggris →</a>
+          </div>
+        </article>
+
+        <article class="study-hub-card study-hub-card--zoom">
+          <div>
+            <div class="study-hub-top">
+              <span class="study-hub-kicker">LIVE SESSION · PUBLIC SPEAKING</span>
+              <span class="study-hub-badge">Gratis · Via Zoom</span>
+            </div>
+            <h3 class="study-hub-title">Webinar Gratis <em>Public Speaking</em> & Struktur Bicara.</h3>
+            <p class="study-hub-desc">
+              Ruang belajar interaktif via Zoom yang kubuka secara gratis di waktu-waktu tertentu—membahas cara menyusun alur gagasan, mengatasi gugup di depan audiens, dan berbicara dengan tenang.
+            </p>
+            <div class="study-hub-meta">
+              <span>100% Gratis</span>
+              <span>Live via Zoom</span>
+              <span>Jadwal Pop-Up / Fleksibel</span>
+            </div>
+          </div>
+          <div class="study-hub-actions">
+            <a href="live-session-bioskop.html" class="btn-secondary">Cek jadwal sesi berikutnya →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="corner-tulisan">
+      <span class="section-label">09 — CATATAN & RENUNGAN</span>
+      <div class="notes-editorial-header">
+        <h2 class="notes-hero-heading">Catatan & Renungan<span>.</span></h2>
+        <p class="notes-subcopy">
+          Isi hati dan kepala Dyandra. Ruang tempat pengamatan sunyi, psikologi manusia, bahasa, dan catatan perjalanan dirangkai pelan-pelan menjadi tulisan—bukan untuk memberi jawaban instan, melainkan menemanimu membaca ulang arah dan proses yang sedang kamu jalani.
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-pill active" data-cat="ALL">Semua Tulisan</button>
+        <button type="button" class="filter-pill" data-cat="English Corner">English Corner</button>
+        <button type="button" class="filter-pill" data-cat="Psychology Notes">Psychology Notes</button>
+        <button type="button" class="filter-pill" data-cat="Refleksi & Esai">Refleksi & Esai</button>
+      </div>
+
+      <div id="editorialList"></div>
+
+      <div class="notes-more-row">
+        <a href="catatan.html" class="btn-editorial-square">Semua catatan & renungan →</a>
+        <span style="font-size: 0.82rem; color: var(--text-muted);">Arsip lengkap catatan, renungan & esai</span>
+      </div>
+    </section>
+
+    <section class="novel-rack-section" id="rak-cerita-dyandra" aria-label="Rak Cerita Dyandra">
+      <h2 class="novel-rack-heading">Cerita yang pelan-pelan <em>kutulis</em>.</h2>
+      <p class="novel-rack-sub">
+        Ada bagian dari isi kepala yang lebih pas diceritakan lewat tokoh dan adegan daripada esai langsung. Geser sampulnya kalau mau intip judul yang lain.
+      </p>
+
+      <div class="novel-rack-sheet">
+        <div class="novel-swipe-column">
+          <div
+            class="novel-cover-stage"
+            id="novelCoverStage"
+            role="region"
+            aria-label="Sampul cerita yang bisa digeser"
+            tabindex="0"
+          >
+            <div id="novelCoverContainer" style="width: 100%; height: 100%;"></div>
+          </div>
+
+          <div class="novel-swipe-controls">
+            <button type="button" class="novel-arrow-btn" id="novelPrevBtn" aria-label="Cerita sebelumnya">←</button>
+            <div class="novel-dots" id="novelDots" aria-label="Pilihan cerita"></div>
+            <button type="button" class="novel-arrow-btn" id="novelNextBtn" aria-label="Cerita berikutnya">→</button>
+          </div>
+          <div class="novel-swipe-hint">geser sampul atau klik panah</div>
+        </div>
+
+        <div class="novel-info-column">
+          <h3 class="novel-book-title" id="novelTitleEl"></h3>
+          <div class="novel-genre-line" id="novelGenreEl"></div>
+          <p class="novel-synopsis-text" id="novelSynopsisEl"></p>
+
+          <div class="novel-action-row">
+            <a href="novel.html" class="novel-read-link" id="novelReadBtn">
+              Lihat daftar bab →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="pohon-harapan">
+      <span class="section-label">10 — MIMPI DI DINDING KAMAR & POHON HARAPAN</span>
+      <h2 class="section-title">Dari Kertas Mimpi ke Pohon Harapan.</h2>
+
+      <div class="dream-paper-intro">
+        <div class="wall-dreams-sheet">
+          <div class="sheet-tape-left" aria-hidden="true"></div>
+          <div class="sheet-tape-right" aria-hidden="true"></div>
+          <div class="wall-dreams-heading">mimpi-mimpi di dinding kamarku:</div>
+          <ul class="wall-dreams-list" id="wallDreamsList">
+            <li><span class="dream-check-done">✓</span> <span class="dream-crossed">menemukan diriku</span></li>
+            <li><span class="dream-check-done">✓</span> <span class="dream-crossed">berprestasi & berkarya lewat tulisan</span></li>
+            <li><span class="dream-box-pending">□</span> <span>fasih berbahasa Inggris & menembus standar global</span></li>
+            <li><span class="dream-box-pending">□</span> <span>menekuni jalur psikologi</span></li>
+            <li><span class="dream-box-pending">□</span> <span>menjejakkan langkah studi ke luar negeri / UK</span></li>
+            <li class="dream-next-item"><span class="dream-box-pending">□</span> <span>mimpimu selanjutnya...</span></li>
+          </ul>
+          <div class="sheet-sign">— Dyandra</div>
+        </div>
+
+        <div class="dream-narrative-box">
+          <span class="narrative-kicker">POHON HARAPAN</span>
+          <h3>Dulu aku menulis <em>mimpi-mimpi</em> yang terasa mustahil.</h3>
+          <p>
+            Ada masa ketika mimpi terasa terlalu jauh dari titik awal. Banyak hal terlihat mustahil saat pertama kali dituliskan, sampai satu per satu mulai pelan-pelan dijawab oleh langkah nyata yang dijalani.
+          </p>
+          <p>
+            Sekarang giliranmu meletakkan mimpimu di Pohon Harapan—baik yang baru tumbuh di kepala maupun yang sedang kamu perjuangkan hari ini.
+          </p>
+          <div class="dream-narrative-actions">
+            <a href="pohon-harapan.html" class="btn-primary" id="pohonHarapanLink">Mulai tulis mimpimu di Pohon Harapan →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="ruang-aman">
+      <span class="section-label">11 — RUANG AMAN</span>
+      <h2 class="section-title">Ruang Aman untuk Meletakkan Cerita.</h2>
+
+      <div class="safe-cover-card">
+        <span class="safe-cover-kicker">COVER RUANG AMAN</span>
+        <h3 class="safe-cover-title">Tempat meletakkan cerita tanpa <em>takut dihakimi</em>.</h3>
+        <p class="safe-cover-desc">
+          Ruang aman adalah jeda singkat untuk menurunkan beban pikiran yang menumpuk—baik berupa cerita, kegagalan, rasa lelah, maupun harapan yang belum sempat terucap.
+        </p>
+
+        <div class="flight-path-stage" aria-hidden="true">
+          <svg class="flight-path-svg" viewBox="0 0 940 92" fill="none">
+            <path d="M 36 58 C 175 10, 275 86, 470 36 C 635 -4, 735 76, 904 28" stroke="#3B5B78" stroke-width="1.6" stroke-dasharray="5 6" opacity="0.55"/>
+            <circle cx="36" cy="58" r="4" fill="#3B5B78"/>
+            <circle cx="470" cy="36" r="4" fill="#8C6D3F"/>
+            <circle cx="904" cy="28" r="4" fill="#4A6B53"/>
+            <g class="paper-plane-mover">
+              <polygon points="12,0 -10,-7 -5,0 -10,7" fill="#141414"/>
+              <line x1="-5" y1="0" x2="12" y2="0" stroke="#FAF9F6" stroke-width="1"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="safe-phases-grid">
+          <div class="safe-phase-item">
+            <span class="safe-phase-step">FASE 01 · MELETAKKAN</span>
+            <h4 class="safe-phase-name">Menuliskan Isi Kepala</h4>
+            <p class="safe-phase-copy">Menuangkan cerita atau perasaan apa adanya tanpa harus merangkainya sempurna terlebih dahulu.</p>
+          </div>
+          <div class="safe-phase-item">
+            <span class="safe-phase-step">FASE 02 · MENGURAI</span>
+            <h4 class="safe-phase-name">Memberi Ruang Bernapas</h4>
+            <p class="safe-phase-copy">Memilah mana yang sekadar lewat di pikiran dan mana yang sebenarnya membutuhkan perhatian lebih tenang.</p>
+          </div>
+          <div class="safe-phase-item">
+            <span class="safe-phase-step">FASE 03 · MELANGKAH</span>
+            <h4 class="safe-phase-name">Menyimpan & Meneruskan</h4>
+            <p class="safe-phase-copy">Meletakkan cerita di tempatnya agar langkah berikutnya bisa diambil dengan kepala yang lebih ringan.</p>
+          </div>
+        </div>
+
+        <a href="ruang-aman.html" class="btn-primary">Kunjungi ruang aman →</a>
+      </div>
+    </section>
+
+    <footer class="editorial-footer" id="kontak">
+      <div class="footer-top-grid">
+        <div>
+          <div class="footer-brand-name">Dyandra Wydeta</div>
+          <div class="footer-brand-italic">Notes to my future self.</div>
+          <p class="footer-brand-note">
+            Mimpi masih dirancang, langkah masih berjalan, dan setiap tulisan adalah pengingat agar kita tidak kehilangan arah.
+          </p>
+          <div class="follow-strip">
+            <span class="follow-label">IKUTIN PERJALANANKU</span>
+            <div class="follow-icons">
+              <a href="https://www.instagram.com/dynndr_" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram" title="Instagram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn" title="LinkedIn">
+                in
+              </a>
+              <a href="https://substack.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Substack" title="Substack">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 2H2v2.8h20V2zm0 5.6H2v2.8h20V7.6zM2 13.2V22l10-5.4L22 22v-8.8H2z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">TENTANG</div>
+          <ul class="footer-links">
+            <li><a href="#tentang">Tentang aku</a></li>
+            <li><a href="#departure-board">Departure Board</a></li>
+            <li><a href="three-theory.html">The Three Theory</a></li>
+            <li><a href="#letter-self">Surat Kapsul Waktu</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">TULISAN & KELAS</div>
+          <ul class="footer-links">
+            <li><a href="catatan.html">Semua Catatan & Renungan</a></li>
+            <li><a href="#ruang-belajar">Ruang Belajar & Webinar</a></li>
+            <li><a href="grammar-intensive.html">Kelas Grammar</a></li>
+            <li><a href="kelas-speaking.html">Kelas Speaking</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">RUANG BERSAMA</div>
+          <ul class="footer-links">
+            <li><a href="pohon-harapan.html">Halaman Pohon Harapan</a></li>
+            <li><a href="ruang-aman.html">Halaman Ruang Aman</a></li>
+            <li><a href="leaderboard.html">Top 5 Weekly Target</a></li>
+            <li><a href="member-login.html">Masuk Member</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>© 2026 Dyandra Wydeta</div>
+        <div class="footer-bottom-actions">
+          <a href="login.html">Architect's Desk</a>
+          <a href="#top">Kembali ke atas ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://qeqtadzwlscbfpworefp.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+    const ARTICLES_KEY = 'dyandra_admin_articles_v1';
+    const FLIGHTS_KEY = 'dyandra_admin_flights_v1';
+    const VISITOR_KEY = 'dyandra_visitor_profile_v1';
+    const DESK_STORE_KEY = 'dyandra_member_desks_v1';
+    const LEADERBOARD_KEY = 'dyandra_leaderboard_scores_v1';
+
+    const DEFAULT_COVER_SVG =
+      'data:image/svg+xml,' +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">' +
+        '<rect width="800" height="500" fill="#232220"/>' +
+        '<circle cx="640" cy="110" r="160" fill="#3B5B78" opacity="0.35"/>' +
+        '<text x="56" y="425" font-family="monospace" font-size="16" fill="#D4C9B8">ESSAYS · REFLECTIONS · NOTES</text>' +
+        '</svg>'
+      );
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function slugify(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+    }
+
+    function loadStorageJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveStorageJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // Abaikan jika storage penuh atau diblokir browser
+      }
+    }
+
+    function stripMarkdownPreview(md) {
+      let s = String(md || '');
+      try {
+        const txt = document.createElement('textarea');
+        txt.innerHTML = s;
+        s = txt.value;
+      } catch {
+        // Fallback jika tidak ada DOM
+      }
+      return s
+        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<!--[\s\S]*?-->/g, ' ')
+        .replace(/<\/?[^>]+(>|$)/g, ' ')
+        .replace(/&[a-zA-Z0-9#]+;/g, ' ')
+        .replace(/!\[.*?\]\(.*?\)/g, ' ')
+        .replace(/\[(.*?)\]\(.*?\)/g, '$1')
+        .replace(/```[\s\S]*?```/g, ' ')
+        .replace(/`([^`]*)`/g, '$1')
+        .replace(/[#>*_`~]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    /* 1. Peta Titik Dunia — Kontur Benua Organik & Aksen Biru Keunguan Bercahaya */
+    (function initDottedWorldStage() {
+      const canvas = document.getElementById('dottedWorldCanvas');
+      const stage = document.querySelector('.dotted-map-stage');
+      if (!canvas || !stage) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const continentPolygons = [
+        [
+          [0.08, 0.19], [0.15, 0.16], [0.24, 0.17], [0.30, 0.22],
+          [0.27, 0.30], [0.23, 0.37], [0.21, 0.44], [0.18, 0.45],
+          [0.14, 0.36], [0.11, 0.27]
+        ],
+        [
+          [0.32, 0.10], [0.39, 0.10], [0.38, 0.17], [0.33, 0.17]
+        ],
+        [
+          [0.23, 0.48], [0.29, 0.50], [0.33, 0.58], [0.30, 0.70],
+          [0.26, 0.82], [0.23, 0.83], [0.22, 0.67], [0.21, 0.55]
+        ],
+        [
+          [0.44, 0.18], [0.51, 0.14], [0.57, 0.16], [0.58, 0.25],
+          [0.55, 0.33], [0.48, 0.34], [0.44, 0.29]
+        ],
+        [
+          [0.45, 0.37], [0.54, 0.37], [0.59, 0.45], [0.58, 0.58],
+          [0.53, 0.72], [0.49, 0.73], [0.47, 0.57], [0.43, 0.47]
+        ],
+        [
+          [0.58, 0.16], [0.70, 0.14], [0.84, 0.17], [0.89, 0.24],
+          [0.85, 0.35], [0.79, 0.44], [0.73, 0.49], [0.67, 0.47],
+          [0.62, 0.41], [0.58, 0.32]
+        ],
+        [
+          [0.71, 0.54], [0.80, 0.54], [0.82, 0.61], [0.73, 0.61]
+        ],
+        [
+          [0.76, 0.67], [0.87, 0.67], [0.89, 0.77], [0.83, 0.83],
+          [0.76, 0.79]
+        ]
+      ];
+
+      let width = 0;
+      let height = 0;
+      let dots = [];
+      let routes = [];
+      let planes = [];
+      let lastTime = 0;
+
+      function pointInPolygon(nx, ny, poly) {
+        let inside = false;
+        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          const xi = poly[i][0], yi = poly[i][1];
+          const xj = poly[j][0], yj = poly[j][1];
+          const intersect = ((yi > ny) !== (yj > ny)) &&
+            (nx < ((xj - xi) * (ny - yi)) / ((yj - yi) || 1e-7) + xi);
+          if (intersect) inside = !inside;
+        }
+        return inside;
+      }
+
+      function isInLand(nx, ny) {
+        return continentPolygons.some((poly) => pointInPolygon(nx, ny, poly));
+      }
+
+      function quadPt(p0, p1, p2, t) {
+        const inv = 1 - t;
+        return {
+          x: inv * inv * p0.x + 2 * inv * t * p1.x + t * t * p2.x,
+          y: inv * inv * p0.y + 2 * inv * t * p1.y + t * t * p2.y
+        };
+      }
+
+      function sampleCurve(p0, p1, p2, steps = 100) {
+        const pts = [];
+        for (let i = 0; i <= steps; i++) {
+          pts.push(quadPt(p0, p1, p2, i / steps));
+        }
+        return pts;
+      }
+
+      function resize() {
+        const rect = stage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(300, rect.width);
+        height = Math.max(260, rect.height);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        dots = [];
+        const step = 11;
+        for (let y = 12; y < height - 12; y += step) {
+          for (let x = 12; x < width - 12; x += step) {
+            const nx = x / width;
+            const ny = y / height;
+            if (isInLand(nx, ny)) {
+              const mix = Math.sin(nx * 9.5 + ny * 6.2) * 0.5 + 0.5;
+              const isHighlight = ((Math.round(x / step) + Math.round(y / step)) % 5 === 0);
+              dots.push({
+                x,
+                y,
+                r: isHighlight ? 2.15 : 1.75,
+                phase: nx * 6 + ny * 5,
+                hue: mix > 0.52 ? 'purple' : 'indigo',
+                highlight: isHighlight
+              });
+            }
+          }
+        }
+
+        const origin = { x: width * 0.75, y: height * 0.60 };
+        const targets = [
+          { x: width * 0.44, y: height * 0.18 },
+          { x: width * 0.58, y: height * 0.24 },
+          { x: width * 0.69, y: height * 0.17 },
+          { x: width * 0.34, y: height * 0.34 },
+          { x: width * 0.81, y: height * 0.31 },
+          { x: width * 0.50, y: height * 0.45 },
+          { x: width * 0.22, y: height * 0.53 },
+          { x: width * 0.63, y: height * 0.56 },
+          { x: width * 0.36, y: height * 0.72 },
+          { x: width * 0.56, y: height * 0.76 }
+        ];
+
+        routes = targets.map((t) => {
+          const ctrl = {
+            x: (origin.x + t.x) * 0.5,
+            y: Math.min(origin.y, t.y) - height * 0.13
+          };
+          return { p0: origin, p1: ctrl, p2: t };
+        });
+
+        const fivePlans = [
+          [routes[0], { p0: routes[0].p2, p1: { x: width * 0.62, y: height * 0.14 }, p2: routes[4].p2 }],
+          [routes[6], { p0: routes[6].p2, p1: { x: width * 0.28, y: height * 0.65 }, p2: routes[8].p2 }],
+          [routes[4], { p0: routes[4].p2, p1: { x: width * 0.66, y: height * 0.15 }, p2: routes[2].p2 }],
+          [routes[9], { p0: routes[9].p2, p1: { x: width * 0.56, y: height * 0.64 }, p2: routes[7].p2 }],
+          [routes[5], { p0: routes[5].p2, p1: { x: width * 0.42, y: height * 0.38 }, p2: routes[3].p2 }]
+        ];
+
+        planes = fivePlans.map(([segA, segB], idx) => {
+          const a = sampleCurve(segA.p0, segA.p1, segA.p2, 80);
+          const b = sampleCurve(segB.p0, segB.p1, segB.p2, 80).slice(1);
+          return {
+            pts: a.concat(b),
+            t: idx * 0.18,
+            speed: 0.085 + idx * 0.008
+          };
+        });
+      }
+
+      function drawPlane(x, y, angle) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.fillStyle = '#1E1B4B';
+        ctx.beginPath();
+        ctx.moveTo(10.5, 0);
+        ctx.lineTo(2.5, 2.1);
+        ctx.lineTo(-4.5, 9.5);
+        ctx.lineTo(-7.2, 9.5);
+        ctx.lineTo(-4.2, 2.0);
+        ctx.lineTo(-8.8, 1.8);
+        ctx.lineTo(-11.5, 5.2);
+        ctx.lineTo(-13.2, 5.2);
+        ctx.lineTo(-11.4, 0.9);
+        ctx.lineTo(-13.5, 0);
+        ctx.lineTo(-11.4, -0.9);
+        ctx.lineTo(-13.2, -5.2);
+        ctx.lineTo(-11.5, -5.2);
+        ctx.lineTo(-8.8, -1.8);
+        ctx.lineTo(-4.2, -2.0);
+        ctx.lineTo(-7.2, -9.5);
+        ctx.lineTo(-4.5, -9.5);
+        ctx.lineTo(2.5, -2.1);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function render(now) {
+        const safeNow = typeof now === 'number' ? now : performance.now();
+        const dt = lastTime ? Math.min(0.05, (safeNow - lastTime) / 1000) : 0.016;
+        lastTime = safeNow;
+
+        ctx.clearRect(0, 0, width, height);
+
+        ctx.save();
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          const shimmer = 0.72 + 0.28 * Math.sin(safeNow * 0.0024 + d.phase);
+          if (d.highlight) {
+            ctx.shadowColor = d.hue === 'purple' ? 'rgba(124, 58, 237, 0.65)' : 'rgba(59, 130, 246, 0.65)';
+            ctx.shadowBlur = 7;
+            ctx.fillStyle = d.hue === 'purple'
+              ? `rgba(109, 40, 217, ${0.68 * shimmer})`
+              : `rgba(37, 99, 235, ${0.72 * shimmer})`;
+          } else {
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = d.hue === 'purple'
+              ? `rgba(99, 102, 241, ${0.46 * shimmer})`
+              : `rgba(59, 130, 246, ${0.44 * shimmer})`;
+          }
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(79, 70, 229, 0.34)';
+        ctx.lineWidth = 1.25;
+        ctx.setLineDash([4, 5]);
+        routes.forEach((r) => {
+          ctx.beginPath();
+          ctx.moveTo(r.p0.x, r.p0.y);
+          ctx.quadraticCurveTo(r.p1.x, r.p1.y, r.p2.x, r.p2.y);
+          ctx.stroke();
+
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#4F46E5';
+          ctx.beginPath();
+          ctx.arc(r.p2.x, r.p2.y, 2.7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.setLineDash([4, 5]);
+        });
+        ctx.restore();
+
+        if (routes[0]) {
+          const ox = routes[0].p0.x;
+          const oy = routes[0].p0.y;
+          const pulse = 0.5 + 0.5 * Math.sin(safeNow * 0.004);
+          const glowRadius = 13 + pulse * 11;
+
+          ctx.save();
+          const grad = ctx.createRadialGradient(ox, oy, 1.5, ox, oy, glowRadius);
+          grad.addColorStop(0, 'rgba(79, 70, 229, 0.95)');
+          grad.addColorStop(0.45, 'rgba(99, 102, 241, 0.45)');
+          grad.addColorStop(1, 'rgba(99, 102, 241, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(ox, oy, glowRadius, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#4F46E5';
+          ctx.beginPath();
+          ctx.arc(ox, oy, 4.8, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(ox, oy, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        planes.forEach((pl) => {
+          pl.t = (pl.t + pl.speed * dt) % 1;
+          const pts = pl.pts;
+          if (pts.length < 2) return;
+
+          const idx = Math.min(pts.length - 1, Math.floor(pl.t * (pts.length - 1)));
+          const trailStart = Math.max(0, idx - 28);
+
+          if (idx > trailStart) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(99, 102, 241, 0.78)';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            for (let k = trailStart; k <= idx; k++) {
+              const pt = pts[k];
+              if (k === trailStart) ctx.moveTo(pt.x, pt.y);
+              else ctx.lineTo(pt.x, pt.y);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          const curr = pts[idx];
+          const next = pts[Math.min(pts.length - 1, idx + 1)];
+          const prev = pts[Math.max(0, idx - 1)];
+          const angle = Math.atan2(next.y - prev.y, next.x - prev.x);
+          drawPlane(curr.x, curr.y, angle);
+        });
+
+        requestAnimationFrame(render);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      requestAnimationFrame(render);
+    })();
+
+    /* 2. Departure Board */
+    (function initDepartureBoard() {
+      const tbody = document.getElementById('departureBoardBody');
+      const clockEl = document.getElementById('departureBoardClock');
+      if (!tbody) return;
+
+      const AIRLINE_LOGOS = {
+        'Garuda Indonesia': `
+          <svg class="airline-logo-svg" viewBox="0 0 132 30" fill="none" aria-label="Garuda Indonesia">
+            <path d="M98 7 C107 4, 117 6, 125 11 C117 11, 110 12, 104 15 C111 14, 118 14, 124 16 C115 18, 107 18, 99 17 C105 20, 111 21, 117 21 C107 23, 98 21, 92 16 C94 12, 96 9, 98 7 Z" fill="#1D6FA5"/>
+            <path d="M101 11 C108 9, 115 10, 121 13 C114 13, 108 14, 102 16 Z" fill="#00A39B"/>
+            <text x="2" y="18" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="13.2" fill="#2A3E52">Garuda Indonesia</text>
+            <text x="14" y="25.5" font-family="Plus Jakarta Sans, sans-serif" font-size="5.3" fill="#64748B" letter-spacing="0.03em">The Airline of Indonesia</text>
+          </svg>
+        `,
+        'Lion Air': `
+          <svg class="airline-logo-svg" viewBox="0 0 132 30" fill="none" aria-label="Lion Air">
+            <text x="2" y="21" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-style="italic" font-size="16" fill="#E11D2E" letter-spacing="-0.03em">Lion</text>
+            <circle cx="48" cy="15" r="8.5" fill="#E11D2E"/>
+            <path d="M44 12 C47 9, 53 10, 54 14 C51 13, 49 14, 48 16 C51 16, 53 17, 53 19 C49 20, 44 19, 43 16 Z" fill="#FFFFFF"/>
+            <text x="60" y="21" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-style="italic" font-size="16" fill="#E11D2E" letter-spacing="-0.03em">air</text>
+          </svg>
+        `,
+        'Batik Air': `
+          <svg class="airline-logo-svg" viewBox="0 0 132 30" fill="none" aria-label="Batik Air">
+            <path d="M4 22 L15 8 L23 8 L14 22 Z" fill="#D97706"/>
+            <path d="M10 15 C14 12, 18 13, 20 16 C16 17, 13 18, 10 15 Z" fill="#991B1B"/>
+            <text x="22" y="20.5" font-family="Newsreader, Georgia, serif" font-weight="700" font-style="italic" font-size="15.5" fill="#9F1239">Batik</text>
+            <text x="64" y="20.5" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-style="italic" font-size="14" fill="#9F1239">air</text>
+          </svg>
+        `,
+        'AirAsia': `
+          <svg class="airline-logo-svg" viewBox="0 0 132 30" fill="none" aria-label="AirAsia">
+            <text x="2" y="21" font-family="Caveat, cursive" font-weight="700" font-size="23" fill="#DC2626" letter-spacing="-0.01em">AirAsia</text>
+          </svg>
+        `,
+        'Super Air Jet': `
+          <svg class="airline-logo-svg" viewBox="0 0 132 30" fill="none" aria-label="Super Air Jet">
+            <rect x="2" y="8" width="24" height="14" rx="4" fill="#B89B72"/>
+            <path d="M7 15 L19 15 M14 11 L19 15 L14 19" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="30" y="17.5" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-style="italic" font-size="10.2" fill="#A68963" letter-spacing="0.04em">SUPER AIR JET</text>
+          </svg>
+        `,
+        'Citilink': `
+          <svg class="airline-logo-svg" viewBox="0 0 132 30" fill="none" aria-label="Citilink">
+            <path d="M4 17 C9 10, 17 10, 21 15 C16 15, 12 17, 8 21 Z" fill="#16A34A"/>
+            <path d="M10 19 C14 14, 20 14, 23 18 C19 18, 15 20, 12 22 Z" fill="#65A30D"/>
+            <text x="26" y="20" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14.5" fill="#15803D" letter-spacing="-0.02em">Citilink</text>
+          </svg>
+        `,
+        'British Airways': `
+          <svg class="airline-logo-svg" viewBox="0 0 132 30" fill="none" aria-label="British Airways">
+            <text x="2" y="14" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9.5" fill="#1E3A8A" letter-spacing="0.08em">BRITISH AIRWAYS</text>
+            <path d="M2 19 C32 17, 68 17, 106 20 C74 22, 36 22, 2 19 Z" fill="#DC2626"/>
+            <path d="M2 21.5 C34 21, 68 21, 98 22.5 C66 23.5, 34 23.5, 2 21.5 Z" fill="#1D4ED8"/>
+          </svg>
+        `,
+        'Turkish Airlines': `
+          <svg class="airline-logo-svg" viewBox="0 0 132 30" fill="none" aria-label="Turkish Airlines">
+            <circle cx="11" cy="15" r="8" fill="#DC2626"/>
+            <path d="M7 16 C11 12, 15 12, 17 15 C13 15, 10 16, 8 18 Z" fill="#FFFFFF"/>
+            <text x="23" y="14" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="9.5" fill="#1E293B" letter-spacing="0.05em">TURKISH</text>
+            <text x="23" y="22.5" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="8.2" fill="#DC2626" letter-spacing="0.08em">AIRLINES</text>
+          </svg>
+        `
+      };
+
+      const defaultFlights = [
+        { time: '06:10', airline: 'Garuda Indonesia', flight: 'GA 0103', to: 'BENIH MIMPI DI KEPALA', gate: 'A1', remark: 'ARRIVED' },
+        { time: '06:45', airline: 'Lion Air', flight: 'JT 0208', to: 'SUARA RAGU & JARAK PANDANG SEMPIT', gate: 'A2', remark: 'ARRIVED' },
+        { time: '07:20', airline: 'Batik Air', flight: 'ID 0314', to: 'TEKANAN YANG MENEMPA KETEGUHAN', gate: 'A3', remark: 'ARRIVED' },
+        { time: '08:00', airline: 'AirAsia', flight: 'QZ 0421', to: 'BANGKIT & MENGAMBIL ALIH KENDALI', gate: 'B1', remark: 'ARRIVED' },
+        { time: '08:45', airline: 'Super Air Jet', flight: 'IU 0519', to: 'LANGKAH NYATA, TULISAN, & JEJAK KARYA', gate: 'B4', remark: 'BOARDING' },
+        { time: '09:30', airline: 'British Airways', flight: 'BA 0626', to: 'CAKRAWALA STUDI & RUANG BARU DI UK', gate: 'D1', remark: 'SCHEDULED' },
+        { time: '10:15', airline: 'Turkish Airlines', flight: 'TK 0711', to: 'BERBICARA & BERDIPLOMASI DI PANGGUNG UN', gate: 'D3', remark: 'SCHEDULED' },
+        { time: '11:00', airline: 'Citilink', flight: 'QG 0830', to: 'MENJAGA ANAK KECIL YANG DULU TERTINGGAL', gate: 'E1', remark: 'FINAL DEST' }
+      ];
+
+      function getAirlineVisual(airlineName) {
+        const key = Object.keys(AIRLINE_LOGOS).find(
+          (k) => k.toLowerCase() === String(airlineName || '').trim().toLowerCase()
+        );
+        if (key) return AIRLINE_LOGOS[key];
+        return `<span style="font-weight:700;font-size:0.8rem;color:#3B5B78;">${esc(airlineName || 'AIRLINE')}</span>`;
+      }
+
+      function getRemarkClass(remark) {
+        if (remark === 'ARRIVED') return 'rem-arrived';
+        if (remark === 'BOARDING') return 'rem-boarding';
+        if (remark === 'SCHEDULED') return 'rem-scheduled';
+        if (remark === 'FINAL DEST') return 'rem-final';
+        return 'rem-departed';
+      }
+
+      function updateClock() {
+        if (!clockEl) return;
+        const now = new Date();
+        clockEl.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      }
+
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      const savedFlights = loadStorageJson(FLIGHTS_KEY, null);
+      const rows = defaultFlights.map((item, idx) => {
+        const override = Array.isArray(savedFlights) ? savedFlights[idx] : null;
+        return {
+          ...item,
+          time: override?.time || item.time,
+          airline: override?.airline || item.airline,
+          flight: override?.flight || item.flight,
+          to: override?.to || item.to,
+          gate: override?.gate || item.gate,
+          remark: override?.remark || item.remark
+        };
+      });
+
+      tbody.innerHTML = rows.map((r) => `
+        <tr>
+          <td class="dep-time">${esc(r.time)}</td>
+          <td><span class="airline-logo-slot" title="${esc(r.airline)}">${getAirlineVisual(r.airline)}</span></td>
+          <td class="dep-flight">${esc(r.flight)}</td>
+          <td class="dep-dest">${esc(r.to)}</td>
+          <td class="dep-gate">${esc(r.gate)}</td>
+          <td><span class="remark-pill ${getRemarkClass(r.remark)}">${esc(r.remark)}</span></td>
+        </tr>
+      `).join('');
+    })();
+
+    /* 3. Buku Paspor Interaktif */
+    (function initNovelBookAnimation() {
+      const closedWrap = document.getElementById('diaryClosedWrap');
+      const coverBtn = document.getElementById('diaryCoverBtn');
+      const openBook = document.getElementById('diaryOpenBook');
+      const closeBtn = document.getElementById('diaryCloseBtn');
+      if (!coverBtn || !openBook || !closedWrap) return;
+
+      let hideTimer = null;
+
+      function openDiary() {
+        if (hideTimer) clearTimeout(hideTimer);
+        closedWrap.style.display = 'none';
+        coverBtn.setAttribute('aria-expanded', 'true');
+        openBook.classList.add('is-open');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            openBook.classList.add('is-visible');
+          });
+        });
+      }
+
+      function closeDiary() {
+        openBook.classList.remove('is-visible');
+        coverBtn.setAttribute('aria-expanded', 'false');
+        hideTimer = setTimeout(() => {
+          openBook.classList.remove('is-open');
+          closedWrap.style.display = '';
+        }, 460);
+      }
+
+      coverBtn.addEventListener('click', openDiary);
+      coverBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openDiary();
+        }
+      });
+      closeBtn?.addEventListener('click', closeDiary);
+    })();
+
+    /* 4. Rak Cerita Dyandra */
+    (function initNovelRackSwipe() {
+      const NOVELS = [
+        {
+          id: 'am-i-your-backburner',
+          title: 'Am I Your Backburner',
+          cover: '',
+          genre: 'Fiksi Relasi · Drama Keseharian',
+          readUrl: 'novel.html',
+          synopsis:
+            'Cerita tentang orang yang selalu ada di jam-jam sisa—saat obrolan lain sudah selesai atau hari mulai larut—tapi tidak pernah benar-benar diajak duduk di kursi utama.'
+        },
+        {
+          id: 'halaman-di-balik-jendela',
+          title: 'Halaman di Balik Jendela',
+          cover: '',
+          genre: 'Prosa Reflektif · Catatan Pindah Ruang',
+          readUrl: 'novel.html',
+          synopsis:
+            'Potongan kisah tentang kardus yang belum sempat dibongkar semua, suara jalanan yang pelan-pelan jadi biasa, dan hari-hari saat harus menyesuaikan diri dengan tempat baru.'
+        }
+      ];
+
+      if (!NOVELS.length) return;
+
+      let activeIndex = 0;
+      let pointerStartX = 0;
+      let isDragging = false;
+
+      const coverContainer = document.getElementById('novelCoverContainer');
+      const coverStage = document.getElementById('novelCoverStage');
+      const prevBtn = document.getElementById('novelPrevBtn');
+      const nextBtn = document.getElementById('novelNextBtn');
+      const dotsEl = document.getElementById('novelDots');
+      const titleEl = document.getElementById('novelTitleEl');
+      const genreEl = document.getElementById('novelGenreEl');
+      const readBtn = document.getElementById('novelReadBtn');
+      const synopsisEl = document.getElementById('novelSynopsisEl');
+
+      function renderDots() {
+        if (!dotsEl) return;
+        dotsEl.innerHTML = NOVELS.map((item, idx) => {
+          const cls = idx === activeIndex ? 'novel-dot-btn is-active' : 'novel-dot-btn';
+          return `<button type="button" class="${cls}" data-dot-idx="${idx}" aria-label="Pilih cerita ${esc(item.title)}"></button>`;
+        }).join('');
+
+        dotsEl.querySelectorAll('.novel-dot-btn').forEach((dot) => {
+          dot.addEventListener('click', () => {
+            const idx = Number(dot.getAttribute('data-dot-idx'));
+            if (!Number.isNaN(idx)) goToNovel(idx);
+          });
+        });
+      }
+
+      function renderNovel() {
+        const book = NOVELS[activeIndex];
+        if (!book) return;
+
+        if (coverContainer) {
+          if (book.cover) {
+            coverContainer.innerHTML = `<img src="${esc(book.cover)}" alt="Sampul ${esc(book.title)}" class="novel-cover-img" draggable="false" />`;
+          } else {
+            coverContainer.innerHTML = `
+              <div class="novel-cover-paper">
+                <span class="novel-cover-paper__top">naskah #0${activeIndex + 1}</span>
+                <div class="novel-cover-paper__title">${esc(book.title)}</div>
+                <span class="novel-cover-paper__foot">dyandra</span>
+              </div>
+            `;
+          }
+        }
+
+        if (titleEl) titleEl.textContent = book.title;
+        if (genreEl) genreEl.textContent = book.genre;
+        if (readBtn) readBtn.setAttribute('href', book.readUrl || 'novel.html');
+        if (synopsisEl) synopsisEl.textContent = book.synopsis;
+
+        renderDots();
+      }
+
+      function goToNovel(nextIdx) {
+        const total = NOVELS.length;
+        activeIndex = ((nextIdx % total) + total) % total;
+        renderNovel();
+      }
+
+      prevBtn?.addEventListener('click', () => goToNovel(activeIndex - 1));
+      nextBtn?.addEventListener('click', () => goToNovel(activeIndex + 1));
+
+      coverStage?.addEventListener('pointerdown', (e) => {
+        pointerStartX = e.clientX;
+        isDragging = true;
+      });
+
+      window.addEventListener('pointerup', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        const diffX = e.clientX - pointerStartX;
+        if (Math.abs(diffX) > 40) {
+          if (diffX < 0) goToNovel(activeIndex + 1);
+          else goToNovel(activeIndex - 1);
+        }
+      });
+
+      coverStage?.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') goToNovel(activeIndex + 1);
+        if (e.key === 'ArrowLeft') goToNovel(activeIndex - 1);
+      });
+
+      renderNovel();
+    })();
+
+    /* 5. Catatan & Renungan */
+    (function initArticlesSection() {
+      const defaultArticles = [
+        {
+          id: 'berhenti-menerjemahkan',
+          title: 'Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris',
+          subtitle: 'Melatih otak berpikir langsung lewat frasa utuh',
+          category: 'English Corner',
+          date_label: '12 Des 2026',
+          published_at: '2026-12-12T08:00:00Z',
+          is_pinned: false,
+          read_time: '5 menit baca',
+          cover_url: '',
+          body: 'Mulailah dengan melatih chunking—mengingat frasa utuh seperti "From my perspective..." agar otak tidak perlu menyusun ulang struktur kalimat dari nol setiap kali hendak berbicara.'
+        },
+        {
+          id: 'takut-gagal-mencoba',
+          title: 'Mengapa Kita Sering Takut Gagal Sebelum Benar-Benar Mencoba?',
+          subtitle: 'Membaca ulang rasa takut sebagai data, bukan vonis',
+          category: 'Psychology Notes',
+          date_label: '4 Des 2026',
+          published_at: '2026-12-04T08:00:00Z',
+          is_pinned: false,
+          read_time: '6 menit baca',
+          cover_url: '',
+          body: 'Kegagalan bukanlah vonis atas nilai dirimu, melainkan data umpan balik untuk menyusun strategi berikutnya dengan kepala yang lebih jernih.'
+        },
+        {
+          id: 'seni-berpikir-lambat',
+          title: 'Seni Berpikir Lambat di Tengah Dunia yang Serba Terburu-buru',
+          subtitle: 'Memberi jeda antara stimulus dan respons',
+          category: 'Refleksi & Esai',
+          date_label: '24 Nov 2026',
+          published_at: '2026-11-24T08:00:00Z',
+          is_pinned: false,
+          read_time: '5 menit baca',
+          cover_url: '',
+          body: 'Keputusan paling jernih lahir ketika kita memberi jeda antara stimulus dan respons—mengamati pola sebelum ikut tergesa.'
+        }
+      ];
+
+      let currentCat = 'ALL';
+
+      function getTimestamp(item) {
+        const raw = item?.published_at || item?.created_at || item?.updated_at || item?.date_label || '';
+        const parsed = Date.parse(raw);
+        return Number.isNaN(parsed) ? 0 : parsed;
+      }
+
+      function truncateExcerpt(text, minLen = 90, maxLen = 135) {
+        const clean = stripMarkdownPreview(text);
+        if (!clean) return '';
+        if (clean.length <= maxLen) return clean;
+        const sliced = clean.slice(0, maxLen);
+        const lastSpace = sliced.lastIndexOf(' ');
+        return (lastSpace >= minLen ? sliced.slice(0, lastSpace) : sliced).trim();
+      }
+
+      async function loadArticlesMerged() {
+        const localArticles = loadStorageJson(ARTICLES_KEY, []);
+        let cloudArticles = [];
+
+        if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+          try {
+            const res = await fetch(
+              `${SUPABASE_URL}/rest/v1/articles?select=*&order=created_at.desc`,
+              {
+                headers: {
+                  apikey: SUPABASE_PUBLISHABLE_KEY,
+                  Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+                }
+              }
+            );
+            if (res.ok) {
+              const rows = await res.json();
+              if (Array.isArray(rows)) {
+                cloudArticles = rows;
+                saveStorageJson(ARTICLES_KEY, rows);
+              }
+            }
+          } catch {
+            // Gunakan data lokal atau bawaan jika offline
+          }
+        }
+
+        const seenIds = new Set();
+        const merged = [];
+
+        for (const item of [...cloudArticles, ...localArticles, ...defaultArticles]) {
+          const titleStr = String(item?.title || '').trim();
+          if (!titleStr) continue;
+          const noteId = String(item.id || slugify(titleStr)).trim();
+          const dedupKey = noteId.toLowerCase();
+          if (!dedupKey || seenIds.has(dedupKey)) continue;
+          seenIds.add(dedupKey);
+          merged.push({
+            ...item,
+            id: noteId,
+            title: titleStr
+          });
+        }
+
+        // Prioritas 1: is_pinned = true (urut terbaru)
+        // Prioritas 2: non-pin (urut published_at / created_at paling baru)
+        merged.sort((a, b) => {
+          const pinA = a.is_pinned ? 1 : 0;
+          const pinB = b.is_pinned ? 1 : 0;
+          if (pinA !== pinB) return pinB - pinA;
+          return getTimestamp(b) - getTimestamp(a);
+        });
+
+        return merged;
+      }
+
+      async function renderArticles(cat = currentCat) {
+        currentCat = cat;
+        const box = document.getElementById('editorialList');
+        if (!box) return;
+
+        const all = await loadArticlesMerged();
+        const filtered = cat === 'ALL' ? all : all.filter(a => a.category === cat);
+        const list = filtered.slice(0, 3); // Batas 3 slot aktif di beranda
+
+        if (!list.length) {
+          box.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;padding:18px 0;">Belum ada tulisan untuk kategori ini.</p>';
+          return;
+        }
+
+        const featured = list[0];
+        const rest = list.slice(1, 3);
+
+        const featCover = featured.cover_url || DEFAULT_COVER_SVG;
+        const featSubtitle = featured.subtitle ? `<p class="note-subtitle">${esc(featured.subtitle)}</p>` : '';
+        const featExcerpt = truncateExcerpt(featured.summary || featured.raw_body || featured.body || '');
+        const featMeta = `${esc(featured.category || 'Catatan')} · ${esc(featured.date_label || featured.read_time || '5 menit baca')}`;
+        const featHref = `baca-catatan.html?id=${encodeURIComponent(featured.id)}`;
+
+        const featuredHtml = `
+          <a href="${esc(featHref)}" class="note-featured-card">
+            <div class="note-featured-cover">
+              <img class="editorial-cover-img" src="${esc(featCover)}" alt="${esc(featured.title)}" loading="lazy" />
+              <div class="note-featured-overlay">
+                <span class="note-featured-overlay-title">${esc(featured.title)}</span>
+              </div>
+            </div>
+            <h3 class="note-featured-title">${esc(featured.title)}</h3>
+            ${featSubtitle}
+            <p class="note-featured-excerpt">${esc(featExcerpt)}... <span class="note-read-more">Baca Selengkapnya</span></p>
+            <div class="note-meta-line">${featMeta}</div>
+          </a>
+        `;
+
+        const sideHtml = rest.length
+          ? `<div class="notes-side-stack">
+              ${rest.map((a) => {
+                const coverSrc = a.cover_url || DEFAULT_COVER_SVG;
+                const sideSubtitle = a.subtitle ? `<p class="note-side-subtitle">${esc(a.subtitle)}</p>` : '';
+                const plainExcerpt = truncateExcerpt(a.summary || a.raw_body || a.body || '', 80, 120);
+                const metaText = `${esc(a.category || 'Catatan')} · ${esc(a.date_label || a.read_time || '5 menit baca')}`;
+                const detailHref = `baca-catatan.html?id=${encodeURIComponent(a.id)}`;
+
+                return `
+                  <a href="${esc(detailHref)}" class="note-side-item">
+                    <div>
+                      <h3 class="note-side-title">${esc(a.title)}</h3>
+                      ${sideSubtitle}
+                      <p class="note-side-excerpt">${esc(plainExcerpt)}... <span class="note-read-more">Baca Selengkapnya</span></p>
+                      <div class="note-meta-line">${metaText}</div>
+                    </div>
+                    <div class="note-side-thumb">
+                      <img class="editorial-cover-img" src="${esc(coverSrc)}" alt="${esc(a.title)}" loading="lazy" />
+                    </div>
+                  </a>
+                `;
+              }).join('')}
+            </div>`
+          : '';
+
+        box.innerHTML = rest.length
+          ? `<div class="notes-editorial-showcase">${featuredHtml}${sideHtml}</div>`
+          : featuredHtml;
+
+        box.querySelectorAll('.editorial-cover-img').forEach((img) => {
+          img.addEventListener('error', () => {
+            if (img.src !== DEFAULT_COVER_SVG) {
+              img.src = DEFAULT_COVER_SVG;
+            }
+          }, { once: true });
+        });
+      }
+
+      document.querySelectorAll('.filter-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const cat = pill.dataset.cat || 'ALL';
+          document.querySelectorAll('.filter-pill').forEach(x => x.classList.toggle('active', x.dataset.cat === cat));
+          renderArticles(cat);
+        });
+      });
+
+      renderArticles('ALL');
+    })();
+
+    /* 6. Menu Profil, Drawer & Sinkronisasi Member */
+    (function initProfileMenuAndSync() {
+      function getMemberId(visitor) {
+        if (!visitor) return '';
+        return String(visitor.email || visitor.name || '').trim().toLowerCase();
+      }
+
+      function getDefaultDesk(visitor) {
+        return {
+          name: visitor?.name || 'Member',
+          email: visitor?.email || '',
+          provider: visitor?.provider || 'Member',
+          updated_at: new Date(0).toISOString(),
+          annualWishes: [
+            { text: 'Menyelesaikan target bacaan & tulisan rutin', done: false },
+            { text: 'Membangun portofolio & jejaring akademik', done: false }
+          ],
+          weeklyTargets: [
+            { text: 'Latihan speaking & kosakata 4x seminggu', done: true },
+            { text: 'Menulis 1 refleksi mingguan', done: false },
+            { text: 'Menyelesaikan tugas prioritas tepat waktu', done: false }
+          ]
+        };
+      }
+
+      function readLocalDesk(visitor) {
+        const id = getMemberId(visitor);
+        if (!id) return null;
+        const store = loadStorageJson(DESK_STORE_KEY, {});
+        return store[id] || getDefaultDesk(visitor);
+      }
+
+      function writeLocalDesk(visitor, deskData) {
+        const id = getMemberId(visitor);
+        if (!id) return;
+        const store = loadStorageJson(DESK_STORE_KEY, {});
+        store[id] = {
+          ...deskData,
+          updated_at: deskData.updated_at || new Date().toISOString()
+        };
+        saveStorageJson(DESK_STORE_KEY, store);
+      }
+
+      async function pullDeskFromSupabase(visitor) {
+        const id = getMemberId(visitor);
+        if (!id || !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return null;
+
+        const url = `${SUPABASE_URL}/rest/v1/member_desks?member_id=eq.${encodeURIComponent(id)}&select=*`;
+        const res = await fetch(url, {
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          }
+        });
+        if (!res.ok) return null;
+        const rows = await res.json();
+        if (!Array.isArray(rows) || !rows.length) return null;
+
+        const row = rows[0];
+        return {
+          name: row.name || visitor.name || 'Member',
+          email: row.email || visitor.email || '',
+          provider: row.provider || visitor.provider || 'Member',
+          annualWishes: Array.isArray(row.annual_wishes) ? row.annual_wishes : [],
+          weeklyTargets: Array.isArray(row.weekly_targets) ? row.weekly_targets : [],
+          updated_at: row.updated_at || new Date().toISOString()
+        };
+      }
+
+      async function pushDeskToSupabase(visitor, deskData) {
+        const id = getMemberId(visitor);
+        if (!id || !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return deskData;
+
+        const nowIso = new Date().toISOString();
+        const payload = {
+          member_id: id,
+          name: deskData.name || visitor.name || 'Member',
+          email: deskData.email || visitor.email || null,
+          provider: deskData.provider || visitor.provider || 'Member',
+          annual_wishes: deskData.annualWishes || [],
+          weekly_targets: deskData.weeklyTargets || [],
+          updated_at: nowIso
+        };
+
+        const url = `${SUPABASE_URL}/rest/v1/member_desks?on_conflict=member_id`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+            'Content-Type': 'application/json',
+            Prefer: 'resolution=merge-duplicates,return=representation'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const updated = { ...deskData, updated_at: nowIso };
+        writeLocalDesk(visitor, updated);
+        return res.ok ? updated : deskData;
+      }
+
+      async function syncDeskBidirectional(visitor) {
+        const local = readLocalDesk(visitor);
+        if (!local) return null;
+
+        try {
+          const remote = await pullDeskFromSupabase(visitor);
+          if (!remote) {
+            return await pushDeskToSupabase(visitor, local);
+          }
+
+          const localTime = Date.parse(local.updated_at || 0) || 0;
+          const remoteTime = Date.parse(remote.updated_at || 0) || 0;
+
+          if (remoteTime >= localTime) {
+            writeLocalDesk(visitor, remote);
+            return remote;
+          }
+
+          return await pushDeskToSupabase(visitor, local);
+        } catch {
+          return local;
+        }
+      }
+
+      const visitor = loadStorageJson(VISITOR_KEY, null);
+      const accountGroup = document.getElementById('headerAccountGroup');
+      const wrap = document.getElementById('profileMenuWrap');
+      const pill = document.getElementById('headerProfileBtn');
+      const avatar = document.getElementById('headerProfileAvatar');
+      const nameEl = document.getElementById('headerProfileName');
+      const caretEl = document.getElementById('headerProfileCaret');
+      const menuName = document.getElementById('dropdownMemberName');
+      const menuSub = document.getElementById('dropdownMemberSub');
+      const switchBtn = document.getElementById('switchMemberAccountBtn');
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const hamburgerDrawer = document.getElementById('hamburgerDrawer');
+
+      function setProfileMenuOpen(isOpen) {
+        if (!wrap || !pill) return;
+        wrap.classList.toggle('open', isOpen);
+        pill.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      function setDrawerOpen(isOpen) {
+        if (!accountGroup || !hamburgerBtn) return;
+        accountGroup.classList.toggle('drawer-open', isOpen);
+        hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      hamburgerBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !accountGroup?.classList.contains('drawer-open');
+        setProfileMenuOpen(false);
+        setDrawerOpen(willOpen);
+      });
+
+      hamburgerDrawer?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setDrawerOpen(false));
+      });
+
+      if (visitor && visitor.name) {
+        const firstName = visitor.name.trim().split(/\s+/)[0] || 'Member';
+        if (pill) {
+          pill.href = '#member-menu';
+          pill.setAttribute('aria-expanded', 'false');
+        }
+        if (avatar) avatar.textContent = firstName.charAt(0).toUpperCase() || 'M';
+        if (nameEl) nameEl.textContent = firstName;
+        if (caretEl) caretEl.style.display = 'inline';
+        if (menuName) menuName.textContent = visitor.name.trim();
+        if (menuSub) menuSub.textContent = visitor.email ? visitor.email : 'MEMBER ACCOUNT';
+
+        function syncLeaderboardFromDesk(desk) {
+          const id = getMemberId(visitor);
+          if (!id || !desk) return;
+          const total = Array.isArray(desk.weeklyTargets) ? desk.weeklyTargets.length : 0;
+          const completed = Array.isArray(desk.weeklyTargets)
+            ? desk.weeklyTargets.filter(x => x.done).length
+            : 0;
+          const pct = total ? Math.round((completed / total) * 100) : 0;
+
+          const board = loadStorageJson(LEADERBOARD_KEY, []);
+          const idx = board.findIndex(b => b.id === id);
+          const entry = { id, name: desk.name || visitor.name, completed, total, pct };
+          if (idx >= 0) board[idx] = entry;
+          else board.push(entry);
+          saveStorageJson(LEADERBOARD_KEY, board);
+        }
+
+        syncDeskBidirectional(visitor).then((syncedDesk) => {
+          syncLeaderboardFromDesk(syncedDesk);
+        });
+
+        pill?.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const willOpen = !wrap?.classList.contains('open');
+          setDrawerOpen(false);
+          setProfileMenuOpen(willOpen);
+        });
+      } else {
+        if (nameEl) nameEl.textContent = 'Masuk';
+        if (caretEl) caretEl.style.display = 'none';
+        if (pill) pill.href = 'member-login.html';
+      }
+
+      document.addEventListener('click', (e) => {
+        if (wrap && !wrap.contains(e.target)) {
+          setProfileMenuOpen(false);
+        }
+        if (accountGroup && !accountGroup.contains(e.target)) {
+          setDrawerOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setProfileMenuOpen(false);
+          setDrawerOpen(false);
+        }
+      });
+
+      switchBtn?.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(VISITOR_KEY);
+        } catch {
+          // Abaikan error storage
+        }
+        window.location.href = 'member-login.html';
+      });
+    })();
+  </script>
+  <script src="pohon-harapan-data.js" defer></script>
+  <script>
+    /* 7. Pemancing / Kaitan Eksternal Pohon Harapan (tanpa perlu edit index.html lagi) */
+    (function initPohonHarapanHook() {
+      function applyPohonHarapanHook() {
+        const cfg = window.POHON_HARAPAN_CONFIG;
+        if (!cfg || typeof cfg !== 'object') return;
+
+        const linkEl = document.getElementById('pohonHarapanLink');
+        if (linkEl && cfg.pageUrl) {
+          linkEl.setAttribute('href', cfg.pageUrl);
+        }
+
+        const listEl = document.getElementById('wallDreamsList');
+        if (listEl && Array.isArray(cfg.wallDreams) && cfg.wallDreams.length) {
+          listEl.innerHTML = cfg.wallDreams.map((item) => {
+            const text = String(item?.text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            if (item?.done) {
+              return `<li><span class="dream-check-done">✓</span> <span class="dream-crossed">${text}</span></li>`;
+            }
+            const liCls = item?.highlight ? ' class="dream-next-item"' : '';
+            return `<li${liCls}><span class="dream-box-pending">□</span> <span>${text}</span></li>`;
+          }).join('');
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', applyPohonHarapanHook);
+      } else {
+        applyPohonHarapanHook();
+      }
+    })();
+  </script>
+  <script>
+    /* 8. Tracker Ringan (Kunjungan Halaman & Event Akun) */
+    (function initLightweightTracker() {
+      const EVENTS_KEY = 'dyandra_site_events_v1';
+      const SESSION_LOGIN_KEY = 'dyandra_tracker_login_logged_v1';
+
+      function getActiveMember() {
+        try {
+          const raw = localStorage.getItem(VISITOR_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function saveEventLocally(evt) {
+        try {
+          const raw = localStorage.getItem(EVENTS_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          if (Array.isArray(list)) {
+            list.push(evt);
+            if (list.length > 100) list.splice(0, list.length - 100);
+            localStorage.setItem(EVENTS_KEY, JSON.stringify(list));
+          }
+        } catch {
+          // Abaikan jika storage diblokir
+        }
+      }
+
+      async function sendEventToSupabase(evt) {
+        if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return;
+        try {
+          await fetch(`${SUPABASE_URL}/rest/v1/site_events`, {
+            method: 'POST',
+            headers: {
+              apikey: SUPABASE_PUBLISHABLE_KEY,
+              Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+              'Content-Type': 'application/json',
+              Prefer: 'return=minimal'
+            },
+            body: JSON.stringify(evt)
+          });
+        } catch {
+          // Diamkan jika tabel belum dibuat atau sedang offline
+        }
+      }
+
+      function trackEvent(eventName, meta = {}) {
+        const visitor = getActiveMember();
+        const memberId = visitor
+          ? String(visitor.email || visitor.name || '').trim().toLowerCase()
+          : null;
+
+        const payload = {
+          event_name: String(eventName || 'page_view'),
+          page_path: window.location.pathname || '/',
+          member_id: memberId,
+          meta: {
+            referrer: document.referrer || null,
+            ...meta
+          },
+          created_at: new Date().toISOString()
+        };
+
+        saveEventLocally(payload);
+        sendEventToSupabase(payload);
+      }
+
+      window.trackDyandraEvent = trackEvent;
+
+      // 1) Catat kunjungan halaman otomatis
+      trackEvent('page_view');
+
+      // 2) Catat sesi login aktif sekali per sesi tab
+      const activeVisitor = getActiveMember();
+      if (activeVisitor && activeVisitor.name) {
+        try {
+          if (!sessionStorage.getItem(SESSION_LOGIN_KEY)) {
+            sessionStorage.setItem(SESSION_LOGIN_KEY, '1');
+            trackEvent('login', { provider: activeVisitor.provider || 'Member' });
+          }
+        } catch {}
+      }
+
+      // 3) Catat logout saat tombol "Ganti / Keluar Akun" diklik
+      const switchBtn = document.getElementById('switchMemberAccountBtn');
+      switchBtn?.addEventListener('click', () => {
+        trackEvent('logout');
+        try {
+          sessionStorage.removeItem(SESSION_LOGIN_KEY);
+        } catch {}
+      });
+    })();
+  </script>
+</body>
+</html>
