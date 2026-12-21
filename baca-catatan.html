@@ -394,22 +394,77 @@
         .replace(/"/g, '&quot;');
     }
 
-    function stripMd(md) {
-      return String(md || '')
-        .replace(/[#>*_`~-]/g, ' ')
+    function decodeEntities(str) {
+      let s = String(str ?? '');
+      try {
+        const ta = document.createElement('textarea');
+        for (let i = 0; i < 2; i++) {
+          ta.innerHTML = s;
+          const next = ta.value;
+          if (next === s) break;
+          s = next;
+        }
+      } catch (e) {}
+      return s;
+    }
+
+    function stripHtmlAndMd(input) {
+      let s = decodeEntities(input);
+      s = s
+        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<!--[\s\S]*?-->/g, ' ')
+        .replace(/<\/?[^>]+(>|$)/g, ' ')
+        .replace(/!\[.*?\]\(.*?\)/g, ' ')
         .replace(/\[(.*?)\]\(.*?\)/g, '$1')
+        .replace(/```[\s\S]*?```/g, ' ')
+        .replace(/`([^`]*)`/g, '$1')
+        .replace(/[#>*_~-]+/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
+      return decodeEntities(s).replace(/\s+/g, ' ').trim();
+    }
+
+    function stripMd(md) {
+      return stripHtmlAndMd(md);
+    }
+
+    function isRawHtml(str) {
+      return /<\/?(p|div|section|article|h[1-6]|blockquote|ul|ol|li|br|hr|strong|em|b|i|a|img|pre|code|span)\b[^>]*>/i.test(str);
+    }
+
+    function sanitizeHtml(html) {
+      try {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(String(html || ''), 'text/html');
+        doc.querySelectorAll('script, style, iframe, object, embed, link, meta').forEach(el => el.remove());
+        doc.querySelectorAll('*').forEach(el => {
+          [...el.attributes].forEach(attr => {
+            const name = attr.name.toLowerCase();
+            const val = String(attr.value || '').trim().toLowerCase();
+            if (name.startsWith('on') || (name === 'href' && val.startsWith('javascript:')) || (name === 'src' && val.startsWith('javascript:'))) {
+              el.removeAttribute(attr.name);
+            }
+          });
+        });
+        return doc.body.innerHTML;
+      } catch (e) {
+        return esc(stripHtmlAndMd(html));
+      }
     }
 
     function renderMd(md) {
-      const raw = String(md || '');
+      const cleaned = decodeEntities(String(md || '')).trim();
+      if (!cleaned) return '';
+      if (isRawHtml(cleaned)) {
+        return sanitizeHtml(cleaned);
+      }
       try {
         if (window.marked && typeof window.marked.parse === 'function') {
-          return window.marked.parse(raw);
+          return sanitizeHtml(window.marked.parse(cleaned));
         }
       } catch (e) {}
-      return raw.split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+      return cleaned.split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
     }
 
     function loadJson(key, fallback) {
@@ -492,21 +547,24 @@
       ));
       const post = allPosts[idx] || allPosts[0];
 
-      document.title = `${post.title} — Dyandra's Journey`;
+      const cleanTitle = stripHtmlAndMd(post.title);
+      const cleanQuote = stripHtmlAndMd(post.quote);
+
+      document.title = `${cleanTitle} — Dyandra's Journey`;
       document.getElementById('postBylineTop').textContent = '— DYANDRA';
-      document.getElementById('postTitle').textContent = post.title;
-      document.getElementById('postQuoteLead').textContent = post.quote;
+      document.getElementById('postTitle').textContent = cleanTitle;
+      document.getElementById('postQuoteLead').textContent = cleanQuote;
       document.getElementById('postDate').textContent = post.date;
       document.getElementById('postCategoryMeta').textContent = `${post.category} · ${post.read_time}`;
 
       const coverWrap = document.getElementById('postCoverWrap');
       if (post.cover_url) {
-        coverWrap.innerHTML = `<img src="${esc(post.cover_url)}" alt="${esc(post.title)}" class="post-cover-img" />`;
+        coverWrap.innerHTML = `<img src="${esc(post.cover_url)}" alt="${esc(cleanTitle)}" class="post-cover-img" />`;
       } else {
         coverWrap.innerHTML = `
           <div class="post-cover-paper">
             <span class="post-cover-paper__top">${esc(post.category)} · ${esc(post.date)}</span>
-            <div class="post-cover-paper__mid">${esc(post.title)}</div>
+            <div class="post-cover-paper__mid">${esc(cleanTitle)}</div>
             <span class="post-cover-paper__bot">dyandra</span>
           </div>
         `;
@@ -517,8 +575,8 @@
       const prevPost = allPosts[idx - 1];
       const nextPost = allPosts[idx + 1];
       document.getElementById('postSwitchBar').innerHTML = `
-        <div>${prevPost ? `<a href="baca-catatan.html?id=${encodeURIComponent(prevPost.id)}" class="post-switch-link">← ${esc(prevPost.title)}</a>` : ''}</div>
-        <div>${nextPost ? `<a href="baca-catatan.html?id=${encodeURIComponent(nextPost.id)}" class="post-switch-link">${esc(nextPost.title)} →</a>` : ''}</div>
+        <div>${prevPost ? `<a href="baca-catatan.html?id=${encodeURIComponent(prevPost.id)}" class="post-switch-link">← ${esc(stripHtmlAndMd(prevPost.title))}</a>` : ''}</div>
+        <div>${nextPost ? `<a href="baca-catatan.html?id=${encodeURIComponent(nextPost.id)}" class="post-switch-link">${esc(stripHtmlAndMd(nextPost.title))} →</a>` : ''}</div>
       `;
 
       renderComments(post.id);
@@ -564,19 +622,21 @@
       const seen = new Set();
       const merged = [];
       for (const item of [...cloudArr, ...localArr, ...DEFAULT_POSTS]) {
-        const titleStr = String(item?.title || '').trim();
+        const titleStr = stripHtmlAndMd(item?.title || '');
         if (!titleStr) continue;
         const slugId = String(item.id || titleStr.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
         if (seen.has(slugId)) continue;
         seen.add(slugId);
         const plain = stripMd(item.body || '');
+        const rawQuote = item.quote || item.subtitle || item.summary || '';
+        const cleanQuote = rawQuote ? stripHtmlAndMd(rawQuote) : (plain.slice(0, 140) + (plain.length > 140 ? '...' : ''));
         merged.push({
           id: slugId,
           date: item.date || 'Catatan',
           title: titleStr,
           category: item.category || 'Refleksi & Esai',
           read_time: item.read_time || '5 menit baca',
-          quote: item.quote || item.summary || plain.slice(0, 140) + (plain.length > 140 ? '...' : ''),
+          quote: cleanQuote,
           cover_url: item.cover_url || '',
           body: item.body || ''
         });
