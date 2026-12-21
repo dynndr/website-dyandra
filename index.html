@@ -2272,12 +2272,37 @@
       font-weight: 400;
       line-height: 1.24;
       color: var(--text-ink);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       transition: color 0.18s ease;
     }
 
     .note-featured-card:hover .note-featured-title {
       color: var(--accent-blue);
+    }
+
+    .note-subtitle {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.4;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .note-side-subtitle {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      line-height: 1.35;
+      color: var(--accent-blue);
+      margin-top: 4px;
+      margin-bottom: 2px;
+    }
+
+    .note-read-more {
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
     }
 
     .note-featured-excerpt {
@@ -4509,8 +4534,11 @@
         {
           id: 'berhenti-menerjemahkan',
           title: 'Cara Berhenti Menerjemahkan di Kepala Saat Berbicara Bahasa Inggris',
+          subtitle: 'Melatih otak berpikir langsung lewat frasa utuh',
           category: 'English Corner',
           date_label: '12 Des 2026',
+          published_at: '2026-12-12T08:00:00Z',
+          is_pinned: false,
           read_time: '5 menit baca',
           cover_url: '',
           body: 'Mulailah dengan melatih chunking—mengingat frasa utuh seperti "From my perspective..." agar otak tidak perlu menyusun ulang struktur kalimat dari nol setiap kali hendak berbicara.'
@@ -4518,8 +4546,11 @@
         {
           id: 'takut-gagal-mencoba',
           title: 'Mengapa Kita Sering Takut Gagal Sebelum Benar-Benar Mencoba?',
+          subtitle: 'Membaca ulang rasa takut sebagai data, bukan vonis',
           category: 'Psychology Notes',
           date_label: '4 Des 2026',
+          published_at: '2026-12-04T08:00:00Z',
+          is_pinned: false,
           read_time: '6 menit baca',
           cover_url: '',
           body: 'Kegagalan bukanlah vonis atas nilai dirimu, melainkan data umpan balik untuk menyusun strategi berikutnya dengan kepala yang lebih jernih.'
@@ -4527,8 +4558,11 @@
         {
           id: 'seni-berpikir-lambat',
           title: 'Seni Berpikir Lambat di Tengah Dunia yang Serba Terburu-buru',
+          subtitle: 'Memberi jeda antara stimulus dan respons',
           category: 'Refleksi & Esai',
           date_label: '24 Nov 2026',
+          published_at: '2026-11-24T08:00:00Z',
+          is_pinned: false,
           read_time: '5 menit baca',
           cover_url: '',
           body: 'Keputusan paling jernih lahir ketika kita memberi jeda antara stimulus dan respons—mengamati pola sebelum ikut tergesa.'
@@ -4536,6 +4570,21 @@
       ];
 
       let currentCat = 'ALL';
+
+      function getTimestamp(item) {
+        const raw = item?.published_at || item?.created_at || item?.updated_at || item?.date_label || '';
+        const parsed = Date.parse(raw);
+        return Number.isNaN(parsed) ? 0 : parsed;
+      }
+
+      function truncateExcerpt(text, minLen = 90, maxLen = 135) {
+        const clean = stripMarkdownPreview(text);
+        if (!clean) return '';
+        if (clean.length <= maxLen) return clean;
+        const sliced = clean.slice(0, maxLen);
+        const lastSpace = sliced.lastIndexOf(' ');
+        return (lastSpace >= minLen ? sliced.slice(0, lastSpace) : sliced).trim();
+      }
 
       async function loadArticlesMerged() {
         const localArticles = loadStorageJson(ARTICLES_KEY, []);
@@ -4581,6 +4630,15 @@
           });
         }
 
+        // Prioritas 1: is_pinned = true (urut terbaru)
+        // Prioritas 2: non-pin (urut published_at / created_at paling baru)
+        merged.sort((a, b) => {
+          const pinA = a.is_pinned ? 1 : 0;
+          const pinB = b.is_pinned ? 1 : 0;
+          if (pinA !== pinB) return pinB - pinA;
+          return getTimestamp(b) - getTimestamp(a);
+        });
+
         return merged;
       }
 
@@ -4590,7 +4648,8 @@
         if (!box) return;
 
         const all = await loadArticlesMerged();
-        const list = cat === 'ALL' ? all : all.filter(a => a.category === cat);
+        const filtered = cat === 'ALL' ? all : all.filter(a => a.category === cat);
+        const list = filtered.slice(0, 3); // Batas 3 slot aktif di beranda
 
         if (!list.length) {
           box.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;padding:18px 0;">Belum ada tulisan untuk kategori ini.</p>';
@@ -4598,10 +4657,11 @@
         }
 
         const featured = list[0];
-        const rest = list.slice(1, 4);
+        const rest = list.slice(1, 3);
 
         const featCover = featured.cover_url || DEFAULT_COVER_SVG;
-        const featExcerpt = stripMarkdownPreview(featured.summary || featured.raw_body || featured.body || '');
+        const featSubtitle = featured.subtitle ? `<p class="note-subtitle">${esc(featured.subtitle)}</p>` : '';
+        const featExcerpt = truncateExcerpt(featured.summary || featured.raw_body || featured.body || '');
         const featMeta = `${esc(featured.category || 'Catatan')} · ${esc(featured.date_label || featured.read_time || '5 menit baca')}`;
         const featHref = `baca-catatan.html?id=${encodeURIComponent(featured.id)}`;
 
@@ -4614,7 +4674,8 @@
               </div>
             </div>
             <h3 class="note-featured-title">${esc(featured.title)}</h3>
-            <p class="note-featured-excerpt">${esc(featExcerpt)}</p>
+            ${featSubtitle}
+            <p class="note-featured-excerpt">${esc(featExcerpt)}... <span class="note-read-more">Baca Selengkapnya</span></p>
             <div class="note-meta-line">${featMeta}</div>
           </a>
         `;
@@ -4623,7 +4684,8 @@
           ? `<div class="notes-side-stack">
               ${rest.map((a) => {
                 const coverSrc = a.cover_url || DEFAULT_COVER_SVG;
-                const plainExcerpt = stripMarkdownPreview(a.summary || a.raw_body || a.body || '');
+                const sideSubtitle = a.subtitle ? `<p class="note-side-subtitle">${esc(a.subtitle)}</p>` : '';
+                const plainExcerpt = truncateExcerpt(a.summary || a.raw_body || a.body || '', 80, 120);
                 const metaText = `${esc(a.category || 'Catatan')} · ${esc(a.date_label || a.read_time || '5 menit baca')}`;
                 const detailHref = `baca-catatan.html?id=${encodeURIComponent(a.id)}`;
 
@@ -4631,7 +4693,8 @@
                   <a href="${esc(detailHref)}" class="note-side-item">
                     <div>
                       <h3 class="note-side-title">${esc(a.title)}</h3>
-                      <p class="note-side-excerpt">${esc(plainExcerpt)}</p>
+                      ${sideSubtitle}
+                      <p class="note-side-excerpt">${esc(plainExcerpt)}... <span class="note-read-more">Baca Selengkapnya</span></p>
                       <div class="note-meta-line">${metaText}</div>
                     </div>
                     <div class="note-side-thumb">
