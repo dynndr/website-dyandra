@@ -5089,5 +5089,35 @@
       });
     })();
   </script>
+<script>
+  // Polaroid dari Supabase
+  (async function loadPolaroidStrip() {
+    const track = document.querySelector('.polaroid-track');
+    if (!track) return;
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/site_content?key=eq.polaroids&select=value`, {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY }
+      });
+      if (!res.ok) return;
+      const rows = await res.json();
+      if (!rows.length) return;
+      const more = track.querySelector('.polaroid-card--more');
+      track.querySelectorAll('.polaroid-card:not(.polaroid-card--more)').forEach(el => el.remove());
+      const html = rows[0].value.map(p => {
+        const x = Number(p.x ?? 50), y = Number(p.y ?? 50), z = Number(p.zoom ?? 1);
+        return `
+          <div class="polaroid-card">
+            <div class="tape"></div>
+            <div class="polaroid-photo" style="padding:0;"><img src="${esc(p.src)}" alt="${esc(p.place)}" style="object-fit:${p.contain ? 'contain' : 'cover'};object-position:${x}% ${y}%;transform:scale(${z});transform-origin:${x}% ${y}%;"></div>
+            <div class="polaroid-tag">${esc(p.tag)}</div>
+            <div class="polaroid-place">${esc(p.place)}</div>
+            <span class="archive-stamp">${esc(p.stamp)}</span>
+          </div>`;
+      }).join('');
+      if (more) more.insertAdjacentHTML('beforebegin', html);
+      else track.insertAdjacentHTML('beforeend', html);
+    } catch {}
+  })();
+</script>
 </body>
 </html>
