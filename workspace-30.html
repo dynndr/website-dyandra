@@ -1799,5 +1799,395 @@
       window.addEventListener('DOMContentLoaded', renderRoot);
     })();
   </script>
+
+  <!-- ===== TAMBAHAN FITUR: Planner, Habits, Goals, Refleksi, Balance ===== -->
+  <script>
+  (function () {
+    'use strict';
+    const KEY = 'the3theory_addon_v1';
+    const AREAS = ['Studi', 'Karier', 'Keuangan', 'Kesehatan', 'Self-care', 'Relasi', 'Hobi', 'Spiritual'];
+    const MOODS = ['Tenang', 'Semangat', 'Biasa', 'Lelah', 'Cemas', 'Sedih'];
+    const PROMPTS = [
+      'Apa satu hal yang hari ini berjalan lebih baik dari perkiraanmu?',
+      'Batas apa yang perlu kamu jaga minggu ini?',
+      'Apa yang sedang kamu tunda, dan apa versi terkecilnya?',
+      'Siapa atau apa yang hari ini mengisi tenagamu?',
+      'Apa yang mau kamu lepaskan sebelum tidur?'
+    ];
+    const TABS = [
+      { id: 'x-planner', label: 'Planner', icon: '☰' },
+      { id: 'x-goals', label: 'Goals', icon: '◇' },
+      { id: 'x-balance', label: 'Life Wheel', icon: '✺' }
+    ];
+    const blank = () => ({ affirmation: 'Aku boleh melangkah pelan, asal tetap melangkah.', top: ['', '', ''], todos: [], events: [], habits: [], goals: [], entries: [], wheel: {} });
+    let data = blank();
+    try { data = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+    let current = null;
+    let month = new Date(); month.setDate(1);
+
+    const save = () => {
+      try { localStorage.setItem(KEY, JSON.stringify(data)); }
+      catch { alert('Penyimpanan browser penuh, perubahan belum tersimpan.'); }
+    };
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const week = () => Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; });
+
+    const INPUT = 'rounded-xl bg-obsidian border border-hairline px-3 py-2.5 text-xs text-ivory';
+    const card = (title, body) => `<div class="card rounded-3xl p-5 sm:p-6 space-y-4"><h2 class="font-serif text-xl text-ivory">${title}</h2>${body}</div>`;
+    const del = (act, id) => `<button data-act="${act}" data-id="${id}" class="text-muted hover:text-ivory px-1" aria-label="Hapus">✕</button>`;
+    const empty = t => `<p class="text-xs text-muted">${t}</p>`;
+    const opts = list => list.map(a => `<option>${a}</option>`).join('');
+
+    const views = {
+      'x-planner'() {
+        const y = month.getFullYear(), m = month.getMonth();
+        const cells = [];
+        for (let i = 0; i < new Date(y, m, 1).getDay(); i++) cells.push('<span></span>');
+        for (let d = 1; d <= new Date(y, m + 1, 0).getDate(); d++) {
+          const day = iso(new Date(y, m, d));
+          const has = data.events.some(e => e.date === day);
+          cells.push(`<button data-act="pick" data-id="${day}" class="py-2 rounded-lg border text-xs ${day === iso(new Date()) ? 'border-gold text-gold' : 'border-hairline text-ivory'}">${d}${has ? '<span class="block text-gold leading-none">•</span>' : ''}</button>`);
+        }
+        const upcoming = data.events.filter(e => e.date >= iso(new Date())).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 8);
+        return `
+          <div class="card rounded-3xl p-5 sm:p-6 text-center">
+            <p class="text-xs text-muted mb-2">Afirmasi hari ini (klik untuk mengubah)</p>
+            <input data-field="affirmation" value="${esc(data.affirmation)}" class="w-full bg-transparent text-center font-serif italic text-xl text-gold outline-none">
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            ${card('Tiga Prioritas Minggu Ini', data.top.map((t, i) => `<input data-field="top" data-id="${i}" value="${esc(t)}" placeholder="Prioritas ${i + 1}" class="w-full ${INPUT}">`).join(''))}
+            ${card('To-do List', `
+              <form data-form="todo" class="flex gap-2">
+                <input name="text" required placeholder="Tugas baru..." class="flex-1 min-w-0 ${INPUT}">
+                <select name="tag" class="${INPUT}">${opts(['Inbox', 'Studi', 'Kerja', 'Pribadi'])}</select>
+                <button class="gold-btn rounded-xl px-4 text-xs font-semibold">+</button>
+              </form>
+              <ul class="space-y-2 text-xs">${data.todos.map(t => `<li class="flex items-center gap-2"><input type="checkbox" data-act="todo" data-id="${t.id}" ${t.done ? 'checked' : ''}><span class="flex-1 ${t.done ? 'line-through text-muted' : 'text-ivory'}">${esc(t.text)}</span><span class="text-gold">${esc(t.tag)}</span>${del('del-todo', t.id)}</li>`).join('')}</ul>
+              ${data.todos.length ? '' : empty('Belum ada tugas.')}`)}
+            ${card(month.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }), `
+              <div class="flex gap-2 text-xs"><button data-act="month" data-id="-1" class="${INPUT}">←</button><button data-act="month" data-id="1" class="${INPUT}">→</button></div>
+              <div class="grid grid-cols-7 gap-1 text-center text-[10px] text-muted">${['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].map(d => `<span>${d}</span>`).join('')}${cells.join('')}</div>`)}
+            ${card('Agenda Mendatang', `
+              <form data-form="event" class="flex flex-wrap gap-2">
+                <input type="date" name="date" id="xEventDate" required value="${iso(new Date())}" class="${INPUT}">
+                <input name="text" required placeholder="Nama agenda..." class="flex-1 min-w-0 ${INPUT}">
+                <button class="gold-btn rounded-xl px-4 py-2 text-xs font-semibold">+</button>
+              </form>
+              <ul class="space-y-2 text-xs">${upcoming.map(e => `<li class="flex gap-2"><span class="text-gold">${esc(e.date)}</span><span class="flex-1 text-ivory">${esc(e.text)}</span>${del('del-event', e.id)}</li>`).join('')}</ul>
+              ${upcoming.length ? '' : empty('Belum ada agenda.')}`)}
+          </div>
+          ${views['x-habits']()}`;
+      },
+      'x-habits'() {
+        const days = week();
+        const rows = data.habits.map(h => {
+          let streak = 0; const d = new Date();
+          if (!h.log[iso(d)]) d.setDate(d.getDate() - 1);
+          while (h.log[iso(d)]) { streak++; d.setDate(d.getDate() - 1); }
+          return `<div class="border-t border-hairline pt-3">
+            <div class="flex gap-2 text-xs mb-2"><span class="flex-1 text-ivory">${esc(h.name)}</span><span class="text-gold">${streak} hari beruntun</span>${del('del-habit', h.id)}</div>
+            <div class="grid grid-cols-7 gap-1.5">${days.map(x => `<button data-act="habit" data-id="${h.id}" data-day="${iso(x)}" class="py-2 rounded-lg border text-[10px] ${h.log[iso(x)] ? 'bg-gold text-obsidian border-gold' : 'border-hairline text-muted'}">${x.toLocaleDateString('id-ID', { weekday: 'short' })}<br>${x.getDate()}</button>`).join('')}</div>
+          </div>`;
+        }).join('');
+        const bars = days.map(x => {
+          const pct = data.habits.length ? Math.round(data.habits.filter(h => h.log[iso(x)]).length / data.habits.length * 100) : 0;
+          return `<div class="flex-1 flex flex-col justify-end items-center gap-1 h-32"><span class="text-[10px] text-muted">${pct}%</span><div class="w-full rounded-t-lg bg-gold/70" style="height:${pct * 0.8}px"></div><span class="text-[10px] text-muted">${x.getDate()}</span></div>`;
+        }).join('');
+        return card('Habit Tracker', `
+            <form data-form="habit" class="flex gap-2"><input name="name" required placeholder="Kebiasaan baru, mis. Baca 10 halaman" class="flex-1 min-w-0 ${INPUT}"><button class="gold-btn rounded-xl px-4 text-xs font-semibold">+ Tambah</button></form>
+            ${rows || empty('Belum ada kebiasaan. Mulai dari satu yang paling ringan.')}`)
+          + card('Grafik 7 Hari', `<div class="flex gap-2">${bars}</div>`);
+      },
+      'x-goals'() {
+        return card('Goals Tahunan', `
+            <form data-form="goal" class="flex flex-wrap gap-2"><select name="area" class="${INPUT}">${opts(AREAS)}</select><input name="title" required placeholder="Target, mis. IELTS band 8" class="flex-1 min-w-0 ${INPUT}"><button class="gold-btn rounded-xl px-4 py-2 text-xs font-semibold">+ Tambah</button></form>`)
+          + `<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">${data.goals.map(g => {
+            const pct = g.steps.length ? Math.round(g.steps.filter(s => s.done).length / g.steps.length * 100) : 0;
+            return `<div class="card rounded-3xl p-5 space-y-3">
+              <div class="flex gap-2 text-xs"><span class="flex-1 uppercase tracking-wider text-gold">${esc(g.area)}</span><span class="text-gold">${pct}%</span>${del('del-goal', g.id)}</div>
+              <h3 class="font-serif text-lg text-ivory">${esc(g.title)}</h3>
+              <div class="h-1.5 rounded-full bg-obsidian"><div class="h-1.5 rounded-full bg-gold" style="width:${pct}%"></div></div>
+              ${g.steps.map(s => `<label class="flex gap-2 text-xs"><input type="checkbox" data-act="step" data-id="${g.id}" data-day="${s.id}" ${s.done ? 'checked' : ''}><span class="${s.done ? 'line-through text-muted' : 'text-ivory'}">${esc(s.text)}</span></label>`).join('')}
+              <form data-form="step" data-id="${g.id}" class="flex gap-2"><input name="text" required placeholder="Langkah kecil..." class="flex-1 min-w-0 ${INPUT}"><button class="${INPUT}">+</button></form>
+            </div>`;
+          }).join('')}</div>`;
+      },
+      'x-reflect'() {
+        const prompt = PROMPTS[new Date().getDate() % PROMPTS.length];
+        return card('Refleksi Harian', `
+            <p class="font-serif italic text-gold">${prompt}</p>
+            <form data-form="entry" data-prompt="${esc(prompt)}" class="space-y-3">
+              <select name="mood" class="${INPUT}">${opts(MOODS)}</select>
+              <textarea name="text" required rows="5" placeholder="Tulis apa adanya..." class="w-full ${INPUT}"></textarea>
+              <button class="gold-btn rounded-xl px-5 py-2.5 text-xs font-semibold">Simpan</button>
+            </form>`)
+          + card('Arsip', data.entries.map(e => `<div class="border-t border-hairline pt-3 text-xs space-y-1"><div class="flex gap-2"><span class="flex-1 text-gold">${esc(e.date)} · ${esc(e.mood)}</span>${del('del-entry', e.id)}</div><p class="text-muted italic">${esc(e.prompt)}</p><p class="text-ivory whitespace-pre-wrap">${esc(e.text)}</p></div>`).join('') || empty('Belum ada tulisan.'));
+      },
+      'x-balance'() {
+        const val = a => Number(data.wheel[a] ?? 5);
+        const pt = (i, r) => { const t = Math.PI * 2 * i / AREAS.length - Math.PI / 2; return [160 + Math.cos(t) * r, 160 + Math.sin(t) * r]; };
+        const poly = f => AREAS.map((a, i) => pt(i, f(a)).join(',')).join(' ');
+        return `<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          ${card('Life Wheel', `<svg viewBox="-30 0 380 320" class="w-full">
+            ${[2, 4, 6, 8, 10].map(l => `<polygon points="${poly(() => l * 12)}" fill="none" stroke="#242c3d"/>`).join('')}
+            <polygon points="${poly(a => val(a) * 12)}" fill="#c9a86a44" stroke="#c9a86a" stroke-width="2"/>
+            ${AREAS.map((a, i) => { const [x, y] = pt(i, 140); return `<text x="${x}" y="${y}" fill="#ede7db" font-size="11" text-anchor="middle">${a}</text>`; }).join('')}
+          </svg>`)}
+          ${card('Nilai tiap area (1–10)', AREAS.map(a => `<label class="block text-xs text-ivory"><span class="flex justify-between"><span>${a}</span><span class="text-gold">${val(a)}</span></span><input type="range" min="1" max="10" value="${val(a)}" data-field="wheel" data-id="${a}" class="w-full accent-[#c9a86a]"></label>`).join(''))}
+        </div>
+        ${card('Cadangan Data Fitur Baru', `<div class="flex flex-wrap gap-3 text-xs"><button data-act="export" class="gold-btn rounded-xl px-4 py-2 font-semibold">Unduh cadangan</button><label class="${INPUT}">Pulihkan: <input type="file" accept="application/json" data-field="import"></label></div>`)}`;
+      }
+    };
+
+    const main = document.querySelector('#tab-overview').parentElement;
+    TABS.forEach(t => {
+      const s = document.createElement('section');
+      s.id = 'tab-' + t.id;
+      s.className = 'tab-panel hidden fade-in space-y-6';
+      main.appendChild(s);
+    });
+
+    const reflect = document.createElement('div');
+    reflect.id = 'tab-x-reflect';
+    reflect.className = 'space-y-5 mt-5';
+    document.getElementById('tab-journal').appendChild(reflect);
+
+    const render = () => {
+      reflect.innerHTML = views['x-reflect']();
+      if (current) document.getElementById('tab-' + current).innerHTML = views[current]();
+    };
+    render();
+
+    function paintNav() {
+      document.querySelectorAll('#desktopNav button, #mobileNav button').forEach(b => {
+        const mine = b.dataset.x;
+        if (!mine && !current) return;
+        const active = mine === current;
+        const desk = b.parentElement.id === 'desktopNav';
+        if (!mine) {
+          b.classList.remove('bg-gold/15', 'border-gold/40', 'text-gold', 'font-medium');
+          b.classList.add('text-muted');
+          if (desk) b.classList.add('border-transparent');
+          return;
+        }
+        b.className = desk
+          ? `w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition border ${active ? 'bg-gold/15 border-gold/40 text-gold font-medium' : 'border-transparent text-muted hover:text-ivory hover:bg-surface'}`
+          : `flex flex-col items-center shrink-0 min-w-[66px] py-1.5 px-2 rounded-xl text-[10px] ${active ? 'bg-gold/15 text-gold font-medium' : 'text-muted'}`;
+      });
+    }
+
+    function show() {
+      if (current) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + current).classList.remove('hidden');
+      }
+      paintNav();
+    }
+
+    function addNav(nav) {
+      if (!nav.children.length || nav.querySelector('[data-x]')) return;
+      TABS.forEach(t => {
+        const b = document.createElement('button');
+        b.dataset.x = t.id;
+        b.innerHTML = nav.id === 'desktopNav'
+          ? `<span class="w-4 text-center">${t.icon}</span><span>${t.label}</span>`
+          : `<span>${t.icon}</span><span class="truncate max-w-[62px]">${t.label.split(' ')[0]}</span>`;
+        nav.appendChild(b);
+      });
+      show();
+    }
+
+    ['desktopNav', 'mobileNav'].forEach(id => {
+      const nav = document.getElementById(id);
+      nav.addEventListener('click', e => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        current = b.dataset.x || null;
+        if (current) { render(); show(); window.scrollTo(0, 0); }
+      }, true);
+      new MutationObserver(() => addNav(nav)).observe(nav, { childList: true });
+      addNav(nav);
+    });
+    // tombol lama yang pindah halaman
+    document.getElementById('ovGoToday')?.addEventListener('click', () => { current = null; });
+
+    const done = () => { save(); render(); };
+
+    main.addEventListener('submit', e => {
+      const f = e.target.closest('[data-form]');
+      if (!f) return;
+      e.preventDefault();
+      const v = Object.fromEntries(new FormData(f));
+      const type = f.dataset.form;
+      if (type === 'todo') data.todos.push({ id: uid(), text: v.text, tag: v.tag, done: false });
+      if (type === 'event') data.events.push({ id: uid(), date: v.date, text: v.text });
+      if (type === 'habit') data.habits.push({ id: uid(), name: v.name, log: {} });
+      if (type === 'goal') data.goals.push({ id: uid(), area: v.area, title: v.title, steps: [] });
+      if (type === 'step') data.goals.find(g => g.id === f.dataset.id).steps.push({ id: uid(), text: v.text, done: false });
+      if (type === 'entry') data.entries.unshift({ id: uid(), date: iso(new Date()), mood: v.mood, prompt: f.dataset.prompt, text: v.text });
+      done();
+    });
+
+    main.addEventListener('click', e => {
+      const b = e.target.closest('[data-act]');
+      if (!b || !b.closest('[id^="tab-x-"]')) return;
+      const { act, id, day } = b.dataset;
+      if (act === 'pick') { const i = document.getElementById('xEventDate'); i.value = id; i.focus(); return; }
+      if (act === 'export') {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+        a.download = 'three-theory-fitur.json';
+        a.click();
+        return;
+      }
+      if (act === 'month') month.setMonth(month.getMonth() + Number(id));
+      else if (act === 'todo') { const t = data.todos.find(x => x.id === id); t.done = b.checked; }
+      else if (act === 'step') { const s = data.goals.find(x => x.id === id).steps.find(x => x.id === day); s.done = b.checked; }
+      else if (act === 'habit') { const h = data.habits.find(x => x.id === id); if (h.log[day]) delete h.log[day]; else h.log[day] = true; }
+      else if (act.startsWith('del-')) {
+        if (!confirm('Hapus item ini?')) return;
+        const list = { 'del-todo': 'todos', 'del-event': 'events', 'del-habit': 'habits', 'del-goal': 'goals', 'del-entry': 'entries' }[act];
+        data[list] = data[list].filter(x => x.id !== id);
+      }
+      done();
+    });
+
+    main.addEventListener('change', e => {
+      const el = e.target, field = el.dataset.field;
+      if (!field) return;
+      if (field === 'import') {
+        const file = el.files[0];
+        if (!file) return;
+        file.text().then(t => { data = Object.assign(blank(), JSON.parse(t)); done(); }).catch(() => alert('File cadangan tidak valid.'));
+        return;
+      }
+      if (field === 'affirmation') data.affirmation = el.value;
+      if (field === 'top') data.top[Number(el.dataset.id)] = el.value;
+      if (field === 'wheel') { data.wheel[el.dataset.id] = Number(el.value); done(); return; }
+      save();
+    });
+
+    // "Hapus semua catatan" juga mengosongkan fitur baru
+    document.getElementById('btnHardReset')?.addEventListener('click', () => { localStorage.removeItem(KEY); data = blank(); current = null; });
+  })();
+  </script>
+
+  <!-- ===== ANIMASI PEMBUKA ===== -->
+  <script>
+  (function () {
+    'use strict';
+    const SEEN = 'the3theory_intro_seen';
+    const WORDS = ['IELTS', 'esai beasiswa', 'balas chat', 'baca 10 halaman', 'tidur cukup', 'Edinburgh', 'kelas les', 'konten', 'minum air', 'tabungan', 'deadline', 'jurnal', 'olahraga', 'vocabulary', 'ide tulisan', 'tugas kuliah', 'istirahat', 'mimpi', 'besok', 'jangan lupa'];
+    const LABELS = ['Vision', 'Today', 'Habits', 'Goals', 'To-do', 'Journal'];
+
+    function play() {
+      if (document.getElementById('ttIntro')) return;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const at = (i, r) => { const a = Math.PI / 3 * i - Math.PI / 2; return [160 + Math.cos(a) * r, 160 + Math.sin(a) * r]; };
+      const wheel = LABELS.map((l, i) => {
+        const [x, y] = at(i, 140), [tx, ty] = at(i + 0.5, 98);
+        return `<line x1="160" y1="160" x2="${x}" y2="${y}"/><text x="${tx}" y="${ty + 5}">${l}</text>`;
+      }).join('');
+
+      const root = document.createElement('div');
+      root.id = 'ttIntro';
+      root.innerHTML = `
+        <style>
+          #ttIntro{position:fixed;inset:0;z-index:999;overflow:auto;background:radial-gradient(circle at 50% 35%,#3a1d2b 0%,#151b28 45%,#0c0e13 100%);color:#ede7db;transition:opacity .6s}
+          #ttIntro canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+          #ttIntro .tt-box{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center;opacity:0;visibility:hidden;transform:scale(.9);transition:opacity 1.2s,transform 1.2s,visibility 1.2s}
+          #ttIntro.ready .tt-box{opacity:1;visibility:visible;transform:none}
+          #ttIntro svg{width:min(300px,72vw);border-radius:50%;filter:drop-shadow(0 0 26px rgba(201,168,106,.55))}
+          #ttIntro svg circle,#ttIntro svg line{fill:none;stroke:#c9a86a;stroke-opacity:.6}
+          #ttIntro svg text{fill:#ede7db;font:italic 600 17px 'Playfair Display',serif;text-anchor:middle}
+          #ttIntro p{max-width:460px;line-height:1.6}
+          #ttIntro .k{margin-top:28px;letter-spacing:.35em;font-size:11px;color:#c9a86a;text-transform:uppercase}
+          #ttIntro h2{font:600 clamp(22px,5vw,32px)/1.3 'Playfair Display',serif;max-width:560px;margin:10px 0}
+          #ttIntro h2 em{color:#c9a86a}
+          #ttIntro .d{font-size:13px;color:#9aa0ad}
+          #ttIntro button{font:600 13px Inter,sans-serif;border-radius:999px;cursor:pointer}
+          #ttIntro .go{margin-top:20px;padding:12px 38px;background:#c9a86a;color:#0c0e13;border:0}
+          #ttIntro .skip{position:fixed;top:16px;right:16px;z-index:2;padding:8px 16px;background:transparent;color:#9aa0ad;border:1px solid #242c3d}
+        </style>
+        <canvas></canvas>
+        <button type="button" class="skip">Lewati</button>
+        <div class="tt-box">
+          <svg viewBox="0 0 320 320" aria-hidden="true">
+            <circle cx="160" cy="160" r="140"/><circle cx="160" cy="160" r="148" stroke-dasharray="2 7"/><circle cx="160" cy="160" r="55"/><circle cx="160" cy="160" r="5"/>${wheel}
+          </svg>
+          <p class="k">The Three Theory</p>
+          <h2>Semua yang berisik di kepala, <em>pelan-pelan punya tempat.</em></h2>
+          <p class="d">Arah, hari ini, kebiasaan, target, tugas, dan catatanmu ada di satu ruang.</p>
+          <button type="button" class="go">Mulai</button>
+        </div>`;
+      document.body.appendChild(root);
+
+      const cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
+      const W = () => cv.clientWidth, H = () => cv.clientHeight;
+      const resize = () => { cv.width = W() * devicePixelRatio; cv.height = H() * devicePixelRatio; ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); };
+      resize();
+      addEventListener('resize', resize);
+      const bits = Array.from({ length: 150 }, (_, i) => ({ x: Math.random(), y: Math.random(), a: Math.random() * Math.PI * 2, w: WORDS[i % WORDS.length], s: 10 + Math.random() * 9, j: Math.random() }));
+      const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+      let frame, start;
+
+      function draw(now) {
+        start ??= now;
+        const t = reduce ? 9 : (now - start) / 1000;
+        const w = W(), h = H(), R = Math.min(w, h) * 0.24;
+        const gather = ease((t - 1.8) / 1.8), fade = ease((t - 4.4) / 1.2);
+        ctx.clearRect(0, 0, w, h);
+        ctx.textAlign = 'center';
+        bits.forEach((b, i) => {
+          const spin = b.a + t * (0.25 + gather * 1.3);
+          const fx = b.x * w + Math.sin(t + b.a) * 30, fy = b.y * h + Math.cos(t * 0.8 + b.a) * 30;
+          const r = R + (b.j - 0.5) * 22;
+          let x = fx + (w / 2 + Math.cos(spin) * r - fx) * gather;
+          let y = fy + (h / 2 + Math.sin(spin) * r - fy) * gather;
+          if (fade > 0) { x += (b.x * w - x) * fade; y += (((b.y - t * 0.015) % 1 + 1) % 1 * h - y) * fade; }
+          if (gather < 0.55 && i < 70) {
+            ctx.globalAlpha = (1 - gather / 0.55) * (0.3 + b.j * 0.6);
+            ctx.fillStyle = '#ede7db';
+            ctx.font = `${b.s}px Inter, sans-serif`;
+            ctx.fillText(b.w, x, y);
+          }
+          ctx.globalAlpha = gather * (1 - fade * 0.65);
+          ctx.fillStyle = i % 4 ? '#c9a86a' : '#ede7db';
+          ctx.shadowColor = '#c9a86a';
+          ctx.shadowBlur = 10;
+          ctx.beginPath(); ctx.arc(x, y, 1 + b.j * 2.4, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowBlur = 0;
+        });
+        ctx.globalAlpha = 1;
+        if (t > 4.4) root.classList.add('ready');
+        frame = requestAnimationFrame(draw);
+      }
+      frame = requestAnimationFrame(draw);
+
+      const close = () => {
+        try { sessionStorage.setItem(SEEN, '1'); } catch {}
+        root.style.opacity = '0';
+        setTimeout(() => { cancelAnimationFrame(frame); removeEventListener('resize', resize); root.remove(); }, 600);
+      };
+      root.querySelector('.skip').onclick = close;
+      root.querySelector('.go').onclick = close;
+    }
+
+    // tombol putar ulang di sidebar
+    const ref = document.getElementById('btnOpenResetDesktop');
+    if (ref) {
+      const b = document.createElement('button');
+      b.className = ref.className;
+      b.innerHTML = '<span>▷</span><span>Putar animasi pembuka</span>';
+      b.onclick = play;
+      ref.parentElement.appendChild(b);
+    }
+    let seen = false;
+    try { seen = !!sessionStorage.getItem(SEEN); } catch {}
+    if (!seen) play();
+  })();
+  </script>
 </body>
 </html>
