@@ -132,6 +132,33 @@
       color: var(--ink);
     }
 
+    .post-audio:not(:empty) {
+      background: var(--warm);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 28px;
+    }
+
+    .post-audio-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .post-audio audio,
+    .post-audio iframe {
+      width: 100%;
+      display: block;
+      border: 0;
+      border-radius: 12px;
+    }
+
+    .post-body img {
+      max-width: 100%;
+      height: auto;
+    }
+
     .post-cover-wrap {
       width: 100%;
       aspect-ratio: 16 / 10;
@@ -347,6 +374,7 @@
         <span id="postCategoryMeta"></span>
       </div>
 
+      <div class="post-audio" id="postAudio"></div>
       <div class="post-cover-wrap" id="postCoverWrap"></div>
       <div class="post-body" id="postBody"></div>
 
@@ -539,6 +567,23 @@
       `).join('');
     }
 
+    function renderAudio(post) {
+      const box = document.getElementById('postAudio');
+      const u = String(post.music_url || '').trim();
+      if (box.dataset.url === u) return;
+      box.dataset.url = u;
+      if (!u) { box.innerHTML = ''; return; }
+      const label = `<div class="post-audio-label">🎵 ${esc(post.music_label || 'Musik pengiring tulisan ini')}</div>`;
+      const sp = u.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode)\/([a-zA-Z0-9]+)/);
+      if (sp) {
+        box.innerHTML = `${label}<iframe src="https://open.spotify.com/embed/${sp[1]}/${sp[2]}" height="80" allow="encrypted-media"></iframe>`;
+      } else if (u.startsWith('https://music.apple.com/')) {
+        box.innerHTML = `${label}<iframe src="${esc(u.replace('music.apple.com', 'embed.music.apple.com'))}" height="150" allow="encrypted-media *"></iframe>`;
+      } else {
+        box.innerHTML = `${label}<audio controls preload="metadata" src="${esc(u)}"></audio>`;
+      }
+    }
+
     function renderPost() {
       const slug = getRequestedSlug();
       const idx = Math.max(0, allPosts.findIndex(p =>
@@ -556,6 +601,8 @@
       document.getElementById('postQuoteLead').textContent = cleanQuote;
       document.getElementById('postDate').textContent = post.date;
       document.getElementById('postCategoryMeta').textContent = `${post.category} · ${post.read_time}`;
+
+      renderAudio(post);
 
       const coverWrap = document.getElementById('postCoverWrap');
       if (post.cover_url) {
@@ -605,9 +652,9 @@
 
     async function initPosts() {
       const localArr = loadJson(ARTICLES_KEY, []);
-      let cloudArr = [];
+      let cloudArr = null;
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/articles?select=*&order=created_at.desc`, {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/articles?select=*&order=updated_at.desc`, {
           headers: {
             apikey: SUPABASE_PUBLISHABLE_KEY,
             Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
@@ -621,9 +668,9 @@
 
       const seen = new Set();
       const merged = [];
-      for (const item of [...cloudArr, ...localArr, ...DEFAULT_POSTS]) {
+      for (const item of [...(cloudArr ?? localArr), ...DEFAULT_POSTS]) {
         const titleStr = stripHtmlAndMd(item?.title || '');
-        if (!titleStr) continue;
+        if (!titleStr || item.status === 'draft') continue;
         const slugId = String(item.id || titleStr.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
         if (seen.has(slugId)) continue;
         seen.add(slugId);
@@ -632,13 +679,15 @@
         const cleanQuote = rawQuote ? stripHtmlAndMd(rawQuote) : (plain.slice(0, 140) + (plain.length > 140 ? '...' : ''));
         merged.push({
           id: slugId,
-          date: item.date || 'Catatan',
+          date: item.date_label || item.date || 'Catatan',
           title: titleStr,
           category: item.category || 'Refleksi & Esai',
           read_time: item.read_time || '5 menit baca',
           quote: cleanQuote,
           cover_url: item.cover_url || '',
-          body: item.body || ''
+          body: item.body || '',
+          music_url: item.music_url || '',
+          music_label: item.music_label || ''
         });
       }
       allPosts = merged;
