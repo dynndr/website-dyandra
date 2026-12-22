@@ -1115,10 +1115,10 @@
     }
     function esc(s) {
       return String(s ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
     function slugify(s) {
       return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -1895,6 +1895,122 @@
     renderFlights();
     renderAdminWishes();
     loadAnalytics();
+  </script>
+  <script>
+// Perbaikan penyimpanan foto & musik. Muat SETELAH script utama admin.
+const BUCKET = 'media';
+const TOKEN_KEY = 'dyandra_sb_token';
+
+async function getToken() {
+  const saved = JSON.parse(sessionStorage.getItem(TOKEN_KEY) || 'null');
+  if (saved && saved.expires > Date.now() + 60000) return saved.token;
+
+  const email = prompt('Email admin Supabase:');
+  const password = email && prompt('Password:');
+  if (!password) throw new Error('Login dibatalkan');
+
+  const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password })
+  });
+  if (!res.ok) throw new Error('Login Supabase gagal: ' + await res.text());
+  const data = await res.json();
+  sessionStorage.setItem(TOKEN_KEY, JSON.stringify({
+    token: data.access_token,
+    expires: Date.now() + data.expires_in * 1000
+  }));
+  return data.access_token;
+}
+
+async function authHeaders(extra = {}) {
+  return { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${await getToken()}`, ...extra };
+}
+
+// Ubah data:... menjadi file di Supabase Storage, kembalikan URL-nya
+async function uploadDataUrl(dataUrl) {
+  const blob = await (await fetch(dataUrl)).blob();
+  const types = {
+    'image/jpeg': 'jpg', 'image/png': 'png', 'audio/mpeg': 'mp3', 'audio/mp3': 'mp3',
+    'audio/wav': 'wav', 'audio/ogg': 'ogg', 'audio/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/aac': 'aac'
+  };
+  const ext = types[blob.type];
+  if (!ext) throw new Error('Format file belum didukung: ' + blob.type);
+  const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${path}`, {
+    method: 'POST',
+    headers: await authHeaders({ 'Content-Type': blob.type }),
+    body: blob
+  });
+  if (!res.ok) throw new Error('Upload gagal: ' + await res.text());
+  return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${path}`;
+}
+
+// Upload semua file dulu, baru jalankan proses simpan bawaan
+const originalSave = saveFromStudio;
+let saving = false;
+saveFromStudio = async function (status) {
+  if (saving) return;
+  if (!document.getElementById('studioTitle').value.trim()) return originalSave(status);
+  saving = true;
+  try {
+    await getToken();
+    showToast('Mengupload...');
+    if (studioState.coverUrl.startsWith('data:')) studioState.coverUrl = await uploadDataUrl(studioState.coverUrl);
+    if (studioState.musicUrl.startsWith('data:')) studioState.musicUrl = await uploadDataUrl(studioState.musicUrl);
+    for (const img of studioBody.querySelectorAll('img[src^="data:"]')) {
+      img.src = await uploadDataUrl(img.src);
+    }
+    await originalSave(status);
+  } catch (err) {
+    alert(err.message); // editor tetap terbuka, tulisanmu tidak hilang
+  } finally {
+    saving = false;
+  }
+};
+
+// Jangan lagi membuang kolom musik diam-diam, dan tampilkan error aslinya
+syncArticleToSupabase = async function (entry) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/articles?on_conflict=id`, {
+    method: 'POST',
+    headers: await authHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' }),
+    body: JSON.stringify({ ...entry, updated_at: new Date().toISOString() })
+  });
+  if (!res.ok) alert('Gagal simpan ke Supabase: ' + await res.text());
+  return res.ok;
+};
+
+deleteArticleFromSupabase = async function (id) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/articles?id=eq.${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: await authHeaders()
+  });
+  if (!res.ok) alert('Gagal hapus di Supabase: ' + await res.text());
+  return res.ok;
+};
+
+saveJson = function (key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); }
+  catch { alert('Penyimpanan browser penuh. Data ini belum tersimpan di browser.'); }
+};
+
+// Saat halaman dibuka, ambil artikel dari Supabase
+(async function loadArticles() {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/articles?select=*&order=updated_at.desc`, {
+      headers: await authHeaders()
+    });
+    if (!res.ok) throw new Error(await res.text());
+    const remote = await res.json();
+    const ids = new Set(remote.map(a => a.id));
+    articles = [...remote, ...articles.filter(a => !ids.has(a.id))];
+    saveJson(ARTICLES_KEY, articles);
+    renderAdminArticles();
+    updateCounts();
+  } catch (err) {
+    alert('Gagal memuat artikel: ' + err.message);
+  }
+})();
   </script>
 </body>
 </html>
