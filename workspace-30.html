@@ -1936,8 +1936,7 @@
             ${AREAS.map((a, i) => { const [x, y] = pt(i, 140); return `<text x="${x}" y="${y}" fill="#ede7db" font-size="11" text-anchor="middle">${a}</text>`; }).join('')}
           </svg>`)}
           ${card('Nilai tiap area (1–10)', AREAS.map(a => `<label class="block text-xs text-ivory"><span class="flex justify-between"><span>${a}</span><span class="text-gold">${val(a)}</span></span><input type="range" min="1" max="10" value="${val(a)}" data-field="wheel" data-id="${a}" class="w-full accent-[#c9a86a]"></label>`).join(''))}
-        </div>
-        ${card('Cadangan Data Fitur Baru', `<div class="flex flex-wrap gap-3 text-xs"><button data-act="export" class="gold-btn rounded-xl px-4 py-2 font-semibold">Unduh cadangan</button><label class="${INPUT}">Pulihkan: <input type="file" accept="application/json" data-field="import"></label></div>`)}`;
+        </div>`;
       }
     };
 
@@ -2035,13 +2034,6 @@
       if (!b || !b.closest('[id^="tab-x-"]')) return;
       const { act, id, day } = b.dataset;
       if (act === 'pick') { const i = document.getElementById('xEventDate'); i.value = id; i.focus(); return; }
-      if (act === 'export') {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-        a.download = 'three-theory-fitur.json';
-        a.click();
-        return;
-      }
       if (act === 'month') month.setMonth(month.getMonth() + Number(id));
       else if (act === 'todo') { const t = data.todos.find(x => x.id === id); t.done = b.checked; }
       else if (act === 'step') { const s = data.goals.find(x => x.id === id).steps.find(x => x.id === day); s.done = b.checked; }
@@ -2057,12 +2049,6 @@
     main.addEventListener('change', e => {
       const el = e.target, field = el.dataset.field;
       if (!field) return;
-      if (field === 'import') {
-        const file = el.files[0];
-        if (!file) return;
-        file.text().then(t => { data = Object.assign(blank(), JSON.parse(t)); done(); }).catch(() => alert('File cadangan tidak valid.'));
-        return;
-      }
       if (field === 'affirmation') data.affirmation = el.value;
       if (field === 'top') data.top[Number(el.dataset.id)] = el.value;
       if (field === 'wheel') { data.wheel[el.dataset.id] = Number(el.value); done(); return; }
