@@ -4641,16 +4641,6 @@
         return merged;
       }
 
-      function musicPlayer(a) {
-        const u = String(a.music_url || '').trim();
-        if (!u) return '';
-        const sp = u.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode)\/([a-zA-Z0-9]+)/);
-        const style = 'width:100%;border:0;border-radius:12px;margin:8px 0;';
-        if (sp) return `<iframe src="https://open.spotify.com/embed/${sp[1]}/${sp[2]}" height="80" style="${style}" allow="encrypted-media"></iframe>`;
-        if (u.startsWith('https://music.apple.com/')) return `<iframe src="${esc(u.replace('music.apple.com', 'embed.music.apple.com'))}" height="150" style="${style}" allow="encrypted-media *"></iframe>`;
-        return `<audio controls preload="none" src="${esc(u)}" style="${style}"></audio>`;
-      }
-
       async function renderArticles(cat = currentCat) {
         currentCat = cat;
         const box = document.getElementById('editorialList');
@@ -4675,7 +4665,6 @@
         const featHref = `baca-catatan.html?id=${encodeURIComponent(featured.id)}`;
 
         const featuredHtml = `
-          <div>
           <a href="${esc(featHref)}" class="note-featured-card">
             <div class="note-featured-cover">
               <img class="editorial-cover-img" src="${esc(featCover)}" alt="${esc(featured.title)}" loading="lazy" />
@@ -4688,8 +4677,6 @@
             <p class="note-featured-excerpt">${esc(featExcerpt)}... <span class="note-read-more">Baca Selengkapnya</span></p>
             <div class="note-meta-line">${featMeta}</div>
           </a>
-          ${musicPlayer(featured)}
-          </div>
         `;
 
         const sideHtml = rest.length
@@ -4713,7 +4700,6 @@
                       <img class="editorial-cover-img" src="${esc(coverSrc)}" alt="${esc(a.title)}" loading="lazy" />
                     </div>
                   </a>
-                  ${musicPlayer(a)}
                 `;
               }).join('')}
             </div>`
