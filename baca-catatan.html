@@ -698,5 +698,79 @@
     renderPost();
     initPosts();
   </script>
+  <!-- ===== PENCATAT WAKTU AKTIF (leaderboard) ===== -->
+  <script>
+  (function () {
+    const URL_ = 'https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/rpc/lb_ping';
+    const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+    const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+    // Progres minggu ini dari The Three Theory (0-100)
+    function progress() {
+      const parts = [];
+      const days = read('the30theory_workspace_v4')?.days;
+      if (days) parts.push(Object.values(days).filter(d => d.completed).length / 30 * 100);
+      const habits = read('the3theory_addon_v1')?.habits || [];
+      if (habits.length) {
+        const d = new Date(); let n = 0;
+        for (let i = (d.getDay() + 6) % 7; i >= 0; i--) {
+          const x = new Date(); x.setDate(x.getDate() - i);
+          const key = x.toLocaleDateString('sv-SE');
+          n += habits.filter(h => h.log?.[key]).length;
+        }
+        parts.push(n / (habits.length * 7) * 100);
+      }
+      return parts.length ? Math.min(100, Math.round(parts.reduce((a, b) => a + b) / parts.length)) : 0;
+    }
+    let lastInput = Date.now();
+    ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'].forEach(t => window.addEventListener(t, () => lastInput = Date.now(), { passive: true }));
+    async function ping() {
+      const v = read('dyandra_visitor_profile_v1');
+      if (!v?.lbKey || document.hidden || Date.now() - lastInput > 120000) return;
+      try {
+        const r = await fetch(URL_, { method: 'POST', keepalive: true,
+          headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_id: v.email || v.name, p_key: v.lbKey, p_name: v.name, p_progress: progress() }) });
+        if (r.ok) window.dispatchEvent(new CustomEvent('lb-ping', { detail: await r.json() }));
+      } catch {}
+    }
+    ping();
+    setInterval(ping, 60000);
+  })();
+  </script>
+
+  <!-- ===== PENGUMUMAN ULANG TAHUN ===== -->
+  <script>
+  (async function () {
+    const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+    async function rpc(fn, body) {
+      const r = await fetch('https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/rpc/' + fn, { method: 'POST',
+        headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let v = null; try { v = JSON.parse(localStorage.getItem('dyandra_visitor_profile_v1')); } catch {}
+    const auth = () => ({ p_id: v.email || v.name, p_key: v.lbKey, p_name: v.name });
+
+    if (location.pathname.endsWith('ulang-tahun.html')) return;
+    const day = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' });
+    try { if (sessionStorage.getItem('dyandra_ultah_closed') === day) return; } catch {}
+    try {
+      const list = await rpc('ub_today');
+      if (!list.length) return;
+      const me = v?.lbKey ? await rpc('ub_me', auth()) : {};
+      const others = list.filter(x => x.pub !== me.pub);
+      let html = others.length ? `Hari ini <b>${others.map(x => esc(x.name)).join(', ')}</b> berulang tahun. <a href="ulang-tahun.html">Kirim surat ucapan →</a>` : '';
+      if (others.length < list.length) html = `<b>Selamat ulang tahun, ${esc(v.name)}!</b> Ada ${me.letters.filter(l => String(l.year) === day.slice(0, 4)).length} surat untukmu. <a href="ulang-tahun.html">Buka →</a>` + (html ? '<br>' + html : '');
+      const box = document.createElement('div');
+      box.setAttribute('role', 'status');
+      box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;z-index:99999;background:#FFF8E8;color:#141414;border:1px solid #D9A441;border-radius:16px;padding:14px 44px 14px 16px;font:500 14px/1.6 sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.18)';
+      box.innerHTML = html + '<button aria-label="Tutup" style="position:absolute;top:8px;right:10px;border:0;background:none;font-size:20px;cursor:pointer;color:#141414">×</button>';
+      box.querySelectorAll('a').forEach(a => a.style.cssText = 'color:#7a2e3a;font-weight:700');
+      box.querySelector('button').onclick = () => { box.remove(); try { sessionStorage.setItem('dyandra_ultah_closed', day); } catch {} };
+      document.body.appendChild(box);
+    } catch {}
+  })();
+  </script>
 </body>
 </html>
