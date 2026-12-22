@@ -958,6 +958,15 @@
           <input type="file" id="polFileInput" accept="image/*" class="control" style="margin-bottom:6px;" />
           <input type="text" id="polSrcInput" class="control" placeholder="foto1.jpg atau https://..." />
         </div>
+        <div class="field"><label>Atur Potongan Foto</label>
+          <div style="width:220px;max-width:100%;aspect-ratio:4/3;overflow:hidden;background:#ECE9E1;margin:0 auto 10px;">
+            <img id="polPreview" alt="" style="width:100%;height:100%;display:block;" />
+          </div>
+          <div style="font-size:0.78rem;">Geser kiri - kanan <input type="range" id="polX" min="0" max="100" style="width:100%;" /></div>
+          <div style="font-size:0.78rem;">Geser atas - bawah <input type="range" id="polY" min="0" max="100" style="width:100%;" /></div>
+          <div style="font-size:0.78rem;">Perbesar <input type="range" id="polZoom" min="1" max="3" step="0.05" style="width:100%;" /></div>
+          <div style="font-size:0.78rem;"><input type="checkbox" id="polContain" /> Tampilkan seluruh foto (tanpa dipotong)</div>
+        </div>
         <div class="field"><label>Tag / Jabatan</label><input type="text" id="polTagInput" class="control" placeholder="DUTA PENDIDIKAN" required /></div>
         <div class="field"><label>Nama Tempat / Organisasi</label><input type="text" id="polPlaceInput" class="control" placeholder="Duta Siswa Pendidikan Deli Serdang" required /></div>
         <div class="field"><label>Kode Arsip</label><input type="text" id="polStampInput" class="control" placeholder="ARC-01" required /></div>
@@ -1706,6 +1715,26 @@
     });
 
     // Render Polaroids
+    function cropStyle(p) {
+      const x = Number(p.x ?? 50), y = Number(p.y ?? 50), z = Number(p.zoom ?? 1);
+      return `object-fit:${p.contain ? 'contain' : 'cover'};object-position:${x}% ${y}%;transform:scale(${z});transform-origin:${x}% ${y}%;`;
+    }
+    function readCrop() {
+      return {
+        x: Number(document.getElementById('polX').value),
+        y: Number(document.getElementById('polY').value),
+        zoom: Number(document.getElementById('polZoom').value),
+        contain: document.getElementById('polContain').checked
+      };
+    }
+    function updatePolPreview() {
+      const img = document.getElementById('polPreview');
+      const src = document.getElementById('polSrcInput').value.trim();
+      img.style.cssText = 'width:100%;height:100%;display:block;' + cropStyle(readCrop());
+      if (src) img.src = src; else img.removeAttribute('src');
+    }
+    ['polX', 'polY', 'polZoom', 'polContain', 'polSrcInput'].forEach(id =>
+      document.getElementById(id).addEventListener('input', updatePolPreview));
     let editingPolIdx = -1;
     function renderAdminPolaroids() {
       const grid = document.getElementById('adminPolaroidGrid');
@@ -1714,7 +1743,7 @@
         const card = document.createElement('div');
         card.className = 'pol-card';
         card.innerHTML = `
-          <img src="${esc(p.src)}" class="pol-img" alt="${esc(p.place)}" onerror="this.style.opacity='0.25'">
+          <div style="aspect-ratio:4/3;overflow:hidden;background:#ECE9E1;"><img src="${esc(p.src)}" class="pol-img" style="height:100%;${cropStyle(p)}" alt="${esc(p.place)}" onerror="this.style.opacity='0.25'"></div>
           <div class="pol-body">
             <div class="row-cat">${esc(p.stamp)} · ${esc(p.tag)}</div>
             <div class="row-title" style="font-size:1rem;">${esc(p.place)}</div>
@@ -1732,7 +1761,7 @@
         saveJson(POLAROIDS_KEY, polaroids);
         renderAdminPolaroids();
         updateCounts();
-        showToast('Polaroid dihapus');
+        publishPolaroids();
       }));
     }
     function openPolaroidModal(idx = -1) {
@@ -1742,13 +1771,21 @@
       document.getElementById('polTagInput').value = p?.tag || '';
       document.getElementById('polPlaceInput').value = p?.place || '';
       document.getElementById('polStampInput').value = p?.stamp || `ARC-0${polaroids.length + 1}`;
+      document.getElementById('polFileInput').value = '';
+      document.getElementById('polX').value = p?.x ?? 50;
+      document.getElementById('polY').value = p?.y ?? 50;
+      document.getElementById('polZoom').value = p?.zoom ?? 1;
+      document.getElementById('polContain').checked = !!p?.contain;
+      updatePolPreview();
       document.getElementById('polaroidModal').classList.add('is-open');
     }
     document.getElementById('newPolaroidBtn').addEventListener('click', () => openPolaroidModal(-1));
     document.getElementById('polCancelBtn').addEventListener('click', () => document.getElementById('polaroidModal').classList.remove('is-open'));
     document.getElementById('polFileInput').addEventListener('change', async (e) => {
       const f = e.target.files[0];
-      if (f) document.getElementById('polSrcInput').value = await readImageAsCompressedDataUrl(f, 800, 0.78);
+      if (!f) return;
+      document.getElementById('polSrcInput').value = await readImageAsCompressedDataUrl(f, 800, 0.78);
+      updatePolPreview();
     });
     document.getElementById('polaroidForm').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1756,7 +1793,8 @@
         src: document.getElementById('polSrcInput').value.trim(),
         tag: document.getElementById('polTagInput').value.trim(),
         place: document.getElementById('polPlaceInput').value.trim(),
-        stamp: document.getElementById('polStampInput').value.trim()
+        stamp: document.getElementById('polStampInput').value.trim(),
+        ...readCrop()
       };
       if (editingPolIdx >= 0) polaroids[editingPolIdx] = item;
       else polaroids.push(item);
@@ -1764,7 +1802,7 @@
       renderAdminPolaroids();
       updateCounts();
       document.getElementById('polaroidModal').classList.remove('is-open');
-      showToast('Kartu polaroid diperbarui');
+      publishPolaroids();
     });
 
     // Flights & Wishes
@@ -2011,6 +2049,43 @@ saveJson = function (key, val) {
     alert('Gagal memuat artikel: ' + err.message);
   }
 })();
+  </script>
+  <script>
+    // Simpan & muat polaroid lewat Supabase
+    async function publishPolaroids() {
+      try {
+        showToast('Menyimpan polaroid...');
+        for (const p of polaroids) {
+          if (p.src.startsWith('data:')) p.src = await uploadDataUrl(p.src);
+        }
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/site_content?on_conflict=key`, {
+          method: 'POST',
+          headers: await authHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' }),
+          body: JSON.stringify({ key: 'polaroids', value: polaroids })
+        });
+        if (!res.ok) throw new Error(await res.text());
+        saveJson(POLAROIDS_KEY, polaroids);
+        renderAdminPolaroids();
+        showToast('Polaroid tersimpan online');
+      } catch (err) {
+        alert('Polaroid belum tersimpan online: ' + err.message);
+      }
+    }
+
+    (async function loadPolaroids() {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/site_content?key=eq.polaroids&select=value`, {
+          headers: { apikey: SUPABASE_PUBLISHABLE_KEY }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (!rows.length) return;
+        polaroids = rows[0].value;
+        saveJson(POLAROIDS_KEY, polaroids);
+        renderAdminPolaroids();
+        updateCounts();
+      } catch {}
+    })();
   </script>
 </body>
 </html>
