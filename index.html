@@ -4588,12 +4588,12 @@
 
       async function loadArticlesMerged() {
         const localArticles = loadStorageJson(ARTICLES_KEY, []);
-        let cloudArticles = [];
+        let cloudArticles = null;
 
         if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
           try {
             const res = await fetch(
-              `${SUPABASE_URL}/rest/v1/articles?select=*&order=created_at.desc`,
+              `${SUPABASE_URL}/rest/v1/articles?select=*`,
               {
                 headers: {
                   apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -4605,7 +4605,6 @@
               const rows = await res.json();
               if (Array.isArray(rows)) {
                 cloudArticles = rows;
-                saveStorageJson(ARTICLES_KEY, rows);
               }
             }
           } catch {
@@ -4616,9 +4615,9 @@
         const seenIds = new Set();
         const merged = [];
 
-        for (const item of [...cloudArticles, ...localArticles, ...defaultArticles]) {
+        for (const item of [...(cloudArticles ?? localArticles), ...defaultArticles]) {
           const titleStr = String(item?.title || '').trim();
-          if (!titleStr) continue;
+          if (!titleStr || item.status === 'draft') continue;
           const noteId = String(item.id || slugify(titleStr)).trim();
           const dedupKey = noteId.toLowerCase();
           if (!dedupKey || seenIds.has(dedupKey)) continue;
@@ -4640,6 +4639,16 @@
         });
 
         return merged;
+      }
+
+      function musicPlayer(a) {
+        const u = String(a.music_url || '').trim();
+        if (!u) return '';
+        const sp = u.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode)\/([a-zA-Z0-9]+)/);
+        const style = 'width:100%;border:0;border-radius:12px;margin:8px 0;';
+        if (sp) return `<iframe src="https://open.spotify.com/embed/${sp[1]}/${sp[2]}" height="80" style="${style}" allow="encrypted-media"></iframe>`;
+        if (u.startsWith('https://music.apple.com/')) return `<iframe src="${esc(u.replace('music.apple.com', 'embed.music.apple.com'))}" height="150" style="${style}" allow="encrypted-media *"></iframe>`;
+        return `<audio controls preload="none" src="${esc(u)}" style="${style}"></audio>`;
       }
 
       async function renderArticles(cat = currentCat) {
@@ -4666,6 +4675,7 @@
         const featHref = `baca-catatan.html?id=${encodeURIComponent(featured.id)}`;
 
         const featuredHtml = `
+          <div>
           <a href="${esc(featHref)}" class="note-featured-card">
             <div class="note-featured-cover">
               <img class="editorial-cover-img" src="${esc(featCover)}" alt="${esc(featured.title)}" loading="lazy" />
@@ -4678,6 +4688,8 @@
             <p class="note-featured-excerpt">${esc(featExcerpt)}... <span class="note-read-more">Baca Selengkapnya</span></p>
             <div class="note-meta-line">${featMeta}</div>
           </a>
+          ${musicPlayer(featured)}
+          </div>
         `;
 
         const sideHtml = rest.length
@@ -4701,6 +4713,7 @@
                       <img class="editorial-cover-img" src="${esc(coverSrc)}" alt="${esc(a.title)}" loading="lazy" />
                     </div>
                   </a>
+                  ${musicPlayer(a)}
                 `;
               }).join('')}
             </div>`
