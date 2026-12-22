@@ -372,14 +372,14 @@
     <main class="auth-grid">
       <section class="auth-intro">
         <span class="auth-kicker">RUANG MEMBER · DYANDRA'S JOURNEY</span>
-        <h1 class="auth-title">Simpan langkahmu di ruang <em>target</em> &amp; catatanmu.</h1>
+        <h1 class="auth-title">Kenali dirimu di ruang <em>member</em> milikmu.</h1>
         <p class="auth-desc">
-          Di sini kamu bisa menyusun target mingguan, merapikan wishlist, dan menjaga ritme langkahmu pelan-pelan. Setiap progres yang kamu catat akan tetap tersimpan dan menemani perjalananmu di halaman ini.
+          Di sini kamu ditemani karakter sesuai MBTI-mu, mengenal diri lewat Ruang Karakter, dan ikut papan peringkat mingguan.
         </p>
         <ul class="perks-list">
-          <li>Namamu langsung tampil di bagian atas halaman beserta akses cepat ke menu akunmu.</li>
-          <li>Setiap target mingguan yang selesai otomatis ikut memperbarui progres dan papan targetmu.</li>
-          <li>Catatan target dan wishlist kamu tetap tersimpan rapi sehingga bisa kamu lanjutkan kapan saja.</li>
+          <li>Karakter 3D yang tumbuh seiring kamu mengisi Ruang Karakter.</li>
+          <li>Waktu aktif dan progres di Three Theory dihitung ke peringkat minggu ini.</li>
+          <li>Namamu bisa terlihat semua pengunjung di leaderboard. Emailmu tidak ditampilkan.</li>
         </ul>
       </section>
 
@@ -586,7 +586,12 @@
       banner.className = `status-banner is-visible is-${type}`;
     }
 
-    async function commitVisitorSession({ name, email, provider, picture = '' }) {
+    async function makeLbKey(email, secret) {
+      const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('dyandra|' + email + '|' + secret));
+      return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function commitVisitorSession({ name, email, provider, picture = '', secret = '' }) {
       const cleanName = String(name || '').trim() || inferNameFromEmail(email);
       const cleanEmail = String(email || '').trim().toLowerCase();
 
@@ -595,7 +600,8 @@
         email: cleanEmail,
         picture: picture || '',
         provider: provider || 'member_form',
-        logged_at: new Date().toISOString()
+        logged_at: new Date().toISOString(),
+        lbKey: await makeLbKey(cleanEmail, secret)
       };
 
       saveJson(VISITOR_KEY, profile);
@@ -641,6 +647,7 @@
         name: fullName,
         email: payload.email,
         provider: 'google_gis',
+        secret: 'google:' + payload.sub,
         picture: payload.picture || ''
       });
     }
@@ -751,7 +758,8 @@
       await commitVisitorSession({
         name: rawName || inferNameFromEmail(rawEmail),
         email: rawEmail,
-        provider: currentMode === 'register' ? 'register_form' : 'login_form'
+        provider: currentMode === 'register' ? 'register_form' : 'login_form',
+        secret: rawPin
       });
     });
 
