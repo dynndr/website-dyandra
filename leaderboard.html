@@ -125,51 +125,89 @@
       <a href="index.html" class="back-link">← Kembali ke Beranda</a>
     </header>
 
-    <span class="eyebrow">WEEKLY BLOSSOM STANDINGS · TOP 5</span>
-    <h1 class="title">5 Besar Weekly Target.</h1>
-    <p class="subtitle">
-      Peringkat 5 teratas berdasarkan persentase dan jumlah weekly target yang berhasil dipenuhi.
-    </p>
+    <span class="eyebrow">PAPAN MINGGU INI · TOP 5</span>
+    <h1 class="title">5 Besar Minggu Ini.</h1>
+    <p class="subtitle">Nilai = waktu aktif di web (maks 100, penuh di 10 jam) + progres Three Theory (maks 100). Mulai dari nol lagi tiap Senin.</p>
+    <p class="subtitle" id="leader"></p>
+    <p class="subtitle" id="notice"></p>
 
     <div class="board-card" id="topFiveList"></div>
   </div>
 
   <script>
-    const LEADERBOARD_KEY = 'dyandra_leaderboard_scores_v1';
-    const seedMembers = [
-      { id: 'seed-1', name: 'Nadia Kusuma', completed: 4, total: 4, pct: 100 },
-      { id: 'seed-2', name: 'Raka Pratama', completed: 3, total: 4, pct: 75 },
-      { id: 'seed-3', name: 'Alya Rahma', completed: 2, total: 3, pct: 67 },
-      { id: 'seed-4', name: 'Bima Wijaya', completed: 2, total: 4, pct: 50 },
-      { id: 'seed-5', name: 'Salsa Kirana', completed: 1, total: 4, pct: 25 }
-    ];
-
-    let stored = [];
-    try { stored = JSON.parse(localStorage.getItem(LEADERBOARD_KEY) || '[]'); } catch {}
-
-    const mapById = new Map();
-    seedMembers.forEach(m => mapById.set(m.id, m));
-    (Array.isArray(stored) ? stored : []).forEach(m => {
-      if (m && m.name) mapById.set(m.id || m.name.toLowerCase(), m);
+    const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const list = document.getElementById('topFiveList');
+    const say = (id, t) => document.getElementById(id).textContent = t;
+    async function fetchTop(ago) {
+      const r = await fetch('https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/rpc/lb_top', { method: 'POST',
+        headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_weeks_ago: ago }) });
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }
+    async function load() {
+      try {
+        const [now, last] = await Promise.all([fetchTop(0), fetchTop(1)]);
+        say('leader', now.length ? `Minggu ini dipimpin ${now[0].name}.` + (last.length ? ` Juara minggu lalu: ${last[0].name}.` : '') : '');
+        list.innerHTML = now.length ? now.map((m, i) => `
+          <div class="rank-row ${i === 0 ? 'rank-1' : ''}">
+            <div class="rank-left"><span class="rank-badge">#${i + 1}</span><div>
+              <div class="member-name">${esc(m.name)}</div>
+              <div class="member-sub">${m.minutes} menit aktif · progres ${m.progress}%</div>
+            </div></div>
+            <span class="score-pill">${m.score} poin</span>
+          </div>`).join('') : '<div class="rank-row">Belum ada yang tercatat minggu ini.</div>';
+      } catch {
+        list.innerHTML = '<div class="rank-row">Papan belum bisa dimuat. Coba lagi sebentar.</div>';
+      }
+    }
+    let v = null; try { v = JSON.parse(localStorage.getItem('dyandra_visitor_profile_v1')); } catch {}
+    if (!v?.lbKey) document.getElementById('notice').innerHTML = '<a href="member-login.html?next=leaderboard.html">Masuk ulang sebagai member</a> supaya waktumu ikut dihitung.';
+    window.addEventListener('lb-ping', e => {
+      if (e.detail === 'bad_key') say('notice', 'Waktumu belum dihitung: kata sandi atau cara masukmu beda dengan yang pertama dipakai untuk email ini.');
+      load();
     });
-
-    const top5 = Array.from(mapById.values())
-      .sort((a, b) => (b.pct - a.pct) || (b.completed - a.completed))
-      .slice(0, 5);
-
-    const container = document.getElementById('topFiveList');
-    container.innerHTML = top5.map((m, idx) => `
-      <div class="rank-row ${idx === 0 ? 'rank-1' : ''}">
-        <div class="rank-left">
-          <span class="rank-badge">#${idx + 1}</span>
-          <div>
-            <div class="member-name">${String(m.name).replace(/</g, '&lt;')}</div>
-            <div class="member-sub">${m.completed} / ${m.total} weekly target terpenuhi</div>
-          </div>
-        </div>
-        <span class="score-pill">${m.pct}% mekar</span>
-      </div>
-    `).join('');
+    load();
+  </script>
+  <!-- ===== PENCATAT WAKTU AKTIF (leaderboard) ===== -->
+  <script>
+  (function () {
+    const URL_ = 'https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/rpc/lb_ping';
+    const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+    const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+    // Progres minggu ini dari The Three Theory (0-100)
+    function progress() {
+      const parts = [];
+      const days = read('the30theory_workspace_v4')?.days;
+      if (days) parts.push(Object.values(days).filter(d => d.completed).length / 30 * 100);
+      const habits = read('the3theory_addon_v1')?.habits || [];
+      if (habits.length) {
+        const d = new Date(); let n = 0;
+        for (let i = (d.getDay() + 6) % 7; i >= 0; i--) {
+          const x = new Date(); x.setDate(x.getDate() - i);
+          const key = x.toLocaleDateString('sv-SE');
+          n += habits.filter(h => h.log?.[key]).length;
+        }
+        parts.push(n / (habits.length * 7) * 100);
+      }
+      return parts.length ? Math.min(100, Math.round(parts.reduce((a, b) => a + b) / parts.length)) : 0;
+    }
+    let lastInput = Date.now();
+    ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'].forEach(t => window.addEventListener(t, () => lastInput = Date.now(), { passive: true }));
+    async function ping() {
+      const v = read('dyandra_visitor_profile_v1');
+      if (!v?.lbKey || document.hidden || Date.now() - lastInput > 120000) return;
+      try {
+        const r = await fetch(URL_, { method: 'POST', keepalive: true,
+          headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_id: v.email || v.name, p_key: v.lbKey, p_name: v.name, p_progress: progress() }) });
+        if (r.ok) window.dispatchEvent(new CustomEvent('lb-ping', { detail: await r.json() }));
+      } catch {}
+    }
+    ping();
+    setInterval(ping, 60000);
+  })();
   </script>
 </body>
 </html>
