@@ -490,7 +490,7 @@
     function getSafeNextUrl() {
       const params = new URLSearchParams(window.location.search);
       const next = params.get('next') || 'index.html';
-      if (/^https?:\/\//i.test(next) || next.startsWith('//')) {
+      if (!/^[\w-]+\.html(\?[\w=&-]*)?$/.test(next)) {
         return 'index.html';
       }
       return next;
