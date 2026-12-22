@@ -5080,6 +5080,15 @@
         }
       }
 
+      // Tanda acak per perangkat, untuk menghitung pengunjung unik
+      function deviceId() {
+        try {
+          let id = localStorage.getItem('dyandra_device_v1');
+          if (!id) localStorage.setItem('dyandra_device_v1', id = Math.random().toString(36).slice(2) + Date.now().toString(36));
+          return id;
+        } catch { return null; }
+      }
+
       function trackEvent(eventName, meta = {}) {
         const visitor = getActiveMember();
         const memberId = visitor
@@ -5092,7 +5101,8 @@
           member_id: memberId,
           meta: {
             referrer: document.referrer || null,
-            ...meta
+            ...meta,
+            device: deviceId()
           },
           created_at: new Date().toISOString()
         };
