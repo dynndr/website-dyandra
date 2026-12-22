@@ -795,5 +795,78 @@
     window.addEventListener('hashchange', routeFromHash);
     routeFromHash();
   </script>
+
+  <script>
+    // Ambil cerita terbaru dari Supabase, lalu gabungkan dengan isi bawaan
+    (async function () {
+      const URL_SB = 'https://qeqtadzwlscbfpworefp.supabase.co';
+      const KEY_SB = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const clean = html => {
+        const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+        doc.querySelectorAll('script,style,iframe,object,embed,link,meta').forEach(el => el.remove());
+        doc.querySelectorAll('*').forEach(el => [...el.attributes].forEach(a => {
+          if (a.name.startsWith('on') || /^\s*javascript:/i.test(a.value)) el.removeAttribute(a.name);
+        }));
+        return doc.body;
+      };
+
+      try {
+        const res = await fetch(`${URL_SB}/rest/v1/site_content?key=eq.stories&select=value`, { headers: { apikey: KEY_SB } });
+        if (!res.ok) return;
+        const stories = (await res.json())[0]?.value || [];
+
+        stories.forEach(st => {
+          let book = NOVEL_DATA.find(b => b.id === st.id);
+          if (!book) {
+            book = { id: st.id, status: 'Masih ditulis', note: '', chapters: [] };
+            NOVEL_DATA.push(book);
+          }
+          book.title = esc(st.title);
+          book.synopsis = esc(st.synopsis);
+          if (!book.note) book.note = esc(st.genre);
+
+          (st.chapters || []).forEach(ch => {
+            const body = clean(ch.body);
+            const text = body.textContent.trim();
+            const i = book.chapters.findIndex(c => c.slug === ch.id);
+            // Contoh pendek bawaan admin tidak boleh menimpa bab asli
+            if (i >= 0 && text === 'Ponselnya selalu berbunyi lewat pukul sepuluh malam.') return;
+
+            const cover = ch.cover_url ? `<img src="${esc(ch.cover_url)}" alt="" style="max-width:100%;margin-bottom:24px;">` : '';
+            const music = ch.music_url && !/spotify\.com|music\.apple\.com/.test(ch.music_url)
+              ? `<audio controls src="${esc(ch.music_url)}" style="width:100%;margin-bottom:24px;"></audio>` : '';
+            const item = {
+              slug: ch.id,
+              number: 'Bab ' + String(i >= 0 ? i + 1 : book.chapters.length + 1).padStart(2, '0'),
+              title: esc(String(ch.title || '').replace(/^Bab\s*\d+\s*[—–-]\s*/i, '')),
+              date: ch.updated_at ? new Date(ch.updated_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '',
+              excerpt: esc(text.slice(0, 110)),
+              paragraphs: [],
+              html: cover + music + body.innerHTML
+            };
+            if (i >= 0) book.chapters[i] = item;
+            else book.chapters.push(item);
+          });
+        });
+
+        const showOriginal = openReader;
+        openReader = function (bookId, slug) {
+          const book = NOVEL_DATA.find(b => b.id === bookId) || NOVEL_DATA[0];
+          if (!book.chapters.length) { activeBookId = book.id; showShelf(); return; }
+          showOriginal(bookId, slug);
+          const ch = book.chapters.find(c => c.slug === slug) || book.chapters[0];
+          if (ch.html) document.getElementById('storyProse').innerHTML = ch.html;
+        };
+
+        const wanted = new URLSearchParams(location.search).get('id');
+        if (NOVEL_DATA.some(b => b.id === wanted)) activeBookId = wanted;
+        routeFromHash();
+      } catch (e) {
+        console.warn('Gagal memuat cerita:', e);
+      }
+    })();
+  </script>
 </body>
 </html>
