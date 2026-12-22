@@ -2087,5 +2087,32 @@ saveJson = function (key, val) {
       } catch {}
     })();
   </script>
+  <script>
+    // Kirim Rak Cerita ke Supabase setiap kali disimpan (bab draft tidak ikut)
+    let storyQueue = Promise.resolve();
+    async function publishStories() {
+      try {
+        for (const st of stories) {
+          if ((st.cover || '').startsWith('data:')) st.cover = await uploadDataUrl(st.cover);
+        }
+        localSave(STORIES_KEY, stories);
+        const value = stories.map(st => ({ ...st, chapters: (st.chapters || []).filter(c => c.status !== 'draft') }));
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/site_content?on_conflict=key`, {
+          method: 'POST',
+          headers: await authHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' }),
+          body: JSON.stringify({ key: 'stories', value })
+        });
+        if (!res.ok) throw new Error(await res.text());
+        showToast('Cerita tersimpan online');
+      } catch (err) {
+        alert('Cerita belum tersimpan online: ' + err.message);
+      }
+    }
+    const localSave = saveJson;
+    saveJson = function (key, val) {
+      localSave(key, val);
+      if (key === STORIES_KEY) storyQueue = storyQueue.then(publishStories);
+    };
+  </script>
 </body>
 </html>
