@@ -797,7 +797,7 @@
   </script>
 
   <script>
-    // Ambil cerita terbaru dari Supabase, lalu gabungkan dengan isi bawaan
+    // Ambil cerita dari Supabase. Kalau ada, isi bawaan diganti seluruhnya
     (async function () {
       const URL_SB = 'https://qeqtadzwlscbfpworefp.supabase.co';
       const KEY_SB = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
@@ -817,37 +817,30 @@
         if (!res.ok) return;
         const stories = (await res.json())[0]?.value || [];
 
+        if (!stories.length) return;
+        NOVEL_DATA.splice(0, NOVEL_DATA.length);
+        activeBookId = stories[0].id;
+
         stories.forEach(st => {
-          let book = NOVEL_DATA.find(b => b.id === st.id);
-          if (!book) {
-            book = { id: st.id, status: 'Masih ditulis', note: '', chapters: [] };
-            NOVEL_DATA.push(book);
-          }
-          book.title = esc(st.title);
-          book.synopsis = esc(st.synopsis);
-          if (!book.note) book.note = esc(st.genre);
+          const book = { id: st.id, status: 'Masih ditulis', note: esc(st.genre), title: esc(st.title), synopsis: esc(st.synopsis), chapters: [] };
+          NOVEL_DATA.push(book);
 
           (st.chapters || []).forEach(ch => {
             const body = clean(ch.body);
             const text = body.textContent.trim();
-            const i = book.chapters.findIndex(c => c.slug === ch.id);
-            // Contoh pendek bawaan admin tidak boleh menimpa bab asli
-            if (i >= 0 && text === 'Ponselnya selalu berbunyi lewat pukul sepuluh malam.') return;
-
             const cover = ch.cover_url ? `<img src="${esc(ch.cover_url)}" alt="" style="max-width:100%;margin-bottom:24px;">` : '';
             const music = ch.music_url && !/spotify\.com|music\.apple\.com/.test(ch.music_url)
               ? `<audio controls src="${esc(ch.music_url)}" style="width:100%;margin-bottom:24px;"></audio>` : '';
             const item = {
               slug: ch.id,
-              number: 'Bab ' + String(i >= 0 ? i + 1 : book.chapters.length + 1).padStart(2, '0'),
+              number: 'Bab ' + String(book.chapters.length + 1).padStart(2, '0'),
               title: esc(String(ch.title || '').replace(/^Bab\s*\d+\s*[—–-]\s*/i, '')),
               date: ch.updated_at ? new Date(ch.updated_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '',
               excerpt: esc(text.slice(0, 110)),
               paragraphs: [],
               html: cover + music + body.innerHTML
             };
-            if (i >= 0) book.chapters[i] = item;
-            else book.chapters.push(item);
+            book.chapters.push(item);
           });
         });
 
