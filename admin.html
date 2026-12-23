@@ -2114,5 +2114,47 @@ saveJson = function (key, val) {
       if (key === STORIES_KEY) storyQueue = storyQueue.then(publishStories);
     };
   </script>
+
+<script>
+/* ===== DAUN HARAPAN DARI PENGUNJUNG ===== */
+(function () {
+  const panel = document.getElementById('panel-harapan');
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.style.marginTop = '18px';
+  card.innerHTML = '<h2 class="card-title">Daun dari Pengunjung</h2><p class="card-sub" style="margin-bottom:14px;">Harapan yang tampil di pohon untuk semua orang.</p><button type="button" class="btn btn-leaf" id="hrpReload">Muat ulang</button><div class="item-stack" id="hrpList" style="margin-top:12px"></div>';
+  panel.appendChild(card);
+  const list = card.querySelector('#hrpList');
+  const api = SUPABASE_URL + '/rest/v1/harapan';
+  const pub = { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: 'Bearer ' + SUPABASE_PUBLISHABLE_KEY };
+  async function load() {
+    try {
+      const res = await fetch(api + '?select=id,wish,created_at&order=created_at.desc&limit=200', { headers: pub });
+      if (!res.ok) throw new Error(res.status);
+      const rows = await res.json();
+      list.textContent = rows.length ? '' : 'Belum ada daun dari pengunjung.';
+      rows.forEach(r => {
+        const row = document.createElement('div');
+        row.className = 'list-row';
+        row.innerHTML = '<div><div class="row-title"></div><div class="row-meta"></div></div><button type="button" class="btn-danger">Hapus</button>';
+        row.querySelector('.row-title').textContent = r.wish;
+        row.querySelector('.row-meta').textContent = new Date(r.created_at).toLocaleString('id-ID');
+        row.querySelector('button').onclick = async () => {
+          if (!confirm('Hapus daun ini?')) return;
+          try {
+            const del = await fetch(api + '?id=eq.' + Number(r.id), { method: 'DELETE', headers: await authHeaders({ Prefer: 'return=representation' }) });
+            if (!del.ok || !(await del.json()).length) throw new Error('gagal');
+            row.remove();
+            showToast('Daun dihapus');
+          } catch { alert('Belum terhapus. Pastikan kamu login dengan akun admin.'); }
+        };
+        list.appendChild(row);
+      });
+    } catch { list.textContent = 'Daun belum bisa dimuat. Sudah jalankan harapan-setup.sql?'; }
+  }
+  card.querySelector('#hrpReload').onclick = load;
+  load();
+})();
+</script>
 </body>
 </html>
