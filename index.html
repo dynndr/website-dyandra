@@ -3004,6 +3004,33 @@
       color: var(--text-ink);
     }
   </style>
+  <script>
+  /* Harapan lama yang dulu hanya tersimpan di perangkat ini dikirim ke pohon bersama */
+  window.harapanPindah = (async function () {
+    const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+    const DONE = 'dyandra_harapan_dipindah_v1', OWN = 'dyandra_pohon_harapan_own_id_v1';
+    const run = async () => {
+      try {
+        const old = JSON.parse(localStorage.getItem('dyandra_pohon_harapan_v1') || '[]').filter(l => String(l.id).startsWith('leaf-'));
+        const done = JSON.parse(localStorage.getItem(DONE) || '[]');
+        for (const leaf of old) {
+          const wish = String(leaf.wish || '').trim().slice(0, 180);
+          if (!wish || done.includes(leaf.id)) continue;
+          const r = await fetch('https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/harapan?select=id', { method: 'POST', keepalive: true,
+            headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+            body: JSON.stringify({ wish }) });
+          if (!r.ok) break; // dicoba lagi di kunjungan berikutnya
+          const [row] = await r.json();
+          done.push(leaf.id);
+          localStorage.setItem(DONE, JSON.stringify(done));
+          if (localStorage.getItem(OWN) === leaf.id) localStorage.setItem(OWN, 'h' + row.id);
+        }
+      } catch {}
+    };
+    // Kunci supaya dua tab tidak mengirim daun yang sama
+    return navigator.locks ? navigator.locks.request(DONE, run) : run();
+  })();
+  </script>
 <style>#switchMemberAccountBtn{flex-shrink:0}[role="menu"]:has(> .profile-menu-item){max-height:70vh;overflow-y:auto}</style>
 </head>
 <body id="top">
