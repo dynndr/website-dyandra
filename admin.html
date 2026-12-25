@@ -2227,5 +2227,188 @@ saveJson = function (key, val) {
   load();
 })();
 </script>
+<script>
+/* ===== WEBINAR ===== */
+(function () {
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const STATUS = { draft: 'Draf (disembunyikan)', soon: 'Segera dibuka', open: 'Pendaftaran dibuka', closed: 'Ditutup' };
+  const when = iso => new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso)) + ' WIB';
+  const wib = iso => new Date(Date.parse(iso) + 7 * 36e5).toISOString().slice(0, 16);
+
+  const nav = document.createElement('button');
+  nav.type = 'button'; nav.className = 'nav-btn'; nav.dataset.panel = 'webinar';
+  nav.innerHTML = '<span>Webinar</span><span class="nav-count" id="navCountWebinar">–</span>';
+  const last = document.querySelector('.nav-btn[data-panel="pengaturan"]');
+  last.parentNode.insertBefore(nav, last);
+
+  const panel = document.createElement('section');
+  panel.className = 'panel'; panel.id = 'panel-webinar';
+  const field = (label, id, attrs) => `<div class="field"><label for="${id}">${label}</label><input class="control" id="${id}" ${attrs}></div>`;
+  panel.innerHTML = `
+    <div class="card">
+      <h2 class="card-title" id="wbFormTitle">Tambah Sesi Baru</h2>
+      <p class="card-sub" style="margin-bottom:14px;">Jam memakai WIB. Link Zoom hanya terlihat oleh orang yang sudah mendaftar.</p>
+      <form id="wbForm">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px">
+          ${field('Kode sesi', 'wbCode', 'required maxlength="12" placeholder="PS-104"')}
+          ${field('Judul', 'wbTitle', 'required maxlength="90"')}
+          ${field('Topik singkat', 'wbTopic', 'maxlength="120"')}
+          ${field('Tanggal dan jam (WIB)', 'wbStart', 'type="datetime-local" required')}
+          ${field('Durasi (menit)', 'wbDuration', 'type="number" min="15" max="480" value="90" required')}
+          ${field('Jumlah kursi (maks. 100)', 'wbCapacity', 'type="number" min="1" max="100" value="15" required')}
+          <div class="field"><label for="wbStatus">Status</label><select class="control" id="wbStatus">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
+          ${field('Link Zoom', 'wbZoom', 'type="url" placeholder="https://zoom.us/j/..."')}
+          ${field('Passcode Zoom', 'wbPass', 'maxlength="40"')}
+        </div>
+        <button type="submit" class="btn btn-leaf" id="wbSave">Simpan sesi</button>
+        <button type="button" class="btn-danger" id="wbCancel" hidden>Batal ubah</button>
+      </form>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h2 class="card-title">Daftar Sesi</h2>
+      <p class="card-sub" id="wbSummary" style="margin-bottom:14px;"></p>
+      <button type="button" class="btn btn-leaf" id="wbReload">Muat ulang</button>
+      <div id="wbList"></div>
+    </div>`;
+  document.getElementById('panel-pengaturan').before(panel);
+  panelMeta.webinar = ['Webinar Public Speaking', 'Atur sesi, link Zoom, dan lihat pendaftar.'];
+
+  const $ = id => panel.querySelector('#' + id);
+  let sessions = [], access = [], regs = [], editing = null, openId = null, loaded = false;
+
+  async function api(path, options = {}, retried = false) {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/' + path, { ...options, headers: await authHeaders({ 'Content-Type': 'application/json', ...options.headers }) });
+    if (res.status === 401 && !retried) { sessionStorage.removeItem(TOKEN_KEY); return api(path, options, true); }
+    if (!res.ok) throw new Error(await res.text());
+    const text = await res.text();
+    return text ? JSON.parse(text) : null;
+  }
+
+  async function load() {
+    $('wbList').textContent = 'Memuat…';
+    try {
+      const all = async path => {
+        const out = [];
+        for (let from = 0; ; from += 1000) {
+          const page = await api(`${path}&limit=1000&offset=${from}`);
+          out.push(...page);
+          if (page.length < 1000) return out;
+        }
+      };
+      sessions = await api('webinar_sessions?select=*&order=starts_at.desc');
+      access = await all('webinar_access?select=*&order=session_id');
+      regs = await all('webinar_regs?select=*&order=id');
+      loaded = true;
+      draw();
+    } catch (err) {
+      $('wbList').textContent = 'Belum bisa dimuat. Pastikan webinar-setup.sql sudah dijalankan di Supabase. (' + err.message.slice(0, 160) + ')';
+    }
+  }
+
+  function draw() {
+    nav.querySelector('.nav-count').textContent = sessions.length;
+    $('wbSummary').textContent = `${sessions.length} sesi · ${regs.length} pendaftaran · ${new Set(regs.map(r => r.email)).size} orang berbeda`;
+    const list = $('wbList');
+    list.textContent = sessions.length ? '' : 'Belum ada sesi. Tambahkan dari formulir di atas.';
+    sessions.forEach(s => {
+      const people = regs.filter(r => r.session_id === s.id), zoom = access.find(a => a.session_id === s.id);
+      const done = Date.parse(s.starts_at) + s.duration_min * 60000 < Date.now();
+      const item = document.createElement('div');
+      item.style.cssText = 'border-top:1px solid #E6E3DC;padding:14px 0;margin-top:14px';
+      item.innerHTML = `
+        <strong>${esc(s.code)} · ${esc(s.title)}</strong>
+        <p class="card-sub">${when(s.starts_at)} · ${done ? 'sudah lewat' : STATUS[s.status]} · <b>${people.length}/${s.capacity} peserta</b>${zoom?.zoom_url ? '' : ' · <span style="color:#B42318">link Zoom belum diisi</span>'}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+          <button type="button" class="btn btn-leaf" data-act="people">${openId === s.id ? 'Tutup daftar' : 'Lihat pendaftar'}</button>
+          <button type="button" class="btn btn-leaf" data-act="csv">Unduh CSV</button>
+          <button type="button" class="btn btn-leaf" data-act="edit">Ubah</button>
+          <button type="button" class="btn-danger" data-act="delete">Hapus</button>
+        </div>
+        ${openId !== s.id ? '' : !people.length ? '<p class="card-sub">Belum ada pendaftar.</p>' : `<div style="overflow-x:auto;margin-top:10px"><table style="width:100%;font-size:.82rem;border-collapse:collapse;text-align:left"><tr><th>Kursi</th><th>Nama</th><th>Email</th><th>Daftar</th><th></th></tr>${[...people].sort((a, b) => a.seat.localeCompare(b.seat)).map(r => `<tr style="border-top:1px solid #E6E3DC"><td style="padding:7px 8px 7px 0">${esc(r.seat)}</td><td style="padding-right:8px">${esc(r.name)}</td><td style="padding-right:8px">${esc(r.email)}</td><td style="padding-right:8px">${when(r.created_at)}</td><td><button type="button" class="btn-danger" data-reg="${r.id}">Keluarkan</button></td></tr>`).join('')}</table></div>`}`;
+      item.onclick = async e => {
+        const act = e.target.dataset.act, reg = e.target.dataset.reg;
+        try {
+          if (act === 'people') { openId = openId === s.id ? null : s.id; draw(); }
+          if (act === 'csv') csv(s, people);
+          if (act === 'edit') fill(s, zoom);
+          if (act === 'delete' && confirm(`Hapus sesi ${s.code} beserta ${people.length} pendaftarnya? Tidak bisa dibatalkan.`)) {
+            await api('webinar_sessions?id=eq.' + s.id, { method: 'DELETE' });
+            if (editing === s.id) reset();
+            await load(); showToast('Sesi dihapus');
+          }
+          if (reg && confirm('Keluarkan peserta ini? Kursinya jadi kosong lagi.')) {
+            await api('webinar_regs?id=eq.' + Number(reg), { method: 'DELETE' });
+            await load(); showToast('Peserta dikeluarkan');
+          }
+        } catch (err) { alert('Belum berhasil: ' + err.message); }
+      };
+      list.appendChild(item);
+    });
+  }
+
+  function csv(s, people) {
+    // Awalan ' mencegah isian orang lain dijalankan sebagai rumus di Excel
+    const cell = v => '"' + String(v ?? '').replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g, '""') + '"';
+    const rows = [['Kursi', 'Nama', 'Email', 'Waktu daftar'], ...people.map(r => [r.seat, r.name, r.email, when(r.created_at)])];
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+    link.download = `peserta-${s.code.replace(/[^\w-]/g, '')}.csv`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+
+  function reset() {
+    editing = null;
+    $('wbForm').reset();
+    $('wbFormTitle').textContent = 'Tambah Sesi Baru';
+    $('wbCancel').hidden = true;
+  }
+  function fill(s, zoom) {
+    editing = s.id;
+    const values = { wbCode: s.code, wbTitle: s.title, wbTopic: s.topic, wbStart: wib(s.starts_at), wbDuration: s.duration_min, wbCapacity: s.capacity, wbStatus: s.status, wbZoom: zoom?.zoom_url || '', wbPass: zoom?.passcode || '' };
+    Object.entries(values).forEach(([id, v]) => $(id).value = v);
+    $('wbFormTitle').textContent = 'Ubah Sesi ' + s.code;
+    $('wbCancel').hidden = false;
+    $('wbFormTitle').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  $('wbForm').onsubmit = async e => {
+    e.preventDefault();
+    const zoomUrl = $('wbZoom').value.trim();
+    if (zoomUrl && !zoomUrl.startsWith('https://')) return alert('Link Zoom harus diawali https://');
+    if ($('wbStatus').value === 'open' && !zoomUrl && !confirm('Link Zoom masih kosong. Tetap buka pendaftaran?')) return;
+    const capacity = Number($('wbCapacity').value);
+    // Jangan sampai kursi yang sudah diambil hilang dari denah
+    const taken = regs.filter(r => r.session_id === editing).map(r => (r.seat.charCodeAt(0) - 65) * 5 + Number(r.seat.slice(1)));
+    if (taken.some(n => n > capacity)) return alert(`Sudah ada peserta di kursi nomor ${Math.max(...taken)}. Jumlah kursi tidak bisa di bawah itu.`);
+    const body = { code: $('wbCode').value.trim(), title: $('wbTitle').value.trim(), topic: $('wbTopic').value.trim(), starts_at: $('wbStart').value + ':00+07:00', duration_min: Number($('wbDuration').value), capacity, status: $('wbStatus').value };
+    $('wbSave').disabled = true;
+    try {
+      // Simpan dulu sebagai draf supaya sesi tidak terbuka sebelum link Zoom tersimpan
+      const rows = await api(editing ? 'webinar_sessions?id=eq.' + editing : 'webinar_sessions', { method: editing ? 'PATCH' : 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify(editing ? body : { ...body, status: 'draft' }) });
+      const id = rows[0].id, wasNew = !editing;
+      editing = id;
+      await api('webinar_access?on_conflict=session_id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify({ session_id: id, zoom_url: zoomUrl, passcode: $('wbPass').value.trim() }) });
+      if (wasNew && body.status !== 'draft') await api('webinar_sessions?id=eq.' + id, { method: 'PATCH', body: JSON.stringify({ status: body.status }) });
+      reset();
+      await load();
+      showToast('Sesi tersimpan');
+    } catch (err) {
+      alert(/duplicate|23505/.test(err.message) ? 'Kode sesi itu sudah dipakai. Ganti kodenya.' : 'Belum tersimpan: ' + err.message);
+    }
+    $('wbSave').disabled = false;
+  };
+  $('wbCancel').onclick = reset;
+  $('wbReload').onclick = load;
+
+  nav.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('is-active', b === nav));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('is-active', p === panel));
+    document.getElementById('panelTitle').textContent = panelMeta.webinar[0];
+    document.getElementById('panelSub').textContent = panelMeta.webinar[1];
+    if (!loaded) load();
+  });
+})();
+</script>
 </body>
 </html>
