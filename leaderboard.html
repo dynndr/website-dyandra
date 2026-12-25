@@ -88,6 +88,51 @@
     .columns div { border-left:1px solid var(--line); padding:0 12px; font:italic 1rem 'Newsreader',serif } .columns b { display:block; font:700 .68rem 'Plus Jakarta Sans',sans-serif; letter-spacing:.14em; text-transform:uppercase }
     @media (prefers-reduced-motion:reduce) { * { animation:none!important; transition:none!important } }
     ul.ranks { padding:0 }
+    /* ===== v5 ===== */
+    .art { display:block; width:100%; height:auto; filter:drop-shadow(0 12px 12px rgba(40,30,15,.22)) }
+    .hero { text-align:center; margin-top:40px } .hero h1 { font-size:clamp(3rem,11vw,6rem); line-height:1 }
+    .narasi { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:34px; align-items:start; margin-top:28px; border-top:3px double var(--ink); padding-top:26px; text-align:left }
+    .narasi .prose p { font:400 1.15rem/1.75 'Newsreader',serif; margin-bottom:14px } .narasi .prose p:first-child::first-letter { float:left; font-size:4rem; line-height:.9; padding:4px 10px 0 0; color:var(--leaf) }
+    .narasi .sign { font:700 2rem 'Caveat',cursive; color:var(--leaf); transform:rotate(-3deg); display:inline-block }
+    .narasi aside { border-left:1px solid var(--line); padding-left:26px } .narasi aside div { padding:12px 0; border-bottom:1px solid var(--line) } .narasi aside b { display:block; font:italic 400 1.5rem 'Newsreader',serif; color:var(--leaf) } .narasi aside span { font-size:.85rem; color:var(--muted) }
+    @media (max-width:700px) { .narasi { grid-template-columns:1fr } .narasi aside { border-left:0; padding-left:0 } }
+    .leaf { font-size:.9rem; font-family:'Newsreader',serif } .leaf small { font:600 .6rem 'Plus Jakarta Sans',sans-serif; letter-spacing:.12em; text-transform:uppercase; opacity:.9 }
+    .leaf.locked { background:linear-gradient(135deg,#C9C7BB,#96978A); cursor:default } .leaf.locked:hover { transform:translateY(-34px) rotate(-7deg) } .leaf.locked:nth-child(even):hover { transform:translateY(34px) rotate(8deg) }
+    .note-card .art { width:150px; margin:0 auto 8px } .note-card.locked { filter:grayscale(.85); opacity:.72; cursor:default } .note-card.locked:hover { transform:rotate(-1deg) }
+    /* penutup */
+    .closing { margin-top:72px; border-top:3px solid var(--ink); padding-top:8px }
+    .closing .runhead { border-top:0; padding-top:0 }
+    .closing h2 { margin:26px 0 8px; font-size:clamp(2.1rem,6vw,3.4rem) }
+    .count-list { list-style:none; padding:0; margin-top:14px } .count-list li { display:grid; grid-template-columns:minmax(90px,170px) 1fr; gap:22px; align-items:center; padding:22px 0; border-bottom:1px solid var(--line) }
+    .count-list b { font:italic 400 clamp(3rem,10vw,5.4rem)/1 'Newsreader',serif; color:var(--leaf); text-align:right } .count-list strong { display:block; font:400 1.5rem 'Newsreader',serif } .count-list span { color:var(--muted); font-size:.9rem }
+    .letter { margin:38px auto 0; max-width:600px; background:var(--card); padding:34px 30px; box-shadow:0 16px 34px rgba(40,30,15,.1); transform:rotate(-.6deg); font:400 1.15rem/1.7 'Newsreader',serif } .letter .sign { font:700 1.9rem 'Caveat',cursive; color:var(--leaf); display:block; margin-top:10px }
+    /* sampul tiap latihan */
+    .cover-art { display:grid; grid-template-columns:minmax(0,1fr) minmax(160px,300px); gap:24px; align-items:center; margin-top:14px; padding:34px 30px; color:#fff; border-radius:8px 90px 12px 90px; background:linear-gradient(140deg,var(--accent),#1E2226) }
+    .cover-art h1 { font-size:clamp(2.8rem,10vw,5.6rem); line-height:.98 } .cover-art h1 em { display:block; color:#F4D37E } .cover-art .kicker { color:#F4D37E } .cover-art .say { font:italic 1.15rem/1.65 'Newsreader',serif; opacity:.92; max-width:440px }
+    @media (max-width:640px) { .cover-art { grid-template-columns:1fr; padding:28px 22px } .cover-art .art { max-width:200px; margin:0 auto; order:-1 } }
+    .how { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:0 28px; list-style:none; padding:0; counter-reset:h; margin-top:30px; border-top:1px solid var(--ink) } .how li { counter-increment:h; padding:14px 0; border-bottom:1px solid var(--line) } .how li::before { content:counter(h,decimal-leading-zero); display:block; font:italic 2.2rem 'Newsreader',serif; color:var(--accent) }
+    body.playing .cover-art, body.playing .how { display:none }
+    #stage { border-radius:8px 70px 12px 70px; padding:34px clamp(18px,5vw,48px); border:0; box-shadow:0 22px 50px rgba(40,30,15,.12) }
+    #stage > p:first-child, #stage > .big:first-child { margin-top:0 }
+    .prog { display:flex; gap:6px; margin-bottom:8px } .prog i { flex:1; height:14px; border-radius:2px 12px 2px 12px; background:var(--line) } .prog i.on { background:var(--accent) } .prog i.now { background:#E9B949 }
+    .qhead { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; border-bottom:1px solid var(--ink); padding-bottom:6px; font-size:.66rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase } .qhead b { font:italic 400 4.6rem/.9 'Newsreader',serif; color:var(--accent); letter-spacing:0 }
+    .question { font:400 clamp(1.7rem,5vw,2.6rem)/1.3 'Newsreader',serif; text-align:center; padding:34px 0 30px } .gap { display:inline-block; width:3.2em; border-bottom:3px solid var(--accent); margin:0 .15em }
+    #stage .opts { grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; counter-reset:o }
+    #stage .opts button { counter-increment:o; display:flex; align-items:center; gap:14px; margin:0; padding:18px; border:1px solid var(--line); border-radius:4px 28px 6px 28px; background:#fff; font:400 1.15rem 'Newsreader',serif; transition:transform .2s,border-color .2s }
+    #stage .opts button::before { content:counter(o,upper-alpha); display:grid; place-items:center; flex:none; width:36px; height:36px; border-radius:2px 18px 2px 18px; background:var(--accent); color:#fff; font:italic 1.2rem 'Newsreader',serif }
+    #stage .opts button:hover:not(:disabled) { transform:translateY(-3px); border-color:var(--accent) } #stage .opts button.right { background:#E3EEDC; border-color:var(--leaf) }
+    #stage .note { text-align:center; border:0; border-block:1px solid var(--ink); border-radius:0; background:none; font:italic 1.15rem/1.6 'Newsreader',serif; padding:18px 6px; margin-top:24px }
+    #stage .kicker { font:700 .68rem 'Plus Jakarta Sans',sans-serif; letter-spacing:.2em; text-transform:uppercase }
+    .locked-page { text-align:center } .locked-page .art { max-width:180px; margin:0 auto; filter:grayscale(1); opacity:.55 }
+    /* peringkat 4 dan 5 */
+    .others h2 { margin-top:56px } .others ol { list-style:none; padding:0; border-top:3px solid var(--ink); margin-top:14px } .others li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:18px; align-items:center; padding:22px 0; border-bottom:1px solid var(--line) }
+    .others .no { font:italic 400 4rem/1 'Newsreader',serif; color:var(--leaf); min-width:1.3em } .others strong { display:block; font:400 1.9rem/1.1 'Newsreader',serif; overflow-wrap:anywhere } .others small { color:var(--muted) }
+    .others .track { height:7px; background:var(--line); border-radius:9px; margin:9px 0 4px; overflow:hidden } .others .track i { display:block; height:100%; background:linear-gradient(90deg,#8CB35E,#E9B949) }
+    .others .pts { font:400 2.2rem 'Newsreader',serif; text-align:right; line-height:1 } .others .pts small { display:block; font:700 .62rem 'Plus Jakarta Sans',sans-serif; letter-spacing:.18em; text-transform:uppercase }
+    .runhead { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:.64rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; border-bottom:1px solid var(--ink); padding-bottom:7px }
+    .note-card.locked { filter:grayscale(.3); opacity:.92 } .note-card.locked::after { content:''; position:absolute; inset:auto 0 0; height:4px; background:var(--line) }
+    .start { text-align:center; padding:14px 0 } .start h2 { font:400 clamp(1.9rem,6vw,3rem)/1.15 'Newsreader',serif; margin:10px auto 14px; max-width:560px } .start p:not(.kicker) { font:italic 1.1rem/1.6 'Newsreader',serif; color:var(--muted) } .start button { margin-top:18px; padding:14px 38px }
+    @media (max-width:600px) { .night { padding-top:74px !important; border-radius:110px 110px 14px 14px !important } }
 
     .night { margin-top:30px } .night h1 em { color:#F4D37E } .night .lead { margin:0 auto; color:#C4BEB0 }
     .night .podium { position:relative; color:#1A1917; margin-top:34px } .night .place small { color:#4c4a42 }
@@ -124,20 +169,26 @@
   <div class="wrap">
     <header class="top"><a href="index.html" class="logo">dyandra</a><nav><a href="index.html">Beranda</a><a href="tantangan.html">Latihan</a><a class="on" href="leaderboard.html">Peringkat</a></nav></header>
     <section class="night"><span class="fly" style="left:5%;top:9%;animation-delay:-0s"></span><span class="fly" style="left:34%;top:50%;animation-delay:-1s"></span><span class="fly" style="left:63%;top:11%;animation-delay:-2s"></span><span class="fly" style="left:92%;top:52%;animation-delay:-3s"></span><span class="fly" style="left:27%;top:13%;animation-delay:-4s"></span><span class="fly" style="left:56%;top:54%;animation-delay:-5s"></span><span class="fly" style="left:85%;top:15%;animation-delay:-6s"></span><span class="fly" style="left:20%;top:56%;animation-delay:-0s"></span><span class="fly" style="left:49%;top:17%;animation-delay:-1s"></span><span class="fly" style="left:78%;top:58%;animation-delay:-2s"></span><span class="fly" style="left:13%;top:19%;animation-delay:-3s"></span><span class="fly" style="left:42%;top:60%;animation-delay:-4s"></span>
-      <p class="hand" style="color:#F4D37E">minggu ini</p>
+      <p class="hand" style="color:#F4D37E">minggu ini · <span id="range"></span></p>
       <h1>Pohon <em>peringkat.</em></h1>
       <p class="lead" id="leader">Menunggu daun pertama…</p>
       <div class="podium" id="podium"></div>
     </section>
-    <ul class="ranks" id="rest"></ul>
+    <section class="others"><h2>Juga sedang <em>tumbuh.</em></h2><ol id="rows"></ol></section>
     <p class="fine" id="last"></p>
     <p class="fine" id="notice"></p>
-    <div class="slip">
-      <div>Waktu aktif di web (penuh di 10 jam)<b>maks 100</b></div>
-      <div>Progres Three Theory, +10 tiap latihan<b>maks 100</b></div>
-      <div>Pohonnya mulai dari awal<b>tiap Senin</b></div>
-    </div>
-    <p class="center" style="margin-top:26px"><a href="tantangan.html">Tambah daunmu di ruang latihan →</a></p>
+    <section class="closing">
+  <div class="runhead"><span>Halaman belakang</span><span>cara menyalakan daun</span></div>
+  <h2>Poinnya datang <em>dari mana?</em></h2>
+  <ol class="count-list">
+    <li><b>+10</b><div><strong>Satu latihan selesai</strong><span>Empat latihan dalam seminggu berarti empat puluh poin.</span></div></li>
+    <li><b>100</b><div><strong>Waktu yang benar-benar aktif</strong><span>Dihitung saat kamu bergerak atau mengetik. Penuh setelah sepuluh jam.</span></div></li>
+    <li><b>100</b><div><strong>Progres yang menumpuk</strong><span>Hari tuntas dan kebiasaan di Three Theory, ditambah poin latihan.</span></div></li>
+  </ol>
+  <div class="letter">Aku nggak mencari yang paling pintar. Aku senang kalau kamu datang lagi, mencoba lagi, lalu pulang dengan satu hal yang tadi belum kamu tahu. Tiap Senin rantingnya kosong lagi, jadi kamu selalu bisa mulai dari awal.<span class="sign">— Dyandra</span></div>
+  <p class="fine">Di papan peringkat cuma namamu yang tampil. Jawaban, catatan, dan rekaman suaramu tetap di perangkatmu.</p>
+</section>
+    <p class="center" style="margin-top:26px"><a href="tantangan.html">Ke ruang latihan →</a></p>
   </div>
   <script>
     const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
@@ -153,14 +204,18 @@
     async function load() {
       try {
         const [now, last] = await Promise.all([fetchTop(0), fetchTop(1)]);
-        $('leader').textContent = now.length ? `Daun paling terang sekarang milik ${now[0].name}.` : 'Belum ada daun minggu ini. Punyamu bisa jadi yang pertama.';
+        $('leader').textContent = now.length ? (now[0].score ? `Daun paling terang sekarang milik ${now[0].name}.` : 'Rantingnya baru saja mulai.') : 'Belum ada daun minggu ini. Punyamu bisa jadi yang pertama.';
         $('podium').innerHTML = now.slice(0, 3).map((m, i) => `<div class="place p${i + 1}"><span>${['paling terang', 'daun kedua', 'daun ketiga'][i]}</span><strong>${esc(m.name)}</strong><b>${Number(m.score)} poin</b><br><small>${detail(m)}</small></div>`).join('');
-        $('rest').innerHTML = now.slice(3).map((m, i) => `<li><span><b>${i + 4}. ${esc(m.name)}</b><br><small>${detail(m)}</small></span><b>${Number(m.score)} poin</b></li>`).join('');
+        $('rows').innerHTML = [3, 4].map(i => { const m = now[i]; return `<li><span class="no">${i + 1}</span><div><strong>${m ? esc(m.name) : 'Tempat kosong'}</strong><div class="track"><i style="width:${m ? Math.min(100, Number(m.score) / 2) : 0}%"></i></div><small>${m ? detail(m) : 'Menunggu seseorang menumbuhkan daunnya.'}</small></div><span class="pts">${m ? Number(m.score) : '–'}<small>poin</small></span></li>`; }).join('');
         $('last').textContent = last.length ? `Daun kering minggu lalu yang disimpan: ${last[0].name}, ${last[0].score} poin.` : '';
       } catch {
         $('leader').textContent = 'Pohonnya belum bisa dimuat. Coba lagi sebentar.';
       }
     }
+    const mon = new Date(); mon.setDate(mon.getDate() - (mon.getDay() + 6) % 7);
+    const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+    const fmt = d => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long' });
+    $('range').textContent = fmt(mon) + ' – ' + fmt(sun) + ' ' + sun.getFullYear();
     let v = null; try { v = JSON.parse(localStorage.getItem('dyandra_visitor_profile_v1')); } catch {}
     if (!v?.lbKey) $('notice').innerHTML = '<a href="member-login.html?next=leaderboard.html">Masuk sebagai member</a> supaya daunmu ikut tumbuh.';
     window.addEventListener('lb-ping', e => {
