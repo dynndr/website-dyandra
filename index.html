@@ -3119,6 +3119,7 @@
             <a href="#tentang" role="menuitem">Tentang</a>
             <a href="#departure-board" role="menuitem">Departure</a>
             <a href="#the-three-theory" role="menuitem">Three Theory</a>
+            <a href="#tes-diri" role="menuitem">Tes Diri</a>
             <a href="#kelas-bahasa" role="menuitem">Kelas</a>
             <a href="#ruang-belajar" role="menuitem">Ruang Belajar</a>
             <a href="#corner-tulisan" role="menuitem">Catatan & Renungan</a>
@@ -3588,6 +3589,29 @@
       </div>
     </section>
 
+    <section class="section-block" id="tes-diri">
+      <span class="section-label">✦ KENALI TITIK MULAIMU</span>
+      <h2 class="section-title">Sebelum Belajar, Kenalan Dulu.</h2>
+      <div class="ruang-belajar-grid">
+        <article class="study-hub-card">
+          <div>
+            <div class="study-hub-top"><span class="study-hub-kicker">LEMBAR UJIAN KECIL</span><span class="study-hub-badge">30 soal</span></div>
+            <h3 class="study-hub-title">Level bahasa Inggrismu <em>di mana?</em></h3>
+            <p class="study-hub-desc">Halo, sebelum ikut kelas atau latihan, coba cari dulu titik “kamu di sini”. Hasilnya perkiraan level A1 sampai C1, santai saja.</p>
+          </div>
+          <div class="study-hub-actions"><a href="tes-inggris.html" class="btn-primary">Ambil tes bahasa Inggris →</a></div>
+        </article>
+        <article class="study-hub-card">
+          <div>
+            <div class="study-hub-top"><span class="study-hub-kicker">CERMIN KECIL</span><span class="study-hub-badge">60 pernyataan</span></div>
+            <h3 class="study-hub-title">Kenalan sama <em>kepalamu.</em></h3>
+            <p class="study-hub-desc">Tes kepribadian 16 tipe versiku. Hasilnya bisa langsung jadi pendampingmu di Member Desk, lengkap dengan cara bicaranya.</p>
+          </div>
+          <div class="study-hub-actions"><a href="tes-kepribadian.html" class="btn-secondary">Ambil tes kepribadian →</a></div>
+        </article>
+      </div>
+    </section>
+
     <section class="section-block" id="kelas-bahasa">
       <span class="section-label">07 — ENGLISH LEARNING STUDIO</span>
       <h2 class="section-title">Dua Tiket Kelas Bahasa Inggris.</h2>
@@ -3665,6 +3689,10 @@
             </div>
           </div>
         </a>
+      </div>
+      <div id="daftarKelas" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px">
+        <a class="btn-primary" data-form="grammar" target="_blank" rel="noopener noreferrer" hidden>Daftar Grammar Intensive ↗</a>
+        <a class="btn-primary" data-form="speaking" target="_blank" rel="noopener noreferrer" hidden>Daftar Speaking Intensive ↗</a>
       </div>
     </section>
 
@@ -5285,5 +5313,19 @@
     } catch {}
   })();
   </script>
+<style>#daftarKelas a[hidden]{display:none}</style>
+<script>
+/* ===== LINK PENDAFTARAN KELAS (diisi dari admin) ===== */
+(async function () {
+  try {
+    const res = await fetch('https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/site_content?key=eq.form_kelas&select=value', { headers: { apikey: 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq' } });
+    const links = (await res.json())[0]?.value || {};
+    document.querySelectorAll('#daftarKelas a').forEach(a => {
+      const url = String(links[a.dataset.form] || '');
+      if (url.startsWith('https://')) { a.href = url; a.hidden = false; }
+    });
+  } catch {}
+})();
+</script>
 </body>
 </html>
