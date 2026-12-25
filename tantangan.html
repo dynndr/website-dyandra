@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tantangan Mingguan — Dyandra's Journey</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>    :root { --paper:#FAF9F6; --card:#FFFDF7; --ink:#1A1917; --muted:#5C5B57; --line:#E6E3DC; --leaf:#4A6B53; --gold:#B8862B; --blue:#3B5B78; --accent:#4A6B53 }
+    body.grammar { --accent:#3B5B78 } body.bias { --accent:#705078 } body.speaking { --accent:#9C4F3C } body.eksperimen { --accent:#4A6B53 }
+    * { box-sizing:border-box; margin:0; padding:0 }
+    body { background:var(--paper); color:var(--ink); font:400 15px/1.7 'Plus Jakarta Sans',sans-serif }
+    .wrap { max-width:940px; margin:0 auto; padding:22px 20px 80px }
+    header.top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px }
+    .logo { font:700 2.15rem 'Caveat',cursive; color:inherit; text-decoration:none; transform:rotate(-3deg); display:inline-block }
+    nav a { margin-left:18px; color:var(--muted); text-decoration:none; font-size:.85rem; border-bottom:1px solid transparent } nav a.on, nav a:hover { color:var(--ink); border-color:var(--leaf) }
+    a { color:var(--accent) }
+    h1 { font:400 clamp(2.5rem,8vw,4.2rem)/1.08 'Newsreader',serif; margin:8px 0 12px } h2 { font:400 clamp(1.7rem,5vw,2.3rem)/1.2 'Newsreader',serif; margin:64px 0 6px }
+    h1 em, h2 em { color:var(--leaf) }
+    .center { text-align:center } .center .lead { margin:0 auto }
+    .hand { font:700 1.35rem 'Caveat',cursive; color:var(--leaf) }
+    .lead { color:var(--muted); max-width:520px }
+    .eyebrow, .kicker { display:block; font:700 1.25rem 'Caveat',cursive; color:var(--accent); margin-top:14px }
+    .crumb { color:var(--muted); text-decoration:none; font-size:.85rem; display:inline-block; margin-top:22px }
+    .chips span { display:inline-block; border:1px dashed var(--line); border-radius:8px; padding:1px 10px; margin:6px 6px 0 0; font-size:.76rem; color:var(--muted) }
+    /* tali jemuran foto */
+    .garland { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:38px; padding-top:20px }
+    .garland::before { content:""; position:absolute; left:-10px; right:-10px; top:14px; height:26px; border-top:2px solid #A8977A; border-radius:50%/100% 100% 0 0; transform:scaleY(-1) }
+    .garland figure { position:relative; background:#fff; padding:7px 7px 2px; box-shadow:0 8px 18px rgba(40,30,15,.12); transform-origin:50% 0; animation:sway 6s ease-in-out infinite alternate }
+    .garland figure:nth-child(even) { animation-delay:-3s; margin-top:16px }
+    .garland figure::before { content:""; position:absolute; top:-13px; left:50%; width:9px; height:26px; margin-left:-4px; background:#C9A86A; border-radius:3px }
+    .garland img, .blank { display:block; width:100%; aspect-ratio:1; object-fit:cover } .blank { display:grid; place-items:center; font-size:2.2rem; background:#F1EEE3 }
+    .garland figcaption { font:700 1.1rem 'Caveat',cursive; text-align:center; overflow-wrap:anywhere }
+    @keyframes sway { from { transform:rotate(-2.5deg) } to { transform:rotate(2.5deg) } }
+    @media (max-width:560px) { .garland { grid-template-columns:1fr 1fr; row-gap:30px } }
+    /* ranting */
+    .branch { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:20px; padding:42px 0 0 }
+    .branch::before { content:""; position:absolute; left:-8px; right:4%; top:50%; height:7px; background:linear-gradient(90deg,#6B4A33,#8A6A4C); border-radius:9px; transform:rotate(-1.2deg) }
+    .leaf { position:relative; justify-self:center; width:min(100%,150px); aspect-ratio:1/.82; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; text-decoration:none; color:#fff; font:600 .72rem/1.3 'Plus Jakarta Sans',sans-serif; background:linear-gradient(135deg,#8CB35E,#3F6440); border-radius:6px 70px 10px 70px; transform:translateY(-34px) rotate(-7deg); transition:transform .25s }
+    .leaf:nth-child(even) { transform:translateY(34px) rotate(8deg) } .leaf:hover, .leaf:focus-visible { transform:scale(1.07) }
+    .leaf i { font-style:normal; font-size:1.6rem }
+    .leaf.done { background:linear-gradient(145deg,#F8DE7E,#C8901F); color:#2b2005; box-shadow:0 0 22px 5px rgba(232,184,75,.55) }
+    .branch-note { margin-top:44px; text-align:center; color:var(--muted); font-size:.85rem }
+    /* kertas tertempel */
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px 26px; margin-top:28px }
+    @media (min-width:700px) { .cards { grid-template-columns:1fr 1fr } }
+    .note-card { position:relative; display:flex; flex-direction:column; padding:30px 24px 20px; background:repeating-linear-gradient(var(--card) 0 27px,#EDE8DA 27px 28px); box-shadow:0 12px 26px rgba(40,30,15,.1); text-decoration:none; color:var(--ink); transform:rotate(-1deg); transition:transform .25s }
+    .note-card:nth-child(even) { transform:rotate(1.2deg) } .note-card:hover, .note-card:focus-visible { transform:rotate(0) translateY(-4px) }
+    .note-card::before { content:""; position:absolute; top:-9px; left:50%; width:18px; height:18px; margin-left:-9px; border-radius:50%; background:var(--accent); box-shadow:0 4px 6px rgba(0,0,0,.25), inset -3px -3px 5px rgba(0,0,0,.25) }
+    .note-card.grammar { --accent:#3B5B78 } .note-card.bias { --accent:#705078 } .note-card.speaking { --accent:#9C4F3C } .note-card.eksperimen { --accent:#4A6B53 }
+    .note-card h3 { font:400 1.75rem 'Newsreader',serif } .note-card h3 em { color:var(--accent) }
+    .note-card .state { display:flex; justify-content:space-between; gap:8px; margin-top:16px; font:700 1.15rem 'Caveat',cursive; color:var(--accent) }
+    /* langit malam */
+    .night { position:relative; overflow:hidden; margin-top:64px; padding:40px 22px; text-align:center; color:#F3EFE6; border-radius:180px 180px 18px 18px; background:linear-gradient(#15191E,#242A27) }
+    .night h2 { margin:6px 0 } .night h2 em { color:#F4D37E } .night p { color:#C4BEB0 }
+    .count { display:flex; justify-content:center; gap:clamp(12px,5vw,44px); margin:20px 0 } .count div { font:700 1.1rem 'Caveat',cursive; color:#C4BEB0 }
+    .count b { display:block; font:400 clamp(2.4rem,9vw,4.2rem)/1 'Newsreader',serif; color:#F3EFE6; font-variant-numeric:tabular-nums }
+    .night a { color:#F4D37E; font-weight:600 }
+    .fly { position:absolute; width:5px; height:5px; border-radius:50%; background:#F4D37E; box-shadow:0 0 10px 3px rgba(244,211,126,.55); animation:fly 8s ease-in-out infinite }
+    @keyframes fly { 0%,100% { opacity:.1; transform:translate(0,0) } 50% { opacity:.9; transform:translate(16px,-24px) } }
+    /* juara */
+    .podium { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; margin-top:24px; align-items:center }
+    .place { text-align:center; padding:34px 18px; border-radius:10px 90px 14px 90px; background:linear-gradient(135deg,#EEF3DA,#D5E3BC) }
+    .place.p1 { background:linear-gradient(145deg,#FFF3BF,#E9B949); box-shadow:0 0 30px 6px rgba(232,184,75,.4); padding:48px 18px }
+    .place strong { display:block; font:400 1.9rem 'Newsreader',serif; overflow-wrap:anywhere } .place span { font:700 1.2rem 'Caveat',cursive; display:block } .place small { color:#4c4a42 }
+    .ranks { list-style:none; margin-top:18px; padding:0 } .ranks li { display:flex; justify-content:space-between; gap:12px; border-bottom:1px dashed var(--line); padding:12px 2px } .ranks b { font:400 1.15rem 'Newsreader',serif }
+    .slip { max-width:520px; margin:22px auto 0; background:var(--card); padding:22px 24px; box-shadow:0 10px 24px rgba(40,30,15,.09) } .slip div { display:flex; justify-content:space-between; gap:14px; border-bottom:1px dashed var(--line); padding:9px 0 } .slip b { font:700 1.25rem 'Caveat',cursive; color:var(--leaf); white-space:nowrap }
+    .fine { text-align:center; margin:20px auto 0; max-width:520px; color:var(--muted); font-size:.82rem }
+    /* halaman latihan */
+    #stage { position:relative; background:var(--card); border:1px solid var(--line); border-radius:6px 34px 6px 34px; padding:28px 22px; margin-top:28px; box-shadow:0 16px 34px rgba(40,30,15,.08) }
+    button { font:600 .9rem 'Plus Jakarta Sans',sans-serif; border:1px solid var(--line); border-radius:99px; padding:11px 20px; background:var(--paper); color:var(--ink); cursor:pointer; margin:6px 6px 6px 0 }
+    button.dark { background:var(--accent); border-color:var(--accent); color:#fff }
+    button.right { background:#DDF0E2; border-color:#4A6B53 } button:disabled:not(.right) { opacity:.4 }
+    .opts { display:grid; gap:6px } .opts button { text-align:left; border-radius:16px }
+    .big { font:400 1.5rem/1.45 'Newsreader',serif; margin:14px 0 }
+    .member-sub { color:var(--muted); font-size:.82rem }
+    .note { background:var(--paper); border-left:3px solid var(--accent); border-radius:8px; padding:12px 14px; margin:14px 0; white-space:pre-wrap; overflow-wrap:anywhere }
+    textarea, input[type=number] { display:block; width:100%; font:inherit; border:1px solid var(--line); border-radius:12px; padding:10px; margin:6px 0 12px; background:#fff }
+    textarea { min-height:90px } audio { width:100% } ul { padding-left:20px; margin:10px 0 }
+    .masthead { display:flex; justify-content:space-between; border-block:3px double var(--ink); padding:8px 0; font:italic 1.05rem 'Newsreader',serif }
+    .phases { display:flex; gap:18px; list-style:none; padding:0; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:#aaa3ab; margin:12px 0 } .phases li.on { color:var(--accent); font-weight:700; border-bottom:2px solid var(--accent) }
+    .headline { font:400 clamp(1.7rem,6vw,2.7rem)/1.15 'Newsreader',serif; margin:6px 0 18px }
+    .timer { text-align:center; border-block:1px solid var(--ink); padding:8px 0 14px; margin:14px 0 }
+    .digits { font:400 clamp(5rem,27vw,11rem)/1 'Newsreader',serif; font-variant-numeric:tabular-nums; letter-spacing:-.03em }
+    .rule { height:4px; background:var(--line) } .rule i { display:block; height:100%; width:0; background:var(--accent) }
+    .scale { display:flex; justify-content:space-between; font-size:.68rem; color:var(--muted); margin-top:4px }
+    .timer.last .digits { color:#C0261B; animation:beat 1s infinite } @keyframes beat { 50% { opacity:.55 } }
+    .columns { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); margin:16px 0 }
+    .columns div { border-left:1px solid var(--line); padding:0 12px; font:italic 1rem 'Newsreader',serif } .columns b { display:block; font:700 .68rem 'Plus Jakarta Sans',sans-serif; letter-spacing:.14em; text-transform:uppercase }
+    @media (prefers-reduced-motion:reduce) { * { animation:none!important; transition:none!important } }
+    ul.ranks { padding:0 }
+</style>
+  <script>
+  /* Harapan lama yang dulu hanya tersimpan di perangkat ini dikirim ke pohon bersama */
+  window.harapanPindah = (async function () {
+    const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+    const DONE = 'dyandra_harapan_dipindah_v1', OWN = 'dyandra_pohon_harapan_own_id_v1';
+    const run = async () => {
+      try {
+        const old = JSON.parse(localStorage.getItem('dyandra_pohon_harapan_v1') || '[]').filter(l => String(l.id).startsWith('leaf-'));
+        const done = JSON.parse(localStorage.getItem(DONE) || '[]');
+        for (const leaf of old) {
+          const wish = String(leaf.wish || '').trim().slice(0, 180);
+          if (!wish || done.includes(leaf.id)) continue;
+          const r = await fetch('https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/harapan?select=id', { method: 'POST', keepalive: true,
+            headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+            body: JSON.stringify({ wish }) });
+          if (!r.ok) break; // dicoba lagi di kunjungan berikutnya
+          const [row] = await r.json();
+          done.push(leaf.id);
+          localStorage.setItem(DONE, JSON.stringify(done));
+          if (localStorage.getItem(OWN) === leaf.id) localStorage.setItem(OWN, 'h' + row.id);
+        }
+      } catch {}
+    };
+    // Kunci supaya dua tab tidak mengirim daun yang sama
+    return navigator.locks ? navigator.locks.request(DONE, run) : run();
+  })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top"><a href="index.html" class="logo">dyandra</a><nav><a href="index.html">Beranda</a><a class="on" href="tantangan.html">Latihan</a><a href="leaderboard.html">Peringkat</a></nav></header>
+    <div id="pageHead"></div>
+    <div id="hub">
+      <section class="center" style="margin-top:44px">
+        <p class="hand">dari meja belajarku ✎</p>
+        <h1>Ruang <em>latihan</em> kecil.</h1>
+        <p class="lead">Empat latihan pendek untuk bahasa Inggris dan cara berpikirmu. Nggak harus sempurna, yang penting dicoba.</p>
+      </section>
+      <div class="garland" id="polas"><figure><div class="blank">📖</div><figcaption>membaca</figcaption></figure><figure><div class="blank">✏️</div><figcaption>menulis</figcaption></figure><figure><div class="blank">🗣️</div><figcaption>bicara</figcaption></figure><figure><div class="blank">🌱</div><figcaption>mencoba</figcaption></figure></div>
+
+      <div class="center"><h2>Ranting <em>minggu ini.</em></h2><p class="lead">Tiap latihan yang selesai membuat satu daun berubah emas. <span id="doneCount">0/4</span> sudah menyala.</p></div>
+      <div class="branch" id="branch"></div>
+      <p class="branch-note">Senin tumbuh Grammar dan Bias. Kamis menyusul Speaking dan Misi.</p>
+
+      <div class="center"><h2>Yang tertempel <em>di dinding.</em></h2></div>
+      <div class="cards" id="cards"></div>
+
+      <section class="night"><span class="fly" style="left:7%;top:11%;animation-delay:-0s"></span><span class="fly" style="left:30%;top:48%;animation-delay:-1s"></span><span class="fly" style="left:53%;top:85%;animation-delay:-2s"></span><span class="fly" style="left:76%;top:36%;animation-delay:-3s"></span><span class="fly" style="left:5%;top:73%;animation-delay:-4s"></span><span class="fly" style="left:28%;top:24%;animation-delay:-5s"></span><span class="fly" style="left:51%;top:61%;animation-delay:-6s"></span><span class="fly" style="left:74%;top:12%;animation-delay:-0s"></span><span class="fly" style="left:3%;top:49%;animation-delay:-1s"></span><span class="fly" style="left:26%;top:0%;animation-delay:-2s"></span><span class="fly" style="left:49%;top:37%;animation-delay:-3s"></span><span class="fly" style="left:72%;top:74%;animation-delay:-4s"></span><span class="fly" style="left:1%;top:25%;animation-delay:-5s"></span><span class="fly" style="left:24%;top:62%;animation-delay:-6s"></span>
+        <p class="hand" style="color:#F4D37E">sampai embun berikutnya</p>
+        <h2>Daun baru tumbuh <em id="nextName"></em></h2>
+        <div class="count" id="count"></div>
+        <p><a id="remind" download="latihan-dyandra.ics">Simpan pengingat di kalenderku →</a></p>
+      </section>
+
+      <div class="center"><h2>Tiga daun <em>paling terang.</em></h2></div>
+      <div class="podium" id="podium"></div>
+      <p class="center" style="margin-top:14px"><a href="leaderboard.html">Lihat pohon peringkat →</a></p>
+
+      <div class="center"><h2>Soal <em>poin.</em></h2></div>
+      <div class="slip">
+        <div>Satu latihan selesai<b>+10</b></div>
+        <div>Waktu aktif (penuh di 10 jam)<b>maks 100</b></div>
+        <div>Progres Three Theory dan latihan<b>maks 100</b></div>
+        <div>Mulai dari nol<b>tiap Senin</b></div>
+      </div>
+      <p class="fine">Yang dilihat orang lain cuma namamu. Jawaban, catatan, dan rekaman suaramu tinggal di perangkatmu.</p>
+    </div>
+    <p class="lead" id="login" style="margin-top:22px"></p>
+    <main id="stage"></main>
+  </div>
+  <script>
+  (function () {
+    // [kalimat, pilihan, indeks benar, temuan, petunjuk]
+    const MYSTERIES = [
+      { title: 'Kotak Donasi yang Hilang', intro: 'The charity box disappeared from the library between 3 and 4 p.m. Find out who took it.', suspects: ['Maya, the volunteer', 'Dito, a student', 'Mr. Arif, the guard', 'Lina, the librarian'], culprit: 0, why: 'Maya bilang pulang jam 2, padahal kartunya terpakai jam 3.30 dan payung basahnya tertinggal. Tiga lainnya punya alibi.', q: [
+        ['The box ___ on the desk at three o\'clock.', ['was', 'were', 'is being'], 0, 'Benda tunggal di masa lampau memakai "was".', 'The box was still on the desk at 3:00.'],
+        ['When Lina came back at four, someone ___ it.', ['takes', 'had taken', 'has take'], 1, 'Past perfect (had + V3) untuk kejadian yang terjadi sebelum kejadian lampau lain.', 'At 4:00 the desk was empty.'],
+        ['Dito ___ football from 2.30 until 5.', ['is playing', 'plays', 'was playing'], 2, 'Past continuous menunjukkan kegiatan yang berlangsung selama rentang waktu di masa lampau.', 'The coach confirms Dito never left the field.'],
+        ['Mr. Arif was seen ___ the front gate all afternoon.', ['at', 'on', 'into'], 0, '"At" dipakai untuk titik tempat.', 'The camera shows Mr. Arif at the gate the whole time.'],
+        ['Lina left before the box ___.', ['disappears', 'disappeared', 'has disappear'], 1, 'Urutan kejadian lampau: "before" + past simple.', 'Lina was on the 2:45 bus, and the driver remembers her.'],
+        ['It ___ raining at quarter past three.', ['starts', 'start', 'started'], 2, 'Waktu lampau yang jelas memakai past simple.', 'The rain began at 3:15.'],
+        ['The footprints near the desk must ___ made after the rain began.', ['have been', 'had', 'be being'], 0, '"Must have been" + V3: dugaan kuat tentang masa lampau, bentuk pasif.', 'There were wet footprints beside the desk.'],
+        ['Maya said she ___ home at two.', ['goes', 'had gone', 'will go'], 1, 'Reported speech: kejadian sebelum "said" mundur menjadi past perfect.', 'Maya claims she left at 2:00.'],
+        ['Her umbrella, ___ was still wet, was under the desk.', ['who', 'what', 'which'], 2, '"Which" untuk benda dalam klausa tambahan setelah koma.', 'A wet umbrella with Maya\'s name was under the desk.'],
+        ['Her library card ___ at 3.30.', ['was scanned', 'scanned', 'was scan'], 0, 'Kalimat pasif: was + V3.', 'The door record shows Maya\'s card at 3:30.']
+      ] },
+      { title: 'Siapa yang Memakan Kue Ulang Tahun?', intro: 'A chocolate birthday cake was in the fridge at 7 p.m. By 9 p.m. half of it was gone.', suspects: ['Kevin', 'Nadia', 'Uncle Joe', 'Grandma'], culprit: 1, why: 'Nadia bilang tidak ke dapur, padahal ia pergi mengambil air jam 8.10 dan ada cokelat di lengan bajunya.', q: [
+        ['There ___ a whole cake in the fridge at seven.', ['was', 'were', 'have been'], 0, '"There was" untuk satu benda di masa lampau.', 'The cake was whole at 7:00.'],
+        ['Kevin is allergic ___ chocolate.', ['with', 'to', 'of'], 1, 'Pasangannya "allergic to".', 'Kevin cannot eat chocolate at all.'],
+        ['Grandma ___ to bed before the cake disappeared.', ['has gone', 'goes', 'had gone'], 2, 'Past perfect untuk kejadian yang lebih dulu di masa lampau.', 'Grandma was asleep from 6:30.'],
+        ['Uncle Joe ___ on a video call from 7 to 9.', ['was', 'is', 'has'], 0, '"Was" karena subjek tunggal dan waktunya sudah lewat.', 'His colleagues saw him on screen the whole time.'],
+        ['While he was talking, he ___ the fridge door beep.', ['hears', 'heard', 'was hear'], 1, '"While" + past continuous, kejadian singkatnya past simple.', 'The fridge beeped at about 8:15.'],
+        ['Nadia said she was ___ to get some water.', ['go', 'gone', 'going'], 2, 'was + going to untuk niat di masa lampau.', 'Nadia left her room at 8:10.'],
+        ['If Kevin ___ the cake, he would have been sick.', ['had eaten', 'eats', 'would eat'], 0, 'Third conditional: If + had + V3, would have + V3.', 'Kevin was perfectly healthy all night.'],
+        ['Nadia insisted that she ___ been in the kitchen.', ['never has', 'had never', 'was never'], 1, 'Reported speech memakai "had never been".', 'Nadia says she never entered the kitchen.'],
+        ['There was chocolate ___ her sleeve.', ['in', 'at', 'on'], 2, '"On" untuk sesuatu yang menempel di permukaan.', 'Her sleeve had a brown stain.'],
+        ['The stain looked ___ fresh chocolate cream.', ['like', 'as', 'alike'], 0, '"Look like" + kata benda.', 'The stain was still soft.']
+      ] }
+    ];
+    // [cerita, jawaban benar, pengecoh, pengecoh, pengecoh, penjelasan]
+    const BIASES = [
+      ['Chat-ku belum dibalas dua jam. Pasti dia marah sama aku.', 'Membaca pikiran', 'Biaya hangus', 'Efek halo', 'Ikut-ikutan', 'Kita merasa tahu isi pikiran orang tanpa bukti.'],
+      ['Nilaiku 85, bukan 100. Berarti aku gagal total.', 'Hitam-putih', 'Membaca pikiran', 'Efek sorotan', 'Jangkar', 'Hanya ada sempurna atau gagal, tanpa tengah-tengah.'],
+      ['Aku salah sebut satu kata saat presentasi. Karierku bakal hancur.', 'Membesar-besarkan', 'Efek halo', 'Ikut-ikutan', 'Biaya hangus', 'Kesalahan kecil dibayangkan sebagai bencana.'],
+      ['Sekali ditolak organisasi. Aku memang selalu ditolak di mana-mana.', 'Generalisasi berlebihan', 'Jangkar', 'Efek sorotan', 'Membaca pikiran', 'Satu kejadian dijadikan pola "selalu".'],
+      ['Temanku murung. Pasti gara-gara aku.', 'Menyalahkan diri', 'Ikut-ikutan', 'Biaya hangus', 'Efek halo', 'Menganggap diri penyebab padahal banyak kemungkinan lain.'],
+      ['Sembilan orang memuji, satu mengkritik. Yang kupikirkan cuma kritiknya.', 'Filter negatif', 'Ikut-ikutan', 'Jangkar', 'Efek halo', 'Yang buruk disaring masuk, yang baik tersaring keluar.'],
+      ['Aku harus selalu produktif. Istirahat itu tanda malas.', 'Aturan "harus"', 'Membaca pikiran', 'Efek halo', 'Biaya hangus', 'Aturan kaku untuk diri sendiri yang memicu rasa bersalah.'],
+      ['Aku merasa bodoh, berarti aku memang bodoh.', 'Penalaran emosional', 'Jangkar', 'Ikut-ikutan', 'Efek sorotan', 'Perasaan diperlakukan sebagai fakta.'],
+      ['Aku lupa bawa tugas. Aku ini memang pecundang.', 'Melabeli diri', 'Biaya hangus', 'Ikut-ikutan', 'Jangkar', 'Satu perbuatan diubah jadi cap untuk seluruh diri.'],
+      ['Belum daftar saja aku sudah tahu pasti tidak akan lolos.', 'Meramal hal buruk', 'Efek halo', 'Biaya hangus', 'Menyalahkan diri', 'Hasil masa depan dianggap sudah pasti buruk.'],
+      ['Filmnya membosankan, tapi sayang tiketnya, jadi kutonton sampai habis.', 'Biaya hangus', 'Ikut-ikutan', 'Efek halo', 'Membaca pikiran', 'Bertahan karena sudah keluar modal, bukan karena masih berguna.'],
+      ['Dia ganteng dan rapi, pasti orangnya pintar dan baik.', 'Efek halo', 'Biaya hangus', 'Hitam-putih', 'Jangkar', 'Satu kesan bagus menular ke penilaian lain.'],
+      ['Semua orang beli tumbler itu, berarti memang harus punya.', 'Ikut-ikutan', 'Jangkar', 'Menyalahkan diri', 'Penalaran emosional', 'Percaya atau membeli karena banyak yang melakukan.'],
+      ['Bajuku kena noda kecil. Semua orang pasti memperhatikannya.', 'Efek sorotan', 'Biaya hangus', 'Jangkar', 'Generalisasi berlebihan', 'Kita melebih-lebihkan seberapa banyak orang memperhatikan kita.'],
+      ['Harga awalnya Rp500 ribu, jadi Rp250 ribu pasti murah.', 'Jangkar', 'Efek halo', 'Membaca pikiran', 'Menyalahkan diri', 'Angka pertama jadi patokan penilaian.'],
+      ['Aku yakin zodiak itu akurat. Ramalan yang meleset tidak kuingat.', 'Bias konfirmasi', 'Biaya hangus', 'Efek sorotan', 'Menyalahkan diri', 'Hanya mencari dan mengingat bukti yang mendukung keyakinan.'],
+      ['Baru lihat berita pesawat jatuh, sekarang aku yakin naik pesawat paling berbahaya.', 'Bias ketersediaan', 'Jangkar', 'Biaya hangus', 'Melabeli diri', 'Yang mudah diingat terasa lebih sering terjadi.'],
+      ['Aku menang lomba? Ah, itu cuma kebetulan, tidak dihitung.', 'Mengabaikan hal positif', 'Ikut-ikutan', 'Jangkar', 'Membaca pikiran', 'Keberhasilan diremehkan sehingga keyakinan negatif bertahan.'],
+      ['Kalau nilaiku bagus karena soalnya gampang, kalau jelek karena dosennya.', 'Bias membela diri', 'Efek halo', 'Jangkar', 'Ikut-ikutan', 'Berhasil atau gagal dijelaskan dengan cara yang melindungi harga diri.'],
+      ['Baru baca dua artikel psikologi, rasanya sudah paling paham soal mental orang.', 'Efek Dunning-Kruger', 'Biaya hangus', 'Jangkar', 'Menyalahkan diri', 'Pengetahuan yang sedikit bisa membuat rasa yakin terlalu tinggi.']
+    ];
+    const TOPICS = ['What matters most in life: money, health, or meaning?', 'Should AI be allowed in schools?', 'Does social media make us more lonely?', 'Is a university degree still necessary?', 'Who is responsible for climate change: individuals or companies?', 'Should homework be abolished?', 'Is it better to study abroad or at home?', 'Should school start later in the morning?', 'Does money buy happiness?', 'Should children under 16 be banned from social media?', 'Is remote work better than office work?', 'Should public transport be free?', 'Can failure be more valuable than success?', 'Should mental health be taught as a school subject?', 'Is cancel culture helpful or harmful?', 'Should single-use plastic be banned?', 'Is talent more important than hard work?', 'Will regional languages survive globalization?', 'Should voting be compulsory?', 'Is it ethical to keep animals in zoos?'];
+    const MISSIONS = ['Beri satu pujian yang spesifik ke seseorang.', 'Tanyakan ke teman: "Apa yang lagi kamu pikirkan akhir-akhir ini?" lalu dengarkan tanpa memberi saran.', 'Bilang terima kasih untuk hal yang biasanya kamu anggap biasa.', 'Ajukan satu pertanyaan di kelas atau di grup.', 'Tolak satu permintaan kecil dengan sopan tanpa alasan panjang.', 'Minta bantuan untuk satu hal kecil.', 'Makan satu kali tanpa melihat HP.', 'Jalan kaki 10 menit dan catat lima hal yang kamu lihat.', 'Kirim pesan ke teman lama.', 'Akui satu hal yang belum kamu tahu dengan mengatakan "aku belum paham".', 'Selesaikan satu tugas yang sudah lama kamu tunda, cukup 5 menit pertama.', 'Ceritakan satu pendapatmu yang jujur ke orang yang kamu percaya.', 'Matikan notifikasi selama 1 jam.', 'Lakukan satu hal baru yang kecil, misalnya menu atau rute berbeda.', 'Terima pujian dengan "terima kasih" saja, tanpa merendah.'];
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const read = (k, f) => { try { return JSON.parse(localStorage.getItem(k)) || f; } catch { return f; } };
+    const v = read('dyandra_visitor_profile_v1', null);
+    const KEY = 'dyandra_tantangan_v1:' + (v ? String(v.email || v.name).toLowerCase() : 'tamu');
+    const now = new Date(new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' }) + 'T00:00:00Z');
+    const dow = (now.getUTCDay() + 6) % 7;
+    const monday = new Date(now - dow * 864e5).toISOString().slice(0, 10);
+    const week = Math.round((Date.parse(monday) - Date.parse('2026-12-21')) / 6048e5);
+    const mod = (a, n) => ((a % n) + n) % n;
+    let data = read(KEY, {});
+    const mine = () => data[monday] || (data[monday] = {});
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {} };
+    function finish(name) {
+      mine()[name] = true; save(); tabs();
+      try { localStorage.setItem('dyandra_tantangan_minggu', JSON.stringify({ week: monday, id: v ? String(v.email || v.name).toLowerCase() : 'tamu', n: ['grammar', 'bias', 'speaking', 'eksperimen'].filter(k => mine()[k]).length })); } catch {}
+      window.dispatchEvent(new Event('tantangan-selesai'));
+    }
+    const NAMES = { grammar: ['Detektif Grammar', 0], bias: ['Tebak Bias', 0], speaking: ['Berani Berpendapat', 3], eksperimen: ['Eksperimen Mini', 3] };
+    const CARDS = {
+      grammar: { open: 0, day: 'Senin', icon: '🔎', title: 'Detektif <em>Grammar.</em>', desc: 'Sepuluh soal, sepuluh petunjuk, satu pelaku.', meta: ['10 soal', '1 kasus', '± 7 menit'] },
+      bias: { open: 0, day: 'Senin', icon: '🧠', title: 'Tebak <em>Bias.</em>', desc: 'Kenali jebakan pikiran di cerita sehari-hari.', meta: ['10 cerita', '4 pilihan', '± 5 menit'] },
+      speaking: { open: 3, day: 'Kamis', icon: '🎙️', title: 'Berani <em>Berpendapat.</em>', desc: 'Satu topik acak, lalu suaramu.', meta: ['20 topik', '2 menit siapkan', '2 menit bicara'] },
+      eksperimen: { open: 3, day: 'Kamis', icon: '🧪', title: 'Eksperimen <em>Mini.</em>', desc: 'Tebak dulu rasanya, lalu buktikan.', meta: ['15 misi', 'tebak', 'buktikan'] }
+    };
+    const tab = CARDS[new URLSearchParams(location.search).get('c')] ? new URLSearchParams(location.search).get('c') : '';
+    let timer = null, recorder = null, stream = null;
+    const at = n => new Date(Date.parse(monday) + n * 864e5);
+    function tabs() {
+      if (tab) return;
+      const isDone = k => data[monday]?.[k];
+      $('doneCount').textContent = Object.keys(CARDS).filter(isDone).length + '/4';
+      $('branch').innerHTML = Object.entries(CARDS).map(([k, c]) => `<a class="leaf ${isDone(k) ? 'done' : ''}" href="tantangan.html?c=${k}" aria-label="${c.title.replace(/<[^>]+>/g, '')}${isDone(k) ? ' selesai' : ''}"><i>${c.icon}</i>${{ grammar: 'Grammar', bias: 'Bias', speaking: 'Speaking', eksperimen: 'Misi' }[k]}</a>`).join('');
+      $('cards').innerHTML = Object.entries(CARDS).map(([k, c]) => {
+        const open = dow >= c.open;
+        return `<a class="note-card ${k}" href="tantangan.html?c=${k}"><h3>${c.title}</h3><p>${c.desc}</p><p class="chips">${c.meta.map(m => `<span>${m}</span>`).join('')}</p><p class="state"><span>${isDone(k) ? 'daunnya sudah emas ✓' : open ? 'siap dikerjakan' : 'menyusul hari Kamis'}</span><span>${open ? 'kerjakan →' : 'intip →'}</span></p></a>`;
+      }).join('');
+    }
+    function hubExtras() {
+      // hitung mundur ke paket tantangan berikutnya
+      const next = at(dow < 3 ? 3 : 7).toISOString().slice(0, 10);
+      const target = Date.parse(next + 'T00:00:00+07:00');
+      $('nextName').textContent = new Date(target).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Jakarta' });
+      const tick = () => {
+        let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+        if (!s) return location.reload();
+        const parts = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
+        $('count').innerHTML = ['hari', 'jam', 'menit', 'detik'].map((l, n) => `<div><b>${String(parts[n]).padStart(2, '0')}</b>${l}</div>`).join('');
+      };
+      tick(); setInterval(tick, 1000);
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//dyandra//tantangan//ID', 'BEGIN:VEVENT', 'UID:tantangan@dyandra', 'DTSTAMP:20261225T000000Z', 'DTSTART:20261228T110000Z', 'DURATION:PT30M', 'RRULE:FREQ=WEEKLY;BYDAY=MO,TH', 'SUMMARY:Tantangan Mingguan Dyandra', 'DESCRIPTION:' + location.href, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      $('remind').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+      // juara dari leaderboard yang sama
+      const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+      fetch('https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/rpc/lb_top', { method: 'POST', headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json' }, body: '{"p_weeks_ago":0}' })
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(list => {
+          $('podium').innerHTML = list.length ? list.slice(0, 3).map((m, n) => `<div class="place p${n + 1}"><span>${['paling terang', 'daun kedua', 'daun ketiga'][n]}</span><strong>${esc(m.name)}</strong><small>${Number(m.score)} poin · ${Number(m.minutes)} menit aktif</small></div>`).join('') : '<p class="lead">Belum ada daun yang menyala minggu ini. Punyamu bisa jadi yang pertama.</p>';
+        })
+        .catch(() => { $('podium').innerHTML = '<p class="lead">Juara belum bisa dimuat.</p>'; });
+      // foto khusus halaman ini (diisi lewat admin), kalau kosong pakai polaroid beranda
+      const load = key => fetch('https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/site_content?key=eq.' + key + '&select=value', { headers: { apikey: API } })
+        .then(r => r.json()).then(rows => (rows[0]?.value || []).filter(p => p && p.src).slice(0, 4));
+      load('polaroid_tantangan').then(list => list.length ? list : load('polaroids')).then(photos => {
+        if (!photos.length) return;
+        const box = $('polas');
+        box.textContent = '';
+        photos.forEach(p => {
+          const f = document.createElement('figure'), img = document.createElement('img'), cap = document.createElement('figcaption');
+          img.src = p.src; img.alt = p.place || ''; img.style.objectPosition = `${Number(p.x ?? 50)}% ${Number(p.y ?? 50)}%`;
+          cap.textContent = p.place || p.tag || '';
+          f.append(img, cap); box.appendChild(f);
+        });
+      }).catch(() => {});
+    }
+    function stopAll() {
+      clearInterval(timer);
+      if (recorder?.state === 'recording') recorder.stop();
+      stream?.getTracks().forEach(t => t.stop()); stream = recorder = null;
+    }
+    const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+
+    // ---------- Grammar & Tebak Bias ----------
+    let i = 0, score = 0, firstTry = true, order = [], answered = false;
+    const mystery = MYSTERIES[mod(week, MYSTERIES.length)];
+    const biasSet = BIASES.slice(mod(week, 2) * 10, mod(week, 2) * 10 + 10);
+    function startQuiz() { i = 0; score = 0; question(); }
+    function question() {
+      firstTry = true; answered = false;
+      const g = tab === 'grammar';
+      const q = g ? mystery.q[i] : biasSet[i];
+      order = shuffle(g ? q[1].map((t, n) => [t, n === q[2]]) : q.slice(1, 5).map((t, n) => [t, n === 0]));
+      $('stage').innerHTML = `<p class="member-sub">${g ? esc(mystery.title) + ' · ' : ''}Soal ${i + 1} dari 10</p>${g && i === 0 ? `<p>${esc(mystery.intro)}</p>` : ''}
+        <p class="big">${esc(q[0])}</p><div class="opts">${order.map((o, n) => `<button data-opt="${n}">${esc(o[0])}</button>`).join('')}</div><div id="fb"></div>
+        ${g && i ? `<details><summary>Petunjuk terkumpul (${i})</summary><ul>${mystery.q.slice(0, i).map(x => `<li>${esc(x[4])}</li>`).join('')}</ul></details>` : ''}`;
+    }
+    function choose(btn) {
+      if (answered) return;
+      const right = order[btn.dataset.opt][1], g = tab === 'grammar';
+      if (g && !right) { firstTry = false; btn.disabled = true; $('fb').innerHTML = '<p>Belum tepat, coba lagi.</p>'; return; }
+      answered = true;
+      if (right && firstTry) score++;
+      document.querySelectorAll('[data-opt]').forEach(b => { b.disabled = true; if (order[b.dataset.opt][1]) b.classList.add('right'); });
+      $('fb').innerHTML = (g ? `<div class="note"><b>Temuanmu:</b> ${esc(mystery.q[i][3])}<br><b>Petunjuk:</b> ${esc(mystery.q[i][4])}</div>`
+        : `<div class="note"><b>${right ? 'Tepat.' : 'Jawabannya: ' + esc(biasSet[i][1]) + '.'}</b> ${esc(biasSet[i][5])}</div>`) + '<button class="dark" data-act="next">Lanjut</button>';
+    }
+    function next() {
+      if (++i < 10) return question();
+      if (tab === 'bias') { finish('bias'); $('stage').innerHTML = `<p class="big">${score}/10 tepat.</p><p>Bias itu dimiliki semua orang. Mengenalinya sudah satu langkah.</p><button data-act="again">Main lagi</button>`; return; }
+      $('stage').innerHTML = `<p class="big">Siapa pelakunya?</p><ul>${mystery.q.map(x => `<li>${esc(x[4])}</li>`).join('')}</ul><div class="opts">${mystery.suspects.map((s, n) => `<button data-sus="${n}">${esc(s)}</button>`).join('')}</div><div id="fb"></div>`;
+    }
+    function accuse(n) {
+      if (n !== mystery.culprit) return $('fb').innerHTML = '<p>Orang ini punya alibi atau tidak cocok dengan petunjuk. Baca lagi ya.</p>';
+      finish('grammar');
+      $('stage').innerHTML = `<p class="big">Kasus terpecahkan!</p><p>${esc(mystery.why)}</p><p>Grammar benar di percobaan pertama: <b>${score}/10</b></p><button data-act="again">Main lagi</button>`;
+    }
+
+    // ---------- Speaking ----------
+    let topic = '', wantRec = false, talkStart = 0;
+    const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    const sheet = (phase, body) => `<div class="editorial"><div class="masthead"><span>The Speaking Desk</span><span>Edisi No. ${week + 1}</span></div>
+      <ol class="phases">${['Acak', 'Siapkan', 'Bicara'].map((p, n) => `<li class="${n === phase ? 'on' : ''}">${['I', 'II', 'III'][n]}. ${p}</li>`).join('')}</ol>${body}</div>`;
+    const headline = () => `<p class="kicker">Topik debat</p><h2 class="headline">${topic ? esc(topic) : 'Belum ada topik. Acak dulu.'}</h2>`;
+    const dial = label => `<div class="timer" id="timer"><span class="kicker">${label}</span><div class="digits" id="clock" role="timer">02:00</div><div class="rule"><i id="bar"></i></div><div class="scale"><span>02:00</span><span>01:00</span><span>00:00</span></div></div>`;
+    function speakingHome() {
+      $('stage').innerHTML = sheet(0, headline() + `<button data-act="shuffle">⟳ Acak topik</button>${topic ? '<button class="dark" data-act="prep">Mulai persiapan</button>' : ''}
+        <p><label><input type="checkbox" id="rec"> Rekam suaraku (tidak diunggah, hilang kalau halaman ditutup)</label></p>`);
+    }
+    function countdown(seconds, done) {
+      const end = Date.now() + seconds * 1000;
+      const tick = () => {
+        const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+        $('clock').textContent = mmss(left);
+        $('bar').style.width = (100 - left / seconds * 100) + '%';
+        $('timer').classList.toggle('last', left <= 15);
+        if (!left) { clearInterval(timer); done(); }
+      };
+      clearInterval(timer); timer = setInterval(tick, 250); tick();
+    }
+    function prep() {
+      wantRec = $('rec').checked;
+      $('stage').innerHTML = sheet(1, headline() + dial('Waktu persiapan') + `<div class="columns"><div><b>01 Opini</b>I believe that…</div><div><b>02 Alasan</b>Because…</div><div><b>03 Contoh</b>For example…</div><div><b>04 Simpulan</b>That is why…</div></div>
+        <textarea placeholder="Catatan poinmu"></textarea><button class="dark" data-act="talk">Aku siap bicara</button>`);
+      countdown(120, talk);
+    }
+    async function talk() {
+      clearInterval(timer);
+      const notes = document.querySelector('#stage textarea')?.value || '';
+      $('stage').innerHTML = sheet(2, headline() + dial('Sedang bicara') + `<p class="kicker" id="recMsg"></p><div class="note">${esc(notes) || 'Opini → Alasan → Contoh → Simpulan'}</div><button class="dark" data-act="done">Selesai bicara</button>`);
+      if (wantRec) {
+        try {
+          const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+          if (!$('recMsg')) return s.getTracks().forEach(t => t.stop());
+          stream = s;
+          const chunks = [];
+          recorder = new MediaRecorder(s);
+          recorder.ondataavailable = e => chunks.push(e.data);
+          recorder.onstop = () => { const out = $('playback'); if (out) { out.src = URL.createObjectURL(new Blob(chunks, { type: chunks[0]?.type })); out.hidden = false; } };
+          recorder.start();
+          $('recMsg').textContent = '● Merekam';
+        } catch { if ($('recMsg')) $('recMsg').textContent = 'Mikrofon tidak bisa dipakai, lanjut tanpa rekaman.'; }
+      }
+      if (!$('clock')) return;
+      talkStart = Date.now();
+      countdown(120, endTalk);
+    }
+    function endTalk() {
+      const spoken = Math.round((Date.now() - talkStart) / 1000), long = spoken >= 60;
+      const out = sheet(2, headline() + `<div class="timer"><span class="kicker">Lama bicara</span><div class="digits">${mmss(Math.min(spoken, 120))}</div></div>
+        <p class="big">${long ? 'Keren, kamu berani bicara.' : 'Belum sampai 1 menit.'}</p><p>${long ? 'Dengarkan lagi dan pilih satu hal yang mau diperbaiki.' : 'Bicara minimal 1 menit supaya tantangan ini terhitung selesai.'}</p>
+        <audio id="playback" controls hidden></audio><p><button data-act="again">Coba lagi</button></p>`);
+      $('stage').innerHTML = out;
+      stopAll();
+      if (long) finish('speaking');
+    }
+
+    // ---------- Eksperimen Mini ----------
+    function experiment() {
+      const e = mine().exp || {};
+      const num = (name, label) => `<label>${label} (1–10)<input type="number" name="${name}" min="1" max="10" required></label>`;
+      $('stage').innerHTML = !e.mission
+        ? `<p>Acak satu misi kecil untuk dicoba di dunia nyata.</p><button class="dark" data-act="mission">Acak misiku</button>`
+        : `<p class="big">${esc(e.mission)}</p>` + (!e.guess
+          ? `<form data-f="guess">${num('n', 'Tebakanmu: bakal secanggung atau sesulit apa?')}<button class="dark">Simpan tebakan</button></form><button data-act="mission">Ganti misi</button>`
+          : !e.real
+            ? `<p>Tebakanmu: <b>${Number(e.guess)}/10</b>. Sekarang lakukan misinya, lalu kembali ke sini.</p><form data-f="real">${num('n', 'Kenyataannya')}<textarea name="note" placeholder="Apa yang terjadi? (opsional)"></textarea><button class="dark">Selesai</button></form>`
+            : `<div class="note">Tebakan <b>${Number(e.guess)}/10</b> · Kenyataan <b>${Number(e.real)}/10</b><br>${e.real < e.guess ? 'Ternyata lebih ringan daripada yang kamu bayangkan.' : e.real > e.guess ? 'Lebih berat dari dugaanmu, dan kamu tetap melakukannya.' : 'Tebakanmu pas.'}<br>${esc(e.note || '')}</div>`);
+    }
+
+    function show() {
+      stopAll(); tabs();
+      if (!tab) return;
+      if (dow < CARDS[tab].open) return $('stage').innerHTML = '<p class="big">Tantangan ini dibuka hari Kamis.</p>';
+      if (tab === 'speaking') return speakingHome();
+      if (tab === 'eksperimen') return experiment();
+      $('stage').innerHTML = `<p>${tab === 'grammar' ? '<b>' + esc(mystery.title) + '</b><br>Jawab 10 soal, kumpulkan petunjuk, lalu tebak pelakunya.' : '10 cerita pendek. Tebak jebakan pikiran di baliknya.'}</p><button class="dark" data-act="start">Mulai</button>`;
+    }
+    document.addEventListener('click', ev => {
+      const b = ev.target.closest('button');
+      if (!b) return;
+      const d = b.dataset;
+      if (d.opt !== undefined) return choose(b);
+      if (d.sus !== undefined) return accuse(+d.sus);
+      if (d.act === 'start') startQuiz();
+      if (d.act === 'next') next();
+      if (d.act === 'again') show();
+      if (d.act === 'shuffle') { const before = topic; while (topic === before) topic = TOPICS[Math.floor(Math.random() * TOPICS.length)]; const r = $('rec').checked; speakingHome(); $('rec').checked = r; }
+      if (d.act === 'prep') prep();
+      if (d.act === 'talk') talk();
+      if (d.act === 'done') endTalk();
+      if (d.act === 'mission') { let m; do m = MISSIONS[Math.floor(Math.random() * MISSIONS.length)]; while (m === mine().exp?.mission); mine().exp = { mission: m }; save(); experiment(); }
+    });
+    document.addEventListener('submit', ev => {
+      ev.preventDefault();
+      const f = new FormData(ev.target), e = mine().exp;
+      if (ev.target.dataset.f === 'guess') e.guess = +f.get('n');
+      else { e.real = +f.get('n'); e.note = String(f.get('note') || '').slice(0, 500); finish('eksperimen'); }
+      save(); experiment();
+    });
+    if (!v?.lbKey) $('login').innerHTML = '<a href="member-login.html?next=tantangan.html">Masuk sebagai member</a> supaya hasilnya dihitung di leaderboard.';
+    if (tab) {
+      const c = CARDS[tab];
+      document.body.className = tab;
+      $('hub').remove();
+      $('pageHead').innerHTML = `<a class="crumb" href="tantangan.html">← Kembali ke ruang latihan</a><p class="eyebrow">${c.icon} Setiap ${c.day}</p><h1>${c.title}</h1><p class="lead">${c.desc}</p><p class="chips">${c.meta.map(m => `<span>${m}</span>`).join('')}</p>`;
+      document.title = c.title.replace(/<[^>]+>|\./g, '') + " — Dyandra's Journey";
+    } else { $('stage').remove(); $('pageHead').remove(); hubExtras(); }
+    show();
+  })();
+  </script>
+  <!-- ===== PENCATAT WAKTU AKTIF (leaderboard) ===== -->
+  <script>
+  (function () {
+    const URL_ = 'https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/rpc/lb_ping';
+    const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+    const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+    // Progres minggu ini dari The Three Theory (0-100)
+    function progress() {
+      const parts = [];
+      const days = read('the30theory_workspace_v4')?.days;
+      if (days) parts.push(Object.values(days).filter(d => d.completed).length / 30 * 100);
+      const habits = read('the3theory_addon_v1')?.habits || [];
+      if (habits.length) {
+        const d = new Date(); let n = 0;
+        for (let i = (d.getDay() + 6) % 7; i >= 0; i--) {
+          const x = new Date(); x.setDate(x.getDate() - i);
+          const key = x.toLocaleDateString('sv-SE');
+          n += habits.filter(h => h.log?.[key]).length;
+        }
+        parts.push(n / (habits.length * 7) * 100);
+      }
+      const t = read('dyandra_tantangan_minggu'), me = read('dyandra_visitor_profile_v1');
+      const d0 = new Date(); d0.setDate(d0.getDate() - (d0.getDay() + 6) % 7);
+      const bonus = t && t.week === d0.toLocaleDateString('sv-SE') && me && t.id === String(me.email || me.name).toLowerCase() ? t.n * 10 : 0;
+      return Math.min(100, Math.round(parts.length ? parts.reduce((a, b) => a + b) / parts.length : 0) + bonus);
+    }
+    let lastInput = Date.now();
+    ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'].forEach(t => window.addEventListener(t, () => lastInput = Date.now(), { passive: true }));
+    async function ping() {
+      const v = read('dyandra_visitor_profile_v1');
+      if (!v?.lbKey || document.hidden || Date.now() - lastInput > 120000) return;
+      try {
+        const r = await fetch(URL_, { method: 'POST', keepalive: true,
+          headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_id: v.email || v.name, p_key: v.lbKey, p_name: v.name, p_progress: progress() }) });
+        if (r.ok) window.dispatchEvent(new CustomEvent('lb-ping', { detail: await r.json() }));
+      } catch {}
+    }
+    ping();
+    window.addEventListener('tantangan-selesai', () => { lastInput = Date.now(); ping(); });
+    setInterval(ping, 60000);
+  })();
+  </script>
+
+  <!-- ===== PENGUMUMAN ULANG TAHUN ===== -->
+  <script>
+  (async function () {
+    const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+    async function rpc(fn, body) {
+      const r = await fetch('https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/rpc/' + fn, { method: 'POST',
+        headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let v = null; try { v = JSON.parse(localStorage.getItem('dyandra_visitor_profile_v1')); } catch {}
+    const auth = () => ({ p_id: v.email || v.name, p_key: v.lbKey, p_name: v.name });
+
+    if (location.pathname.endsWith('ulang-tahun.html')) return;
+    const day = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' });
+    try { if (sessionStorage.getItem('dyandra_ultah_closed') === day) return; } catch {}
+    try {
+      const list = await rpc('ub_today');
+      if (!list.length) return;
+      const me = v?.lbKey ? await rpc('ub_me', auth()) : {};
+      const others = list.filter(x => x.pub !== me.pub);
+      let html = others.length ? `Hari ini <b>${others.map(x => esc(x.name)).join(', ')}</b> berulang tahun. <a href="ulang-tahun.html">Kirim surat ucapan →</a>` : '';
+      if (others.length < list.length) html = `<b>Selamat ulang tahun, ${esc(v.name)}!</b> Ada ${me.letters.filter(l => String(l.year) === day.slice(0, 4)).length} surat untukmu. <a href="ulang-tahun.html">Buka →</a>` + (html ? '<br>' + html : '');
+      const box = document.createElement('div');
+      box.setAttribute('role', 'status');
+      box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;z-index:99999;background:#FFF8E8;color:#141414;border:1px solid #D9A441;border-radius:16px;padding:14px 44px 14px 16px;font:500 14px/1.6 sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.18)';
+      box.innerHTML = html + '<button aria-label="Tutup" style="position:absolute;top:8px;right:10px;border:0;background:none;font-size:20px;cursor:pointer;color:#141414">×</button>';
+      box.querySelectorAll('a').forEach(a => a.style.cssText = 'color:#7a2e3a;font-weight:700');
+      box.querySelector('button').onclick = () => { box.remove(); try { sessionStorage.setItem('dyandra_ultah_closed', day); } catch {} };
+      document.body.appendChild(box);
+    } catch {}
+  })();
+  </script>
+</body>
+</html>
