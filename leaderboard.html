@@ -1,171 +1,170 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Top 5 Weekly Leaderboard — Dyandra's Journey</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-page: #FAF9F6;
-      --bg-card: #FFFFFF;
-      --text-ink: #141414;
-      --text-muted: #5C5B57;
-      --accent-blue: #3B5B78;
-      --accent-gold: #8C6D3F;
-      --accent-leaf: #4A6B53;
-      --border-soft: #E6E3DC;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg-page);
-      color: var(--text-ink);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrapper { max-width: 780px; margin: 0 auto; padding: 28px 24px 72px; }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 36px;
-      flex-wrap: wrap;
-    }
-    .signature-logo {
-      font-family: 'Caveat', cursive;
-      font-size: 2.15rem;
-      font-weight: 700;
-      color: var(--text-ink);
-      text-decoration: none;
-      transform: rotate(-3deg);
-      display: inline-block;
-    }
-    .back-link {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      font-weight: 500;
-    }
-    .eyebrow {
-      font-family: monospace;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent-leaf);
-      display: block;
-      margin-bottom: 8px;
-    }
-    .title {
-      font-family: 'Newsreader', serif;
-      font-size: 2.2rem;
-      font-weight: 400;
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
-    .subtitle { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 24px; }
-    .board-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 10px 26px rgba(20, 20, 20, 0.03);
-    }
-    .rank-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 12px;
-      border-bottom: 1px dashed var(--border-soft);
-    }
-    .rank-row:last-child { border-bottom: none; }
-    .rank-left { display: flex; align-items: center; gap: 14px; }
-    .rank-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: monospace;
-      font-weight: 800;
-      font-size: 0.85rem;
-      background: var(--bg-page);
-      border: 1px solid var(--border-soft);
-    }
-    .rank-1 .rank-badge {
-      background: rgba(140, 109, 63, 0.14);
-      color: var(--accent-gold);
-      border-color: var(--accent-gold);
-    }
-    .member-name { font-family: 'Newsreader', serif; font-size: 1.2rem; color: var(--text-ink); }
-    .member-sub { font-size: 0.78rem; color: var(--text-muted); }
-    .score-pill {
-      font-family: monospace;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--accent-leaf);
-      background: #F6F8F5;
-      border: 1px solid rgba(74, 107, 83, 0.25);
-      padding: 5px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pohon Peringkat — Dyandra's Journey</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>    :root { --paper:#FAF9F6; --card:#FFFDF7; --ink:#1A1917; --muted:#5C5B57; --line:#E6E3DC; --leaf:#4A6B53; --gold:#B8862B; --blue:#3B5B78; --accent:#4A6B53 }
+    body.grammar { --accent:#3B5B78 } body.bias { --accent:#705078 } body.speaking { --accent:#9C4F3C } body.eksperimen { --accent:#4A6B53 }
+    * { box-sizing:border-box; margin:0; padding:0 }
+    body { background:var(--paper); color:var(--ink); font:400 15px/1.7 'Plus Jakarta Sans',sans-serif }
+    .wrap { max-width:940px; margin:0 auto; padding:22px 20px 80px }
+    header.top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px }
+    .logo { font:700 2.15rem 'Caveat',cursive; color:inherit; text-decoration:none; transform:rotate(-3deg); display:inline-block }
+    nav a { margin-left:18px; color:var(--muted); text-decoration:none; font-size:.85rem; border-bottom:1px solid transparent } nav a.on, nav a:hover { color:var(--ink); border-color:var(--leaf) }
+    a { color:var(--accent) }
+    h1 { font:400 clamp(2.5rem,8vw,4.2rem)/1.08 'Newsreader',serif; margin:8px 0 12px } h2 { font:400 clamp(1.7rem,5vw,2.3rem)/1.2 'Newsreader',serif; margin:64px 0 6px }
+    h1 em, h2 em { color:var(--leaf) }
+    .center { text-align:center } .center .lead { margin:0 auto }
+    .hand { font:700 1.35rem 'Caveat',cursive; color:var(--leaf) }
+    .lead { color:var(--muted); max-width:520px }
+    .eyebrow, .kicker { display:block; font:700 1.25rem 'Caveat',cursive; color:var(--accent); margin-top:14px }
+    .crumb { color:var(--muted); text-decoration:none; font-size:.85rem; display:inline-block; margin-top:22px }
+    .chips span { display:inline-block; border:1px dashed var(--line); border-radius:8px; padding:1px 10px; margin:6px 6px 0 0; font-size:.76rem; color:var(--muted) }
+    /* tali jemuran foto */
+    .garland { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:38px; padding-top:20px }
+    .garland::before { content:""; position:absolute; left:-10px; right:-10px; top:14px; height:26px; border-top:2px solid #A8977A; border-radius:50%/100% 100% 0 0; transform:scaleY(-1) }
+    .garland figure { position:relative; background:#fff; padding:7px 7px 2px; box-shadow:0 8px 18px rgba(40,30,15,.12); transform-origin:50% 0; animation:sway 6s ease-in-out infinite alternate }
+    .garland figure:nth-child(even) { animation-delay:-3s; margin-top:16px }
+    .garland figure::before { content:""; position:absolute; top:-13px; left:50%; width:9px; height:26px; margin-left:-4px; background:#C9A86A; border-radius:3px }
+    .garland img, .blank { display:block; width:100%; aspect-ratio:1; object-fit:cover } .blank { display:grid; place-items:center; font-size:2.2rem; background:#F1EEE3 }
+    .garland figcaption { font:700 1.1rem 'Caveat',cursive; text-align:center; overflow-wrap:anywhere }
+    @keyframes sway { from { transform:rotate(-2.5deg) } to { transform:rotate(2.5deg) } }
+    @media (max-width:560px) { .garland { grid-template-columns:1fr 1fr; row-gap:30px } }
+    /* ranting */
+    .branch { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:20px; padding:42px 0 0 }
+    .branch::before { content:""; position:absolute; left:-8px; right:4%; top:50%; height:7px; background:linear-gradient(90deg,#6B4A33,#8A6A4C); border-radius:9px; transform:rotate(-1.2deg) }
+    .leaf { position:relative; justify-self:center; width:min(100%,150px); aspect-ratio:1/.82; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; text-decoration:none; color:#fff; font:600 .72rem/1.3 'Plus Jakarta Sans',sans-serif; background:linear-gradient(135deg,#8CB35E,#3F6440); border-radius:6px 70px 10px 70px; transform:translateY(-34px) rotate(-7deg); transition:transform .25s }
+    .leaf:nth-child(even) { transform:translateY(34px) rotate(8deg) } .leaf:hover, .leaf:focus-visible { transform:scale(1.07) }
+    .leaf i { font-style:normal; font-size:1.6rem }
+    .leaf.done { background:linear-gradient(145deg,#F8DE7E,#C8901F); color:#2b2005; box-shadow:0 0 22px 5px rgba(232,184,75,.55) }
+    .branch-note { margin-top:44px; text-align:center; color:var(--muted); font-size:.85rem }
+    /* kertas tertempel */
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px 26px; margin-top:28px }
+    @media (min-width:700px) { .cards { grid-template-columns:1fr 1fr } }
+    .note-card { position:relative; display:flex; flex-direction:column; padding:30px 24px 20px; background:repeating-linear-gradient(var(--card) 0 27px,#EDE8DA 27px 28px); box-shadow:0 12px 26px rgba(40,30,15,.1); text-decoration:none; color:var(--ink); transform:rotate(-1deg); transition:transform .25s }
+    .note-card:nth-child(even) { transform:rotate(1.2deg) } .note-card:hover, .note-card:focus-visible { transform:rotate(0) translateY(-4px) }
+    .note-card::before { content:""; position:absolute; top:-9px; left:50%; width:18px; height:18px; margin-left:-9px; border-radius:50%; background:var(--accent); box-shadow:0 4px 6px rgba(0,0,0,.25), inset -3px -3px 5px rgba(0,0,0,.25) }
+    .note-card.grammar { --accent:#3B5B78 } .note-card.bias { --accent:#705078 } .note-card.speaking { --accent:#9C4F3C } .note-card.eksperimen { --accent:#4A6B53 }
+    .note-card h3 { font:400 1.75rem 'Newsreader',serif } .note-card h3 em { color:var(--accent) }
+    .note-card .state { display:flex; justify-content:space-between; gap:8px; margin-top:16px; font:700 1.15rem 'Caveat',cursive; color:var(--accent) }
+    /* langit malam */
+    .night { position:relative; overflow:hidden; margin-top:64px; padding:40px 22px; text-align:center; color:#F3EFE6; border-radius:180px 180px 18px 18px; background:linear-gradient(#15191E,#242A27) }
+    .night h2 { margin:6px 0 } .night h2 em { color:#F4D37E } .night p { color:#C4BEB0 }
+    .count { display:flex; justify-content:center; gap:clamp(12px,5vw,44px); margin:20px 0 } .count div { font:700 1.1rem 'Caveat',cursive; color:#C4BEB0 }
+    .count b { display:block; font:400 clamp(2.4rem,9vw,4.2rem)/1 'Newsreader',serif; color:#F3EFE6; font-variant-numeric:tabular-nums }
+    .night a { color:#F4D37E; font-weight:600 }
+    .fly { position:absolute; width:5px; height:5px; border-radius:50%; background:#F4D37E; box-shadow:0 0 10px 3px rgba(244,211,126,.55); animation:fly 8s ease-in-out infinite }
+    @keyframes fly { 0%,100% { opacity:.1; transform:translate(0,0) } 50% { opacity:.9; transform:translate(16px,-24px) } }
+    /* juara */
+    .podium { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; margin-top:24px; align-items:center }
+    .place { text-align:center; padding:34px 18px; border-radius:10px 90px 14px 90px; background:linear-gradient(135deg,#EEF3DA,#D5E3BC) }
+    .place.p1 { background:linear-gradient(145deg,#FFF3BF,#E9B949); box-shadow:0 0 30px 6px rgba(232,184,75,.4); padding:48px 18px }
+    .place strong { display:block; font:400 1.9rem 'Newsreader',serif; overflow-wrap:anywhere } .place span { font:700 1.2rem 'Caveat',cursive; display:block } .place small { color:#4c4a42 }
+    .ranks { list-style:none; margin-top:18px; padding:0 } .ranks li { display:flex; justify-content:space-between; gap:12px; border-bottom:1px dashed var(--line); padding:12px 2px } .ranks b { font:400 1.15rem 'Newsreader',serif }
+    .slip { max-width:520px; margin:22px auto 0; background:var(--card); padding:22px 24px; box-shadow:0 10px 24px rgba(40,30,15,.09) } .slip div { display:flex; justify-content:space-between; gap:14px; border-bottom:1px dashed var(--line); padding:9px 0 } .slip b { font:700 1.25rem 'Caveat',cursive; color:var(--leaf); white-space:nowrap }
+    .fine { text-align:center; margin:20px auto 0; max-width:520px; color:var(--muted); font-size:.82rem }
+    /* halaman latihan */
+    #stage { position:relative; background:var(--card); border:1px solid var(--line); border-radius:6px 34px 6px 34px; padding:28px 22px; margin-top:28px; box-shadow:0 16px 34px rgba(40,30,15,.08) }
+    button { font:600 .9rem 'Plus Jakarta Sans',sans-serif; border:1px solid var(--line); border-radius:99px; padding:11px 20px; background:var(--paper); color:var(--ink); cursor:pointer; margin:6px 6px 6px 0 }
+    button.dark { background:var(--accent); border-color:var(--accent); color:#fff }
+    button.right { background:#DDF0E2; border-color:#4A6B53 } button:disabled:not(.right) { opacity:.4 }
+    .opts { display:grid; gap:6px } .opts button { text-align:left; border-radius:16px }
+    .big { font:400 1.5rem/1.45 'Newsreader',serif; margin:14px 0 }
+    .member-sub { color:var(--muted); font-size:.82rem }
+    .note { background:var(--paper); border-left:3px solid var(--accent); border-radius:8px; padding:12px 14px; margin:14px 0; white-space:pre-wrap; overflow-wrap:anywhere }
+    textarea, input[type=number] { display:block; width:100%; font:inherit; border:1px solid var(--line); border-radius:12px; padding:10px; margin:6px 0 12px; background:#fff }
+    textarea { min-height:90px } audio { width:100% } ul { padding-left:20px; margin:10px 0 }
+    .masthead { display:flex; justify-content:space-between; border-block:3px double var(--ink); padding:8px 0; font:italic 1.05rem 'Newsreader',serif }
+    .phases { display:flex; gap:18px; list-style:none; padding:0; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:#aaa3ab; margin:12px 0 } .phases li.on { color:var(--accent); font-weight:700; border-bottom:2px solid var(--accent) }
+    .headline { font:400 clamp(1.7rem,6vw,2.7rem)/1.15 'Newsreader',serif; margin:6px 0 18px }
+    .timer { text-align:center; border-block:1px solid var(--ink); padding:8px 0 14px; margin:14px 0 }
+    .digits { font:400 clamp(5rem,27vw,11rem)/1 'Newsreader',serif; font-variant-numeric:tabular-nums; letter-spacing:-.03em }
+    .rule { height:4px; background:var(--line) } .rule i { display:block; height:100%; width:0; background:var(--accent) }
+    .scale { display:flex; justify-content:space-between; font-size:.68rem; color:var(--muted); margin-top:4px }
+    .timer.last .digits { color:#C0261B; animation:beat 1s infinite } @keyframes beat { 50% { opacity:.55 } }
+    .columns { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); margin:16px 0 }
+    .columns div { border-left:1px solid var(--line); padding:0 12px; font:italic 1rem 'Newsreader',serif } .columns b { display:block; font:700 .68rem 'Plus Jakarta Sans',sans-serif; letter-spacing:.14em; text-transform:uppercase }
+    @media (prefers-reduced-motion:reduce) { * { animation:none!important; transition:none!important } }
+    ul.ranks { padding:0 }
+
+    .night { margin-top:30px } .night h1 em { color:#F4D37E } .night .lead { margin:0 auto; color:#C4BEB0 }
+    .night .podium { position:relative; color:#1A1917; margin-top:34px } .night .place small { color:#4c4a42 }
   </style>
+  <script>
+  /* Harapan lama yang dulu hanya tersimpan di perangkat ini dikirim ke pohon bersama */
+  window.harapanPindah = (async function () {
+    const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+    const DONE = 'dyandra_harapan_dipindah_v1', OWN = 'dyandra_pohon_harapan_own_id_v1';
+    const run = async () => {
+      try {
+        const old = JSON.parse(localStorage.getItem('dyandra_pohon_harapan_v1') || '[]').filter(l => String(l.id).startsWith('leaf-'));
+        const done = JSON.parse(localStorage.getItem(DONE) || '[]');
+        for (const leaf of old) {
+          const wish = String(leaf.wish || '').trim().slice(0, 180);
+          if (!wish || done.includes(leaf.id)) continue;
+          const r = await fetch('https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/harapan?select=id', { method: 'POST', keepalive: true,
+            headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+            body: JSON.stringify({ wish }) });
+          if (!r.ok) break; // dicoba lagi di kunjungan berikutnya
+          const [row] = await r.json();
+          done.push(leaf.id);
+          localStorage.setItem(DONE, JSON.stringify(done));
+          if (localStorage.getItem(OWN) === leaf.id) localStorage.setItem(OWN, 'h' + row.id);
+        }
+      } catch {}
+    };
+    // Kunci supaya dua tab tidak mengirim daun yang sama
+    return navigator.locks ? navigator.locks.request(DONE, run) : run();
+  })();
+  </script>
 </head>
 <body>
-  <div class="wrapper">
-    <header>
-      <a href="index.html" class="signature-logo">dyandra</a>
-      <a href="index.html" class="back-link">← Kembali ke Beranda</a>
-    </header>
-
-    <span class="eyebrow">PAPAN MINGGU INI · TOP 5</span>
-    <h1 class="title">5 Besar Minggu Ini.</h1>
-    <p class="subtitle">Nilai = waktu aktif di web (maks 100, penuh di 10 jam) + progres Three Theory (maks 100). Mulai dari nol lagi tiap Senin.</p>
-    <p class="subtitle" id="leader"></p>
-    <p class="subtitle" id="notice"></p>
-
-    <div class="board-card" id="topFiveList"></div>
+  <div class="wrap">
+    <header class="top"><a href="index.html" class="logo">dyandra</a><nav><a href="index.html">Beranda</a><a href="tantangan.html">Latihan</a><a class="on" href="leaderboard.html">Peringkat</a></nav></header>
+    <section class="night"><span class="fly" style="left:5%;top:9%;animation-delay:-0s"></span><span class="fly" style="left:34%;top:50%;animation-delay:-1s"></span><span class="fly" style="left:63%;top:11%;animation-delay:-2s"></span><span class="fly" style="left:92%;top:52%;animation-delay:-3s"></span><span class="fly" style="left:27%;top:13%;animation-delay:-4s"></span><span class="fly" style="left:56%;top:54%;animation-delay:-5s"></span><span class="fly" style="left:85%;top:15%;animation-delay:-6s"></span><span class="fly" style="left:20%;top:56%;animation-delay:-0s"></span><span class="fly" style="left:49%;top:17%;animation-delay:-1s"></span><span class="fly" style="left:78%;top:58%;animation-delay:-2s"></span><span class="fly" style="left:13%;top:19%;animation-delay:-3s"></span><span class="fly" style="left:42%;top:60%;animation-delay:-4s"></span>
+      <p class="hand" style="color:#F4D37E">minggu ini</p>
+      <h1>Pohon <em>peringkat.</em></h1>
+      <p class="lead" id="leader">Menunggu daun pertama…</p>
+      <div class="podium" id="podium"></div>
+    </section>
+    <ul class="ranks" id="rest"></ul>
+    <p class="fine" id="last"></p>
+    <p class="fine" id="notice"></p>
+    <div class="slip">
+      <div>Waktu aktif di web (penuh di 10 jam)<b>maks 100</b></div>
+      <div>Progres Three Theory, +10 tiap latihan<b>maks 100</b></div>
+      <div>Pohonnya mulai dari awal<b>tiap Senin</b></div>
+    </div>
+    <p class="center" style="margin-top:26px"><a href="tantangan.html">Tambah daunmu di ruang latihan →</a></p>
   </div>
-
   <script>
     const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const list = document.getElementById('topFiveList');
-    const say = (id, t) => document.getElementById(id).textContent = t;
+    const $ = id => document.getElementById(id);
     async function fetchTop(ago) {
       const r = await fetch('https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/rpc/lb_top', { method: 'POST',
-        headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_weeks_ago: ago }) });
+        headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_weeks_ago: ago }) });
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }
+    const detail = m => `${Number(m.minutes)} menit aktif · progres ${Number(m.progress)}%`;
     async function load() {
       try {
         const [now, last] = await Promise.all([fetchTop(0), fetchTop(1)]);
-        say('leader', now.length ? `Minggu ini dipimpin ${now[0].name}.` + (last.length ? ` Juara minggu lalu: ${last[0].name}.` : '') : '');
-        list.innerHTML = now.length ? now.map((m, i) => `
-          <div class="rank-row ${i === 0 ? 'rank-1' : ''}">
-            <div class="rank-left"><span class="rank-badge">#${i + 1}</span><div>
-              <div class="member-name">${esc(m.name)}</div>
-              <div class="member-sub">${m.minutes} menit aktif · progres ${m.progress}%</div>
-            </div></div>
-            <span class="score-pill">${m.score} poin</span>
-          </div>`).join('') : '<div class="rank-row">Belum ada yang tercatat minggu ini.</div>';
+        $('leader').textContent = now.length ? `Daun paling terang sekarang milik ${now[0].name}.` : 'Belum ada daun minggu ini. Punyamu bisa jadi yang pertama.';
+        $('podium').innerHTML = now.slice(0, 3).map((m, i) => `<div class="place p${i + 1}"><span>${['paling terang', 'daun kedua', 'daun ketiga'][i]}</span><strong>${esc(m.name)}</strong><b>${Number(m.score)} poin</b><br><small>${detail(m)}</small></div>`).join('');
+        $('rest').innerHTML = now.slice(3).map((m, i) => `<li><span><b>${i + 4}. ${esc(m.name)}</b><br><small>${detail(m)}</small></span><b>${Number(m.score)} poin</b></li>`).join('');
+        $('last').textContent = last.length ? `Daun kering minggu lalu yang disimpan: ${last[0].name}, ${last[0].score} poin.` : '';
       } catch {
-        list.innerHTML = '<div class="rank-row">Papan belum bisa dimuat. Coba lagi sebentar.</div>';
+        $('leader').textContent = 'Pohonnya belum bisa dimuat. Coba lagi sebentar.';
       }
     }
     let v = null; try { v = JSON.parse(localStorage.getItem('dyandra_visitor_profile_v1')); } catch {}
-    if (!v?.lbKey) document.getElementById('notice').innerHTML = '<a href="member-login.html?next=leaderboard.html">Masuk ulang sebagai member</a> supaya waktumu ikut dihitung.';
+    if (!v?.lbKey) $('notice').innerHTML = '<a href="member-login.html?next=leaderboard.html">Masuk sebagai member</a> supaya daunmu ikut tumbuh.';
     window.addEventListener('lb-ping', e => {
-      if (e.detail === 'bad_key') say('notice', 'Waktumu belum dihitung: kata sandi atau cara masukmu beda dengan yang pertama dipakai untuk email ini.');
+      if (e.detail === 'bad_key') $('notice').textContent = 'Waktumu belum dihitung: kata sandi atau cara masukmu beda dengan yang pertama dipakai untuk email ini.';
       load();
     });
     load();
@@ -191,7 +190,10 @@
         }
         parts.push(n / (habits.length * 7) * 100);
       }
-      return parts.length ? Math.min(100, Math.round(parts.reduce((a, b) => a + b) / parts.length)) : 0;
+      const t = read('dyandra_tantangan_minggu'), me = read('dyandra_visitor_profile_v1');
+      const d0 = new Date(); d0.setDate(d0.getDate() - (d0.getDay() + 6) % 7);
+      const bonus = t && t.week === d0.toLocaleDateString('sv-SE') && me && t.id === String(me.email || me.name).toLowerCase() ? t.n * 10 : 0;
+      return Math.min(100, Math.round(parts.length ? parts.reduce((a, b) => a + b) / parts.length : 0) + bonus);
     }
     let lastInput = Date.now();
     ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'].forEach(t => window.addEventListener(t, () => lastInput = Date.now(), { passive: true }));
@@ -206,6 +208,7 @@
       } catch {}
     }
     ping();
+    window.addEventListener('tantangan-selesai', () => { lastInput = Date.now(); ping(); });
     setInterval(ping, 60000);
   })();
   </script>
