@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tes Kepribadian | Dyandra's Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0} body{font-family:'Plus Jakarta Sans',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:22px 18px 80px} nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.84rem} nav a{color:inherit;text-decoration:none} .logo{font:700 2rem 'Caveat',cursive;transform:rotate(-3deg)}
+h1{font:400 clamp(2.6rem,10vw,5rem)/1.02 'Newsreader',serif} h1 em,h2 em{font-style:italic} h2{font:400 clamp(1.7rem,5vw,2.4rem)/1.15 'Newsreader',serif}
+.kicker{font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase} .prose p{font:400 1.12rem/1.75 'Newsreader',serif;margin-bottom:14px} .sign{font:700 1.9rem 'Caveat',cursive;display:inline-block;transform:rotate(-3deg)}
+.btn{display:inline-block;border:1px solid currentColor;background:none;color:inherit;border-radius:999px;padding:12px 26px;font:600 .9rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-decoration:none} .btn:disabled{opacity:.35;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px} :focus-visible{outline:3px solid #E9B949;outline-offset:2px}
+
+body{background:radial-gradient(circle at 80% 0,#4B3568,transparent 45%),radial-gradient(circle at 0 70%,#1F4A55,transparent 45%),#17142A;background-attachment:fixed;color:#F3EEE2;min-height:100vh}
+.kicker{color:#F4D37E} h1 em,h2 em{color:#F4D37E} .prose p{color:#D9D3E6} .hero{text-align:center;margin-top:28px}
+.orbit{width:min(260px,70vw);margin:6px auto 18px;display:block} .orbit .spin{transform-origin:130px 130px;animation:spin 36s linear infinite} @keyframes spin{to{transform:rotate(360deg)}} @media (prefers-reduced-motion:reduce){.orbit .spin{animation:none}}
+.standfirst{font:italic 1.2rem/1.6 'Newsreader',serif;color:#C9C1DC;max-width:520px;margin:12px auto 26px}
+.letterbox{text-align:left;border-top:1px solid #ffffff2e;border-bottom:1px solid #ffffff2e;padding:26px 0;max-width:600px;margin:0 auto} .sign{color:#F4D37E}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:26px;text-align:left} .four div{border:1px solid #ffffff24;border-radius:90px 90px 14px 14px;padding:34px 14px 16px;text-align:center} .four b{display:block;font:italic 1.7rem 'Newsreader',serif;color:#F4D37E} .four span{font-size:.8rem;color:#C9C1DC}
+.btn.solid{background:#F4D37E;border-color:#F4D37E;color:#1B1730}
+.sky{display:flex;gap:6px;margin:26px 0 8px} .sky i{flex:1;height:4px;border-radius:4px;background:#ffffff22} .sky i.on{background:#F4D37E}
+.card{background:#FBF7EE;color:#1B1730;border-radius:22px;padding:22px clamp(18px,4vw,34px);margin-top:14px} .card p{font:400 1.25rem/1.5 'Newsreader',serif;text-align:center} .card small{display:block;text-align:center;color:#8A7FA0;font:italic .95rem 'Newsreader',serif}
+.scale{display:flex;justify-content:center;align-items:center;gap:clamp(8px,3vw,18px);margin-top:14px} .scale button{border-radius:50%;border:2px solid;background:none;cursor:pointer;width:30px;height:30px} .scale button[data-v="-2"],.scale button[data-v="2"]{width:44px;height:44px} .scale button[data-v="-1"],.scale button[data-v="1"]{width:36px;height:36px} .scale button[data-v="0"]{color:#8A7FA0} .scale button[data-v^="-"]{color:#8A4E72} .scale button[data-v="1"],.scale button[data-v="2"]{color:#2F7A6B} .scale button.on{background:currentColor}
+.ends{display:flex;justify-content:space-between;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6F6786;margin-top:8px}
+.type{font:400 clamp(4.6rem,22vw,9rem)/1 'Newsreader',serif;letter-spacing:.04em;color:#F4D37E;text-align:center}
+.axis{margin-top:22px} .axis header{display:flex;justify-content:space-between;font-size:.86rem;gap:10px} .axis .track{height:14px;border-radius:14px;background:#ffffff1f;margin-top:6px;display:flex;overflow:hidden} .axis .track i{background:#F4D37E}
+.small{font-size:.82rem;color:#A79FBC;margin-top:24px;text-align:center} .warn{color:#F4B6A6;text-align:center;margin-top:12px;min-height:1.4em}
+</style>
+  <script>
+  /* Harapan lama yang dulu hanya tersimpan di perangkat ini dikirim ke pohon bersama */
+  window.harapanPindah = (async function () {
+    const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+    const DONE = 'dyandra_harapan_dipindah_v1', OWN = 'dyandra_pohon_harapan_own_id_v1';
+    const run = async () => {
+      try {
+        const old = JSON.parse(localStorage.getItem('dyandra_pohon_harapan_v1') || '[]').filter(l => String(l.id).startsWith('leaf-'));
+        const done = JSON.parse(localStorage.getItem(DONE) || '[]');
+        for (const leaf of old) {
+          const wish = String(leaf.wish || '').trim().slice(0, 180);
+          if (!wish || done.includes(leaf.id)) continue;
+          const r = await fetch('https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/harapan?select=id', { method: 'POST', keepalive: true,
+            headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+            body: JSON.stringify({ wish }) });
+          if (!r.ok) break; // dicoba lagi di kunjungan berikutnya
+          const [row] = await r.json();
+          done.push(leaf.id);
+          localStorage.setItem(DONE, JSON.stringify(done));
+          if (localStorage.getItem(OWN) === leaf.id) localStorage.setItem(OWN, 'h' + row.id);
+        }
+      } catch {}
+    };
+    // Kunci supaya dua tab tidak mengirim daun yang sama
+    return navigator.locks ? navigator.locks.request(DONE, run) : run();
+  })();
+  </script>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="index.html" class="logo">dyandra</a><span><a href="index.html#tes-diri">← Beranda</a></span></nav>
+<section class="hero" id="intro">
+<svg class="orbit" viewBox="0 0 260 260" aria-hidden="true"><defs><radialGradient id="moon" cx=".35" cy=".3"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".6" stop-color="#E9C46A"/><stop offset="1" stop-color="#8E6A2A"/></radialGradient></defs><circle cx="130" cy="130" r="52" fill="url(#moon)"/><g fill="none" stroke="#ffffff33"><circle cx="130" cy="130" r="86"/><circle cx="130" cy="130" r="118" stroke-dasharray="2 7"/></g><g class="spin"><circle cx="216" cy="130" r="11" fill="#9FD3C7"/><circle cx="44" cy="130" r="7" fill="#F4B6CF"/><circle cx="130" cy="12" r="8" fill="#A985B5"/><circle cx="130" cy="248" r="5" fill="#F3EEE2"/></g></svg>
+<p class="kicker">tes kepribadian · 60 pernyataan</p>
+<h1>Kenalan sama <em>kepalamu.</em></h1>
+<p class="standfirst">Bukan untuk memberi label, cuma cermin kecil supaya kamu lebih paham caramu sendiri.</p>
+<div class="letterbox prose">
+<p>Halo, aku Dyandra. Aku suka penasaran kenapa ada orang yang segar setelah ramai-ramai, sementara yang lain pengin langsung pulang dan diam.</p>
+<p>Nggak ada yang lebih baik. Cuma beda. Waktu aku mulai paham bedaku, aku jadi lebih sabar sama diri sendiri, dan sama orang lain.</p>
+<p>Jawab sesuai kamu yang biasanya, bukan kamu yang pengin kamu jadi. Siapkan sekitar sepuluh menit ya.</p>
+<span class="sign">— Dyandra</span>
+</div>
+<div class="four"><div><b>E · I</b><span>dari mana energimu</span></div><div><b>S · N</b><span>apa yang kamu perhatikan</span></div><div><b>T · F</b><span>cara kamu memutuskan</span></div><div><b>J · P</b><span>cara kamu menjalani hari</span></div></div>
+<div class="row" style="justify-content:center"><button class="btn solid" data-act="start">Mulai bercermin →</button></div>
+</section>
+<section id="stage" hidden></section>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const AXES = [["E", "I", "Dari mana energimu", [["Setelah seharian bersama banyak orang, aku malah makin bersemangat.", 1], ["Aku butuh waktu sendirian untuk mengisi tenaga.", -1], ["Aku gampang memulai obrolan dengan orang baru.", 1], ["Di acara ramai, aku lebih sering mengamati dari pinggir.", -1], ["Aku lebih paham pikiranku setelah membicarakannya.", 1], ["Aku lebih suka menulis pesan daripada menelepon.", -1], ["Kalau ada waktu luang, aku cenderung mengajak orang keluar.", 1], ["Lingkaran pertemanan kecil sudah sangat cukup buatku.", -1], ["Aku nggak masalah jadi pusat perhatian.", 1], ["Aku memikirkan jawabanku dulu sebelum bicara di forum.", -1], ["Suasana sepi terlalu lama membuatku gelisah.", 1], ["Rencana yang batal kadang membuatku lega.", -1], ["Aku sering jadi orang pertama yang memecah keheningan.", 1], ["Kenalan baru biasanya butuh waktu lama untuk melihat sisiku yang asli.", -1], ["Belajar kelompok membuatku lebih hidup daripada belajar sendiri.", 1]]], ["S", "N", "Apa yang kamu perhatikan", [["Aku lebih percaya pada pengalaman nyata daripada teori.", 1], ["Aku sering melamunkan kemungkinan yang belum ada.", -1], ["Aku memperhatikan detail kecil yang sering terlewat orang.", 1], ["Aku suka mencari makna tersembunyi di balik suatu kejadian.", -1], ["Aku lebih suka petunjuk yang jelas dan berurutan.", 1], ["Obrolan tentang ide dan masa depan membuatku betah.", -1], ["Aku lebih tertarik pada apa yang terjadi sekarang daripada apa yang mungkin terjadi.", 1], ["Aku sering menghubungkan hal yang kelihatannya nggak nyambung.", -1], ["Saat belajar, aku butuh contoh konkret dulu.", 1], ["Aku cepat bosan dengan cara yang itu-itu saja.", -1], ["Aku mengingat fakta seperti tanggal dan angka dengan cukup baik.", 1], ["Aku sering melompat ke gambaran besar sebelum tahu rinciannya.", -1], ["Cara yang sudah terbukti lebih enak daripada mencoba yang belum jelas.", 1], ["Kiasan dan simbol sering lebih mengena buatku daripada penjelasan harfiah.", -1], ["Aku lebih suka mengerjakan sesuatu yang hasilnya bisa langsung dilihat.", 1]]], ["T", "F", "Cara kamu memutuskan", [["Saat memutuskan, logika lebih penting daripada perasaan siapa pun.", 1], ["Aku memikirkan dampaknya ke perasaan orang sebelum memilih.", -1], ["Aku bisa menyampaikan kritik apa adanya.", 1], ["Aku gampang ikut merasakan suasana hati orang lain.", -1], ["Adil berarti aturan yang sama untuk semua.", 1], ["Adil berarti melihat keadaan tiap orang.", -1], ["Kalau teman curhat, aku langsung memikirkan solusinya.", 1], ["Kalau teman curhat, aku lebih dulu menemani perasaannya.", -1], ["Aku lebih ingin dianggap kompeten daripada dianggap hangat.", 1], ["Suasana yang tegang membuatku ingin segera mendamaikan.", -1], ["Debat yang tajam terasa seru, bukan menyerang pribadi.", 1], ["Aku sulit menolak karena takut mengecewakan.", -1], ["Aku mencari celah dalam argumen secara otomatis.", 1], ["Nilai yang kupegang lebih menentukan daripada untung rugi.", -1], ["Aku tetap bisa objektif walau yang dinilai teman sendiri.", 1]]], ["J", "P", "Cara kamu menjalani hari", [["Aku tenang kalau hari sudah terencana.", 1], ["Aku suka membiarkan pilihan tetap terbuka.", -1], ["Tugas kuselesaikan jauh sebelum tenggat.", 1], ["Aku justru paling lancar saat tenggat sudah dekat.", -1], ["Aku senang membuat daftar lalu mencentangnya.", 1], ["Rencana spontan sering terasa lebih seru.", -1], ["Barang dan catatanku punya tempat masing-masing.", 1], ["Aku sering mengerjakan beberapa hal bergantian sesuai suasana hati.", -1], ["Perubahan mendadak cukup mengganggu buatku.", 1], ["Aku menunda memutuskan selagi masih bisa cari informasi.", -1], ["Aku ingin urusan yang menggantung cepat diberi kepastian.", 1], ["Jadwal yang ketat membuatku merasa terkurung.", -1], ["Aku bekerja dulu, baru bersantai.", 1], ["Aku sering memulai tanpa rencana lalu menyesuaikan sambil jalan.", -1], ["Aku datang lebih awal daripada terburu-buru.", 1]]]], TYPES = {"INTJ": ["Sang Perancang", "Melihat jauh ke depan dan senang menyusun jalannya."], "INTP": ["Sang Pemikir", "Penasaran pada cara kerja segala hal dan suka membongkar ide."], "ENTJ": ["Sang Komandan", "Tegas menentukan arah dan menggerakkan orang ke sana."], "ENTP": ["Sang Pendebat", "Lincah bermain ide dan suka menguji pendapat."], "INFJ": ["Sang Penasihat", "Peka pada makna dan pada apa yang tak diucapkan."], "INFP": ["Sang Pemimpi", "Setia pada nilai sendiri, dengan dunia batin yang kaya."], "ENFJ": ["Sang Pengayom", "Membaca suasana dan senang membantu orang bertumbuh."], "ENFP": ["Sang Penjelajah Ide", "Hangat, antusias, dan melihat kemungkinan di mana-mana."], "ISTJ": ["Sang Penjaga Data", "Teliti, bisa diandalkan, dan menepati ucapannya."], "ISFJ": ["Sang Pelindung", "Merawat dengan tindakan kecil yang konsisten."], "ESTJ": ["Sang Pengelola", "Membuat hal berantakan menjadi teratur dan jalan."], "ESFJ": ["Sang Tuan Rumah", "Membuat orang merasa diterima dan diperhatikan."], "ISTP": ["Sang Perakit", "Tenang, praktis, dan belajar dengan mencoba langsung."], "ISFP": ["Sang Seniman", "Lembut, peka pada keindahan, dan hidup di saat ini."], "ESTP": ["Sang Petualang", "Berani, sigap, dan paling hidup saat beraksi."], "ESFP": ["Sang Penghibur", "Membawa keriangan dan menikmati momen bersama orang."]}, NAME = {"E": "Ekstrover", "I": "Introver", "S": "Pengindraan", "N": "Intuisi", "T": "Pemikiran", "F": "Perasaan", "J": "Terencana", "P": "Luwes"};
+const KEY = 'dyandra_tes_kepribadian_v1', PER = 10;
+// Selang-seling keempat sumbu supaya polanya tidak terbaca
+const ITEMS = Array.from({ length: 60 }, (_, n) => { const a = n % 4, k = Math.floor(n / 4); return { a, text: AXES[a][3][k][0], sign: AXES[a][3][k][1] }; });
+let state = load(KEY) || { page: -1, answers: {} };
+if (!state.answers) state = { page: -1, answers: {} };
+const PAGES = Math.ceil(ITEMS.length / PER), WORDS = { '-2': 'Sangat tidak setuju', '-1': 'Agak tidak setuju', 0: 'Di tengah', 1: 'Agak setuju', 2: 'Sangat setuju' };
+function draw() {
+  keep(KEY, state);
+  $('intro').hidden = state.page !== -1;
+  const stage = $('stage');
+  stage.hidden = state.page === -1;
+  if (state.page === -1) return;
+  if (state.page >= PAGES) return result(stage);
+  const from = state.page * PER;
+  stage.innerHTML = `<div class="sky">${Array.from({ length: PAGES }, (_, n) => `<i class="${n <= state.page ? 'on' : ''}"></i>`).join('')}</div><p class="kicker">bagian ${state.page + 1} dari ${PAGES}</p><h2>Jawab yang paling <em>sering</em> terjadi.</h2>
+    ${ITEMS.slice(from, from + PER).map((q, k) => { const n = from + k; return `<div class="card" id="q${n}"><small>${n + 1}</small><p>${esc(q.text)}</p><div class="scale" role="group" aria-label="Jawaban nomor ${n + 1}">${[-2, -1, 0, 1, 2].map(v => `<button data-q="${n}" data-v="${v}" class="${state.answers[n] === v ? 'on' : ''}" aria-label="${WORDS[v]}" title="${WORDS[v]}"></button>`).join('')}</div><div class="ends"><span>Tidak setuju</span><span>Setuju</span></div></div>`; }).join('')}
+    <p class="warn" id="warn" aria-live="polite"></p><div class="row" style="justify-content:center">${state.page ? '<button class="btn" data-act="back">← Sebelumnya</button>' : ''}<button class="btn solid" data-act="next">${state.page === PAGES - 1 ? 'Lihat hasilku ✦' : 'Lanjut →'}</button></div>`;
+}
+function result(stage) {
+  const parts = AXES.map((axis, a) => {
+    const sum = ITEMS.reduce((t, q, n) => t + (q.a === a ? q.sign * (state.answers[n] || 0) : 0), 0);
+    const first = Math.round(50 + sum / 60 * 50);
+    const letter = sum > 0 ? axis[0] : axis[1];
+    return { axis, first, letter, even: Math.abs(first - 50) <= 5 };
+  });
+  const type = parts.map(p => p.letter).join(''), [name, about] = TYPES[type];
+  keep('dyandra_tes_kepribadian_hasil', { type, at: new Date().toISOString() });
+  stage.innerHTML = `<p class="kicker" style="text-align:center;margin-top:34px">kecenderunganmu saat ini</p><div class="type">${type}</div><h2 style="text-align:center"><em>${name}.</em></h2><p class="standfirst" style="text-align:center">${about}</p>
+    ${parts.map(p => `<div class="axis"><header><span><b>${NAME[p.axis[0]]}</b> ${p.first}%</span><span>${100 - p.first}% <b>${NAME[p.axis[1]]}</b></span></header><div class="track"><i style="width:${p.first}%"></i></div>${p.even ? `<small style="color:#A79FBC">${p.axis[2]}: kamu hampir seimbang di sini.</small>` : ''}</div>`).join('')}
+    <div class="row" style="justify-content:center"><button class="btn solid" data-act="use" data-type="${type}">Jadikan pendampingku di Member Desk →</button><button class="btn" data-act="reset">Ulangi</button></div>
+    <p class="small">Tes ini buatanku untuk mengenal diri, terinspirasi model 16 tipe. Bukan tes MBTI® resmi dan bukan diagnosis. Kalau hasilnya terasa kurang pas, kamu boleh nggak setuju.</p>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.q) {
+    state.answers[b.dataset.q] = Number(b.dataset.v); keep(KEY, state);
+    b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    return;
+  }
+  const act = b.dataset.act;
+  if (act === 'start') state = { page: 0, answers: {} };
+  else if (act === 'reset') state = { page: -1, answers: {} };
+  else if (act === 'back') state.page--;
+  else if (act === 'next') {
+    const from = state.page * PER, missing = ITEMS.slice(from, from + PER).map((_, k) => from + k).filter(n => state.answers[n] === undefined);
+    if (missing.length) { $('warn').textContent = `Masih ada ${missing.length} yang belum dijawab.`; $('q' + missing[0]).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    state.page++;
+  } else if (act === 'use') {
+    try { localStorage.setItem('dyandra_mbti_pakai', b.dataset.type); } catch {}
+    location.href = 'member.html'; return;
+  } else return;
+  draw(); window.scrollTo(0, 0);
+});
+draw();
+</script>
+  <!-- ===== PENCATAT WAKTU AKTIF (leaderboard) ===== -->
+  <script>
+  (function () {
+    const URL_ = 'https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/rpc/lb_ping';
+    const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+    const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+    // Progres minggu ini dari The Three Theory (0-100)
+    function progress() {
+      const parts = [];
+      const days = read('the30theory_workspace_v4')?.days;
+      if (days) parts.push(Object.values(days).filter(d => d.completed).length / 30 * 100);
+      const habits = read('the3theory_addon_v1')?.habits || [];
+      if (habits.length) {
+        const d = new Date(); let n = 0;
+        for (let i = (d.getDay() + 6) % 7; i >= 0; i--) {
+          const x = new Date(); x.setDate(x.getDate() - i);
+          const key = x.toLocaleDateString('sv-SE');
+          n += habits.filter(h => h.log?.[key]).length;
+        }
+        parts.push(n / (habits.length * 7) * 100);
+      }
+      return parts.length ? Math.min(100, Math.round(parts.reduce((a, b) => a + b) / parts.length)) : 0;
+    }
+    let lastInput = Date.now();
+    ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'].forEach(t => window.addEventListener(t, () => lastInput = Date.now(), { passive: true }));
+    async function ping() {
+      const v = read('dyandra_visitor_profile_v1');
+      if (!v?.lbKey || document.hidden || Date.now() - lastInput > 120000) return;
+      try {
+        const r = await fetch(URL_, { method: 'POST', keepalive: true,
+          headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_id: v.email || v.name, p_key: v.lbKey, p_name: v.name, p_progress: progress() }) });
+        if (r.ok) window.dispatchEvent(new CustomEvent('lb-ping', { detail: await r.json() }));
+      } catch {}
+    }
+    ping();
+    setInterval(ping, 60000);
+  })();
+  </script>
+
+  <!-- ===== PENGUMUMAN ULANG TAHUN ===== -->
+  <script>
+  (async function () {
+    const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+    async function rpc(fn, body) {
+      const r = await fetch('https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/rpc/' + fn, { method: 'POST',
+        headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let v = null; try { v = JSON.parse(localStorage.getItem('dyandra_visitor_profile_v1')); } catch {}
+    const auth = () => ({ p_id: v.email || v.name, p_key: v.lbKey, p_name: v.name });
+
+    if (location.pathname.endsWith('ulang-tahun.html')) return;
+    const day = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' });
+    try { if (sessionStorage.getItem('dyandra_ultah_closed') === day) return; } catch {}
+    try {
+      const list = await rpc('ub_today');
+      if (!list.length) return;
+      const me = v?.lbKey ? await rpc('ub_me', auth()) : {};
+      const others = list.filter(x => x.pub !== me.pub);
+      let html = others.length ? `Hari ini <b>${others.map(x => esc(x.name)).join(', ')}</b> berulang tahun. <a href="ulang-tahun.html">Kirim surat ucapan →</a>` : '';
+      if (others.length < list.length) html = `<b>Selamat ulang tahun, ${esc(v.name)}!</b> Ada ${me.letters.filter(l => String(l.year) === day.slice(0, 4)).length} surat untukmu. <a href="ulang-tahun.html">Buka →</a>` + (html ? '<br>' + html : '');
+      const box = document.createElement('div');
+      box.setAttribute('role', 'status');
+      box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;z-index:99999;background:#FFF8E8;color:#141414;border:1px solid #D9A441;border-radius:16px;padding:14px 44px 14px 16px;font:500 14px/1.6 sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.18)';
+      box.innerHTML = html + '<button aria-label="Tutup" style="position:absolute;top:8px;right:10px;border:0;background:none;font-size:20px;cursor:pointer;color:#141414">×</button>';
+      box.querySelectorAll('a').forEach(a => a.style.cssText = 'color:#7a2e3a;font-weight:700');
+      box.querySelector('button').onclick = () => { box.remove(); try { sessionStorage.setItem('dyandra_ultah_closed', day); } catch {} };
+      document.body.appendChild(box);
+    } catch {}
+  })();
+  </script>
+</body>
+</html>
