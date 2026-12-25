@@ -767,6 +767,33 @@
       font-style: italic;
     }
   </style>
+  <script>
+  /* Harapan lama yang dulu hanya tersimpan di perangkat ini dikirim ke pohon bersama */
+  window.harapanPindah = (async function () {
+    const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+    const DONE = 'dyandra_harapan_dipindah_v1', OWN = 'dyandra_pohon_harapan_own_id_v1';
+    const run = async () => {
+      try {
+        const old = JSON.parse(localStorage.getItem('dyandra_pohon_harapan_v1') || '[]').filter(l => String(l.id).startsWith('leaf-'));
+        const done = JSON.parse(localStorage.getItem(DONE) || '[]');
+        for (const leaf of old) {
+          const wish = String(leaf.wish || '').trim().slice(0, 180);
+          if (!wish || done.includes(leaf.id)) continue;
+          const r = await fetch('https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/harapan?select=id', { method: 'POST', keepalive: true,
+            headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+            body: JSON.stringify({ wish }) });
+          if (!r.ok) break; // dicoba lagi di kunjungan berikutnya
+          const [row] = await r.json();
+          done.push(leaf.id);
+          localStorage.setItem(DONE, JSON.stringify(done));
+          if (localStorage.getItem(OWN) === leaf.id) localStorage.setItem(OWN, 'h' + row.id);
+        }
+      } catch {}
+    };
+    // Kunci supaya dua tab tidak mengirim daun yang sama
+    return navigator.locks ? navigator.locks.request(DONE, run) : run();
+  })();
+  </script>
 </head>
 <body>
   <div class="wrapper">
@@ -2594,5 +2621,130 @@
     } catch {}
   })();
   </script>
+<style>
+  .pd-summary { border: 1px dashed var(--border-soft, #cfc9bc); border-radius: 14px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
+  .pd-summary b { display: block; font-family: 'Newsreader', serif; font-weight: 500; font-size: 1.15rem } .pd-summary small { color: #5C5B57 }
+  .pd-btn { border: 1px solid #141414; background: #fff; color: #141414; border-radius: 999px; padding: 7px 16px; font: 600 .8rem 'Plus Jakarta Sans', sans-serif; cursor: pointer; text-decoration: none }
+  .pd-talk { margin: 12px 0 4px; text-align: center } .pd-talk p { font-size: .78rem; color: #5C5B57; margin-bottom: 8px }
+  .pd-chips { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center }
+  .pd-chips button { border: 1px solid #E6E3DC; background: #fff; border-radius: 999px; padding: 7px 13px; font: 500 .8rem 'Plus Jakarta Sans', sans-serif; cursor: pointer; color: #141414 }
+  .pd-chips button.on { background: #141414; border-color: #141414; color: #fff }
+  #companionSettingsForm[hidden], .pd-summary[hidden] { display: none !important }
+</style>
+<script>
+/* ===== PENDAMPING MBTI ===== */
+(function () {
+  const MOODS = { capek: 'Aku capek', pikir: 'Overthinking', mager: 'Susah mulai', sedih: 'Lagi sedih', bingung: 'Bingung milih', semangat: 'Lagi semangat' };
+  // Urutan tiap baris: sapaan, capek, overthinking, susah mulai, sedih, bingung, semangat
+  const VOICE = {
+    INTJ: ['Aku di sini. Langsung saja, apa yang perlu dibereskan?', 'Capek itu data, bukan kegagalan. Jadwalkan istirahat seserius jadwal kerjamu.', 'Kamu sedang mensimulasikan skenario ke-17. Pilih yang paling mungkin, siapkan satu rencana cadangan, selesai.', 'Rencanamu nggak harus sempurna untuk dimulai. Kerjakan versi 0.1 selama 15 menit.', 'Kamu nggak perlu menganalisis perasaan ini sampai tuntas malam ini. Akui dulu: ini berat.', 'Tulis tujuan akhirmu. Pilihan yang nggak mendekatkan ke sana, coret.', 'Bagus. Pakai tenaganya untuk hal yang dampaknya paling panjang, bukan yang paling berisik.'],
+    INTP: ['Halo. Lagi ada teori apa hari ini?', 'Otakmu kayak punya 40 tab terbuka. Tutup semuanya sebentar, badanmu juga bagian dari sistem.', 'Hipotesis burukmu belum diuji. Data apa yang benar-benar kamu punya? Sisanya cuma dugaan.', 'Jangan riset cara memulai. Mulai dulu dengan sengaja asal-asalan, nanti kamu gatal sendiri memperbaikinya.', 'Nggak semua rasa punya penjelasan yang rapi, dan itu boleh. Coba ceritakan ke satu orang, meski kalimatnya berantakan.', 'Dua pilihanmu mungkin sama-sama cukup bagus. Lempar koin, lalu perhatikan: kamu berharap sisi yang mana?', 'Ide bagus! Catat sekarang, pilih satu, dan coba selesaikan bagian yang membosankannya juga ya.'],
+    ENTJ: ['Siap kerja? Sebutkan target hari ini.', 'Pemimpin yang baik juga mengatur tenaganya. Berhenti sekarang supaya besok nggak tumbang.', 'Pisahkan: mana yang bisa kamu kendalikan, mana yang nggak. Kerjakan kolom pertama saja.', 'Kasih dirimu tenggat: 25 menit, satu tugas, tanpa negosiasi. Jalan.', 'Sedih nggak membuatmu lemah. Delegasikan satu hal hari ini dan bilang ke orang tepercaya kalau kamu butuh ditemani.', 'Pilih yang paling besar hasilnya dan paling bisa diperbaiki kalau salah. Putuskan hari ini.', 'Momentum bagus. Selesaikan yang paling sulit sekarang, dan jangan lupa apresiasi timmu.'],
+    ENTP: ['Wah, datang juga. Mau debat sama aku atau sama dirimu sendiri?', 'Kamu habis menyalakan lima proyek sekaligus, ya? Matikan empat untuk malam ini. Mereka nggak akan kabur.', 'Coba jadi pengacara lawan buat pikiranmu: argumen “semuanya bakal gagal” itu lemah banget, kan?', 'Jadikan permainan: bisa nggak selesai versi jeleknya dalam 10 menit? Aku taruhan kamu bisa.', 'Nggak usah dibikin lucu dulu. Boleh kok sedih tanpa punchline. Cari satu teman yang bisa diam mendengarkan.', 'Kalau semua opsi menarik, pilih yang bisa kamu coba kecil-kecilan besok. Eksperimen mengalahkan debat.', 'GAS! Tapi janji dulu: selesaikan satu sebelum jatuh cinta sama ide berikutnya.'],
+    INFJ: ['Hai. Kamu sudah tanya kabar dirimu sendiri hari ini?', 'Kamu mungkin kelelahan karena ikut memikul beban orang lain. Taruh sebentar, itu bukan egois.', 'Firasatmu berharga, tapi bukan ramalan. Tulis apa yang sungguh terjadi, lalu bandingkan dengan yang kamu bayangkan.', 'Ingat untuk siapa dan kenapa kamu mau ini. Lalu ambil satu langkah paling lembut ke sana.', 'Kamu selalu jadi tempat pulang orang lain. Hari ini kamu juga boleh pulang ke seseorang.', 'Bayangkan dirimu setahun lagi. Pilihan mana yang membuatnya berterima kasih?', 'Senang lihat matamu menyala. Bagikan sedikit ke seseorang, semangatmu menenangkan.'],
+    INFP: ['Halo, kamu. Aku senang kamu mampir.', 'Nggak apa-apa jalanmu pelan hari ini. Bunga juga nggak mekar sambil ngos-ngosan.', 'Cerita di kepalamu indah, tapi kali ini terlalu seram. Boleh tulis akhir yang lain?', 'Nggak usah langsung jadi karya agung. Tulis satu baris jelek dulu, baris itu pintunya.', 'Perasaanmu bukan hal yang berlebihan. Peluk dulu, lalu ceritakan ke seseorang yang lembut kepadamu.', 'Mana yang paling terasa “aku banget”? Dengarkan itu, lalu cek satu fakta supaya kakimu tetap di tanah.', 'Aaa ikut senang! Simpan rasanya di Brankas Bukti, buat hari yang mendung.'],
+    ENFJ: ['Hai! Sebelum ngurusin semua orang, kamu sudah makan?', 'Kamu sudah jadi sandaran banyak orang. Malam ini giliran kamu bilang “aku istirahat dulu” tanpa rasa bersalah.', 'Kamu menebak-nebak isi hati orang lagi, ya? Tanya langsung itu lebih ringan daripada menebak semalaman.', 'Ajak satu teman jadi partner mulai. Janjian 20 menit, kamu pasti muncul.', 'Kamu nggak harus kuat di depan semua orang. Pilih satu yang kamu percaya dan biarkan dia menguatkanmu.', 'Tanya: ini yang kamu mau, atau yang bikin orang lain senang? Jawaban jujurnya penting.', 'Energimu menular banget! Sisakan sebagian buat mimpimu sendiri ya.'],
+    ENFP: ['HAI! Ada cerita seru apa hari ini?', 'Baterai petualangmu habis. Ngecas dulu: minum, rebahan, dunia masih seru besok kok.', 'Imajinasimu lagi dipakai buat film horor. Yuk ganti genre: kalau ternyata berjalan baik, kayak apa?', 'Pasang satu lagu favorit. Selama lagunya main, kerjakan. Itu saja, nggak usah lebih!', 'Sini. Nggak harus ceria terus kok. Telepon orang yang bikin kamu merasa aman, ya?', 'Coba yang bikin kamu penasaran DAN sedikit deg-degan. Tapi satu dulu ya, satu!', 'YEAY! Rayakan! Lalu tulis langkah pertamanya sebelum ide baru datang menculikmu.'],
+    ISTJ: ['Selamat datang. Kita cek daftarmu satu per satu.', 'Kamu sudah bekerja sesuai porsi. Istirahat juga bagian dari prosedur.', 'Kembali ke fakta. Apa yang sudah terbukti? Tulis dua kolom: fakta dan perkiraan.', 'Buka saja dokumennya. Langkah satu selesai. Langkah dua kita pikirkan setelah itu.', 'Rutinitas kecil bisa jadi pegangan: makan, mandi, tidur cukup. Dan cerita ke orang yang kamu andalkan.', 'Buat tabel untung dan rugi. Tetapkan batas waktu memutuskan, lalu patuhi.', 'Bagus. Konsistensimu yang membuahkan ini. Catat supaya bisa diulang.'],
+    ISFJ: ['Hai, sini duduk dulu. Harimu gimana?', 'Kamu sudah merawat banyak hal. Sekarang rawat dirimu: minum hangat, lalu rehat.', 'Kamu takut ada yang terlewat atau ada yang kecewa, ya? Kamu sudah jauh lebih teliti daripada yang kamu kira.', 'Mulai dari yang paling kecil dan paling kamu kenal. Rapikan meja, lalu satu tugas.', 'Nggak merepotkan kok kalau kamu minta ditemani. Orang yang sayang kamu pasti mau.', 'Boleh bilang “aku pikirkan dulu”. Lalu pilih yang juga baik untukmu, bukan cuma untuk orang lain.', 'Ikut senang sekali. Kamu pantas menikmati hasil ketekunanmu.'],
+    ESTJ: ['Halo. Apa agenda kita?', 'Tenaga itu sumber daya. Kelola: tutup laptop, tidur, lanjut besok jam yang kamu tentukan sendiri.', 'Overthinking nggak masuk agenda. Beri 10 menit untuk menulis risiko, satu tindakan per risiko, tutup rapat.', 'Pecah jadi tiga tugas. Kerjakan nomor satu sekarang, lalu centang. Rasanya enak, kan?', 'Nggak semua bisa dibereskan hari ini, termasuk perasaan. Hubungi orang terdekat, itu langkah yang benar.', 'Tetapkan kriteria, beri nilai tiap opsi, ambil yang tertinggi. Jangan rapat ulang.', 'Mantap. Target tercapai pantas dirayakan. Setelah itu baru pasang target berikutnya.'],
+    ESFJ: ['Haloo! Kangen deh. Cerita dong.', 'Aduh, kamu pasti habis ngurusin banyak orang. Gantian ya, malam ini kamu yang dimanjakan.', 'Takut orang salah paham? Satu pesan jujur biasanya lebih ampuh daripada seratus kali menebak.', 'Ajak teman belajar bareng! Kamu paling semangat kalau ada yang menemani.', 'Peluk dari jauh. Jangan dipendam sendirian ya, kabari sahabat atau keluarga sekarang.', 'Boleh minta pendapat, tapi maksimal dua orang. Setelah itu dengarkan hatimu sendiri.', 'Senangnyaa! Bagikan kabar baiknya, biar kebahagiaannya dobel.'],
+    ISTP: ['Yo. Ada yang perlu dioprek?', 'Matikan mesin dulu. Dipaksa jalan malah rusak.', 'Kebanyakan mikir, kurang nyoba. Tes satu hal kecil, lihat hasilnya.', 'Pegang alatnya, buka filenya, kerjakan 5 menit. Biasanya keterusan sendiri.', 'Nggak perlu banyak kata. Jalan kaki sebentar, lalu kasih tahu satu orang: “lagi nggak enak nih”.', 'Coba yang paling gampang dibongkar lagi kalau ternyata salah.', 'Sip. Langsung eksekusi selagi panas.'],
+    ISFP: ['Hai. Santai saja, mau cerita boleh, diam juga boleh.', 'Tubuhmu minta pelan. Turuti, dengarkan lagu yang enak, pejamkan mata sebentar.', 'Coba rasakan sekelilingmu: tiga hal yang kamu lihat, dua yang kamu dengar. Kamu ada di sini, bukan di skenario itu.', 'Bikin suasananya enak dulu: meja rapi, lagu pelan. Lalu sentuh sedikit saja pekerjaannya.', 'Nggak apa-apa kalau belum bisa dijelaskan. Gambar, tulis, atau duduk bareng orang yang membuatmu tenang.', 'Pilih yang tetap terasa jujur buat dirimu, bukan yang paling terlihat keren.', 'Indah. Tuangkan jadi sesuatu yang bisa kamu lihat lagi nanti.'],
+    ESTP: ['Eh, muncul! Mau ngapain kita?', 'Gaspol terus dari tadi? Istirahat itu pit stop, bukan menyerah.', 'Stop muter di kepala. Gerak badan lima menit, lalu lakukan satu hal nyata.', 'Tantangan: 10 menit, secepat yang kamu bisa. Siap? Mulai!', 'Nggak harus langsung bangkit. Ajak orang yang kamu percaya keluar sebentar dan ngobrol beneran.', 'Coba yang bisa langsung kamu tes minggu ini. Cek dulu risikonya sebentar, baru tancap.', 'Nah ini! Manfaatkan, tapi simpan sedikit tenaga buat menyelesaikannya.'],
+    ESFP: ['Haiii bintang! Panggungmu hari ini gimana?', 'Penampil hebat juga butuh turun panggung. Cuci muka, rebahan, nggak usah balas semua chat.', 'Pikiranmu lagi heboh sendiri. Putar lagu, goyang sebentar, lalu lihat: masalahnya sebesar itu nggak?', 'Bikin seru: pasang timer, kasih hadiah kecil buat diri sendiri kalau selesai!', 'Kamu nggak wajib jadi yang paling ceria. Cari orang yang sayang kamu apa adanya dan cerita ya.', 'Bayangkan dirimu menjalani tiap pilihan. Yang bikin mata berbinar besok pagi, itu kandidatnya.', 'PESTAAA! Kamu keren. Ajak orang lain ikut merayakan!']
+  };
+  const form = document.getElementById('companionSettingsForm');
+  const speech = document.getElementById('companionSpeechText');
+  if (!form || !speech) return;
+  const SAVED = 'dyandra_pendamping_tersimpan:' + getMemberId(visitor);
+  const flag = () => { try { return localStorage.getItem(SAVED) === '1'; } catch { return false; } };
+  let mood = null, editing = false, typing;
+
+  const summary = document.createElement('div');
+  summary.className = 'pd-summary';
+  form.before(summary);
+  const talk = document.createElement('div');
+  talk.className = 'pd-talk';
+  talk.innerHTML = '<p>Kamu lagi kenapa? Pilih, atau ketuk karakternya.</p><div class="pd-chips">' + Object.entries(MOODS).map(([k, v]) => `<button type="button" data-m="${k}">${v}</button>`).join('') + '</div>';
+  speech.closest('.companion-reply-box').after(talk);
+
+  function say(text) {
+    clearInterval(typing);
+    speech.setAttribute('aria-label', text);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return void (speech.textContent = text);
+    let i = 0;
+    typing = setInterval(() => { speech.textContent = text.slice(0, i += 2); if (i >= text.length) clearInterval(typing); }, 22);
+  }
+  function current() {
+    const lines = VOICE[desk.mbti];
+    if (!lines) return null;
+    if (!mood) return lines[0];
+    const extra = mood === 'sedih' ? ' Kalau beratnya nggak reda-reda, jangan dipikul sendiri ya.' : '';
+    return lines[Object.keys(MOODS).indexOf(mood) + 1] + extra;
+  }
+  function sync() {
+    const hidden = (flag() || !!desk.mbti) && !editing;
+    form.hidden = hidden;
+    summary.hidden = !hidden;
+    const name = desk.companion?.name || 'Geez';
+    summary.innerHTML = '<div><small>Pendampingmu</small><b></b><small></small></div><div><button type="button" class="pd-btn">Ubah</button> <a class="pd-btn" href="tes-kepribadian.html">Tes MBTI</a></div>';
+    summary.querySelector('b').textContent = name + (desk.mbti ? ' · ' + desk.mbti : '');
+    summary.querySelectorAll('small')[1].textContent = desk.mbti ? 'Cara bicaranya mengikuti tipemu.' : 'Pilih tipe MBTI supaya cara bicaranya pas.';
+    summary.querySelector('button').onclick = () => { editing = true; sync(); };
+    talk.hidden = !desk.mbti;
+    const style = document.getElementById('companionStyleSelect')?.parentElement;
+    if (style) style.hidden = !!document.getElementById('mbtiSelect').value;
+  }
+
+  const original = renderCompanionCard;
+  renderCompanionCard = function () {
+    original();
+    clearInterval(typing);
+    const text = current();
+    if (text) speech.textContent = text;
+    sync();
+  };
+  document.getElementById('mbtiSelect').addEventListener('change', e => { document.getElementById('companionStyleSelect').parentElement.hidden = !!e.target.value; });
+  form.addEventListener('submit', () => {
+    try { localStorage.setItem(SAVED, '1'); } catch {}
+    editing = false; mood = null; sync();
+    const text = current();
+    if (text) say(text);
+  });
+  talk.addEventListener('click', e => {
+    const m = e.target.dataset.m;
+    if (!m) return;
+    mood = m;
+    talk.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+    document.getElementById('rk3d')?.click();
+    say(current());
+  });
+  // Ketuk karakter: ganti nasihat
+  document.getElementById('mbtiStageBox').addEventListener('click', e => {
+    if (!e.target.closest('#rk3d, #mbtiFaceBtn') || !e.isTrusted || !VOICE[desk.mbti]) return;
+    const keys = Object.keys(MOODS).filter(k => k !== 'sedih' && k !== mood);
+    mood = keys[Math.floor(Math.random() * keys.length)];
+    talk.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === mood));
+    say(current());
+  });
+  renderCompanionCard();
+
+  // Hasil tes kepribadian yang mau dipakai
+  let pending = null;
+  try { pending = localStorage.getItem('dyandra_mbti_pakai'); } catch {}
+  if (VOICE[pending]) {
+    const started = Date.now();
+    const wait = setInterval(async () => {
+      const status = document.getElementById('syncStatusPill')?.textContent || '';
+      if (status.includes('Menyinkronkan') && Date.now() - started < 8000) return;
+      clearInterval(wait);
+      desk.mbti = pending;
+      try { localStorage.removeItem('dyandra_mbti_pakai'); localStorage.setItem(SAVED, '1'); } catch {}
+      await saveAndSync();
+    }, 400);
+  }
+})();
+</script>
 </body>
 </html>
