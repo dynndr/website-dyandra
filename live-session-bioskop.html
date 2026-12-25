@@ -287,6 +287,9 @@
       border: 1px solid rgba(139, 58, 43, 0.25);
     }
 
+    .status-soon { background: var(--bg-warm); color: var(--accent-gold); border: 1px solid rgba(140, 109, 63, 0.3); }
+    .board-empty { padding: 26px 22px; color: var(--ink-muted); font-size: 0.9rem; }
+
     /* Seat Selection & Ticket Booth Layout */
     .booth-grid {
       display: grid;
@@ -627,7 +630,7 @@
         Jadwal Tayang <em>Public Speaking</em>
       </h1>
       <p class="page-subtitle">
-        Pilih jadwal sesi yang tersedia, tentukan nomor kursimu di denah, lalu isi nama dan email singkat untuk menerima tiket beserta akses Zoom dan pengingat Google Calendar.
+        Pilih jadwal sesi yang tersedia, tentukan nomor kursimu di denah, lalu isi nama dan email singkat untuk menerima tiket beserta akses Zoom dan pengingat Google Calendar. Nama dan emailmu hanya dipakai untuk mendata peserta.
       </p>
     </header>
 
@@ -716,268 +719,178 @@
   </div>
 
   <script>
-    /**
-     * Struktur data jadwal sesi ini dirancang agar mudah disinkronkan
-     * dengan jadwal yang nantinya diatur dari ruang admin (Archive Desk).
-     * `capacity`: batas maksimal peserta Zoom yang kamu atur untuk sesi tersebut.
-     * `takenSeats`: daftar nomor kursi yang sudah terambil.
-     */
-    const SESSIONS = [
-      {
-        id: "ps-01",
-        code: "PS-101",
-        title: "Berbicara Spontan Tanpa Kehabisan Napas Ide",
-        topic: "Struktur respons 30 detik & menenangkan jeda gugup",
-        dateLabel: "Sab, 19 Des 2026",
-        timeLabel: "19:30 WIB",
-        startIsoUtc: "20261219T123000Z",
-        endIsoUtc: "20261219T140000Z",
-        capacity: 15,
-        takenSeats: ["A01", "A02", "A04", "B02", "C01"],
-        zoomUrl: "https://zoom.us/j/8492017461",
-        zoomPasscode: "SPEAK101"
-      },
-      {
-        id: "ps-02",
-        code: "PS-102",
-        title: "Menjaga Alur & Intonasi Saat Presentasi",
-        topic: "Penekanan kata kunci, jeda kalimat, dan kontak mata",
-        dateLabel: "Rab, 23 Des 2026",
-        timeLabel: "20:00 WIB",
-        startIsoUtc: "20261223T130000Z",
-        endIsoUtc: "20261223T143000Z",
-        capacity: 10,
-        takenSeats: ["A01", "A02", "A03", "A04", "A05", "B01", "B02", "B03", "B04", "B05"],
-        zoomUrl: "https://zoom.us/j/8921145032",
-        zoomPasscode: "VOICE102"
-      },
-      {
-        id: "ps-03",
-        code: "PS-103",
-        title: "Tanya-Jawab Tenang & Berani Menyampaikan Opini",
-        topic: "Merangkai sudut pandang jelas tanpa bertele-tele",
-        dateLabel: "Sab, 26 Des 2026",
-        timeLabel: "19:30 WIB",
-        startIsoUtc: "20261226T123000Z",
-        endIsoUtc: "20261226T140000Z",
-        capacity: 12,
-        takenSeats: ["A03", "B01"],
-        zoomUrl: "https://zoom.us/j/8657739104",
-        zoomPasscode: "CALM103"
-      }
-    ];
+    const API = 'https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/rpc/';
+    const KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+    const STORE = 'dyandra_tiket_webinar';
+    const $ = id => document.getElementById(id);
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-    const scheduleRowsEl = document.getElementById("scheduleRows");
-    const boardSessionCountEl = document.getElementById("boardSessionCount");
-    const seatPanelTitleEl = document.getElementById("seatPanelTitle");
-    const seatPanelDescEl = document.getElementById("seatPanelDesc");
-    const seatMapContainerEl = document.getElementById("seatMapContainer");
-    const selectedSummaryEl = document.getElementById("selectedSummary");
-    const issueTicketBtnEl = document.getElementById("issueTicketBtn");
-    const formNoteEl = document.getElementById("formNote");
-    const ticketFormEl = document.getElementById("ticketForm");
-    const ticketStubEl = document.getElementById("ticketStub");
+    let SESSIONS = [], activeSessionId = null, pickedSeat = null, loadState = 'memuat';
 
-    let activeSessionId = SESSIONS[0]?.id || null;
-    let pickedSeat = null;
+    const rpc = async (name, body = {}) => {
+      const res = await fetch(API + name, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (!res.ok) throw new Error(res.status);
+      return res.json();
+    };
+    const saved = () => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } };
+    const remember = (id, ticket) => { try { localStorage.setItem(STORE, JSON.stringify({ ...saved(), [id]: ticket })); } catch {} };
 
-    function generateSeatCodes(capacity) {
-      const codes = [];
-      const cols = 5;
-      for (let i = 0; i < capacity; i++) {
-        const rowLetter = String.fromCharCode(65 + Math.floor(i / cols));
-        const seatNum = String((i % cols) + 1).padStart(2, "0");
-        codes.push(`${rowLetter}${seatNum}`);
-      }
-      return codes;
-    }
+    const fmt = (date, opts) => new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', ...opts }).format(date);
+    const dateLabel = s => fmt(new Date(s.starts_at), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    const timeLabel = s => fmt(new Date(s.starts_at), { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).replace('.', ':') + ' WIB';
 
-    function getActiveSession() {
-      return SESSIONS.find((s) => s.id === activeSessionId) || null;
-    }
-
-    function isSessionFull(session) {
-      return session.takenSeats.length >= session.capacity;
-    }
+    const generateSeatCodes = capacity => Array.from({ length: capacity }, (_, i) => String.fromCharCode(65 + Math.floor(i / 5)) + '0' + (i % 5 + 1));
+    const getActiveSession = () => SESSIONS.find(s => s.id === activeSessionId) || null;
+    const isSessionFull = s => s.taken.length >= s.capacity;
+    const stateOf = s => s.status === 'soon' ? ['status-soon', 'SEGERA DIBUKA', 'belum dibuka']
+      : s.status === 'closed' ? ['status-full', 'DITUTUP', 'pendaftaran tutup']
+      : isSessionFull(s) ? ['status-full', 'FULL · TUNGGU', 'kuota penuh'] : ['status-open', 'OPEN SEAT', 'tersedia'];
 
     function renderScheduleBoard() {
-      boardSessionCountEl.textContent = `${SESSIONS.length} SESI TERJADWAL`;
-      scheduleRowsEl.innerHTML = "";
-
-      SESSIONS.forEach((session) => {
-        const full = isSessionFull(session);
-        const remaining = Math.max(0, session.capacity - session.takenSeats.length);
-        const isSelected = session.id === activeSessionId;
-
-        const row = document.createElement("div");
-        row.className = `show-row ${isSelected ? "is-selected" : ""}`;
-        row.setAttribute("role", "button");
-        row.setAttribute("tabindex", "0");
-
+      $('boardSessionCount').textContent = `${SESSIONS.length} SESI TERJADWAL`;
+      const rows = $('scheduleRows');
+      rows.innerHTML = '';
+      if (!SESSIONS.length) {
+        rows.innerHTML = `<p class="board-empty">${{ memuat: 'Memuat jadwal…', gagal: 'Jadwal belum bisa dimuat. Coba muat ulang halaman sebentar lagi.', siap: 'Belum ada sesi terjadwal. Mampir lagi nanti ya.' }[loadState]}</p>`;
+        return;
+      }
+      SESSIONS.forEach(s => {
+        const [cls, label, note] = stateOf(s), row = document.createElement('div');
+        row.className = 'show-row' + (s.id === activeSessionId ? ' is-selected' : '');
+        row.setAttribute('role', 'button');
+        row.setAttribute('tabindex', '0');
         row.innerHTML = `
-          <div class="show-time">
-            ${session.timeLabel}
-            <span class="show-date">${session.dateLabel}</span>
-          </div>
-          <div>
-            <div class="show-title">${session.title}</div>
-            <div class="show-topic">${session.topic}</div>
-          </div>
-          <div class="show-code">${session.code}</div>
-          <div class="show-seats">
-            ${remaining} / ${session.capacity} kursi
-            <span>${full ? "kuota penuh" : "tersedia"}</span>
-          </div>
-          <div>
-            <span class="status-pill ${full ? "status-full" : "status-open"}">
-              ${full ? "FULL · TUNGGU" : "OPEN SEAT"}
-            </span>
-          </div>
-        `;
-
-        const selectHandler = () => {
-          activeSessionId = session.id;
-          pickedSeat = null;
-          formNoteEl.textContent = "";
-          ticketStubEl.classList.remove("is-visible");
-          renderScheduleBoard();
-          renderSeatBooth();
-        };
-
-        row.addEventListener("click", selectHandler);
-        row.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            selectHandler();
-          }
-        });
-
-        scheduleRowsEl.appendChild(row);
+          <div class="show-time">${timeLabel(s)}<span class="show-date">${dateLabel(s)}</span></div>
+          <div><div class="show-title">${esc(s.title)}</div><div class="show-topic">${esc(s.topic)}</div></div>
+          <div class="show-code">${esc(s.code)}</div>
+          <div class="show-seats">${Math.max(0, s.capacity - s.taken.length)} / ${s.capacity} kursi<span>${note}</span></div>
+          <div><span class="status-pill ${cls}">${label}</span></div>`;
+        const select = () => { activeSessionId = s.id; pickedSeat = null; $('formNote').textContent = ''; render(); };
+        row.addEventListener('click', select);
+        row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); } });
+        rows.appendChild(row);
       });
     }
 
     function renderSeatBooth() {
-      const session = getActiveSession();
-      if (!session) return;
-
-      const full = isSessionFull(session);
-      const seatCodes = generateSeatCodes(session.capacity);
-
-      seatPanelTitleEl.textContent = `${session.code} · ${session.title}`;
-
-      if (full) {
-        seatPanelDescEl.textContent = "Batas peserta Zoom untuk sesi ini sudah terpenuhi.";
-        seatMapContainerEl.innerHTML = `
-          <div class="soldout-banner">
-            <strong>Kuota kursi penuh (${session.capacity}/${session.capacity}).</strong> Kursi tidak bisa dipilih lagi. Silakan pantau dan tunggu jadwal sesi berikutnya di papan jadwal.
-          </div>
-        `;
-        issueTicketBtnEl.disabled = true;
-        selectedSummaryEl.textContent = `Sesi ${session.code}: Kuota penuh — tunggu jadwal selanjutnya`;
+      const s = getActiveSession(), box = $('seatMapContainer'), button = $('issueTicketBtn');
+      button.disabled = true;
+      if (!s) {
+        $('seatPanelTitle').textContent = 'Denah Kursi Sesi';
+        $('seatPanelDesc').textContent = 'Denah muncul setelah ada sesi terjadwal.';
+        $('selectedSummary').textContent = 'Sesi: - · Kursi terpilih: belum ada';
+        box.innerHTML = '';
         return;
       }
-
-      seatPanelDescEl.textContent = `Batas peserta Zoom: ${session.capacity} kursi (${session.takenSeats.length} sudah terambil). Pilih satu kursi yang masih kosong.`;
-
-      const mapGrid = document.createElement("div");
-      mapGrid.className = "seat-map";
-
-      seatCodes.forEach((code) => {
-        const taken = session.takenSeats.includes(code);
-        const btn = document.createElement("button");
-        btn.type = "button";
+      $('seatPanelTitle').textContent = `${s.code} · ${s.title}`;
+      const mine = saved()[s.id];
+      if (s.status !== 'open' || isSessionFull(s)) {
+        const msg = s.status === 'soon' ? '<strong>Pendaftaran belum dibuka.</strong> Catat jadwalnya, lalu mampir lagi ya.'
+          : s.status === 'closed' ? '<strong>Pendaftaran sudah ditutup.</strong> Pantau jadwal sesi berikutnya di papan.'
+          : `<strong>Kuota kursi penuh (${s.capacity}/${s.capacity}).</strong> Tunggu jadwal sesi berikutnya di papan.`;
+        $('seatPanelDesc').textContent = `Sesi ${s.code} belum bisa dipesan.`;
+        box.innerHTML = `<div class="soldout-banner">${msg}</div>`;
+        $('selectedSummary').textContent = mine ? `Kamu sudah punya tiket sesi ini: kursi ${mine.seat}` : `Sesi: ${s.code} · ${dateLabel(s)} · ${timeLabel(s)}`;
+        return;
+      }
+      $('seatPanelDesc').textContent = `Batas peserta Zoom: ${s.capacity} kursi (${s.taken.length} sudah terambil). Pilih satu kursi yang masih kosong.`;
+      const grid = document.createElement('div');
+      grid.className = 'seat-map';
+      generateSeatCodes(s.capacity).forEach(code => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
         btn.textContent = code;
-        btn.className = "seat-btn";
-        if (taken) {
+        btn.className = 'seat-btn';
+        if (s.taken.includes(code)) {
           btn.disabled = true;
-          btn.classList.add("is-taken");
+          btn.classList.add('is-taken');
           btn.title = `Kursi ${code} sudah terisi`;
         } else {
-          if (pickedSeat === code) btn.classList.add("is-picked");
-          btn.addEventListener("click", () => {
-            pickedSeat = code;
-            formNoteEl.textContent = "";
-            renderSeatBooth();
-          });
+          if (pickedSeat === code) btn.classList.add('is-picked');
+          btn.addEventListener('click', () => { pickedSeat = code; $('formNote').textContent = ''; renderSeatBooth(); });
         }
-        mapGrid.appendChild(btn);
+        grid.appendChild(btn);
       });
-
-      seatMapContainerEl.innerHTML = "";
-      seatMapContainerEl.appendChild(mapGrid);
-
-      selectedSummaryEl.textContent = pickedSeat
-        ? `Sesi: ${session.code} (${session.dateLabel} · ${session.timeLabel}) · Kursi: ${pickedSeat}`
-        : `Sesi: ${session.code} (${session.dateLabel} · ${session.timeLabel}) · Pilih kursi dulu`;
-
-      issueTicketBtnEl.disabled = !pickedSeat;
+      box.innerHTML = '';
+      box.appendChild(grid);
+      $('selectedSummary').textContent = mine ? `Kamu sudah punya tiket sesi ini: kursi ${mine.seat}`
+        : `Sesi: ${s.code} (${dateLabel(s)} · ${timeLabel(s)}) · ${pickedSeat ? 'Kursi: ' + pickedSeat : 'Pilih kursi dulu'}`;
+      button.disabled = !pickedSeat || !!mine;
     }
 
-    function buildGoogleCalendarUrl(session, seatCode, guestName) {
-      const title = encodeURIComponent(`Live Public Speaking: ${session.title} (Kursi ${seatCode})`);
-      const details = encodeURIComponent(
-        `Peserta: ${guestName}\nKode Sesi: ${session.code}\nNomor Kursi: ${seatCode}\nLink Zoom: ${session.zoomUrl}\nPasscode: ${session.zoomPasscode}`
-      );
-      const location = encodeURIComponent("Zoom Meeting (Link ada di detail tiket)");
-      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${session.startIsoUtc}/${session.endIsoUtc}&details=${details}&location=${location}`;
+    function calendarUrl(s, t) {
+      const stamp = ms => new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, '');
+      const start = Date.parse(s.starts_at);
+      const details = `Peserta: ${t.name}\nKode Sesi: ${s.code}\nNomor Kursi: ${t.seat}\nLink Zoom: ${t.zoom_url || 'menyusul'}\nPasscode: ${t.passcode || '-'}`;
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`Live Public Speaking: ${s.title} (Kursi ${t.seat})`)}&dates=${stamp(start)}/${stamp(start + s.duration_min * 60000)}&details=${encodeURIComponent(details)}&location=${encodeURIComponent('Zoom Meeting')}`;
     }
 
-    ticketFormEl.addEventListener("submit", (e) => {
+    function renderTicket() {
+      const s = getActiveSession(), t = s && saved()[s.id];
+      $('ticketStub').classList.toggle('is-visible', !!t);
+      if (!t) return;
+      $('stubCode').textContent = `${s.code}-${t.seat}`;
+      $('stubTitle').textContent = s.title;
+      $('stubMeta').innerHTML = `<span>Nama: ${esc(t.name)} (${esc(t.email)})</span><span>Jadwal: ${dateLabel(s)} · ${timeLabel(s)}</span><span>Nomor Kursi: ${esc(t.seat)}</span>`;
+      const link = /^https:\/\//i.test(t.zoom_url) ? `Link: <a href="${esc(t.zoom_url)}" target="_blank" rel="noopener noreferrer">${esc(t.zoom_url)}</a>` : 'Link Zoom belum dipasang. Buka lagi halaman ini mendekati jadwal.';
+      $('stubZoomBox').innerHTML = `<strong>Akses Zoom Meeting:</strong><br />${link}${t.passcode ? `<br />Passcode: <strong>${esc(t.passcode)}</strong>` : ''}`;
+      $('gcalLink').href = calendarUrl(s, t);
+    }
+
+    const render = () => { renderScheduleBoard(); renderSeatBooth(); renderTicket(); };
+
+    async function load() {
+      try {
+        SESSIONS = await rpc('webinar_list');
+        loadState = 'siap';
+        if (!getActiveSession()) activeSessionId = (SESSIONS.find(s => s.status === 'open' && !isSessionFull(s)) || SESSIONS[0])?.id ?? null;
+        if (pickedSeat && getActiveSession()?.taken.includes(pickedSeat)) pickedSeat = null;
+      } catch { loadState = 'gagal'; }
+      render();
+    }
+
+    // Tiket yang tersimpan diperbarui, supaya link Zoom yang diganti admin ikut berubah
+    async function refreshTickets() {
+      for (const s of SESSIONS) {
+        const t = saved()[s.id];
+        if (!t || s.status !== 'open') continue;
+        try {
+          const fresh = await rpc('webinar_register', { p_session: s.id, p_name: t.name, p_email: t.email, p_seat: t.seat });
+          if (!fresh.error) remember(s.id, fresh);
+        } catch {}
+      }
+      render();
+    }
+
+    const ERRORS = {
+      data_salah: 'Cek lagi nama dan email kamu ya.',
+      tutup: 'Pendaftaran sesi ini sudah ditutup.',
+      email_terpakai: 'Email ini sudah terdaftar di sesi ini. Untuk memunculkan tiketmu lagi, isi nama persis seperti saat mendaftar.',
+      penuh: 'Kuota sesi ini baru saja penuh.',
+      kursi_diambil: 'Kursi itu baru saja diambil. Pilih kursi lain ya.',
+      kursi_salah: 'Kursi itu tidak tersedia. Pilih kursi lain ya.',
+      ramai: 'Lagi ramai sekali. Coba lagi satu menit lagi ya.'
+    };
+
+    $('ticketForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const session = getActiveSession();
-      if (!session) return;
-
-      if (isSessionFull(session)) {
-        formNoteEl.textContent = "Kuota sesi ini sudah penuh. Silakan tunggu jadwal berikutnya.";
-        renderSeatBooth();
-        return;
-      }
-
-      if (!pickedSeat) {
-        formNoteEl.textContent = "Silakan pilih nomor kursi terlebih dahulu.";
-        return;
-      }
-
-      if (session.takenSeats.includes(pickedSeat)) {
-        formNoteEl.textContent = "Kursi tersebut baru saja terambil. Pilih kursi lain yang tersedia.";
-        pickedSeat = null;
-        renderSeatBooth();
-        return;
-      }
-
-      const nameVal = document.getElementById("guestName").value.trim();
-      const emailVal = document.getElementById("guestEmail").value.trim();
-      if (!nameVal || !emailVal) return;
-
-      // Mark seat as taken so quota updates immediately
-      session.takenSeats.push(pickedSeat);
-      const issuedSeat = pickedSeat;
-      pickedSeat = null;
-
-      const ticketId = `${session.code}-${issuedSeat}`;
-      document.getElementById("stubCode").textContent = ticketId;
-      document.getElementById("stubTitle").textContent = session.title;
-      document.getElementById("stubMeta").innerHTML = `
-        <span>Nama: ${nameVal} (${emailVal})</span>
-        <span>Jadwal: ${session.dateLabel} · ${session.timeLabel}</span>
-        <span>Nomor Kursi: ${issuedSeat}</span>
-      `;
-      document.getElementById("stubZoomBox").innerHTML = `
-        <strong>Akses Zoom Meeting:</strong><br />
-        Link: <a href="${session.zoomUrl}" target="_blank" rel="noopener noreferrer">${session.zoomUrl}</a><br />
-        Passcode: <strong>${session.zoomPasscode}</strong>
-      `;
-      document.getElementById("gcalLink").href = buildGoogleCalendarUrl(session, issuedSeat, nameVal);
-
-      ticketStubEl.classList.add("is-visible");
-      formNoteEl.textContent = "";
-
-      renderScheduleBoard();
-      renderSeatBooth();
+      const s = getActiveSession(), name = $('guestName').value.trim(), email = $('guestEmail').value.trim();
+      if (!s || !pickedSeat) return void ($('formNote').textContent = 'Silakan pilih nomor kursi terlebih dahulu.');
+      if (!name || !email) return;
+      $('issueTicketBtn').disabled = true;
+      $('formNote').textContent = 'Menerbitkan tiket…';
+      let note = '';
+      try {
+        const res = await rpc('webinar_register', { p_session: s.id, p_name: name, p_email: email, p_seat: pickedSeat });
+        if (res.error) note = ERRORS[res.error] || 'Belum berhasil. Coba lagi ya.';
+        else { remember(s.id, res); pickedSeat = null; }
+      } catch { note = 'Belum berhasil terkirim. Cek internetmu lalu coba lagi.'; }
+      await load();
+      $('formNote').textContent = note;
     });
 
-    renderScheduleBoard();
-    renderSeatBooth();
+    render();
+    load().then(refreshTickets);
   </script>
 </body>
 </html>
