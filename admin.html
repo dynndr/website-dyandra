@@ -2156,5 +2156,76 @@ saveJson = function (key, val) {
   load();
 })();
 </script>
+<script>
+/* ===== FOTO RUANG LATIHAN ===== */
+(function () {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.style.marginTop = '18px';
+  card.innerHTML = '<h2 class="card-title">Foto Ruang Latihan</h2><p class="card-sub" style="margin-bottom:14px;">Empat foto yang digantung di halaman Tantangan. Kalau semua kosong, dipakai polaroid beranda.</p><div id="ftSlots" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px"></div><button type="button" class="btn btn-leaf" id="ftSave" style="margin-top:14px">Simpan foto</button>';
+  document.getElementById('panel-polaroid').appendChild(card);
+  const box = card.querySelector('#ftSlots'), saveBtn = card.querySelector('#ftSave');
+  const api = SUPABASE_URL + '/rest/v1/site_content';
+  let photos = [0, 1, 2, 3].map(() => ({ src: '', place: '' })), loaded = false;
+  // Perkecil dulu supaya halaman tetap ringan
+  function shrink(file) {
+    return new Promise((resolve, reject) => {
+      const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => {
+        const k = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); resolve(c.toDataURL('image/jpeg', .85));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Foto tidak bisa dibaca. Pakai JPG atau PNG.')); };
+      img.src = url;
+    });
+  }
+  function draw() {
+    box.textContent = '';
+    photos.forEach((p, i) => {
+      const slot = document.createElement('div');
+      slot.innerHTML = '<div class="field"><label>Foto ' + (i + 1) + '</label><input type="file" accept="image/*" class="control"></div><img alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px" hidden><div class="field"><label>Tulisan di bawah foto</label><input type="text" class="control" maxlength="24"></div><button type="button" class="btn-danger" hidden>Kosongkan</button>';
+      const img = slot.querySelector('img'), text = slot.querySelector('input[type=text]'), del = slot.querySelector('button');
+      if (p.src) { img.src = p.src; img.hidden = false; del.hidden = false; }
+      text.value = p.place;
+      text.oninput = () => p.place = text.value;
+      slot.querySelector('input[type=file]').onchange = async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try { p.src = await shrink(file); draw(); } catch (err) { alert(err.message); }
+      };
+      del.onclick = () => { p.src = ''; p.place = ''; draw(); };
+      box.appendChild(slot);
+    });
+  }
+  async function load() {
+    try {
+      const res = await fetch(api + '?key=eq.polaroid_tantangan&select=value', { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } });
+      if (!res.ok) throw new Error(res.status);
+      const rows = await res.json();
+      (rows[0]?.value || []).slice(0, 4).forEach((p, i) => photos[i] = { src: p.src || '', place: p.place || '' });
+      loaded = true;
+    } catch {}
+    draw();
+  }
+  saveBtn.onclick = async () => {
+    if (!loaded && !confirm('Foto lama belum berhasil dimuat. Simpan akan menimpanya. Lanjut?')) return;
+    saveBtn.disabled = true;
+    try {
+      for (const p of photos) if (p.src.startsWith('data:')) p.src = await uploadDataUrl(p.src);
+      const res = await fetch(api + '?on_conflict=key', { method: 'POST',
+        headers: await authHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' }),
+        body: JSON.stringify({ key: 'polaroid_tantangan', value: photos }) });
+      if (!res.ok) throw new Error(await res.text());
+      loaded = true;
+      draw();
+      showToast('Foto ruang latihan tersimpan');
+    } catch (err) { alert('Foto belum tersimpan: ' + err.message); }
+    saveBtn.disabled = false;
+  };
+  load();
+})();
+</script>
 </body>
 </html>
