@@ -1,227 +1,310 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ulang Tahun — Dyandra's Journey</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-page: #FAF9F6;
-      --bg-card: #FFFFFF;
-      --text-ink: #141414;
-      --text-muted: #5C5B57;
-      --accent-blue: #3B5B78;
-      --accent-gold: #8C6D3F;
-      --accent-leaf: #4A6B53;
-      --border-soft: #E6E3DC;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg-page);
-      color: var(--text-ink);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrapper { max-width: 780px; margin: 0 auto; padding: 28px 24px 72px; }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 36px;
-      flex-wrap: wrap;
-    }
-    .signature-logo {
-      font-family: 'Caveat', cursive;
-      font-size: 2.15rem;
-      font-weight: 700;
-      color: var(--text-ink);
-      text-decoration: none;
-      transform: rotate(-3deg);
-      display: inline-block;
-    }
-    .back-link {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      font-weight: 500;
-    }
-    .eyebrow {
-      font-family: monospace;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent-leaf);
-      display: block;
-      margin-bottom: 8px;
-    }
-    .title {
-      font-family: 'Newsreader', serif;
-      font-size: 2.2rem;
-      font-weight: 400;
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
-    .subtitle { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 24px; }
-    .board-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 10px 26px rgba(20, 20, 20, 0.03);
-    }
-    .rank-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 12px;
-      border-bottom: 1px dashed var(--border-soft);
-    }
-    .rank-row:last-child { border-bottom: none; }
-    .rank-left { display: flex; align-items: center; gap: 14px; }
-    .rank-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: monospace;
-      font-weight: 800;
-      font-size: 0.85rem;
-      background: var(--bg-page);
-      border: 1px solid var(--border-soft);
-    }
-    .rank-1 .rank-badge {
-      background: rgba(140, 109, 63, 0.14);
-      color: var(--accent-gold);
-      border-color: var(--accent-gold);
-    }
-    .member-name { font-family: 'Newsreader', serif; font-size: 1.2rem; color: var(--text-ink); }
-    .member-sub { font-size: 0.78rem; color: var(--text-muted); }
-    .score-pill {
-      font-family: monospace;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--accent-leaf);
-      background: #F6F8F5;
-      border: 1px solid rgba(74, 107, 83, 0.25);
-      padding: 5px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .board-card { margin-bottom: 20px; }
-    h2 { font: 400 1.5rem 'Newsreader', serif; margin-bottom: 8px; }
-    input, textarea, select, button { font: inherit; font-size: .9rem; border: 1px solid var(--border-soft); border-radius: 12px; padding: 9px 12px; background: var(--bg-page); }
-    textarea { width: 100%; min-height: 110px; }
-    button { cursor: pointer; border-radius: 999px; font-weight: 600; }
-    button.dark { background: var(--text-ink); color: #fff; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
-    .item { border-top: 1px dashed var(--border-soft); padding: 12px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .msg { font-size: .85rem; color: var(--accent-leaf); }
-    a { color: var(--accent-blue); }
-  </style>
-</head>
-<body>
-  <div class="wrapper">
-    <header><a href="index.html" class="signature-logo">dyandra</a><a href="index.html" class="back-link">← Kembali ke Beranda</a></header>
-    <h1 class="title">Hari Lahir.</h1>
-    <p class="subtitle">Rayakan teman yang berulang tahun, dan siapkan harimu sendiri.</p>
-    <section class="board-card"><h2>Berulang tahun hari ini</h2><div id="today">Memuat…</div></section>
-    <div id="mine"></div>
-  </div>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesta di Negeri Ajaib · Dyandra's Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6efdd;--card:#fffaec;--ink:#241c17;--soft:#665a4c;--red:#9d1f32;--green:#24503f;--gold:#a57c2c;--line:#cdbb94}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--paper) radial-gradient(rgba(120,90,40,.09) 1px,transparent 1.4px) 0 0/7px 7px;color:var(--ink);font:18px/1.65 'EB Garamond',Georgia,serif;overflow-x:hidden}
+.wrap{max-width:860px;margin:0 auto;padding:22px 20px 90px}
+header{display:flex;justify-content:space-between;gap:10px;font-size:.95rem}
+a{color:var(--red)}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.15}
+h1{font-size:clamp(2.6rem,11vw,5.6rem);font-weight:700;letter-spacing:-.02em}
+h1 em{display:block;color:var(--red);font-weight:500}
+h2{font-size:clamp(1.8rem,6vw,2.7rem);font-weight:500;margin-bottom:8px}
+.kick{font-size:.75rem;letter-spacing:.32em;text-transform:uppercase;color:var(--green);font-weight:600}
+.mast{text-align:center;border-bottom:4px double var(--ink);padding:26px 0 18px}
+.lead{max-width:600px;margin:22px auto;text-align:left}
+.lead::first-letter{float:left;font:700 4rem/.95 'Playfair Display',serif;color:var(--red);padding:4px 10px 0 0}
+.chap{margin-top:58px;border-top:1px solid var(--ink);padding-top:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.head{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.head>svg{flex:none;width:104px;height:124px}
+.head p{color:var(--soft);font-style:italic}
+.card{background:var(--card);border:1px solid var(--line);box-shadow:5px 5px 0 rgba(36,28,23,.12);padding:20px;margin:14px 0}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:9px 12px;border-radius:2px;max-width:100%}
+textarea{width:100%;min-height:110px;margin:10px 0}
+button{cursor:pointer}
+button.main{background:var(--red);border-color:var(--red);color:#fdf3dd;letter-spacing:.04em}
+button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.msg{color:var(--green);font-style:italic;min-height:1.4em}
+.small{font-size:.92rem;color:var(--soft)}
+.scene{width:100%;display:block;margin:6px 0}
+.guest{display:flex;gap:16px;flex-wrap:wrap}
+.frame{flex:none;width:150px;padding:8px 8px 34px;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.2);transform:rotate(-3deg)}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.month{font:italic 500 1.4rem 'Playfair Display',serif;color:var(--red);margin-top:14px}
+.date{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;border-bottom:1px dashed var(--line);padding:8px 0}
+.date b{font:700 1.7rem 'Playfair Display',serif;text-align:center}
+.date.me{background:#f8e3d8}
+.watch{width:170px;height:170px;margin:0 auto;border-radius:50%;border:9px solid var(--gold);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.18);position:relative}
+.watch::before{content:'';position:absolute;top:-27px;width:30px;height:22px;border:6px solid var(--gold);border-radius:50%}
+.watch b{font:700 3.2rem/1 'Playfair Display',serif;color:var(--red)}
+.cake{width:min(300px,100%);display:block;margin:0 auto}
+.flame{transition:opacity .4s;animation:flk .5s infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flk{to{transform:scale(.85,1.12)}}
+.flame.out{opacity:0;animation:none}
+.tl{border-left:2px solid var(--red);margin:14px 0 14px 8px;padding-left:18px}
+.slot{position:relative;display:flex;gap:12px;align-items:center;padding:8px 0}
+.slot::before{content:'';position:absolute;left:-25px;width:12px;height:12px;background:var(--red);transform:rotate(45deg)}
+.slot time{font:700 1.1rem 'Playfair Display',serif;min-width:54px}
+.slot span{flex:1;overflow-wrap:anywhere}
+.chips button{border-radius:30px;font-size:.92rem;padding:4px 12px}
+.letter{background:var(--card);border:1px solid var(--line);margin:12px 0;padding:0}
+.letter summary{cursor:pointer;padding:16px 20px;font:500 1.2rem 'Playfair Display',serif}
+.letter p{padding:0 20px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.fall{position:fixed;inset:0;z-index:100000;background:radial-gradient(circle,#000 0 8%,#2a1710 30%,#5b3a24 62%,#1d100a);overflow:hidden;color:#f6efdd;display:flex;align-items:flex-end;justify-content:center;padding-bottom:40px;transition:opacity .6s}
+.fall .ring{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax;border-radius:50%;border:3vmax dashed rgba(214,170,110,.22);animation:zoom 2.4s linear infinite}
+@keyframes zoom{from{transform:scale(1) rotate(0)}to{transform:scale(.04) rotate(160deg)}}
+.fall .thing{position:absolute;width:70px;height:70px;top:110%;animation:up 3s linear infinite}
+@keyframes up{to{transform:translateY(-135vh) rotate(420deg)}}
+.fall .girl{position:absolute;left:50%;top:34%;width:120px;margin-left:-60px;animation:tumble 3s ease-in-out infinite alternate}
+@keyframes tumble{from{transform:rotate(-24deg)}to{transform:rotate(28deg) translateY(30px)}}
+.fall button{position:relative;background:#f6efdd}
+.fall p{position:absolute;top:12%;left:0;right:0;text-align:center;font:italic 500 1.6rem 'Playfair Display',serif;text-shadow:0 2px 10px #000}
+.conf{position:fixed;top:-12px;width:9px;height:14px;z-index:99;animation:drop 3s linear forwards}
+@keyframes drop{to{transform:translateY(108vh) rotate(600deg)}}
+@media(max-width:560px){.head>svg{width:74px;height:90px}.head{gap:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
   <script>
-  (async function () {
+  /* Harapan lama yang dulu hanya tersimpan di perangkat ini dikirim ke pohon bersama */
+  window.harapanPindah = (async function () {
     const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
-    async function rpc(fn, body) {
-      const r = await fetch('https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/rpc/' + fn, { method: 'POST',
-        headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    }
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    let v = null; try { v = JSON.parse(localStorage.getItem('dyandra_visitor_profile_v1')); } catch {}
-    const auth = () => ({ p_id: v.email || v.name, p_key: v.lbKey, p_name: v.name });
-
-    const $ = id => document.getElementById(id);
-    const MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-    let me = null, plan = [];
-    const fail = 'Belum bisa tersambung. Coba lagi sebentar.';
-    function daysLeft() {
-      const [y, m, d] = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' }).split('-').map(Number);
-      const at = yy => { const last = new Date(Date.UTC(yy, me.month, 0)).getUTCDate(); return Date.UTC(yy, me.month - 1, Math.min(me.day, last)); };
-      const now = Date.UTC(y, m - 1, d);
-      return Math.round(((at(y) >= now ? at(y) : at(y + 1)) - now) / 864e5);
-    }
-    const save = (month, day) => rpc('ub_save', { ...auth(), p_month: month, p_day: day, p_plan: JSON.stringify(plan) });
-    function drawMine() {
-      const opts = (n, sel, label) => Array.from({ length: n }, (_, i) => `<option value="${i + 1}" ${sel === i + 1 ? 'selected' : ''}>${label ? label[i] : i + 1}</option>`).join('');
-      const n = me.month ? daysLeft() : null;
-      $('mine').innerHTML = `
-        <section class="board-card"><h2>Tanggal lahirku</h2>
-          <p class="member-sub">Kalau disimpan, di hari itu namamu muncul di pengumuman yang dilihat semua pengunjung. Tahun lahir tidak diminta.</p>
-          <form id="dateForm" class="row"><select name="d" aria-label="Tanggal">${opts(31, me.day)}</select><select name="m" aria-label="Bulan">${opts(12, me.month, MONTHS)}</select><button class="dark">Simpan</button>${me.month ? '<button type="button" id="removeDate">Hapus tanggal</button>' : ''}</form><p class="msg" id="dateMsg"></p></section>
-        <section class="board-card"><h2>Rencana spesialku</h2>
-          <p>${n === null ? 'Isi tanggal lahir dulu untuk hitung mundur.' : n === 0 ? '<b>Hari ini harimu. Selamat ulang tahun!</b>' : `<b>${n} hari lagi</b> menuju harimu.`}</p>
-          <p class="member-sub">Mau ngapain, ke mana, sama siapa? Cuma kamu yang bisa lihat.</p>
-          ${plan.map((p, i) => `<div class="row"><label style="flex:1"><input type="checkbox" data-done="${i}" ${p.done ? 'checked' : ''}> ${esc(p.t)}</label><button data-remove="${i}">Hapus</button></div>`).join('')}
-          <form id="planForm" class="row"><input name="t" required maxlength="200" placeholder="Contoh: traktir diri sendiri es krim" style="flex:1"><button class="dark">Tambah</button></form><p class="msg" id="planMsg"></p></section>
-        <section class="board-card"><h2>Surat untukku</h2>
-          ${me.letters.length ? me.letters.map(l => `<div class="item"><span class="member-sub">Dari ${esc(l.from)} · ${l.year}</span>\n${esc(l.body)}\n<button data-letter="${Number(l.id)}">Hapus</button></div>`).join('') : '<p class="member-sub">Belum ada. Surat bisa dikirim orang lain di hari ulang tahunmu.</p>'}</section>`;
-    }
-    document.addEventListener('submit', async e => {
-      e.preventDefault();
-      const f = e.target, data = Object.fromEntries(new FormData(f));
+    const DONE = 'dyandra_harapan_dipindah_v1', OWN = 'dyandra_pohon_harapan_own_id_v1';
+    const run = async () => {
       try {
-        if (f.id === 'dateForm') {
-          const r = await save(+data.m, +data.d);
-          if (r !== 'ok') return $('dateMsg').textContent = r === 'bad_date' ? 'Tanggal itu tidak ada.' : 'Gagal menyimpan.';
-          me.month = +data.m; me.day = +data.d; drawMine(); $('dateMsg').textContent = 'Tersimpan.'; loadToday();
-        } else if (f.id === 'planForm') {
-          if (plan.length >= 20) return $('planMsg').textContent = 'Maksimal 20 rencana.';
-          plan.push({ t: data.t, done: false });
-          if (await save(me.month, me.day) !== 'ok') { plan.pop(); return $('planMsg').textContent = 'Gagal menyimpan.'; }
-          drawMine();
-        } else if (f.dataset.to) {
-          const r = await rpc('ub_send', { ...auth(), p_to: f.dataset.to, p_body: data.body });
-          f.querySelector('.msg').textContent = r === 'ok' ? 'Surat terkirim. Kirim lagi akan mengganti surat tadi.' : 'Surat gagal dikirim.';
+        const old = JSON.parse(localStorage.getItem('dyandra_pohon_harapan_v1') || '[]').filter(l => String(l.id).startsWith('leaf-'));
+        const done = JSON.parse(localStorage.getItem(DONE) || '[]');
+        for (const leaf of old) {
+          const wish = String(leaf.wish || '').trim().slice(0, 180);
+          if (!wish || done.includes(leaf.id)) continue;
+          const r = await fetch('https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/harapan?select=id', { method: 'POST', keepalive: true,
+            headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+            body: JSON.stringify({ wish }) });
+          if (!r.ok) break; // dicoba lagi di kunjungan berikutnya
+          const [row] = await r.json();
+          done.push(leaf.id);
+          localStorage.setItem(DONE, JSON.stringify(done));
+          if (localStorage.getItem(OWN) === leaf.id) localStorage.setItem(OWN, 'h' + row.id);
         }
-      } catch { alert(fail); }
-    });
-    document.addEventListener('click', async e => {
-      const d = e.target.dataset;
-      try {
-        if (e.target.id === 'removeDate') { if (await save(null, null) === 'ok') { me.month = me.day = null; drawMine(); loadToday(); } }
-        if (d.done !== undefined) { plan[d.done].done = e.target.checked; await save(me.month, me.day); }
-        if (d.remove !== undefined) { plan.splice(d.remove, 1); await save(me.month, me.day); drawMine(); }
-        if (d.letter && confirm('Hapus surat ini?')) { await rpc('ub_delete', { ...auth(), p_letter: +d.letter }); me.letters = me.letters.filter(l => l.id !== +d.letter); drawMine(); }
-      } catch { alert(fail); }
-    });
-    async function loadToday() {
-      try {
-        const list = await rpc('ub_today');
-        $('today').innerHTML = list.length ? list.map(x => `<div class="item"><span class="member-name">${esc(x.name)}</span>` + (
-          x.pub === me?.pub ? ' (kamu)' : me ? `<form data-to="${esc(x.pub)}"><textarea name="body" required maxlength="2000" placeholder="Tulis surat ucapanmu…"></textarea><button class="dark">Kirim surat</button><p class="msg"></p></form>` : '') + '</div>').join('')
-          : '<p class="member-sub">Belum ada yang berulang tahun hari ini.</p>';
-      } catch { $('today').textContent = fail; }
-    }
-    const login = '<p class="subtitle"><a href="member-login.html?next=ulang-tahun.html">Masuk sebagai member</a> untuk mengirim surat dan mengisi tanggal lahirmu.</p>';
-    if (v?.lbKey) {
-      try {
-        const r = await rpc('ub_me', auth());
-        if (r.error) $('mine').innerHTML = '<p class="subtitle">Kata sandi atau cara masukmu beda dengan yang pertama dipakai untuk email ini.</p>';
-        else { me = r; try { plan = JSON.parse(r.plan || '[]'); } catch {} drawMine(); }
-      } catch { $('mine').textContent = fail; }
-    } else $('mine').innerHTML = login;
-    loadToday();
+      } catch {}
+    };
+    // Kunci supaya dua tab tidak mengirim daun yang sama
+    return navigator.locks ? navigator.locks.request(DONE, run) : run();
   })();
   </script>
+<script>
+/* ===== AKUN MEMBER (Supabase Auth) ===== */
+window.dyAuth = (function () {
+  const BASE = 'https://qeqtadzwlscbfpworefp.supabase.co';
+  const KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+  const STORE = 'dyandra_auth_v1';
+  const read = () => { try { return JSON.parse(localStorage.getItem(STORE)); } catch { return null; } };
+  const clear = () => { try { localStorage.removeItem(STORE); } catch {} };
+  const has = email => !!read()?.refresh_token && read().email === String(email || '').trim().toLowerCase();
+  function store(d) {
+    const session = { access_token: d.access_token, refresh_token: d.refresh_token, expires: Date.now() + d.expires_in * 1000, email: String(d.user.email).toLowerCase() };
+    localStorage.setItem(STORE, JSON.stringify(session));
+    return session;
+  }
+  async function auth(path, body) {
+    const res = await fetch(BASE + '/auth/v1/' + path, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(data.msg || data.error_description || data.message || 'Gagal'), { status: res.status, code: data.error_code || data.error });
+    if (data.access_token) store(data);
+    return data;
+  }
+  async function token(email) {
+    if (!has(email)) throw new Error('Belum masuk');
+    let s = read();
+    if (s.expires < Date.now() + 60000) {
+      try { await auth('token?grant_type=refresh_token', { refresh_token: s.refresh_token }); }
+      catch (err) { if (err.status === 400 || err.status === 401) clear(); throw err; }
+      s = read();
+    }
+    return s.access_token;
+  }
+  async function desk(email, options = {}) {
+    const res = await fetch(BASE + '/rest/v1/member_data' + (options.body ? '?on_conflict=user_id' : '?select=payload'), {
+      ...options, headers: { apikey: KEY, Authorization: 'Bearer ' + await token(email), 'Content-Type': 'application/json', ...options.headers } });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return options.body ? null : res.json();
+  }
+  const getDesk = async email => (await desk(email))[0]?.payload || null;
+  const putDesk = (email, payload) => desk(email, { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify({ payload, updated_at: new Date().toISOString() }) });
+  return { has, clear, auth, getDesk, putDesk, token };
+})();
+</script>
+
+</head>
+<body>
+<div class="fall" id="fall" hidden>
+ <p>Turun, turun, turun…</p>
+ <div class="ring"></div><div class="ring" style="animation-delay:-.8s"></div><div class="ring" style="animation-delay:-1.6s"></div>
+ <button id="skip">Mendarat sekarang</button>
+</div>
+<div class="wrap">
+<header><a href="index.html">← Beranda</a><button id="again">Jatuh lagi</button></header>
+<div class="mast">
+ <div class="kick">Edisi hari lahir · Negeri Ajaib</div>
+ <h1>Pesta Teh<em>untuk yang lahir.</em></h1>
+</div>
+<p class="lead">Hai, kamu akhirnya sampai juga. Di sini kita nggak cuma bilang “HBD” lalu lupa. Ada meja teh untuk yang berulang tahun hari ini, kalender supaya kita saling ingat, dan satu sudut yang khusus buat harimu: kamu yang atur, kami yang ikut merayakan. Silakan duduk, tehnya masih hangat.</p>
+
+<section class="chap"><div class="head" data-art="hatter"><div><div class="kick">Bab I · Meja si Pembuat Topi</div><h2>Berpesta hari ini</h2><p>Tulis surat, taruh di samping cangkirnya.</p></div></div>
+ <svg class="scene" id="table" viewBox="0 0 600 150" aria-hidden="true"></svg>
+ <div id="today">Menuang teh…</div></section>
+
+<section class="chap"><div class="head" data-art="rabbit"><div><div class="kick">Bab II · Buku Saku Kelinci Putih</div><h2>Ulang tahun teman</h2><p>“Jangan sampai terlambat.” Yang tampil hanya member yang mengizinkan.</p></div></div><div id="cal"></div></section>
+
+<div id="mine"></div>
+</div>
+
+<script>
+(async function(){
+const API='sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq',BASE='https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/rpc/';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let v=null;try{v=JSON.parse(localStorage.getItem('dyandra_visitor_profile_v1'))}catch{}
+const member=!!(v?.lbKey&&dyAuth.has(v.email));
+async function rpc(fn,body,secure){
+ const bearer=secure?await dyAuth.token(v.email):API;
+ const r=await fetch(BASE+fn,{method:'POST',headers:{apikey:API,Authorization:'Bearer '+bearer,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+ if(!r.ok)throw new Error(r.status);return r.json()}
+const auth=()=>({p_id:v.email||v.name,p_key:v.lbKey,p_name:v.name});
+const MONTHS=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+let me=null,extra={photo:null,share:false,cal:false},plan=[];
+const fail='Belum bisa tersambung. Coba lagi sebentar.';
+const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Jakarta'}).split('-').map(Number);
+function daysLeft(month,day){const [y,m,d]=today(),now=Date.UTC(y,m-1,d);
+ const at=yy=>Date.UTC(yy,month-1,Math.min(day,new Date(Date.UTC(yy,month,0)).getUTCDate()));
+ return Math.round(((at(y)>=now?at(y):at(y+1))-now)/864e5)}
+
+/* ---------- ilustrasi ---------- */
+const line='fill="none" stroke="#241c17" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+const queen=(c,trim)=>`<path d="M22 112c4-34 14-44 20-56h16c6 12 16 22 20 56z" fill="${c}" stroke="#241c17" stroke-width="2"/><path d="M14 112h72v8H14zM40 56h20l-3-8H43z" fill="${trim}" stroke="#241c17" stroke-width="2"/><circle cx="50" cy="36" r="13" fill="#f3d3b8" stroke="#241c17" stroke-width="2"/><path d="M36 26l-3-18 10 9 7-13 7 13 10-9-3 18z" fill="#d6a83c" stroke="#241c17" stroke-width="2"/><path ${line} d="M45 36h.1M55 36h.1M45 43q5 ${c==='#9d1f32'?'-4':'4'} 10 0M50 62v46"/>`;
+const ART={
+ hatter:`<path d="M26 58l6-46h38l6 46z" fill="#24503f" stroke="#241c17" stroke-width="2"/><path d="M29 42h43l2 11H27z" fill="#a57c2c"/><ellipse cx="51" cy="60" rx="42" ry="8" fill="#24503f" stroke="#241c17" stroke-width="2"/><path d="M58 24l18-6v20l-18 4z" fill="#fffaec" stroke="#241c17"/><text x="67" y="33" font-size="9" text-anchor="middle" font-family="serif">10/6</text><path ${line} d="M30 76q20 14 42 0M38 74h.1M64 74h.1M36 96l15 8 15-8v16l-15-8-15 8z"/>`,
+ rabbit:`<g fill="#fffaec" stroke="#241c17" stroke-width="2"><path d="M38 46C24 20 28 4 36 6s12 22 11 38M55 44c2-24 12-40 19-36s2 26-10 40"/><ellipse cx="50" cy="60" rx="24" ry="20"/><path d="M28 116c0-30 10-38 22-38s24 8 24 38z"/></g><path d="M36 82l14 34 14-34-14 8z" fill="#9d1f32"/><circle cx="76" cy="98" r="13" fill="#d6a83c" stroke="#241c17" stroke-width="2"/><path ${line} d="M76 98v-8M76 98h6M41 58h.1M59 58h.1M46 68l4 3 4-3M30 66l-14-3M30 70l-13 4M70 66l14-3M70 70l13 4"/>`,
+ red:queen('#9d1f32','#241c17'), white:queen('#fbf6e6','#cdbb94'),
+ cards:`<g transform="rotate(-14 40 66)"><rect x="12" y="24" width="48" height="76" rx="5" fill="#fffaec" stroke="#241c17" stroke-width="2"/><path d="M36 78c-22-16-10-32 0-20 10-12 22 4 0 20z" fill="#9d1f32"/></g><g transform="rotate(12 66 66)"><rect x="40" y="30" width="48" height="76" rx="5" fill="#fffaec" stroke="#241c17" stroke-width="2"/><path d="M64 46l13 22-13 22-13-22z" fill="#9d1f32"/></g>`};
+document.querySelectorAll('[data-art]').forEach(h=>h.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 100 120" aria-hidden="true">${ART[h.dataset.art]}</svg>`));
+const head=(art,kick,title,text)=>`<div class="head"><svg viewBox="0 0 100 120" aria-hidden="true">${ART[art]}</svg><div><div class="kick">${kick}</div><h2>${title}</h2><p>${text}</p></div></div>`;
+const cup=(x,c)=>`<g transform="translate(${x} 70)"><path d="M0 0h34c0 20-6 28-17 28S0 20 0 0z" fill="${c}" stroke="#241c17" stroke-width="2"/><path ${line} d="M34 5q13 1 8 11t-11 6M-8 32h50M10-8q-6-8 2-15M22-8q-6-8 2-15"/></g>`;
+$('table').innerHTML=`<path d="M10 104h580l-18 14H28z" fill="#fffaec" stroke="#241c17" stroke-width="2"/><path ${line} d="M60 118l-10 30M540 118l10 30"/>${cup(50,'#fffaec')}${cup(150,'#f0c9c4')}<g transform="translate(258 40)"><path d="M8 24q-14 40 34 40t34-40q-34-18-68 0z" fill="#24503f" stroke="#241c17" stroke-width="2"/><path ${line} d="M76 34q26-6 24-22M9 34q-20 4-14 20t20 4"/><circle cx="42" cy="8" r="6" fill="#d6a83c" stroke="#241c17" stroke-width="2"/></g>${cup(400,'#c9dccf')}${cup(500,'#fffaec')}`;
+
+/* ---------- lubang kelinci ---------- */
+const THINGS=['<circle cx="35" cy="35" r="26" fill="#f6efdd" stroke="#a57c2c" stroke-width="5"/><path d="M35 35V18M35 35h13" stroke="#241c17" stroke-width="3"/>','<path d="M14 24h36c0 24-8 32-18 32S14 48 14 24z" fill="#f0c9c4"/><path d="M50 28q16 2 8 16t-14 8" fill="none" stroke="#f0c9c4" stroke-width="5"/>','<rect x="18" y="8" width="36" height="54" rx="4" fill="#fffaec"/><path d="M36 46c-18-12-8-24 0-15 8-9 18 3 0 15z" fill="#9d1f32"/>','<circle cx="22" cy="22" r="12" fill="none" stroke="#d6a83c" stroke-width="6"/><path d="M31 31l26 26M47 47l8-8M55 55l7-7" stroke="#d6a83c" stroke-width="6"/>','<path d="M10 16q25-8 25 6 0-14 25-6v40q-25-8-25 6 0-14-25-6z" fill="#c9dccf" stroke="#241c17" stroke-width="2"/>'];
+const fall=$('fall');let ft;
+const land=()=>{clearTimeout(ft);fall.style.opacity=0;setTimeout(()=>fall.hidden=true,600)};
+function dive(){fall.querySelectorAll('.thing,.girl').forEach(e=>e.remove());
+ for(let i=0;i<9;i++)fall.insertAdjacentHTML('afterbegin',`<svg class="thing" viewBox="0 0 70 70" style="left:${(i*37+6)%90}%;animation-delay:${-i*.37}s">${THINGS[i%5]}</svg>`);
+ fall.insertAdjacentHTML('beforeend','<svg class="girl" viewBox="0 0 100 140" aria-hidden="true"><path d="M30 24q20-28 42 0l8 34-14-8H36l-14 10z" fill="#e8bd5a"/><circle cx="50" cy="32" r="15" fill="#f3d3b8"/><path d="M38 48h24l24 56H14z" fill="#7fa9c9"/><path d="M42 52h16l10 50H32z" fill="#fffaec"/><path d="M40 58L12 44M60 58l28-18M40 104l-10 28M60 104l14 24" stroke="#f3d3b8" stroke-width="6" stroke-linecap="round"/></svg>');
+ fall.hidden=false;fall.style.opacity=1;ft=setTimeout(land,3800)}
+$('skip').onclick=land;$('again').onclick=dive;
+try{if(!sessionStorage.getItem('dyandra_jatuh')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){sessionStorage.setItem('dyandra_jatuh','1');dive()}}catch{}
+
+/* ---------- pesta hari ini & kalender ---------- */
+async function loadToday(){
+ try{const list=await rpc('ub_today');let photos={};
+  if(member)try{(await rpc('ub_party',{},true)).forEach(p=>photos[p.pub]=p.photo)}catch{}
+  $('today').innerHTML=list.length?list.map(x=>{const p=photos[x.pub],mine=x.pub===me?.pub;
+   return `<article class="card guest">${p&&p.startsWith('data:image/jpeg;base64,')?`<figure class="frame"><img alt="Foto masa kecil ${esc(x.name)}" src="${esc(p)}"></figure>`:''}<div style="flex:1;min-width:220px"><h3>${esc(x.name)}${mine?' (kamu)':''}</h3>${mine?'<p>Meja ini untukmu hari ini. Suratmu menunggu di Bab VI.</p>':me?`<form data-to="${esc(x.pub)}"><textarea name="body" required maxlength="2000" placeholder="Tulis surat ucapanmu…"></textarea><button class="main">Segel dan kirim</button><p class="msg"></p></form>`:'<p><a href="member-login.html?next=ulang-tahun.html">Masuk</a> untuk mengirim surat.</p>'}</div></article>`}).join('')
+   :'<p class="card">Belum ada yang berulang tahun hari ini. Si Pembuat Topi bilang: <i>selamat hari bukan-ulang-tahunmu</i>, silakan tetap minum teh.</p>'}
+ catch{$('today').textContent=fail}}
+async function loadCal(){
+ if(!member){$('cal').innerHTML='<p class="card"><a href="member-login.html?next=ulang-tahun.html">Masuk sebagai member</a> untuk melihat kalender ulang tahun.</p>';return}
+ try{const list=(await rpc('ub_calendar',{},true)).map(x=>({...x,left:daysLeft(x.month,x.day)})).sort((a,b)=>a.left-b.left);
+  let last=0;$('cal').innerHTML=list.length?list.map(x=>(x.month!==last?`<div class="month">${MONTHS[(last=x.month)-1]}</div>`:'')+`<div class="date ${x.pub===me?.pub?'me':''}"><b>${x.day}</b><span>${esc(x.name)}${x.pub===me?.pub?' (kamu)':''}</span><span class="small">${x.left?x.left+' hari lagi':'hari ini!'}</span></div>`).join(''):'<p class="card">Kalender masih kosong. Jadilah yang pertama di Bab III.</p>'}
+ catch{$('cal').textContent='Kalender belum siap.'}}
+
+/* ---------- sudut milikku ---------- */
+const save=(month,day)=>rpc('ub_save',{...auth(),p_month:month,p_day:day,p_plan:JSON.stringify(plan)});
+const IDEAS=[['07:00','Sarapan makanan kesukaan'],['10:00','Telepon atau peluk orang rumah'],['13:00','Pesta teh kecil bareng teman'],['16:00','Jalan sore ke tempat favorit'],['20:00','Tulis surat untuk diriku tahun depan']];
+function drawMine(){
+ const opts=(n,sel,label)=>Array.from({length:n},(_,i)=>`<option value="${i+1}" ${sel===i+1?'selected':''}>${label?label[i]:i+1}</option>`).join('');
+ const n=me.month?daysLeft(me.month,me.day):null;
+ const order=plan.map((p,i)=>({...p,i})).sort((a,b)=>String(a.at||'99').localeCompare(String(b.at||'99')));
+ const photo=extra.photo&&extra.photo.startsWith('data:image/jpeg;base64,')?extra.photo:'';
+ $('mine').innerHTML=`
+ <section class="chap">${head('cards','Bab III · Pestaku','Jam saku menghitung',n===0?'Hari ini harimu. Tiup lilinnya.':'Isi tanggal lahirmu. Tahun tidak diminta.')}
+  <div class="card" style="text-align:center">${n===null?'<p>Jam sakunya belum diisi.</p>':`<div class="watch"><b>${n||'★'}</b><span>${n?'hari lagi':'hari ini'}</span></div>`}
+   <form id="dateForm" class="row" style="justify-content:center;margin-top:18px"><select name="d" aria-label="Tanggal">${opts(31,me.day)}</select><select name="m" aria-label="Bulan">${opts(12,me.month,MONTHS)}</select><button class="main">Simpan</button>${me.month?'<button type="button" id="removeDate">Hapus</button>':''}</form>
+   <p class="small">Di hari itu namamu muncul di pengumuman yang dilihat semua pengunjung.</p>
+   <label><input type="checkbox" id="calBox" ${extra.cal?'checked':''}> Tampilkan tanggal dan namaku di kalender teman</label><p class="msg" id="dateMsg" aria-live="polite"></p></div>
+  <div class="card" style="text-align:center"><h3>Kue “Makan Aku”</h3><svg class="cake" viewBox="0 0 260 200" aria-label="Kue ulang tahun dengan tiga lilin"><path d="M40 130h180v50H40z" fill="#f0c9c4" stroke="#241c17" stroke-width="2"/><path d="M70 88h120v42H70z" fill="#fffaec" stroke="#241c17" stroke-width="2"/><path d="M40 130q15 22 30 0t30 0 30 0 30 0 30 0 30 0" fill="#9d1f32"/><path d="M20 182h220" stroke="#241c17" stroke-width="5"/>${[100,130,160].map(x=>`<rect x="${x-4}" y="56" width="8" height="32" fill="#c9dccf" stroke="#241c17"/><path class="flame" d="M${x} 30q14 18 0 24-14-6 0-24z" fill="#f2a530"/>`).join('')}<text x="130" y="164" text-anchor="middle" font-family="serif" font-style="italic" font-size="19">Makan Aku</text></svg>
+   <button class="main" id="blow">${n===0?'Tiup lilinnya':'Gladi bersih tiup lilin'}</button><p class="msg" id="blowMsg" aria-live="polite"></p></div></section>
+ <section class="chap">${head('red','Bab IV · Titah Ratu Merah','Rencana satu hari penuh','“Semua harus sesuai jadwal!” Susun harimu dari bangun sampai tidur. Hanya kamu yang bisa melihatnya.')}
+  <div class="tl">${order.length?order.map(p=>`<div class="slot"><time>${esc(p.at||'—')}</time><input type="checkbox" aria-label="Sudah dilakukan" data-done="${p.i}" ${p.done?'checked':''}><span>${esc(p.t)}</span><button data-remove="${p.i}" aria-label="Hapus rencana">Hapus</button></div>`).join(''):'<p class="small">Belum ada titah.</p>'}</div>
+  <form id="planForm" class="row"><input type="time" name="at" aria-label="Jam" required><input name="t" required maxlength="160" placeholder="Mau ngapain?" aria-label="Kegiatan" style="flex:1;min-width:180px"><button class="main">Tambah</button></form>
+  <div class="row chips" style="margin-top:10px">${IDEAS.map((x,i)=>`<button type="button" data-idea="${i}">${x[0]} · ${x[1]}</button>`).join('')}</div><p class="msg" id="planMsg" aria-live="polite"></p></section>
+ <section class="chap">${head('white','Bab V · Cermin Ratu Putih','Aku waktu kecil','Ratu Putih menyimpan kenangan. Pasang satu foto masa kecilmu.')}
+  <div class="card guest">${photo?`<figure class="frame"><img alt="Foto masa kecilku" src="${esc(photo)}"></figure>`:''}<div style="flex:1;min-width:220px"><input type="file" id="photo" accept="image/*" aria-label="Pilih foto"><p style="margin:10px 0"><label><input type="checkbox" id="share" ${extra.share?'checked':''} ${photo?'':'disabled'}> Izinkan member lain melihatnya, hanya di hari ulang tahunku</label></p><p class="small">Pilih foto yang hanya ada kamu, tanpa alamat, nama sekolah, atau wajah orang lain. Kamu bisa menghapusnya kapan saja.</p>${photo?'<button id="delPhoto">Hapus foto</button>':''}<p class="msg" id="photoMsg" aria-live="polite"></p></div></div></section>
+ <section class="chap">${head('hatter','Bab VI · Kotak Surat','Surat untukmu','Ketuk untuk membuka segelnya.')}
+  ${me.letters.length?me.letters.map(l=>`<details class="letter"><summary>Dari ${esc(l.from)} · ${Number(l.year)}</summary><p>${esc(l.body)}</p><p><button data-letter="${Number(l.id)}">Hapus surat</button></p></details>`).join(''):'<p class="card">Belum ada. Surat bisa dikirim teman di hari ulang tahunmu.</p>'}</section>`}
+
+async function addPlan(at,t){
+ if(plan.length>=20)return $('planMsg').textContent='Maksimal 20 rencana.';
+ plan.push({at,t,done:false});
+ if(JSON.stringify(plan).length>4900||await save(me.month,me.day)!=='ok'){plan.pop();return $('planMsg').textContent='Gagal menyimpan.'}
+ drawMine()}
+async function shrink(file){
+ const url=URL.createObjectURL(file);
+ try{const img=new Image();img.src=url;await img.decode();
+  const c=document.createElement('canvas'),k=Math.min(1,700/Math.max(img.width,img.height));c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+  for(let q=.85;q>.3;q-=.15){const d=c.toDataURL('image/jpeg',q);if(d.length<300000)return d}
+  throw new Error('besar')}
+ finally{URL.revokeObjectURL(url)}}
+async function setPhoto(data,share){
+ if(await rpc('ub_photo_set',{p_photo:data,p_share:share},true)!=='ok')throw new Error('gagal');
+ extra.photo=data;extra.share=!!data&&share;drawMine();loadToday()}
+
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,data=Object.fromEntries(new FormData(f));
+ try{
+  if(f.id==='dateForm'){const r=await save(+data.m,+data.d);if(r!=='ok')return $('dateMsg').textContent=r==='bad_date'?'Tanggal itu tidak ada.':'Gagal menyimpan.';
+   me.month=+data.m;me.day=+data.d;drawMine();$('dateMsg').textContent='Tersimpan.';loadToday();loadCal()}
+  else if(f.id==='planForm')await addPlan(data.at,data.t);
+  else if(f.dataset.to){const r=await rpc('ub_send',{...auth(),p_to:f.dataset.to,p_body:data.body});f.querySelector('.msg').textContent=r==='ok'?'Surat terkirim. Kirim lagi akan mengganti surat tadi.':'Surat gagal dikirim.'}
+ }catch{alert(fail)}});
+document.addEventListener('change',async e=>{const t=e.target;
+ try{
+  if(t.id==='calBox'){if(await rpc('ub_cal_set',{p_cal:t.checked},true)!=='ok')throw 0;extra.cal=t.checked;loadCal()}
+  if(t.id==='share')await setPhoto(extra.photo,t.checked);
+  if(t.id==='photo'&&t.files[0]){$('photoMsg').textContent='Menyimpan…';await setPhoto(await shrink(t.files[0]),false);$('photoMsg').textContent='Tersimpan. Saat ini hanya kamu yang bisa melihat.'}
+  if(t.dataset.done!==undefined){plan[t.dataset.done].done=t.checked;await save(me.month,me.day)}
+ }catch{if(t.type==='checkbox')t.checked=!t.checked;const m=$(t.id==='calBox'?'dateMsg':'photoMsg');if(m)m.textContent='Gagal menyimpan. Coba foto lain atau coba lagi nanti.'}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ try{
+  if(b.id==='removeDate'&&await save(null,null)==='ok'){me.month=me.day=null;drawMine();loadToday();loadCal()}
+  if(d.remove!==undefined){plan.splice(d.remove,1);await save(me.month,me.day);drawMine()}
+  if(d.idea!==undefined)await addPlan(...IDEAS[d.idea]);
+  if(b.id==='delPhoto'&&confirm('Hapus foto ini?'))await setPhoto(null,false);
+  if(d.letter&&confirm('Hapus surat ini?')){await rpc('ub_delete',{...auth(),p_letter:+d.letter});me.letters=me.letters.filter(l=>l.id!==+d.letter);drawMine()}
+  if(b.id==='blow'){document.querySelectorAll('.flame').forEach((f,i)=>setTimeout(()=>f.classList.add('out'),i*300));
+   $('blowMsg').textContent='Buat satu harapan dalam hati. Selamat bertambah usia.';
+   for(let i=0;i<70;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}%;background:${['#9d1f32','#24503f','#d6a83c','#7fa9c9'][i%4]};animation-delay:${Math.random()}s`;document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}}
+ }catch{alert(fail)}});
+
+const invite=text=>`<section class="chap"><p class="card">${text} <a href="member-login.html?next=ulang-tahun.html">Masuk sebagai member</a></p></section>`;
+if(member){
+ try{const r=await rpc('ub_me',auth());
+  if(r.error)$('mine').innerHTML=invite('Cara masukmu beda dengan yang pertama dipakai untuk email ini.');
+  else{me=r;try{plan=JSON.parse(r.plan||'[]')}catch{}
+   try{extra=Object.assign(extra,await rpc('ub_extra_me',{},true))}catch{}
+   drawMine()}}
+ catch{$('mine').textContent=fail}
+}else $('mine').innerHTML=invite('Masuk dulu untuk mengatur pestamu, menulis rencana, dan memasang foto.');
+loadToday();loadCal();
+})();
+</script>
   <!-- ===== PENCATAT WAKTU AKTIF (leaderboard) ===== -->
   <script>
   (function () {
@@ -262,39 +345,6 @@
   })();
   </script>
 
-  <!-- ===== PENGUMUMAN ULANG TAHUN ===== -->
-  <script>
-  (async function () {
-    const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
-    async function rpc(fn, body) {
-      const r = await fetch('https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/rpc/' + fn, { method: 'POST',
-        headers: { apikey: API, Authorization: 'Bearer ' + API, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    }
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    let v = null; try { v = JSON.parse(localStorage.getItem('dyandra_visitor_profile_v1')); } catch {}
-    const auth = () => ({ p_id: v.email || v.name, p_key: v.lbKey, p_name: v.name });
 
-    if (location.pathname.endsWith('ulang-tahun.html')) return;
-    const day = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' });
-    try { if (sessionStorage.getItem('dyandra_ultah_closed') === day) return; } catch {}
-    try {
-      const list = await rpc('ub_today');
-      if (!list.length) return;
-      const me = v?.lbKey ? await rpc('ub_me', auth()) : {};
-      const others = list.filter(x => x.pub !== me.pub);
-      let html = others.length ? `Hari ini <b>${others.map(x => esc(x.name)).join(', ')}</b> berulang tahun. <a href="ulang-tahun.html">Kirim surat ucapan →</a>` : '';
-      if (others.length < list.length) html = `<b>Selamat ulang tahun, ${esc(v.name)}!</b> Ada ${me.letters.filter(l => String(l.year) === day.slice(0, 4)).length} surat untukmu. <a href="ulang-tahun.html">Buka →</a>` + (html ? '<br>' + html : '');
-      const box = document.createElement('div');
-      box.setAttribute('role', 'status');
-      box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;z-index:99999;background:#FFF8E8;color:#141414;border:1px solid #D9A441;border-radius:16px;padding:14px 44px 14px 16px;font:500 14px/1.6 sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.18)';
-      box.innerHTML = html + '<button aria-label="Tutup" style="position:absolute;top:8px;right:10px;border:0;background:none;font-size:20px;cursor:pointer;color:#141414">×</button>';
-      box.querySelectorAll('a').forEach(a => a.style.cssText = 'color:#7a2e3a;font-weight:700');
-      box.querySelector('button').onclick = () => { box.remove(); try { sessionStorage.setItem('dyandra_ultah_closed', day); } catch {} };
-      document.body.appendChild(box);
-    } catch {}
-  })();
-  </script>
 </body>
 </html>
