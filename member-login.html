@@ -361,6 +361,48 @@
       color: #FFFFFF;
     }
   </style>
+<script>
+/* ===== AKUN MEMBER (Supabase Auth) ===== */
+window.dyAuth = (function () {
+  const BASE = 'https://qeqtadzwlscbfpworefp.supabase.co';
+  const KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+  const STORE = 'dyandra_auth_v1';
+  const read = () => { try { return JSON.parse(localStorage.getItem(STORE)); } catch { return null; } };
+  const clear = () => { try { localStorage.removeItem(STORE); } catch {} };
+  const has = email => !!read()?.refresh_token && read().email === String(email || '').trim().toLowerCase();
+  function store(d) {
+    const session = { access_token: d.access_token, refresh_token: d.refresh_token, expires: Date.now() + d.expires_in * 1000, email: String(d.user.email).toLowerCase() };
+    localStorage.setItem(STORE, JSON.stringify(session));
+    return session;
+  }
+  async function auth(path, body) {
+    const res = await fetch(BASE + '/auth/v1/' + path, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(data.msg || data.error_description || data.message || 'Gagal'), { status: res.status, code: data.error_code || data.error });
+    if (data.access_token) store(data);
+    return data;
+  }
+  async function token(email) {
+    if (!has(email)) throw new Error('Belum masuk');
+    let s = read();
+    if (s.expires < Date.now() + 60000) {
+      try { await auth('token?grant_type=refresh_token', { refresh_token: s.refresh_token }); }
+      catch (err) { if (err.status === 400 || err.status === 401) clear(); throw err; }
+      s = read();
+    }
+    return s.access_token;
+  }
+  async function desk(email, options = {}) {
+    const res = await fetch(BASE + '/rest/v1/member_data' + (options.body ? '?on_conflict=user_id' : '?select=payload'), {
+      ...options, headers: { apikey: KEY, Authorization: 'Bearer ' + await token(email), 'Content-Type': 'application/json', ...options.headers } });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return options.body ? null : res.json();
+  }
+  const getDesk = async email => (await desk(email))[0]?.payload || null;
+  const putDesk = (email, payload) => desk(email, { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify({ payload, updated_at: new Date().toISOString() }) });
+  return { has, clear, auth, getDesk, putDesk };
+})();
+</script>
 </head>
 <body>
   <div class="wrapper">
@@ -438,7 +480,7 @@
               type="password"
               id="memberPinInput"
               class="form-input"
-              placeholder="Minimal 4 karakter"
+              placeholder="Minimal 8 karakter untuk daftar"
               autocomplete="current-password"
               required
             />
@@ -447,6 +489,7 @@
           <button type="submit" class="submit-btn" id="memberSubmitBtn">Masuk &amp; Lanjutkan</button>
         </form>
 
+        <p style="font-size:.8rem;color:#5C5B57;margin-top:12px;line-height:1.6">Sistem akun sudah diperbarui, jadi member lama perlu <b>Daftar</b> sekali lagi. Pakai email yang sama, dan jangan pakai kata sandi akun pentingmu.</p>
         <div class="status-banner" id="authStatusBanner" role="status" aria-live="polite"></div>
 
         <div class="active-session-box" id="activeSessionBox">
@@ -518,7 +561,7 @@
           name: visitor.name,
           email: visitor.email || '',
           provider: visitor.provider || 'member_form',
-          updated_at: new Date().toISOString(),
+          updated_at: new Date(0).toISOString(),
           annualWishes: [
             { text: 'Menyelesaikan target bacaan & tulisan rutin', done: false },
             { text: 'Membangun portofolio & jejaring akademik', done: false }
@@ -545,38 +588,6 @@
       if (idx >= 0) board[idx] = entry;
       else board.push(entry);
       saveJson(LEADERBOARD_KEY, board);
-    }
-
-    async function syncDeskBestEffort(visitor) {
-      const id = getMemberId(visitor);
-      if (!id || !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return;
-
-      const deskStore = loadJson(DESK_STORE_KEY, {});
-      const desk = deskStore[id];
-      if (!desk) return;
-
-      try {
-        await fetch(`${SUPABASE_URL}/rest/v1/member_desks?on_conflict=member_id`, {
-          method: 'POST',
-          headers: {
-            apikey: SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-            'Content-Type': 'application/json',
-            Prefer: 'resolution=merge-duplicates,return=representation'
-          },
-          body: JSON.stringify({
-            member_id: id,
-            name: visitor.name,
-            email: visitor.email || null,
-            provider: visitor.provider || 'member_form',
-            annual_wishes: desk.annualWishes || [],
-            weekly_targets: desk.weeklyTargets || [],
-            updated_at: desk.updated_at || new Date().toISOString()
-          })
-        });
-      } catch {
-        // Offline / RLS fallback tetap aman lewat localStorage
-      }
     }
 
     function showBanner(message, type = 'info') {
@@ -606,7 +617,6 @@
 
       saveJson(VISITOR_KEY, profile);
       ensureDeskAndLeaderboard(profile);
-      await syncDeskBestEffort(profile);
 
       window.location.href = getSafeNextUrl();
     }
@@ -642,6 +652,13 @@
 
       const fullName = payload.name || payload.given_name || inferNameFromEmail(payload.email);
       showBanner(`Masuk sebagai ${fullName}...`, 'info');
+      try {
+        await dyAuth.auth('token?grant_type=id_token', { provider: 'google', id_token: response.credential });
+      } catch (err) {
+        console.warn(err);
+        showBanner('Masuk dengan Google belum bisa dipakai. Pakai email dan kata sandi dulu ya.', 'error');
+        return;
+      }
 
       await commitVisitorSession({
         name: fullName,
@@ -740,27 +757,43 @@
         return;
       }
 
-      if (rawPin.length < 4) {
-        showBanner('Kata sandi atau kode akses minimal 4 karakter.', 'error');
+      const register = currentMode === 'register';
+      if (!rawPin || (register && rawPin.length < 8)) {
+        showBanner(register ? 'Buat kata sandi minimal 8 karakter.' : 'Isi kata sandimu.', 'error');
         pinEl?.focus();
         return;
       }
 
-      if (currentMode === 'register' && !rawName) {
+      if (register && !rawName) {
         showBanner('Silakan tulis nama panggilan atau lengkapmu dulu ya.', 'error');
         nameInput?.focus();
         return;
       }
 
       if (submitBtn) submitBtn.disabled = true;
-      showBanner('Menyiapkan ruang member dan menyimpan progresmu...', 'info');
-
-      await commitVisitorSession({
-        name: rawName || inferNameFromEmail(rawEmail),
-        email: rawEmail,
-        provider: currentMode === 'register' ? 'register_form' : 'login_form',
-        secret: rawPin
-      });
+      showBanner(register ? 'Membuat akunmu...' : 'Memeriksa kata sandi...', 'info');
+      const email = rawEmail.toLowerCase();
+      try {
+        const data = register
+          ? await dyAuth.auth('signup', { email, password: rawPin, data: { name: rawName } })
+          : await dyAuth.auth('token?grant_type=password', { email, password: rawPin });
+        if (!data.access_token) throw Object.assign(new Error(), { code: 'belum_aktif' });
+        await commitVisitorSession({
+          name: rawName || data.user?.user_metadata?.name || inferNameFromEmail(email),
+          email,
+          provider: register ? 'register_form' : 'login_form',
+          secret: rawPin
+        });
+      } catch (err) {
+        const code = String(err.code || '') + ' ' + err.message;
+        showBanner(/already|exists/i.test(code) ? 'Email ini sudah terdaftar. Pilih “Masuk”.'
+          : /invalid_credentials|invalid login|invalid_grant/i.test(code) ? 'Email atau kata sandi salah. Belum daftar sejak sistem akun diperbarui? Pilih “Daftar”.'
+          : /belum_aktif|not confirmed|email_not_confirmed/i.test(code) ? 'Akun belum aktif. Kabari Dyandra ya.'
+          : /weak|password/i.test(code) ? 'Kata sandinya terlalu lemah. Coba yang lebih panjang.'
+          : err.status === 429 ? 'Terlalu banyak percobaan. Tunggu beberapa menit ya.'
+          : 'Belum berhasil. Cek internetmu lalu coba lagi.', 'error');
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
 
     (function renderExistingSession() {
@@ -769,7 +802,7 @@
       const textEl = document.getElementById('activeSessionText');
       const clearBtn = document.getElementById('clearSessionBtn');
 
-      if (existing && existing.name && box && textEl) {
+      if (existing && existing.name && box && textEl && dyAuth.has(existing.email)) {
         textEl.textContent = existing.email
           ? `${existing.name} (${existing.email})`
           : existing.name;
@@ -779,6 +812,7 @@
       clearBtn?.addEventListener('click', () => {
         try {
           localStorage.removeItem(VISITOR_KEY);
+          dyAuth.clear();
         } catch {
           // Abaikan error
         }
