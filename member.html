@@ -794,6 +794,48 @@
     return navigator.locks ? navigator.locks.request(DONE, run) : run();
   })();
   </script>
+<script>
+/* ===== AKUN MEMBER (Supabase Auth) ===== */
+window.dyAuth = (function () {
+  const BASE = 'https://qeqtadzwlscbfpworefp.supabase.co';
+  const KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+  const STORE = 'dyandra_auth_v1';
+  const read = () => { try { return JSON.parse(localStorage.getItem(STORE)); } catch { return null; } };
+  const clear = () => { try { localStorage.removeItem(STORE); } catch {} };
+  const has = email => !!read()?.refresh_token && read().email === String(email || '').trim().toLowerCase();
+  function store(d) {
+    const session = { access_token: d.access_token, refresh_token: d.refresh_token, expires: Date.now() + d.expires_in * 1000, email: String(d.user.email).toLowerCase() };
+    localStorage.setItem(STORE, JSON.stringify(session));
+    return session;
+  }
+  async function auth(path, body) {
+    const res = await fetch(BASE + '/auth/v1/' + path, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(data.msg || data.error_description || data.message || 'Gagal'), { status: res.status, code: data.error_code || data.error });
+    if (data.access_token) store(data);
+    return data;
+  }
+  async function token(email) {
+    if (!has(email)) throw new Error('Belum masuk');
+    let s = read();
+    if (s.expires < Date.now() + 60000) {
+      try { await auth('token?grant_type=refresh_token', { refresh_token: s.refresh_token }); }
+      catch (err) { if (err.status === 400 || err.status === 401) clear(); throw err; }
+      s = read();
+    }
+    return s.access_token;
+  }
+  async function desk(email, options = {}) {
+    const res = await fetch(BASE + '/rest/v1/member_data' + (options.body ? '?on_conflict=user_id' : '?select=payload'), {
+      ...options, headers: { apikey: KEY, Authorization: 'Bearer ' + await token(email), 'Content-Type': 'application/json', ...options.headers } });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return options.body ? null : res.json();
+  }
+  const getDesk = async email => (await desk(email))[0]?.payload || null;
+  const putDesk = (email, payload) => desk(email, { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify({ payload, updated_at: new Date().toISOString() }) });
+  return { has, clear, auth, getDesk, putDesk };
+})();
+</script>
 </head>
 <body>
   <div class="wrapper">
@@ -1315,8 +1357,9 @@
     }
 
     const visitor = loadJson(VISITOR_KEY, null);
-    if (!visitor || !visitor.name) {
-      window.location.href = 'member-login.html';
+    if (!visitor || !visitor.name || !dyAuth.has(visitor.email)) {
+      const back = /^\?[\w=&-]*$/.test(location.search) ? location.search : '';
+      window.location.replace('member-login.html?next=member.html' + back);
     }
 
     function getMemberId(v) {
@@ -1393,70 +1436,13 @@
     }
 
     async function pullFromSupabase(v) {
-      const id = getMemberId(v);
-      if (!id) return null;
-      const url = `${SUPABASE_URL}/rest/v1/member_desks?member_id=eq.${encodeURIComponent(id)}&select=*`;
-      const res = await fetch(url, {
-        headers: {
-          apikey: SUPABASE_PUBLISHABLE_KEY,
-          Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
-        }
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const rows = await res.json();
-      if (!Array.isArray(rows) || !rows.length) return null;
-      return normalizeDesk(rows[0], v);
+      const payload = await dyAuth.getDesk(v.email);
+      return payload ? normalizeDesk(payload, v) : null;
     }
 
     async function pushToSupabase(v, data) {
-      const id = getMemberId(v);
-      if (!id) return null;
-      const nowIso = new Date().toISOString();
-      const payload = {
-        member_id: id,
-        name: data.name || v.name || 'Member',
-        email: data.email || v.email || null,
-        provider: data.provider || v.provider || 'Member',
-        annual_wishes: data.annualWishes || [],
-        weekly_targets: data.weeklyTargets || [],
-        profile_meta: {
-          mbti: data.mbti || '',
-          companion: {
-            name: data.companion?.name || 'Geez',
-            style: data.companion?.style || 'calm-direct'
-          }
-        },
-        updated_at: nowIso
-      };
-
-      let res = await fetch(`${SUPABASE_URL}/rest/v1/member_desks?on_conflict=member_id`, {
-        method: 'POST',
-        headers: {
-          apikey: SUPABASE_PUBLISHABLE_KEY,
-          Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-          'Content-Type': 'application/json',
-          Prefer: 'resolution=merge-duplicates,return=representation'
-        },
-        body: JSON.stringify(payload)
-      });
-
-      if (!res.ok) {
-        const fallbackPayload = { ...payload };
-        delete fallbackPayload.profile_meta;
-        res = await fetch(`${SUPABASE_URL}/rest/v1/member_desks?on_conflict=member_id`, {
-          method: 'POST',
-          headers: {
-            apikey: SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-            'Content-Type': 'application/json',
-            Prefer: 'resolution=merge-duplicates,return=representation'
-          },
-          body: JSON.stringify(fallbackPayload)
-        });
-      }
-
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const updated = { ...data, updated_at: nowIso };
+      const updated = { ...data, updated_at: data.updated_at || new Date().toISOString() };
+      await dyAuth.putDesk(v.email, updated);
       writeLocalDesk(v, updated);
       return updated;
     }
@@ -2062,6 +2048,7 @@
     }
 
     async function saveAndSync() {
+      desk.updated_at = new Date().toISOString();
       writeLocalDesk(visitor, desk);
       renderAll();
       setSyncStatus('Menyimpan ke cloud...');
@@ -2744,6 +2731,432 @@
       await saveAndSync();
     }, 400);
   }
+})();
+</script>
+<style>.av3d{width:100%;height:100%;position:relative}.av3d canvas,.av3d svg,.av3d img{display:block;width:100%!important;height:100%!important;object-fit:contain}.av3d+#rkTitle{display:none}
+.avsvg{animation:avfloat 3s ease-in-out infinite}@keyframes avfloat{50%{transform:translateY(-6px)}}@media (prefers-reduced-motion:reduce){.avsvg{animation:none}}</style>
+<script>
+/* ===== KARAKTER MBTI ===== */
+window.dyAvatar = (function () {
+  const HUE = { N: { T: '#6a52a8', F: '#2f7a5d' }, S: { J: '#2f5f9e', P: '#c9862a' } };
+  const color = c => !c ? '#6a6678' : c[1] === 'N' ? HUE.N[c[2]] : HUE.S[c[3]];
+  // Cadangan kalau 3D tidak bisa dimuat
+  const flat = code => `<svg class="avsvg" viewBox="0 0 200 200" role="img" aria-label="Karakter ${code || ''}"><circle cx="100" cy="100" r="92" fill="${color(code)}" opacity=".16"/><path d="M48 196Q52 140 100 140T152 196Z" fill="${color(code)}"/><circle cx="100" cy="92" r="52" fill="#ffd9c2"/><path d="M48 92Q44 36 100 36T152 92Q132 62 100 62T48 92Z" fill="#2a2033"/><circle cx="80" cy="96" r="7" fill="#2a2033"/><circle cx="120" cy="96" r="7" fill="#2a2033"/><path d="M82 118Q100 132 118 118" stroke="#9c3d4f" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+  function factory(T, scene, host) {
+      const mat = c => new T.MeshStandardMaterial({ color: c, roughness: .55 });
+      const add = (parent, geo, color, pos, scale) => {
+        const m = new T.Mesh(geo, mat(color));
+        if (pos) m.position.set(...pos);
+        if (scale) m.scale.set(...scale);
+        parent.add(m);
+        return m;
+      };
+      const ball = r => new T.SphereGeometry(r, 40, 32);
+      // judul, warna baju, warna aksen, rambut, gaya rambut, warna mata, baju, benda, aksesori, latar, alis, senyum
+      const LOOKS = {
+        INTJ: ['Sang Perancang', 0x4b3b7a, 0xd9b45a, 0x1f1b30, 'swept', 0x6a52a8, 'coat', 'chess', 'glasses', '#e4def5', -.16, .8],
+        INTP: ['Sang Pemikir', 0x6f62b5, 0x8fd3e8, 0x3a3f55, 'messy', 0x3f7fa8, 'hoodie', 'flask', 'round', '#e3e9fb', .05, .75],
+        ENTJ: ['Sang Komandan', 0x6d2448, 0xe6bd4f, 0x2a1418, 'back', 0x8c3b52, 'suit', 'flag', 'crown', '#f5e1ea', -.2, 1],
+        ENTP: ['Sang Pendebat', 0x8a4fb0, 0xffa23a, 0x4a2a1a, 'spiky', 0x9e5334, 'jacket', 'bulb', 'none', '#f2e2f7', .14, 1.15],
+        INFJ: ['Sang Penasihat', 0x2f6b5c, 0xbfe3c9, 0x172e28, 'long', 0x3b735f, 'robe', 'lantern', 'leaf', '#dff1e8', .06, .9],
+        INFP: ['Sang Pemimpi', 0x7fae86, 0xf4b6cf, 0x8a5a45, 'curly', 0x784a8c, 'sweater', 'book', 'flowers', '#fbe8f0', .1, .85],
+        ENFJ: ['Sang Pengayom', 0x1f8a63, 0xffd36b, 0x3a2418, 'bun', 0x2f7a5d, 'scarf', 'heart', 'earrings', '#dcf3e6', .04, 1.2],
+        ENFP: ['Sang Penjelajah Ide', 0x3fae6a, 0xff7fa8, 0xc4622d, 'pigtails', 0xb56b24, 'overall', 'balloon', 'star', '#fff0dc', .12, 1.35],
+        ISTJ: ['Sang Penjaga Data', 0x2f4f7a, 0xc9d4e3, 0x1c2836, 'side', 0x3a5a7d, 'suit', 'clipboard', 'glasses', '#e2eaf4', -.05, .7],
+        ISFJ: ['Sang Pelindung', 0x6f9fcb, 0xfff1d6, 0x5a3826, 'bob', 0x3a6d8c, 'apron', 'teacup', 'ribbon', '#e4f0f9', .08, .95],
+        ESTJ: ['Sang Pengelola', 0x1f5f9e, 0xd94a4a, 0x2b2b30, 'flat', 0x24517a, 'suit', 'gavel', 'badge', '#dde8f5', -.14, .85],
+        ESFJ: ['Sang Tuan Rumah', 0x4fa3c7, 0xff9fb0, 0x6b3a24, 'wavy', 0x2e7d99, 'apron', 'cupcake', 'bow', '#e0f4fa', .08, 1.25],
+        ISTP: ['Sang Perakit', 0xb8892e, 0x555b66, 0x33261c, 'spiky', 0x7a5c25, 'overall', 'wrench', 'goggles', '#f6eccf', -.1, .7],
+        ISFP: ['Sang Seniman', 0xe0a93b, 0x6fc3b2, 0x2d1d2e, 'sidelong', 0x8a6a1e, 'sweater', 'palette', 'beret', '#fdf1d2', .06, .9],
+        ESTP: ['Sang Petualang', 0xd9822b, 0x2f3a4a, 0x5b3a1e, 'flat', 0x9a5a1a, 'jacket', 'ball', 'cap', '#ffead0', -.08, 1.25],
+        ESFP: ['Sang Penghibur', 0xf2b72e, 0xe8558f, 0x3b1f14, 'ponytail', 0xb0701c, 'jacket', 'mic', 'headphones', '#fff3c9', .12, 1.4]
+      };
+      const NONE = ['Pilih MBTI-mu', 0x8d8a99, 0xffffff, 0x3b3340, 'swept', 0x6a6678, 'sweater', 'none', 'none', '#eeecf2', 0, 1];
+      let root, head, eyes, pupils, mouth, brows, orbit, code = null, lvl = 0, jump = 0, expr = 0, mx = 0, my = 0;
+      let browTilt = 0, smile = 1;
+      const title = document.createElement('p');
+      title.id = 'rkTitle';
+      host.after(title);
+      const cyl = (a, b, h) => new T.CylinderGeometry(a, b, h, 28);
+      const cone = (r, h) => new T.ConeGeometry(r, h, 24);
+      const box3 = (x, y, z) => new T.BoxGeometry(x, y, z);
+      const tor = (r, t, arc) => new T.TorusGeometry(r, t, 10, 40, arc || Math.PI * 2);
+      const gem = r => new T.OctahedronGeometry(r);
+      const cap = (r, part) => new T.SphereGeometry(r, 40, 32, 0, Math.PI * 2, 0, Math.PI * part);
+      const rz = (m, a) => { m.rotation.z = a; return m; };
+      const rx = (m, a) => { m.rotation.x = a; return m; };
+      const WHITE = 0xffffff, DARK = 0x2a2033, GOLD = 0xe0ad45, SKIN = 0xffd9c2;
+
+      function hair(style, c, acc) {
+        rx(add(head, cap(1.43, .5), c, [0, .08, -.05]), -.45);
+        const puff = (x, y, z, r, s) => add(head, ball(r), c, [x, y, z], s);
+        const fringe = (x, y, a, w) => rz(add(head, ball(.4), c, [x, y, 1.0], [w, .42, .5]), a);
+        if (style === 'swept') { fringe(-.3, .9, .35, 2); fringe(.6, .82, -.3, 1.1); }
+        if (style === 'side' || style === 'sidelong') fringe(.25, .9, -.28, 2.1);
+        if (style === 'back') puff(0, 1.15, .15, .8, [1.4, .65, 1.1]);
+        if (style === 'flat') add(head, box3(1.7, .34, 1.3), c, [0, 1.17, 0]);
+        if (style === 'messy') [[-.8, 1.1, .5], [-.3, 1.42, .3], [.3, 1.4, .4], [.8, 1.12, .3], [0, 1.2, .8]].forEach((p, i) => rz(add(head, cone(.3, .65), c, p), -p[0] * .7 + (i % 2 ? .25 : -.25)));
+        if (style === 'spiky') [-.8, -.4, 0, .4, .8].forEach(x => rz(add(head, cone(.25, .75), c, [x, 1.38 - x * x * .35, .35]), -x * .8));
+        if (style === 'long' || style === 'sidelong') { puff(0, -.45, -.55, 1.3, [1.15, 1.35, .6]); [-1, 1].forEach(s => puff(s * 1.27, -.45, .15, .34, [.8, 2.7, 1])); fringe(-.6, .86, .45, 1.4); }
+        if (style === 'bob') { [-1, 1].forEach(s => puff(s * 1.22, -.1, .05, .52, [.75, 1.5, 1.2])); puff(0, 0, -.6, 1.3, [1.12, .95, .65]); fringe(0, .95, 0, 2.3); }
+        if (style === 'wavy') { [-1, 1].forEach(s => [.35, -.2, -.75].forEach((y, i) => puff(s * (1.28 + (i % 2) * .14), y, 0, .38))); fringe(-.35, .92, .3, 1.8); }
+        if (style === 'curly') for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2, low = Math.sin(a) < 0; puff(Math.cos(a) * 1.3, low && Math.abs(Math.cos(a)) < .75 ? 1.1 : Math.sin(a) * 1.05 + .15, low ? .55 : -.1, .37); }
+        if (style === 'bun') { puff(0, 1.6, -.15, .5); add(head, tor(.34, .07), acc, [0, 1.34, -.1]).rotation.x = Math.PI / 2; fringe(-.5, .9, .4, 1.5); fringe(.6, .88, -.4, 1.2); }
+        if (style === 'pigtails') { [-1, 1].forEach(s => { puff(s * 1.58, .45, -.1, .5, [.85, 1.15, .85]); add(head, ball(.16), acc, [s * 1.33, .72, .2]); }); fringe(0, .95, .12, 2.2); }
+        if (style === 'ponytail') { puff(1.05, 1.15, -.3, .45); rz(add(head, cone(.42, 1.5), c, [1.65, .35, -.3]), -2.65); fringe(-.35, .9, .35, 1.9); }
+      }
+
+      function outfit(kind, main, accent) {
+        add(root, ball(1), main, [0, -1.95, 0], [1.25, .95, .9]);
+        add(root, cyl(.34, .38, .4), SKIN, [0, -1.06, 0]);
+        if (kind === 'suit' || kind === 'coat') {
+          rz(add(root, cone(.28, .75), WHITE, [0, -1.5, .72]), Math.PI);
+          [-1, 1].forEach(s => rz(add(root, box3(.17, .8, .08), kind === 'coat' ? accent : main, [s * .34, -1.5, .84]), s * -.45));
+          rz(add(root, cone(.09, .55), accent, [0, -1.62, .98]), Math.PI);
+          if (kind === 'coat') [-1, 1].forEach(s => rz(add(root, cone(.3, .7), main, [s * .6, -1.0, .1]), s * -.35));
+        }
+        if (kind === 'hoodie') { rx(add(root, tor(.55, .17), main, [0, -1.13, .02]), Math.PI / 2 - .25); [-1, 1].forEach(s => add(root, cyl(.035, .035, .6), accent, [s * .18, -1.62, .9])); }
+        if (kind === 'sweater') { rx(add(root, tor(.42, .12), accent, [0, -1.14, 0]), Math.PI / 2); add(root, gem(.16), accent, [0, -1.72, .9]); }
+        if (kind === 'scarf') { rx(add(root, tor(.46, .18), accent, [0, -1.14, 0]), Math.PI / 2); rz(add(root, box3(.3, .9, .12), accent, [-.28, -1.65, .86]), -.15); }
+        if (kind === 'jacket') { add(root, box3(.45, 1.1, .12), WHITE, [0, -1.75, .84]); [-1, 1].forEach(s => rz(add(root, box3(.12, 1.1, .14), accent, [s * .3, -1.7, .88]), s * -.1)); }
+        if (kind === 'apron') { add(root, box3(.95, .85, .12), accent, [0, -1.95, .88]); [-1, 1].forEach(s => rz(add(root, box3(.1, .65, .08), accent, [s * .38, -1.32, .76]), s * .25)); }
+        if (kind === 'overall') { add(root, box3(.85, .7, .12), accent, [0, -1.95, .88]); [-1, 1].forEach(s => { rz(add(root, box3(.14, .75, .08), accent, [s * .42, -1.38, .76]), s * .12); add(root, ball(.07), GOLD, [s * .32, -1.67, .98]); }); }
+        if (kind === 'robe') { [-1, 1].forEach(s => rz(add(root, box3(.15, 1.2, .1), accent, [s * .25, -1.6, .86]), s * -.38)); add(root, gem(.13), GOLD, [0, -1.95, .95]); }
+      }
+
+      function item(kind, main, accent) {
+        const g = new T.Group(); g.position.set(1.3, -1.55, .95); root.add(g);
+        const a = (geo, c, p, s) => add(g, geo, c, p, s);
+        if (kind === 'chess') { a(cyl(.3, .34, .14), DARK, [0, .1, 0]); a(cone(.24, .6), DARK, [0, .45, 0]); a(ball(.18), DARK, [0, .8, 0]); a(box3(.07, .28, .07), accent, [0, 1.06, 0]); a(box3(.22, .07, .07), accent, [0, 1.07, 0]); }
+        if (kind === 'flask') { a(cone(.42, .65), accent, [0, .35, 0]); a(cyl(.11, .11, .4), WHITE, [0, .8, 0]); [[.05, 1.15, .07], [-.1, 1.35, .1], [.12, 1.55, .06]].forEach(b => a(ball(b[2]), accent, [b[0], b[1], 0])); }
+        if (kind === 'flag') { a(cyl(.05, .05, 2), GOLD, [.1, .6, 0]); a(box3(.75, .48, .05), 0xc23b4e, [.48, 1.34, 0]); a(gem(.11), accent, [.1, 1.68, 0]); }
+        if (kind === 'bulb') { a(ball(.38), 0xffe066, [0, .75, 0]); a(cyl(.18, .15, .28), 0x8c8c99, [0, .3, 0]); for (let i = 0; i < 6; i++) { const t = i / 6 * Math.PI * 2; rz(a(box3(.06, .2, .06), accent, [Math.cos(t) * .6, .75 + Math.sin(t) * .6, 0]), t - Math.PI / 2); } }
+        if (kind === 'lantern') { a(tor(.2, .04), GOLD, [0, .85, 0]); a(cone(.34, .28), main, [0, .65, 0]); a(cyl(.24, .24, .45), 0xfff0a8, [0, .28, 0]); a(cyl(.3, .3, .1), GOLD, [0, 0, 0]); }
+        if (kind === 'book') { [-1, 1].forEach(s => { rz(a(box3(.48, .65, .1), accent, [s * .25, .3, 0]), s * .12); rz(a(box3(.4, .57, .04), 0xfffaf0, [s * .24, .32, .07]), s * .12); }); rz(a(cone(.1, .8), WHITE, [.45, .9, .1]), -.6); }
+        if (kind === 'heart') { [-1, 1].forEach(s => a(ball(.25), 0xe8506e, [s * .17, .55, 0])); rz(a(cone(.39, .52), 0xe8506e, [0, .26, 0], [1, 1, .55]), Math.PI); }
+        if (kind === 'balloon') { a(cyl(.015, .015, 1.6), DARK, [.1, .8, 0]); a(ball(.42), accent, [.1, 1.95, 0], [1, 1.18, 1]); a(cone(.09, .13), accent, [.1, 1.42, 0]); a(ball(.09), WHITE, [-.05, 2.15, .38]); }
+        if (kind === 'clipboard') { a(box3(.75, .98, .08), 0xb98a5a, [0, .4, 0]); a(box3(.63, .82, .04), WHITE, [0, .36, .06]); a(box3(.3, .12, .1), 0x8c8c99, [0, .87, .05]); [.62, .4, .18].forEach(y => { a(box3(.3, .05, .03), main, [.07, y, .1]); a(box3(.08, .08, .03), 0x3fae6a, [-.2, y, .1]); }); }
+        if (kind === 'teacup') { a(cyl(.32, .2, .4), accent, [0, .3, 0]); a(tor(.14, .045), accent, [.36, .32, 0]); a(cyl(.45, .45, .06), WHITE, [0, .08, 0]); [-.1, .1].forEach((x, i) => a(ball(.07), WHITE, [x, .72 + i * .2, 0])); }
+        if (kind === 'gavel') { rz(a(cyl(.07, .07, 1.1), 0x8a5a35, [0, .35, 0]), -.4); rz(a(cyl(.21, .21, .7), 0x6b3f22, [.23, .9, 0]), 1.17); }
+        if (kind === 'cupcake') { a(cyl(.34, .24, .38), main, [0, .18, 0]); a(ball(.38), accent, [0, .45, 0], [1, .65, 1]); a(cone(.25, .35), accent, [0, .74, 0]); a(ball(.11), 0xd9334a, [0, .96, 0]); }
+        if (kind === 'wrench') { rz(a(box3(.17, 1.05, .12), 0xaab2bd, [0, .35, 0]), -.3); rz(a(tor(.24, .09, Math.PI * 1.5), 0xaab2bd, [.22, 1.05, 0]), 2.07); }
+        if (kind === 'palette') { a(ball(.55), 0xd9a86c, [-.1, .35, 0], [1.1, .85, .16]); [0xe8506e, 0x3f7fd0, 0x3fae6a, 0xffd23f].forEach((c, i) => a(ball(.11), c, [-.45 + i * .23, .45 + (i % 2) * .15, .12])); rz(a(cyl(.04, .04, 1.1), 0x8a5a35, [.35, .65, .15]), -.5); a(cone(.09, .25), accent, [.66, 1.2, .15]).rotation.z = -.5; }
+        if (kind === 'ball') { a(ball(.45), 0xe86a2a, [0, .45, 0]); [0, 1].forEach(i => { const m = a(tor(.455, .022), DARK, [0, .45, 0]); if (i) m.rotation.y = Math.PI / 2; }); }
+        if (kind === 'mic') { rz(a(cyl(.09, .07, .75), DARK, [0, .3, 0]), .3); a(ball(.25), 0xc9ced8, [-.14, .8, 0]); rz(a(tor(.2, .035), accent, [-.11, .65, 0]), .3).rotation.x = Math.PI / 2; [[.45, .9], [.6, 1.3]].forEach(n => { a(ball(.1), accent, [n[0], n[1], 0]); a(box3(.04, .35, .04), accent, [n[0] + .08, n[1] + .17, 0]); }); }
+        add(root, ball(.23), SKIN, [kind === 'none' ? 1.1 : 1.28, -1.6, 1.02]);
+        add(root, ball(.23), SKIN, [-1.1, -1.85, .72]);
+      }
+
+      function accessory(kind, main, accent) {
+        const a = (geo, c, p, s) => add(head, geo, c, p, s);
+        if (kind === 'glasses' || kind === 'round') { const r = kind === 'round' ? .37 : .31; [-1, 1].forEach(s => a(tor(r, .035), DARK, [s * .46, -.02, 1.38])); a(box3(.2, .04, .04), DARK, [0, .05, 1.4]); }
+        if (kind === 'crown') { a(cyl(.5, .45, .22), GOLD, [0, 1.52, 0]); [-.34, 0, .34].forEach(x => a(cone(.15, .42), GOLD, [x, 1.8, .15])); a(gem(.1), 0xd9334a, [0, 1.54, .52]); }
+        if (kind === 'leaf') rz(a(ball(.26), 0x62c08a, [.85, 1.2, .65], [1.5, .55, .5]), .6);
+        if (kind === 'flowers') [-.85, -.4, .1, .6, .95].forEach((x, i) => { const y = 1.3 - x * x * .35; for (let j = 0; j < 5; j++) a(ball(.1), [accent, WHITE, 0xc9a6e8][i % 3], [x + Math.cos(j * 1.257) * .12, y + Math.sin(j * 1.257) * .12, .82]); a(ball(.08), GOLD, [x, y, .9]); });
+        if (kind === 'earrings') [-1, 1].forEach(s => a(gem(.14), GOLD, [s * 1.4, -.45, .2]));
+        if (kind === 'star') [-1, 1].forEach(s => a(gem(.2), GOLD, [-.9, 1.05 + s * .02, .9], [1, 1, .4]).rotation.z = s * .78);
+        if (kind === 'ribbon') { a(tor(1.38, .07, Math.PI), accent === 0xfff1d6 ? 0xe78ca0 : accent, [0, .1, .45]); }
+        if (kind === 'bow') { [-1, 1].forEach(s => rz(a(cone(.24, .5), accent, [-.75 + s * .26, 1.32, .6]), s * Math.PI / 2)); a(ball(.11), accent, [-.75, 1.32, .66]); }
+        if (kind === 'badge') add(root, gem(.22), GOLD, [-.58, -1.55, .9]);
+        if (kind === 'goggles') [-1, 1].forEach(s => { a(tor(.27, .08), 0x555b66, [s * .36, .8, 1.2]).rotation.x = -.5; a(ball(.23), 0x9fd8ee, [s * .36, .8, 1.14], [1, 1, .35]); });
+        if (kind === 'beret') { rz(a(ball(.95), 0xc2465a, [-.25, 1.35, 0], [1.25, .42, 1.15]), .22); a(cyl(.05, .05, .22), 0xc2465a, [-.35, 1.82, 0]); }
+        if (kind === 'cap') { a(cap(1.0, .5), accent, [0, .92, 0], [1.3, .85, 1.2]); a(box3(1.15, .1, .8), accent, [0, .96, 1.25]); a(ball(.1), main, [0, 1.78, 0]); }
+        if (kind === 'headphones') { a(tor(1.55, .09, Math.PI), DARK, [0, .02, .05]); [-1, 1].forEach(s => a(ball(.4), accent, [s * 1.52, -.05, .1], [.6, 1, 1])); }
+      }
+
+      function build() {
+        if (root) { scene.remove(root); root.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); }
+        const [name, main, accent, hairColor, style, iris, cloth, held, extra, aura, tilt, grin] = LOOKS[code] || NONE;
+        browTilt = tilt; smile = grin;
+        root = new T.Group(); scene.add(root);
+        outfit(cloth, main, accent);
+        head = new T.Group(); head.position.y = .1; root.add(head);
+        add(head, ball(1.35), SKIN, null, [1, .96, .94]);
+        hair(style, hairColor, accent);
+        [-1, 1].forEach(s => add(head, ball(.22), SKIN, [s * 1.33, -.1, 0]));
+        eyes = []; pupils = []; brows = [];
+        [-1, 1].forEach(s => {
+          const eye = new T.Group(); eye.position.set(s * .46, -.02, 1.17); head.add(eye);
+          add(eye, ball(.25), WHITE, null, [1, 1.12, .55]);
+          const p = new T.Group(); p.position.z = .13; eye.add(p);
+          add(p, ball(.14), iris, null, [1, 1, .5]);
+          add(p, ball(.075), DARK, [0, 0, .06]);
+          add(p, ball(.032), WHITE, [.05, .05, .13]);
+          eyes.push(eye); pupils.push(p);
+          brows.push(add(head, box3(.42, .07, .08), hairColor, [s * .48, .4, 1.23]));
+          add(head, ball(.17), 0xff9a9a, [s * .82, -.38, 1.0], [1, .6, .25]);
+        });
+        add(head, ball(.11), 0xf2bfa6, [0, -.28, 1.29]);
+        mouth = add(head, tor(.26, .045, Math.PI), 0x9c3d4f, [0, -.55, 1.18]);
+        mouth.rotation.z = Math.PI;
+        accessory(extra, main, accent);
+        item(held, main, accent);
+        orbit = new T.Group(); root.add(orbit);
+        const n = Math.min(lvl - 1, 8);
+        for (let i = 0; i < n; i++) {
+          const a = i / n * Math.PI * 2;
+          add(orbit, gem(.14), [GOLD, main, accent, 0x62a878][i % 4], [Math.cos(a) * 2.3, Math.sin(a * 2) * .3, Math.sin(a) * 2.3]);
+        }
+        if (lvl >= 5) add(head, tor(.75, .06), GOLD, [0, 2.15, 0]).rotation.x = Math.PI / 2;
+        host.style.background = `radial-gradient(circle at 50% 40%, #fff 0%, ${aura} 75%)`;
+        title.textContent = code && LOOKS[code] ? `${code} · ${name}` : name;
+      }
+
+      return { show(c) { code = c; build(); }, get root() { return root; }, get eyes() { return eyes; } };
+  }
+  function stage(host) {
+    const renderer = new window.THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    const T = window.THREE, scene = new T.Scene(), camera = new T.PerspectiveCamera(32, 1, .1, 100);
+    camera.position.set(0, .15, 9);
+    scene.add(new T.HemisphereLight(0xffffff, 0x8877aa, .85));
+    const sun = new T.DirectionalLight(0xffffff, .55); sun.position.set(3, 4, 5); scene.add(sun);
+    host.appendChild(renderer.domElement);
+    const character = factory(T, scene, host);
+    const size = () => {
+      const w = host.clientWidth, h = host.clientHeight;
+      if (!w || !h) return;
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+    };
+    return { renderer, scene, camera, character, size };
+  }
+  // Karakter bergerak di dalam host
+  function mount(element, code) {
+    element.classList.add('av3d');
+    element.textContent = '';
+    const host = document.createElement('div');
+    host.style.cssText = 'width:100%;height:100%';
+    element.appendChild(host);
+    let jump = 0;
+    try {
+      const s = stage(host);
+      s.character.show(code);
+      (function loop(now) {
+        if (!host.isConnected) return void s.renderer.dispose();
+        requestAnimationFrame(loop);
+        s.size();
+        const t = (now || 0) / 1000, root = s.character.root;
+        jump = Math.max(0, jump - .025);
+        root.position.y = .15 + Math.sin(t * 1.8) * .08 + (jump ? Math.sin((1 - jump) * Math.PI) * .5 : 0);
+        root.rotation.y = Math.sin(t * .7) * .28;
+        s.character.eyes.forEach(o => o.scale.y = t % 3.6 < .14 ? .1 : 1);
+        s.renderer.render(s.scene, s.camera);
+      })();
+    } catch (err) { console.warn('3D tidak tersedia', err); host.innerHTML = flat(code); }
+    return { react() { jump = 1; } };
+  }
+  // Gambar diam untuk beberapa karakter sekaligus (satu konteks 3D saja)
+  function pictures(codes) {
+    try {
+      const host = document.createElement('div');
+      host.style.cssText = 'position:fixed;left:-999px;width:220px;height:220px';
+      document.body.appendChild(host);
+      const s = stage(host);
+      s.size();
+      const out = codes.map(c => { s.character.show(c); s.renderer.render(s.scene, s.camera); return `<img alt="Karakter ${c}" src="${s.renderer.domElement.toDataURL()}">`; });
+      s.renderer.dispose(); s.renderer.forceContextLoss(); host.remove();
+      return out;
+    } catch { return codes.map(flat); }
+  }
+  return { mount, pictures, color };
+})();
+</script>
+<style id="jurnal-meja">
+  :root { --acc:#8A4E5E; --bg-page:#EFE7DA; --bg-card:#FFFCF5; --border-soft:#DDD2BE }
+  body { background:var(--bg-page) repeating-linear-gradient(0deg,transparent 0 31px,rgba(90,70,40,.06) 31px 32px) }
+  .wrapper { max-width:1060px }
+  header { border:0; border-bottom:1px solid #141414 }
+  .page-head { position:relative; text-align:left; border-bottom:4px double #141414; padding:10px 0 20px; margin-bottom:22px }
+  .page-label { color:var(--acc); letter-spacing:.24em }
+  .page-title { font-family:'Newsreader',serif; font-weight:400; font-size:clamp(3rem,11vw,6.4rem); line-height:.98; letter-spacing:-.025em } .page-title em { color:var(--acc) }
+  .page-sub { font:italic 1.15rem 'Newsreader',serif; max-width:520px }
+  .jr-date { position:absolute; right:0; top:8px; text-align:center; background:var(--bg-card); border:1px solid var(--border-soft); border-top:10px solid var(--acc); padding:4px 16px 8px; transform:rotate(3deg); box-shadow:0 10px 20px rgba(60,40,20,.12); font:700 .62rem 'Plus Jakarta Sans'; letter-spacing:.16em; text-transform:uppercase } .jr-date b { display:block; font:italic 400 2.6rem/1.1 'Newsreader',serif; letter-spacing:0 }
+  @media (max-width:640px) { .jr-date { position:static; display:inline-block; margin-bottom:12px } .jr-date b { display:inline; font-size:1.1rem; margin-right:6px } }
+  .member-tabs { display:flex; gap:4px; flex-wrap:wrap; border-bottom:2px solid #141414; padding:0; margin-bottom:28px; background:none }
+  .member-tab-btn { border:1px solid var(--border-soft); border-bottom:0; border-radius:14px 14px 0 0; background:#E3D8C4; font:400 1.05rem 'Newsreader',serif; padding:10px 20px; color:#5C5B57 }
+  .member-tab-btn.active { background:#141414; border-color:#141414; color:#FFF8E6 }
+  .desk-narrative-col { background:var(--bg-card); padding:34px clamp(18px,3vw,38px) 34px clamp(34px,4vw,54px); box-shadow:0 14px 30px rgba(60,40,20,.09); background-image:linear-gradient(90deg,transparent 22px,#E3A9A0 22px 23px,transparent 23px) }
+  .desk-narrative-col h2 { font:400 2.1rem/1.15 'Newsreader',serif; margin-bottom:14px } .desk-narrative-col > p { font:400 1.12rem/1.75 'Newsreader',serif; color:#33312C }
+  .desk-narrative-col > p:first-of-type::first-letter { float:left; font-size:3.8rem; line-height:.9; padding:4px 10px 0 0; color:var(--acc) }
+  .alchemist-quote { border:0; border-block:1px solid #141414; padding:18px 0; text-align:center; margin-top:24px }
+  .companion-desk-sheet { position:relative; background:var(--bg-card); border:0; border-radius:4px; box-shadow:0 18px 36px rgba(60,40,20,.14); padding:30px 20px 22px }
+  .companion-desk-sheet::before { content:''; position:absolute; top:-12px; left:50%; width:110px; height:26px; margin-left:-55px; background:rgba(214,190,130,.75); transform:rotate(-3deg) }
+  .companion-hand-tag { font:700 1.6rem 'Caveat',cursive; color:var(--acc) }
+  .companion-reply-box { background:#FFF; border:1px solid var(--border-soft); border-radius:4px 26px 26px 26px; padding:14px 16px; margin-top:14px } .companion-speaker { font-style:italic; color:var(--acc) }
+  .surface-card, .progress-metric-box, .weekly-bottom-list-area, .wishlist-manage-area { background:var(--bg-card); border:1px solid var(--border-soft); border-top:3px solid var(--acc); border-radius:3px 30px 3px 3px; box-shadow:0 12px 26px rgba(60,40,20,.07) }
+  .progress-metric-val { font-family:'Newsreader',serif; font-style:italic }
+  .btn-dark { background:#141414; border-radius:999px } .btn-dark:hover { background:var(--acc) }
+  #rk { background:var(--bg-card); border:0; border-radius:4px 46px 4px 4px; box-shadow:0 18px 36px rgba(60,40,20,.11); padding:30px clamp(18px,3.5vw,38px); border-left:14px solid var(--acc) }
+  #rk h2 { font-size:clamp(2rem,5vw,2.8rem) } #rk h2::after { content:' · buku catatanmu'; font:700 1.3rem 'Caveat',cursive; color:var(--acc) }
+  #rk .tabs button { border-radius:3px 16px 3px 16px; font-family:'Newsreader',serif; font-size:.98rem; font-weight:400 } #rk .tabs button.on { background:var(--acc); border-color:var(--acc) }
+  #rk .item { border-bottom:1px dashed var(--border-soft) } #rk .bar i { background:var(--acc) }
+  /* teman ngobrol */
+  .tn-open { position:fixed; right:16px; bottom:16px; z-index:900; display:flex; align-items:center; gap:10px; border:0; border-radius:999px; background:#141414; color:#FFF8E6; padding:13px 20px; font:600 .9rem 'Plus Jakarta Sans'; cursor:pointer; box-shadow:0 12px 26px rgba(0,0,0,.3) }
+  .tn-open i { width:10px; height:10px; border-radius:50%; background:#7DD99B }
+  .tn-invite { margin:26px 0 0; background:#141414; color:#FFF8E6; border-radius:60px 4px 60px 4px; padding:30px clamp(20px,4vw,40px); display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap } .tn-invite h3 { font:400 clamp(1.6rem,4vw,2.3rem)/1.15 'Newsreader',serif } .tn-invite h3 em { color:#F4D37E } .tn-invite p { font-size:.86rem; color:#C9C5BA; max-width:480px } .tn-invite button { border:0; border-radius:999px; background:#F4D37E; color:#141414; padding:13px 24px; font:600 .9rem 'Plus Jakarta Sans'; cursor:pointer }
+  .tn { position:fixed; inset:0 0 0 auto; width:min(430px,100%); height:100dvh; z-index:1000; background:#FBF7EE; display:flex; flex-direction:column; box-shadow:-20px 0 50px rgba(0,0,0,.25) } .tn[hidden] { display:none }
+  .tn-head { display:flex; gap:12px; align-items:center; padding:12px 14px; background:#141414; color:#FFF8E6 } .tn-face { width:76px; height:76px; flex:none; border-radius:50%; background:#F6E9C4; overflow:hidden; cursor:pointer } .tn-head b { font:400 1.4rem 'Newsreader',serif; display:block } .tn-head small { font-size:.74rem; color:#C9C5BA } .tn-head button { margin-left:auto; background:none; border:0; color:inherit; font-size:1.7rem; cursor:pointer }
+  .tn-log { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; overscroll-behavior:contain }
+  .tn-msg { max-width:86%; padding:11px 14px; border-radius:4px 20px 20px 20px; background:#fff; border:1px solid var(--border-soft); font:400 1.04rem/1.55 'Newsreader',serif; white-space:pre-line; overflow-wrap:anywhere } .tn-msg.me { align-self:flex-end; background:var(--acc); color:#fff; border:0; border-radius:20px 4px 20px 20px; font:500 .9rem/1.55 'Plus Jakarta Sans' } .tn-msg.alert { border:2px solid #B42318; background:#FFF5F3 } .tn-msg a { color:#B42318; font-weight:700 }
+  .tn-dots { align-self:flex-start; color:#8A877F; font-size:.8rem }
+  .tn-chips { display:flex; gap:7px; overflow-x:auto; padding:8px 14px; flex:none } .tn-chips button { flex:none; border:1px solid var(--border-soft); background:#fff; border-radius:999px; padding:8px 13px; font:500 .8rem 'Plus Jakarta Sans'; cursor:pointer; color:#141414 }
+  .tn form { display:flex; gap:8px; padding:8px 14px } .tn textarea { flex:1; min-width:0; resize:none; border:1px solid var(--border-soft); border-radius:20px; padding:11px 14px; font:400 1rem 'Plus Jakarta Sans'; background:#fff } .tn form button { border:0; border-radius:999px; background:#141414; color:#fff; padding:0 18px; font-weight:600; cursor:pointer }
+  .tn-note { font-size:.68rem; color:#77746C; text-align:center; padding:0 14px 10px } .tn-note button { border:0; background:none; text-decoration:underline; cursor:pointer; font:inherit; color:inherit }
+</style>
+<script>
+/* ===== JURNAL MEJA & TEMAN NGOBROL ===== */
+(function () {
+  const first = String(visitor?.name || 'kamu').trim().split(/\s+/)[0];
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // ---- kepala halaman ----
+  const head = document.querySelector('.page-head'), title = document.getElementById('memberPageTitle');
+  const now = new Date(), part = o => new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', ...o }).format(now);
+  head.insertAdjacentHTML('afterbegin', `<div class="jr-date">${part({ weekday: 'long' })}<b>${part({ day: 'numeric' })}</b>${part({ month: 'long' })}</div>`);
+  function masthead() {
+    const active = document.querySelector('.member-tab-btn.active')?.dataset.tab || 'desk';
+    const names = { desk: 'Meja', wishlist: 'Wishlist', weekly: 'Target', progress: 'Progres' };
+    title.innerHTML = `${names[active] || 'Meja'} <em>${esc(first)}.</em>`;
+    document.querySelector('.page-label').textContent = 'JURNAL PRIBADI · EDISI HARI INI';
+  }
+  document.querySelectorAll('.member-tab-btn').forEach(b => b.addEventListener('click', masthead));
+  masthead();
+  const accent = () => document.documentElement.style.setProperty('--acc', desk.mbti ? dyAvatar.color(desk.mbti) : '#8A4E5E');
+
+  // ---- teman ngobrol ----
+  const KEY = 'dyandra_teman_v1:' + getMemberId(visitor);
+  let store = { log: [], serious: false };
+  try { store = Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+  const save = () => { try { store.log = store.log.slice(-60); localStorage.setItem(KEY, JSON.stringify(store)); } catch {} };
+  const name = () => desk.companion?.name || 'Geez';
+
+  // Gaya bicara mengikuti tipe: pembuka jawaban
+  const TONE = { NT: ['Oke, kita bedah.', 'Masuk akal.', 'Kita cari polanya.'], NF: ['Aku dengerin.', 'Makasih udah cerita.', 'Aku ngerti ini penting buatmu.'], SJ: ['Baik, kita rapikan satu-satu.', 'Tenang, kita urutkan.', 'Oke, aku catat.'], SP: ['Sip, santai.', 'Oke, langsung aja.', 'Gas, kita coba.'] };
+  const group = () => { const t = desk.mbti || ''; return t[1] === 'N' ? 'N' + t[2] : t ? 'S' + (t[3] === 'J' ? 'J' : 'P') : 'NF'; };
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  const open_ = () => store.serious ? 'Aku di sini.' : pick(TONE[group()]);
+
+  const TOPICS = [
+    ['capek', /capek|cape\b|lelah|burn ?out|ngantuk|tumbang|exhaust/i, ['Capeknya lebih di badan, kepala, atau hati?', 'Sejak kapan kamu merasa begini? Semalam tidurnya cukup?'], 'Coba turunkan targetnya untuk hari ini: satu hal wajib saja, sisanya boleh besok. Lalu jadwalkan jam berhenti.'],
+    ['cemas', /overthink|cemas|khawatir|takut|gelisah|panik|deg.?deg|anxious/i, ['Apa skenario terburuk yang terus muter di kepalamu?', 'Dari yang kamu takutkan, mana yang sudah jadi fakta dan mana yang masih dugaan?'], 'Bikin dua kolom: “bisa kuatur” dan “di luar kendaliku”. Ambil satu langkah dari kolom pertama. Kalau dadamu sesak, ketik “napas”.'],
+    ['mager', /mager|males|malas|nunda|prokrast|susah mulai|nggak mood|gak mood/i, ['Bagian mana yang paling bikin berat untuk dimulai?', 'Tugasnya terasa terlalu besar, membosankan, atau takut hasilnya jelek?'], 'Pakai aturan 5 menit: kerjakan versi jeleknya lima menit saja, setelah itu boleh berhenti. Mau aku bantu pecah? Ketik “pecah tugas”.'],
+    ['sedih', /sedih|nangis|kecewa|sakit hati|galau|kesepian|sendirian|hampa|kehilangan|putus/i, ['Itu kedengarannya berat. Mau cerita apa yang terjadi?', 'Yang paling nyesek dari kejadian itu bagian mana?'], 'Kamu nggak perlu membereskan perasaan ini sekarang. Coba kabari satu orang yang kamu percaya, cukup bilang “aku lagi butuh ditemani”.'],
+    ['marah', /marah|kesal|kesel|sebel|emosi|muak|jengkel|bete/i, ['Apa yang bikin paling panas? Ceritakan saja dulu.', 'Kira-kira kebutuhanmu yang mana yang dilanggar: dihargai, didengar, atau diperlakukan adil?'], 'Tulis dulu pesan yang pengin kamu kirim, jangan dikirim. Baca lagi setelah satu jam, baru putuskan.'],
+    ['teman', /teman|sahabat|pacar|keluarga|ortu|orang tua|mama|papa|kakak|adik|berantem|konflik|dijauhi/i, ['Kamu pengin hubungan ini jadi seperti apa setelahnya?', 'Sudah sempat kamu sampaikan langsung ke dia?'], 'Coba rumus ini: “Waktu (kejadian), aku merasa (rasa), karena aku butuh (kebutuhan). Boleh kita bicarakan?”'],
+    ['inggris', /inggris|english|grammar|speaking|vocab|toefl|ielts|cambridge/i, ['Bagian mana yang paling bikin ragu: ngomong, grammar, atau kosakata?', 'Kamu biasanya latihan kapan?'], 'Latihan 10 menit tapi rutin: rekam dirimu cerita soal harimu, dengarkan, perbaiki satu hal saja. Senin dan Kamis juga ada tantangan di ruang latihan.'],
+    ['bicara', /presentasi|public speaking|gugup|nervous|pidato|debat|ngomong di depan/i, ['Kapan tampilnya, dan bagian mana yang paling bikin gugup?', 'Kamu lebih takut lupa materi atau takut dinilai?'], 'Hafalkan kalimat pembuka saja, lalu tiga poin. Sebelum mulai, buang napas lebih panjang daripada tarikannya tiga kali.'],
+    ['belajar', /tugas|ujian|belajar|deadline|sekolah|kuliah|nilai|skripsi|lomba|kerjaan/i, ['Mana yang paling dekat tenggatnya?', 'Apa satu hal yang kalau selesai bikin kamu paling lega?'], 'Kerjakan 25 menit fokus, 5 menit istirahat. Mulai dari yang tenggatnya paling dekat. Ketik “pecah tugas” kalau mau kubantu.'],
+    ['percaya', /insecure|minder|nggak bisa|gak bisa|bodoh|gagal|ditolak|nggak cukup|gak cukup|banding/i, ['Siapa yang lagi kamu jadikan pembanding?', 'Kalau sahabatmu ngomong begitu tentang dirinya, kamu akan jawab apa?'], 'Cari satu bukti kecil bahwa kamu pernah bisa. Simpan di Brankas Bukti, supaya gampang diambil saat ragu lagi.'],
+    ['senang', /senang|seneng|bahagia|berhasil|lolos|menang|yeay|bangga|semangat|excited/i, ['Ceritain dong, bagian mana yang paling bikin bangga?', 'Apa yang kamu lakukan sampai ini bisa terjadi?'], 'Rayakan dulu sebentar, lalu catat apa yang berhasil supaya bisa kamu ulang.']
+  ];
+  const CRISIS = /bunuh ?diri|(mau|pengen|pingin|ingin) (mati|menghilang selamanya)|akhiri hidup|mengakhiri (hidup|semuanya)|(nyakitin|menyakiti|melukai) diri|self.?harm|suicid|kill myself|(nggak|gak|ga|tidak|tak) (mau|ingin|pengen|sanggup) hidup|capek hidup|cape hidup|lebih baik (aku )?mati|gantung diri|nyilet|menyilet/i;
+  const FOOD = /diet ketat|nggak makan|gak makan|muntahin|memuntahkan|takut gemuk|kurusin|nahan lapar/i;
+  const HELP = 'Kalau kamu dalam bahaya sekarang, hubungi <a href="tel:119">119</a> lalu tekan 8 (Healing119 Kemenkes, gratis, 24 jam), buka <a href="https://www.healing119.id" target="_blank" rel="noopener">healing119.id</a> untuk chat, atau hubungi <a href="tel:112">112</a> / datang ke IGD terdekat.';
+  let flow = null, topic = null, turn = 0;
+
+  function reply(text) {
+    const t = text.toLowerCase().trim();
+    if (CRISIS.test(t)) {
+      store.serious = true; flow = 'aman'; topic = null;
+      return { alert: true, html: 'Makasih sudah bilang ke aku. Aku menganggap ini serius, dan kamu nggak perlu menanggungnya sendirian.<br><br>Tolong sekarang hubungi atau datangi satu orang yang kamu percaya, dan bilang: “Aku lagi nggak aman, temani aku.”<br><br>' + HELP + '<br><br>Aku cuma program, jadi aku nggak bisa menjagamu seperti manusia. Apakah kamu aman saat ini?' };
+    }
+    if (flow === 'aman' && /^(iya|ya|udah|sudah)?[, ]*(aku )?(sudah |udah |masih )?(aman|baik[- ]baik)/.test(t)) { flow = null; return { text: 'Aku lega kamu aman sekarang. Tetap kabari orang yang kamu percaya hari ini, ya, dan pertimbangkan bicara dengan psikolog atau Healing119 (119 lalu tekan 8). Aku masih di sini kalau kamu mau cerita.' }; }
+    if (flow === 'aman') return { alert: true, html: 'Aku mau kamu aman. Jangan sendirian dulu: hubungi orang yang kamu percaya sekarang, atau minta seseorang di dekatmu menemani.<br><br>' + HELP };
+    if (FOOD.test(t)) { store.serious = true; return { text: 'Makasih sudah jujur. Soal makan dan tubuh ini sebaiknya ditemani orang yang memang ahli, misalnya dokter atau psikolog, dan orang dewasa yang kamu percaya. Kamu pantas dibantu. Badanmu sekarang baik-baik saja? Kalau pusing, lemas sekali, atau mau pingsan, segera cari pertolongan medis.' }; }
+    if (/^(stop|batal|udah|sudah)$/i.test(t)) { flow = null; return { text: 'Oke. Aku tetap di sini kalau mau lanjut.' }; }
+    if (/napas|nafas/.test(t)) return { text: 'Yuk bareng. Tarik lewat hidung 4 hitungan… tahan 2… buang pelan lewat mulut 6 hitungan.\nUlangi empat kali. Setelah selesai, ketik apa yang kamu rasakan.' };
+    // pecah tugas
+    if (/pecah( tugas)?|bagi tugas/.test(t)) { flow = 'tugas'; return { text: 'Tulis tugasnya apa. Satu kalimat saja.' }; }
+    if (flow === 'tugas') { flow = null; return { text: `Oke, “${text}” kita jadikan tiga langkah:\n1. Buka bahannya dan tulis seperti apa hasil selesainya (5 menit).\n2. Kerjakan bagian paling kecil dalam versi kasar (25 menit).\n3. Rapikan, cek sekali, lalu berhenti (15 menit).\nMulai nomor satu sekarang, lalu kabari aku.` }; }
+    // timbang pilihan
+    if (/timbang|bingung|pilih yang mana|dilema|galau pilih/.test(t) && !flow) { flow = 'pilih1'; return { text: 'Kita timbang pelan-pelan. Pilihan pertama apa?' }; }
+    if (flow === 'pilih1') { flow = 'pilih2'; topic = text; return { text: 'Pilihan kedua?' }; }
+    if (flow === 'pilih2') { flow = 'pilih3'; const a = topic; topic = [a, text]; return { text: `Bayangkan setahun lagi. Mana yang lebih kamu sesali kalau NGGAK dicoba: “${a}” atau “${text}”?` }; }
+    if (flow === 'pilih3') { flow = null; topic = null; return { text: `Jawabanmu “${text}” itu petunjuk penting. Sekarang cek satu hal: apa risiko terbesarnya, dan bisa nggak dicoba versi kecilnya dulu minggu ini? Keputusannya tetap di kamu.` }; }
+    if (/cerita aja|cuma (mau )?cerita|dengerin|dengarkan|curhat/.test(t)) { flow = 'dengar'; return { text: `${open_()} Cerita saja sepuasnya. Aku nggak akan kasih saran kecuali kamu minta.` }; }
+    if (/saran|solusi|harus gimana|gimana dong|bantu(in)? aku|apa yang harus/.test(t)) {
+      const last = TOPICS.find(x => x[0] === topic);
+      flow = null;
+      return { text: last ? `${open_()} ${last[3]}` : 'Boleh. Ceritakan dulu sedikit masalahnya: tentang tugas, perasaan, orang lain, atau pilihan?' };
+    }
+    if (/makasih|terima kasih|thank/.test(t)) return { text: 'Sama-sama. Aku senang kamu cerita.' };
+    if (/^(hai|halo|hi|hello|pagi|siang|sore|malam|p)\b/.test(t)) return { text: `Halo, ${first}. Harimu gimana?` };
+    const found = TOPICS.find(x => x[1].test(t));
+    if (found) {
+      topic = found[0]; turn = 0;
+      return { text: `${open_()} ${found[2][0]}` };
+    }
+    turn++;
+    if (flow === 'dengar') return { text: pick(['Hmm, aku dengerin. Terus?', 'Itu nggak gampang. Lanjutkan kalau mau.', 'Aku tangkap. Yang paling terasa buatmu yang mana?', 'Aku masih di sini.']) };
+    const last = TOPICS.find(x => x[0] === topic);
+    if (last && turn === 1) return { text: `Aku catat. ${last[2][1]}` };
+    if (last && turn === 2) return { text: `${open_()} ${last[3]}\n\nLangkah mana yang paling mungkin kamu lakukan hari ini?` };
+    return { text: pick([`${open_()} Ceritain lebih banyak, ya.`, 'Aku belum sepenuhnya nangkap. Ini lebih soal perasaan, tugas, hubungan, atau pilihan?', 'Terus, yang kamu butuhkan sekarang: didengarkan atau dicarikan jalan?']) };
+  }
+
+  // ---- tampilan obrolan ----
+  const panel = document.createElement('aside');
+  panel.className = 'tn'; panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Obrolan dengan pendamping');
+  panel.innerHTML = `<div class="tn-head"><div class="tn-face" title="Ketuk aku"></div><div><b></b><small>teman ngobrolmu</small></div><button type="button" aria-label="Tutup obrolan">×</button></div>
+    <div class="tn-log" aria-live="polite"></div>
+    <div class="tn-chips">${['Aku mau cerita aja', 'Kasih saran dong', 'Pecah tugas', 'Bantu timbang pilihan', 'Latihan napas', 'Aku overthinking', 'Aku capek'].map(c => `<button type="button">${c}</button>`).join('')}</div>
+    <form><textarea rows="1" maxlength="800" placeholder="Tulis apa saja…" aria-label="Pesan"></textarea><button>Kirim</button></form>
+    <p class="tn-note">Aku program sederhana, bukan AI canggih atau psikolog. Obrolan tersimpan di perangkat ini saja. <button type="button">Hapus obrolan</button></p>`;
+  document.body.appendChild(panel);
+  const log = panel.querySelector('.tn-log'), input = panel.querySelector('textarea');
+  let face = null, faceCode;
+  function add(m) {
+    const el = document.createElement('div');
+    el.className = 'tn-msg' + (m.me ? ' me' : '') + (m.alert ? ' alert' : '');
+    if (m.html && !m.me) el.innerHTML = m.html; else el.textContent = m.text;
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+  }
+  function show() {
+    panel.hidden = false;
+    panel.querySelector('.tn-head b').textContent = name();
+    if (!face || faceCode !== desk.mbti) { faceCode = desk.mbti; face = dyAvatar.mount(panel.querySelector('.tn-face'), desk.mbti || ''); }
+    log.textContent = '';
+    if (!store.log.length) store.log.push({ text: `Halo, ${first}. Aku ${name()}. Mau cerita, minta saran, atau dibantu memulai sesuatu?` });
+    store.log.forEach(add);
+    input.focus();
+  }
+  function send(text) {
+    text = text.trim();
+    if (!text) return;
+    const mine = { me: true, text };
+    store.log.push(mine); add(mine);
+    const answer = reply(text);
+    face?.react();
+    const dots = document.createElement('div');
+    dots.className = 'tn-dots'; dots.textContent = name() + ' sedang mengetik…';
+    log.appendChild(dots); log.scrollTop = log.scrollHeight;
+    store.log.push(answer); save();
+    setTimeout(() => { dots.remove(); add(answer); }, answer.alert ? 0 : 500);
+  }
+  panel.querySelector('form').addEventListener('submit', e => { e.preventDefault(); send(input.value); input.value = ''; });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); panel.querySelector('form').requestSubmit(); } });
+  panel.querySelector('.tn-chips').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') send(e.target.textContent); });
+  panel.querySelector('.tn-head button').onclick = () => panel.hidden = true;
+  panel.querySelector('.tn-face').onclick = () => face?.react();
+  panel.addEventListener('keydown', e => { if (e.key === 'Escape') panel.hidden = true; });
+  panel.querySelector('.tn-note button').onclick = () => { if (confirm('Hapus semua obrolan di perangkat ini?')) { store = { log: [], serious: false }; flow = topic = null; save(); show(); } };
+
+  const fab = document.createElement('button');
+  fab.type = 'button'; fab.className = 'tn-open'; fab.onclick = show;
+  document.body.appendChild(fab);
+  const invite = document.createElement('div');
+  invite.className = 'tn-invite';
+  document.querySelector('#panel-desk .main-desk-layout').after(invite);
+  function labels() {
+    fab.innerHTML = `<i></i>Ngobrol sama ${esc(name())}`;
+    invite.innerHTML = `<div><h3>Lagi penuh di kepala? <em>Ceritain ke ${esc(name())}.</em></h3><p>Bisa jadi teman cerita, bantu pecah tugas, menimbang pilihan, atau latihan napas. Jawabannya mengikuti gaya tipemu.</p></div><button type="button">Mulai ngobrol →</button>`;
+    invite.querySelector('button').onclick = show;
+    accent();
+  }
+  const before = renderCompanionCard;
+  renderCompanionCard = function () { before(); labels(); };
+  labels();
 })();
 </script>
 </body>
