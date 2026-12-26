@@ -656,7 +656,10 @@ window.dyAuth = (function () {
         await dyAuth.auth('token?grant_type=id_token', { provider: 'google', id_token: response.credential });
       } catch (err) {
         console.warn(err);
-        showBanner('Masuk dengan Google belum bisa dipakai. Pakai email dan kata sandi dulu ya.', 'error');
+        const why = String(err.message || '');
+        showBanner(/not enabled|unsupported provider/i.test(why) ? 'Login Google belum dinyalakan di Supabase. Pakai email dan kata sandi dulu ya.'
+          : /audience/i.test(why) ? 'Client ID Google di Supabase belum cocok. Pakai email dan kata sandi dulu ya.'
+          : 'Masuk dengan Google gagal (' + why.slice(0, 120) + '). Pakai email dan kata sandi dulu ya.', 'error');
         return;
       }
 
