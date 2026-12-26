@@ -1,639 +1,190 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Parts of Speech — Dandelion Fieldbook</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
-    rel="stylesheet"
-  />
-  <style>
-    :root {
-      --sunset-top: #e8b798;
-      --sunset-mid: #d99b82;
-      --sunset-low: #c98678;
-      --sunset-glow: rgba(255, 224, 186, 0.45);
-      --paper-left: #fbf8f1;
-      --paper-right: #f5efe3;
-      --ink: #1e1b18;
-      --ink-soft: #4a453e;
-      --ink-muted: #7c7469;
-      --sage: #3c594a;
-      --sage-soft: rgba(60, 89, 74, 0.09);
-      --amber: #9c5b34;
-      --amber-soft: rgba(156, 91, 52, 0.1);
-      --rule: rgba(30, 27, 24, 0.14);
-      --rule-strong: rgba(30, 27, 24, 0.28);
-      --font-display: "Playfair Display", Georgia, serif;
-      --font-editorial: "Lora", Georgia, serif;
-      --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: "IBM Plex Mono", monospace;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      min-height: 100vh;
-    }
-
-    body {
-      background:
-        radial-gradient(circle at 72% 18%, var(--sunset-glow), transparent 46%),
-        radial-gradient(circle at 22% 84%, rgba(255, 206, 163, 0.28), transparent 50%),
-        linear-gradient(155deg, var(--sunset-top) 0%, var(--sunset-mid) 52%, var(--sunset-low) 100%);
-      color: var(--ink);
-      font-family: var(--font-body);
-      line-height: 1.72;
-      -webkit-font-smoothing: antialiased;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(14px, 3vw, 36px);
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Soft atmospheric grain over sunset backdrop */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      opacity: 0.04;
-      background-image: radial-gradient(#1e1b18 0.65px, transparent 0.65px);
-      background-size: 14px 14px;
-    }
-
-    /* Subtle drifting dandelion seeds on the sunset breeze */
-    .dandelion-breeze {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 3;
-      overflow: hidden;
-    }
-
-    .breeze-seed {
-      position: absolute;
-      width: 34px;
-      height: 34px;
-      color: rgba(255, 248, 236, 0.65);
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Pure book wrapper — nothing else outside the book */
-    .book-scene {
-      width: 100%;
-      max-width: 1140px;
-      position: relative;
-      z-index: 10;
-      perspective: 2300px;
-    }
-
-    .book-binding {
-      background: #3a302b;
-      padding: 10px;
-      border-radius: 18px;
-      box-shadow:
-        0 30px 68px rgba(38, 20, 14, 0.34),
-        0 6px 18px rgba(38, 20, 14, 0.18);
-      position: relative;
-    }
-
-    /* Page stack edges */
-    .book-binding::before,
-    .book-binding::after {
-      content: "";
-      position: absolute;
-      top: 14px;
-      bottom: 14px;
-      width: 7px;
-      background: repeating-linear-gradient(
-        to right,
-        #efe9dc 0px,
-        #efe9dc 1px,
-        #d8cfc0 1px,
-        #d8cfc0 2px
-      );
-      z-index: 1;
-    }
-
-    .book-binding::before {
-      left: 5px;
-      border-radius: 6px 0 0 6px;
-    }
-
-    .book-binding::after {
-      right: 5px;
-      border-radius: 0 6px 6px 0;
-    }
-
-    .book-viewport {
-      position: relative;
-      z-index: 2;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #dfd6c6;
-      touch-action: pan-y;
-      cursor: grab;
-      user-select: none;
-    }
-
-    .book-viewport.dragging {
-      cursor: grabbing;
-    }
-
-    .under-spread {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .top-spread {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 620px;
-      position: relative;
-      z-index: 3;
-      transform-origin: center center;
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease, opacity 0.25s ease;
-    }
-
-    .top-spread.instant {
-      transition: none;
-    }
-
-    /* Center book gutter */
-    .book-viewport::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 48px;
-      transform: translateX(-50%);
-      pointer-events: none;
-      background: linear-gradient(
-        to right,
-        transparent 0%,
-        rgba(30, 27, 24, 0.04) 36%,
-        rgba(30, 27, 24, 0.14) 50%,
-        rgba(30, 27, 24, 0.04) 64%,
-        transparent 100%
-      );
-      z-index: 6;
-    }
-
-    .drag-fold-line {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      width: 42px;
-      pointer-events: none;
-      z-index: 60;
-      opacity: 0;
-      background: linear-gradient(
-        to right,
-        transparent 0%,
-        rgba(255, 252, 245, 0.42) 38%,
-        rgba(30, 27, 24, 0.24) 56%,
-        transparent 100%
-      );
-      transition: opacity 0.12s ease;
-    }
-
-    .page-leaf {
-      padding: clamp(22px, 3.5vw, 40px);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .leaf-l {
-      background:
-        linear-gradient(to left, rgba(30, 27, 24, 0.03), transparent 14%),
-        var(--paper-left);
-      border-right: 1px solid rgba(30, 27, 24, 0.08);
-    }
-
-    .leaf-r {
-      background:
-        linear-gradient(to right, rgba(30, 27, 24, 0.03), transparent 14%),
-        var(--paper-right);
-    }
-
-    /* Dandelion ornaments inside leaves */
-    .dandelion-art {
-      position: absolute;
-      pointer-events: none;
-      opacity: 0.2;
-    }
-
-    .dandelion-art.bottom-l {
-      bottom: 14px;
-      left: 14px;
-      width: 116px;
-      height: 134px;
-      color: var(--sage);
-    }
-
-    .dandelion-art.top-r {
-      top: 14px;
-      right: 16px;
-      width: 92px;
-      height: 92px;
-      color: var(--amber);
-      opacity: 0.18;
-    }
-
-    /* Editorial page header & typography */
-    .running-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--rule);
-      margin-bottom: 18px;
-    }
-
-    .leaf-heading {
-      font-family: var(--font-display);
-      font-size: clamp(1.7rem, 2.6vw, 2.25rem);
-      font-weight: 600;
-      line-height: 1.15;
-      letter-spacing: -0.015em;
-      margin: 0 0 12px;
-      color: var(--ink);
-    }
-
-    .leaf-heading em {
-      font-style: italic;
-      font-weight: 500;
-      color: var(--sage);
-    }
-
-    .page-leaf p {
-      margin: 0 0 12px;
-      font-size: 0.94rem;
-      color: var(--ink-soft);
-    }
-
-    .page-leaf p strong {
-      color: var(--ink);
-    }
-
-    .note-box {
-      margin: 14px 0;
-      padding: 12px 14px;
-      border-left: 3px solid var(--sage);
-      background: var(--sage-soft);
-      font-family: var(--font-editorial);
-      font-size: 0.94rem;
-      color: var(--ink);
-    }
-
-    .note-box.caution {
-      border-left-color: var(--amber);
-      background: var(--amber-soft);
-    }
-
-    .marginal-quote {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-left: 2px solid var(--amber);
-      background: var(--amber-soft);
-      font-family: var(--font-editorial);
-      font-style: italic;
-      font-size: 0.98rem;
-      color: var(--ink);
-    }
-
-    /* Topic breakdown rows */
-    .anatomy-list {
-      margin: 10px 0 14px;
-      border-top: 1px solid var(--rule);
-    }
-
-    .anatomy-row {
-      padding: 11px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .anatomy-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-
-    .anatomy-title {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .anatomy-tag {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--sage);
-    }
-
-    .sample-sentence {
-      font-family: var(--font-editorial);
-      font-style: italic;
-      font-size: 1.02rem;
-      color: var(--ink);
-      margin-top: 4px;
-    }
-
-    /* Quiz styles: Pilgan, Uraian, Essay */
-    .exercise-item {
-      padding: 14px 0;
-      border-top: 1px dashed var(--rule-strong);
-    }
-
-    .exercise-item:first-child {
-      border-top: none;
-      padding-top: 0;
-    }
-
-    .exercise-tag {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--amber);
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .exercise-q {
-      font-weight: 600;
-      font-size: 0.93rem;
-      color: var(--ink);
-      margin: 0 0 9px;
-    }
-
-    .option-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 8px;
-    }
-
-    .opt-btn {
-      appearance: none;
-      background: transparent;
-      border: 1px solid var(--rule-strong);
-      border-radius: 4px;
-      padding: 6px 11px;
-      font-size: 0.85rem;
-      color: var(--ink);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .opt-btn:hover {
-      background: rgba(30, 27, 24, 0.05);
-    }
-
-    .opt-btn.right {
-      background: var(--sage);
-      border-color: var(--sage);
-      color: #fbf8f1;
-    }
-
-    .opt-btn.wrong {
-      background: var(--amber);
-      border-color: var(--amber);
-      color: #fbf8f1;
-    }
-
-    .field-uraian,
-    .field-essay {
-      width: 100%;
-      border: 1px solid var(--rule-strong);
-      border-radius: 6px;
-      padding: 9px 11px;
-      font-family: var(--font-body);
-      font-size: 0.88rem;
-      background: rgba(255, 253, 248, 0.82);
-      color: var(--ink);
-    }
-
-    .field-essay {
-      min-height: 76px;
-      resize: vertical;
-    }
-
-    .action-line {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .small-act {
-      appearance: none;
-      background: var(--ink);
-      color: var(--paper-left);
-      border: none;
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .small-act.outline {
-      background: transparent;
-      color: var(--ink);
-      border: 1px solid var(--rule-strong);
-    }
-
-    .reply-line {
-      margin-top: 7px;
-      font-family: var(--font-editorial);
-      font-style: italic;
-      font-size: 0.89rem;
-      color: var(--ink-soft);
-    }
-
-    /* Final page CTA buttons to class homepages */
-    .class-doors {
-      display: grid;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .class-door {
-      padding: 15px 16px;
-      border: 1px solid var(--rule-strong);
-      border-radius: 8px;
-      background: rgba(255, 253, 248, 0.82);
-    }
-
-    .class-door h3 {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      margin: 2px 0 5px;
-    }
-
-    .class-door p {
-      font-size: 0.88rem;
-      margin: 0 0 11px;
-    }
-
-    .door-link {
-      display: inline-block;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: var(--paper-left);
-      text-decoration: none;
-      font-size: 0.83rem;
-      font-weight: 600;
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-
-    .door-link:hover {
-      background: #363029;
-      transform: translateY(-1px);
-    }
-
-    /* Subtle page turner & chapter jump inside book footer */
-    .leaf-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-top: 12px;
-      margin-top: 16px;
-      border-top: 1px solid var(--rule);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--ink-muted);
-    }
-
-    .chapter-pick {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--ink-soft);
-      background: transparent;
-      border: 1px solid var(--rule);
-      border-radius: 999px;
-      padding: 4px 10px;
-      cursor: pointer;
-    }
-
-    .turn-control {
-      appearance: none;
-      background: transparent;
-      border: 1px solid var(--rule-strong);
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-family: var(--font-body);
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    .turn-control:hover:not(:disabled) {
-      background: var(--ink);
-      color: var(--paper-left);
-    }
-
-    .turn-control:disabled {
-      opacity: 0.32;
-      cursor: not-allowed;
-    }
-
-    @media (max-width: 880px) {
-      .top-spread,
-      .under-spread {
-        grid-template-columns: 1fr;
-        min-height: auto;
-      }
-
-      .book-viewport::after {
-        display: none;
-      }
-
-      .leaf-l {
-        border-right: none;
-        border-bottom: 1px dashed var(--rule-strong);
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materi Bahasa Inggris · Akademi Dyandra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0b0f24;--ink:#2a1d12;--parch:#f1e2bd;--parch2:#e4cf9c;--gold:#e8bd5a;--wine:#6d1f2c;--mist:#c9c4e6;--a:#e8bd5a}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:'EB Garamond',Georgia,serif;font-size:18px;line-height:1.6;color:#f3ecdc;background:var(--night);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.cz,button.btn,.kick{font-family:'Cinzel',Georgia,serif}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% -10%,#35306b 0,#151a3d 40%,#0b0f24 75%)}
+#sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:twk 3s infinite alternate}
+@keyframes twk{to{opacity:.15}}
+.candle{position:absolute;width:7px;height:30px;border-radius:2px;background:linear-gradient(#f7edd0,#bfa877);animation:flt 6s ease-in-out infinite alternate}
+.candle::before{content:'';position:absolute;left:-1px;top:-15px;width:9px;height:15px;border-radius:50% 50% 45% 45%;background:radial-gradient(#fff6c9 20%,#ffb13b 70%,#e2581b);box-shadow:0 0 22px 9px rgba(255,170,60,.3)}
+@keyframes flt{to{transform:translateY(-22px)}}
+#castle{position:fixed;left:0;right:0;bottom:0;width:100%;height:34vh;z-index:0;pointer-events:none;opacity:.55}
+main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:18px 18px 110px}
+header{margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.95rem}
+header a{color:var(--mist);text-decoration:none}
+.pill{border:1px solid rgba(232,189,90,.5);border-radius:30px;padding:3px 14px;color:var(--gold);background:rgba(11,15,36,.7)}
+.center{text-align:center}
+.kick{letter-spacing:.3em;font-size:.72rem;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(2rem,8vw,3.6rem);line-height:1.15;margin:8px 0;text-shadow:0 0 30px rgba(232,189,90,.35)}
+h2{font-size:clamp(1.4rem,5vw,2rem);margin:6px 0 10px;line-height:1.25}
+h3{font-size:1.1rem;margin-bottom:4px}
+p.sub{color:var(--mist);font-style:italic;max-width:620px;margin:0 auto}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn{background:linear-gradient(#f4d182,#c9952f);color:#2a1d12;border:0;border-radius:4px;padding:11px 24px;font-weight:700;letter-spacing:.06em;box-shadow:0 6px 18px rgba(0,0,0,.4);margin:6px 4px}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.parch{color:var(--ink);background:radial-gradient(ellipse at center,var(--parch) 55%,var(--parch2));border-radius:6px;padding:26px 24px;box-shadow:inset 0 0 40px rgba(120,80,30,.35),0 16px 40px rgba(0,0,0,.5);margin:18px 0}
+.parch .kick{color:var(--wine)}
+.parch .btn.ghost{color:var(--wine);border-color:var(--wine)}
+.in{animation:in .6s both}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+/* surat */
+.env{position:relative;width:min(380px,100%);height:240px;margin:34px auto;background:linear-gradient(#efdcae,#d9bd80);border-radius:6px;box-shadow:0 20px 45px rgba(0,0,0,.6);cursor:pointer;border:0;color:var(--ink);display:block;animation:flt 4s ease-in-out infinite alternate}
+.env::before{content:'';position:absolute;inset:0;background:linear-gradient(#e2c98f,#cfae6c);clip-path:polygon(0 0,100% 0,50% 58%)}
+.seal{position:absolute;left:50%;top:54%;width:76px;height:76px;margin:-38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a93a47,#5a121d);color:#f3d9a0;display:grid;place-items:center;font:700 1.8rem 'Cinzel',serif;box-shadow:0 4px 10px rgba(0,0,0,.45)}
+.addr{position:absolute;bottom:18px;left:0;right:0;font-style:italic}
+input[type=text]{font:inherit;width:min(320px,100%);padding:10px 14px;border-radius:4px;border:1px solid #8a6a35;background:#fff8e6;color:var(--ink);text-align:center}
+/* cermin */
+.mirror{width:min(520px,100%);margin:20px auto;padding:34px 22px 28px;border:10px solid #b08a3e;border-radius:50% 50% 12px 12px/150px 150px 12px 12px;background:radial-gradient(circle at 40% 25%,#4a5a8f,#141938 70%);box-shadow:0 0 45px rgba(150,170,255,.35),inset 0 0 40px rgba(0,0,0,.6);text-align:center}
+.mirror .q{font-size:1.3rem;margin:20px 0 14px;font-style:italic}
+.opt{display:block;width:100%;margin:8px 0;padding:10px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(232,189,90,.45);border-radius:4px;text-align:center}
+.opt:hover{background:rgba(232,189,90,.2)}
+/* asrama */
+.houses{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+.banner{padding:14px 6px 40px;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);background:linear-gradient(var(--c),#0d0f20)}
+.banner svg{width:56px;height:66px}
+.banner b{display:block;font:700 .95rem 'Cinzel',serif}
+.banner small{display:block;font-size:.85rem;line-height:1.3;color:#eee}
+.banner.me{outline:2px solid var(--gold);transform:translateY(-6px)}
+/* peta */
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.room{position:relative;text-align:left;border:0;margin:0;width:100%;color:var(--ink)}
+.room:hover{transform:translateY(-4px)}
+.room.lock{filter:grayscale(.8) brightness(.7);cursor:not-allowed}
+.room .done{position:absolute;right:12px;top:10px;font:700 .65rem 'Cinzel',serif;border:2px solid var(--wine);color:var(--wine);border-radius:40px;padding:2px 10px;transform:rotate(8deg)}
+.room svg{width:54px;height:54px;display:block;margin-bottom:6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button{background:transparent;border:1px solid var(--wine);color:var(--wine);border-radius:30px;padding:4px 14px}
+.tabs button[aria-pressed=true]{background:var(--wine);color:#f7e8c4}
+.prof{display:flex;gap:14px;align-items:flex-start;margin:10px 0}
+.prof svg{flex:none;width:64px;height:64px}
+.say{background:#fff6df;border:1px solid #b99a5c;border-radius:4px 16px 16px 16px;padding:10px 16px}
+.formula{border:2px dashed var(--wine);border-radius:8px;padding:10px 14px;text-align:center;font:700 1rem 'Cinzel',serif;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.98rem}
+td,th{border-bottom:1px solid rgba(90,60,20,.35);padding:6px;text-align:left;vertical-align:top}
+.speak{background:none;border:1px solid #8a6a35;border-radius:20px;padding:0 10px;font-size:.8rem}
+/* ramuan */
+.cauld{position:relative;width:240px;margin:6px auto 0}
+.cauld svg{width:100%;display:block}
+.liq{transition:fill .5s}
+.bub{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--bc,#6bd68a);bottom:120px;opacity:0;animation:bub 2s infinite}
+@keyframes bub{20%{opacity:.9}100%{transform:translateY(-70px);opacity:0}}
+.shake{animation:shk .5s}
+@keyframes shk{20%,60%{transform:translateX(-9px) rotate(-3deg)}40%,80%{transform:translateX(9px) rotate(3deg)}}
+.vials{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:52px;margin:10px 0}
+.vial{border:1px solid #6b4c22;background:linear-gradient(#fff9e8,#cfe3d4);color:var(--ink);border-radius:6px 6px 18px 18px;padding:8px 16px}
+.fb{min-height:1.7em;text-align:center;font-style:italic;margin:6px 0}
+.ok{color:#1f6b3a}.no{color:#8d1d2b}
+/* duel & gulungan */
+.bar{height:8px;background:rgba(90,60,20,.25);border-radius:8px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--wine);width:100%}
+.parch .opt{color:var(--ink);border-color:#8a6a35;background:#fff6df}
+.parch .opt.r{background:#cfe8c8}.parch .opt.w{background:#f0c4c4}
+.w8{cursor:pointer;border:0;background:none;padding:0 2px;border-bottom:1px dotted rgba(90,60,20,.4)}
+.w8.hit{background:#cfe8c8}.w8.miss{background:#f0c4c4}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.spell{min-height:130px;border:2px solid #8a6a35;border-radius:10px;background:#fff6df;color:var(--ink);padding:14px;margin:0}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:10px;background:rgba(8,10,26,.94);border-top:1px solid rgba(232,189,90,.4);overflow-x:auto}
+nav button{background:none;border:0;font:500 .78rem 'Cinzel',serif;color:var(--mist);padding:6px 10px;white-space:nowrap}
+nav button[aria-current=true]{color:var(--gold);border-bottom:2px solid var(--gold)}
+@media(max-width:640px){.houses{grid-template-columns:repeat(2,1fr)}.map{grid-template-columns:1fr}.parch{padding:22px 16px}nav{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="dandelion-breeze" id="dandelionBreeze" aria-hidden="true"></div>
-  <div class="drag-fold-line" id="dragFoldLine" aria-hidden="true"></div>
+<div id="sky"></div>
+<svg id="castle" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="#05071a" d="M0 300V235l90-30 70 22V150h18l17-55 17 55h18v60h40v-90h14V70l20-60 20 60v50h14v80h60v-60h22l16-45 16 45h22v40h80v-70h16l24-80 24 80h16v95h70v-45h30v-55l18-48 18 48v55h40v40h70v-85h14l18-60 18 60h14v90l90-25 80 40v60z"/>
+<g fill="#ffcf6a"><rect x="192" y="175" width="6" height="12"/><rect x="330" y="100" width="6" height="12"/><rect x="345" y="150" width="6" height="12"/><rect x="480" y="175" width="6" height="12"/><rect x="658" y="130" width="6" height="12"/><rect x="690" y="180" width="6" height="12"/><rect x="838" y="160" width="6" height="12"/><rect x="992" y="155" width="6" height="12"/></g>
+</svg>
+<main>
+<header><a href="index.html">← Beranda</a><span class="pill" id="status" hidden></span></header>
+<div id="view"></div>
+</main>
+<nav id="nav" hidden></nav>
 
-  <main class="book-scene" aria-label="Buku Saku Parts of Speech">
-    <div class="book-binding">
-      <div class="book-viewport" id="bookViewport">
-        <div class="under-spread" id="underSpread" aria-hidden="true"></div>
-        <div class="top-spread" id="topSpread" role="region" aria-live="polite"></div>
-      </div>
-    </div>
-  </main>
+<script>
+(function(){
+const $=s=>document.querySelector(s), view=$('#view');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='dyandra_akademi_v1';
+let S={name:'',house:'',wand:'',points:0,done:{},wrong:[],won:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* poin hanya sekali per tantangan */
+const award=(id,n)=>{if(S.won[id])return 0;S.won[id]=1;S.points+=n;save();status();return n};
 
-  <script>
-    const SEED_SVG = `
-      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-        <line x1="20" y1="32" x2="20" y2="11"/>
-        <path d="M12 14 L20 11 L28 14"/>
-        <path d="M15 9 L20 11 L25 9"/>
-        <circle cx="20" cy="33" r="1.6" fill="currentColor"/>
-      </svg>
-    `;
+/* langit */
+const sky=$('#sky');
+for(let i=0;i<90;i++){const s=document.createElement('i');s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*75}%;animation-delay:${Math.random()*3}s`;sky.appendChild(s)}
+[[5,14],[14,32],[89,12],[94,34],[3,55],[96,60]].forEach((p,i)=>{const c=document.createElement('b');c.className='candle';c.style.cssText=`left:${p[0]}%;top:${p[1]}%;animation-delay:${i*-1.1}s`;sky.appendChild(c)});
 
-    const PLANT_SVG = `
-      <svg viewBox="0 0 130 150" fill="none" stroke="currentColor" stroke-width="1.2">
-        <path d="M42 144 C44 110, 52 82, 62 52" stroke-linecap="round"/>
-        <path d="M42 144 C32 128, 22 122, 12 126 C22 134, 32 140, 42 144 Z"/>
-        <path d="M43 138 C56 124, 68 120, 80 126 C68 134, 56 136, 43 138 Z"/>
-        <circle cx="62" cy="50" r="4" fill="currentColor" fill-opacity="0.35"/>
-        <g stroke-linecap="round">
-          <line x1="62" y1="50" x2="62" y2="20"/><path d="M58 22 L62 20 L66 22"/>
-          <line x1="62" y1="50" x2="82" y2="28"/><path d="M78 27 L82 28 L83 32"/>
-          <line x1="62" y1="50" x2="90" y2="48"/><path d="M88 44 L90 48 L87 52"/>
-          <line x1="62" y1="50" x2="82" y2="70"/><path d="M83 66 L82 70 L78 71"/>
-          <line x1="62" y1="50" x2="42" y2="30"/><path d="M41 34 L42 30 L46 29"/>
-          <line x1="62" y1="50" x2="34" y2="50"/><path d="M37 46 L34 50 L37 54"/>
-        </g>
-        <g transform="translate(98, 22) rotate(22)">
-          <line x1="0" y1="15" x2="0" y2="3"/>
-          <path d="M-5 5 L0 3 L5 5"/>
-          <circle cx="0" cy="16" r="1.2" fill="currentColor"/>
-        </g>
-      </svg>
-    `;
+const HOUSES={
+ lentera:{n:'Lentera',c:'#8a5a12',m:'Teliti & sabar',d:'Kamu membaca sampai tuntas dan nggak puas sebelum paham.',s:'<path d="M20 22h16v26H20zM24 14h8v8h-8zM28 6v8" /><path d="M28 28c6 8 4 14 0 14s-6-6 0-14z" fill="#ffd76a"/>'},
+ kompas:{n:'Kompas',c:'#7a1f2b',m:'Berani bicara',d:'Kamu belajar paling cepat saat langsung mencoba.',s:'<circle cx="28" cy="32" r="17"/><path d="M28 18l5 14-5 14-5-14z" fill="#ffd76a"/>'},
+ tinta:{n:'Tinta',c:'#1f4a7a',m:'Suka menulis',d:'Pikiranmu paling rapi saat dituangkan di kertas.',s:'<path d="M14 50c4-20 14-34 30-40-2 18-12 32-26 34zM14 50l18-24"/>'},
+ gema:{n:'Gema',c:'#22604a',m:'Peka mendengar',d:'Kamu menangkap bahasa dari bunyi, lagu, dan film.',s:'<circle cx="28" cy="32" r="4" fill="#ffd76a"/><path d="M18 22c-6 6-6 14 0 20M38 22c6 6 6 14 0 20M12 16c-10 10-10 22 0 32M44 16c10 10 10 22 0 32"/>'}
+};
+const crest=k=>`<svg viewBox="0 0 56 66" fill="none" stroke="#f6e3ac" stroke-width="2" aria-hidden="true"><path d="M3 3h50v34c0 14-14 22-25 26C17 59 3 51 3 37z" opacity=".5"/>${HOUSES[k].s}</svg>`;
+const PROF=`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#2b2450"/><path d="M14 60c2-16 9-20 18-20s16 4 18 20z" fill="#4c3a86"/><circle cx="32" cy="30" r="11" fill="#f0cdb0"/><path d="M20 28c0-13 24-13 24 0-5-7-19-7-24 0z" fill="#d9d6e8"/><path d="M14 22l36 0-12-4-6-14-6 14z" fill="#171233"/><g fill="none" stroke="#333" stroke-width="1.2"><circle cx="28" cy="30" r="3.4"/><circle cx="37" cy="30" r="3.4"/></g></svg>`;
 
-    const PAGES = [
+const ROOMS=[
+{id:'present',t:'Menara Waktu I',g:'Simple Present',prof:'Profesor Arunika',
+ hook:'Selamat datang. Di menara ini jarumnya berputar di lingkaran yang sama setiap hari. Itulah Simple Present: hal yang berulang, kebiasaan, dan kebenaran.',
+ simple:'Pakai untuk kebiasaan dan fakta. Kalau pelakunya <b>he, she, it</b>, kata kerjanya dapat tambahan <b>-s</b> atau <b>-es</b>.',
+ full:'<p><b>Kapan dipakai:</b> kebiasaan (I study every night), fakta umum (Water boils at 100°C), keadaan yang menetap (She lives in Medan), dan jadwal tetap (The class starts at seven).</p><p><b>Negatif dan tanya</b> memakai <i>do / does</i>. Setelah <i>does</i>, kata kerja kembali ke bentuk dasar: <i>She does not like</i>, bukan <i>likes</i>.</p><p><b>Penanda waktu:</b> every day, usually, often, sometimes, never, on Mondays.</p><p><b>To be:</b> kalau tidak ada aksi, pakai am / is / are. <i>I am tired.</i></p>',
+ daily:'Bayangkan ditanya teman dari luar negeri soal rutinitasmu: <i>“I wake up at five. My mom makes breakfast. We leave at seven.”</i> Semua itu terjadi berulang, jadi pakai Simple Present.',
+ formula:'Subject + V1 (+s/es) + Object',
+ ex:[['+','She drinks tea every morning.','Dia minum teh tiap pagi.'],['−','She does not drink coffee.','Dia tidak minum kopi.'],['?','Does she drink milk?','Apakah dia minum susu?']],
+ potions:[['My brother plays football on Sundays','Adikku main bola tiap Minggu'],['The sun rises in the east','Matahari terbit di timur'],['She does not eat meat','Dia tidak makan daging'],['Do you speak English','Apakah kamu berbahasa Inggris?']]},
+{id:'continuous',t:'Menara Waktu II',g:'Present Continuous',prof:'Profesor Arunika',
+ hook:'Lihat jarum yang satu ini. Ia sedang bergerak, sekarang, di depan matamu. Inilah Present Continuous.',
+ simple:'Pakai untuk hal yang <b>sedang</b> terjadi. Rumusnya <b>am / is / are + kata kerja-ing</b>.',
+ full:'<p><b>Kapan dipakai:</b> aksi saat ini (I am reading), keadaan sementara (She is staying with her aunt this week), dan rencana dekat yang sudah diatur (We are meeting tomorrow).</p><p><b>Ejaan -ing:</b> make → making, run → running, lie → lying.</p><p><b>Hati-hati:</b> kata keadaan seperti know, like, want, need umumnya tidak dipakai dengan -ing. Katakan <i>I know</i>, bukan <i>I am knowing</i>.</p><p><b>Penanda waktu:</b> now, right now, at the moment, today, Look!, Listen!</p>',
+ daily:'Waktu video call dan ditanya “lagi ngapain?”: <i>“I am doing my homework. My sister is cooking.”</i>',
+ formula:'Subject + am/is/are + V-ing',
+ ex:[['+','They are studying now.','Mereka sedang belajar.'],['−','I am not sleeping.','Aku tidak sedang tidur.'],['?','Is it raining?','Apakah sedang hujan?']],
+ potions:[['I am writing a letter now','Aku sedang menulis surat'],['The owls are flying over the tower','Burung hantu sedang terbang di atas menara'],['He is not listening to me','Dia tidak sedang mendengarkanku'],['Are you waiting for someone','Apakah kamu sedang menunggu seseorang?']]},
+{id:'past',t:'Menara Waktu III',g:'Simple Past',prof:'Profesor Wiratama',
+ hook:'Di ruangan ini semua jam sudah berhenti. Ceritanya selesai, waktunya lewat. Kita menyebutnya Simple Past.',
+ simple:'Pakai untuk kejadian yang <b>sudah selesai</b>. Kata kerjanya berbentuk <b>V2</b>.',
+ full:'<p><b>Kata kerja beraturan</b> ditambah -ed: walk → walked, study → studied, stop → stopped.</p><p><b>Tidak beraturan</b> harus dihafal: go → went, see → saw, eat → ate, write → wrote, buy → bought.</p><p><b>Negatif dan tanya</b> memakai <i>did</i>, lalu kata kerja kembali ke V1: <i>I did not go</i>, bukan <i>went</i>.</p><p><b>To be:</b> was (I, he, she, it) dan were (you, we, they).</p><p><b>Penanda waktu:</b> yesterday, last week, two days ago, in 2020.</p>',
+ daily:'Cerita akhir pekan ke teman: <i>“I went to the market, bought some fruit, and met an old friend.”</i>',
+ formula:'Subject + V2 + Object',
+ ex:[['+','We watched a film last night.','Kami menonton film tadi malam.'],['−','He did not come yesterday.','Dia tidak datang kemarin.'],['?','Did you see the owl?','Apakah kamu melihat burung hantu itu?']],
+ potions:[['I went to the library yesterday','Kemarin aku ke perpustakaan'],['She wrote a poem last night','Tadi malam dia menulis puisi'],['They did not finish the potion','Mereka tidak menyelesaikan ramuan'],['Did you sleep well','Apakah tidurmu nyenyak?']]}
+];
+const DUEL=[
+['She ___ to school every day.',['go','goes','going'],1,'He/she/it memakai goes.'],
+['Look! The candle ___.',['floats','floated','is floating'],2,'“Look!” berarti sedang terjadi.'],
+['I ___ a strange dream last night.',['have','had','having'],1,'last night = lampau.'],
+['Water ___ at 100 degrees Celsius.',['boils','is boiling','boiled'],0,'Fakta umum.'],
+['He did not ___ the door.',['opened','opens','open'],2,'Setelah did, pakai V1.'],
+['___ your friends like magic?',['Does','Do','Are'],1,'Friends itu jamak: Do.'],
+['We ___ dinner right now.',['are eating','eat','ate'],0,'right now = sedang.'],
+['They ___ happy yesterday.',['was','are','were'],2,'They memakai were.']];
+const RESTRICTED=[
+['I ___ him since we were children.',['am knowing','know','have known'],2,'“since” memakai have/has + V3.'],
+['While I ___, the phone rang.',['studied','was studying','am studying'],1,'Aksi yang sedang berlangsung saat diselingi.'],
+['She usually ___ tea, but today she is drinking cocoa.',['drinks','is drinking','drank'],0,'usually = kebiasaan.'],
+['Neither of them ___ the answer.',['knows','know yet','knowing'],0,'Dalam bahasa baku, neither of dianggap tunggal.'],
+['By the time we arrived, the feast ___.',['started','has started','had started'],2,'Lebih dulu dari kejadian lampau lain: had + V3.']];
+/* gulungan: kata*benar */
+const SCROLL='Yesterday I go*went to the Great Hall. The candles was*were floating above us. My friend do*does not like owls, but one owl sit*sat on her shoulder. Now she is write*writing a letter about it.';
+
+
+/* ===== Materi Parts of Speech (isi buku asli) + tambahan ===== */
+const BUKU=[
       // 1. NOUN (4 halaman)
       {
         topic: "01 · Noun",
@@ -1217,366 +768,184 @@
         doors: true
       }
     ];
+const tbl=rows=>`<table>${rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</table>`;
+const POS=[
+{id:'noun',t:'Aula Nama',g:'Noun',prof:'Profesor Kirana',hook:'Semua yang punya nama tinggal di aula ini: orang, benda, tempat, bahkan perasaan.',formula:'a / an / the + Noun',
+ simple:'Noun adalah nama orang, benda, tempat, atau ide.',ex:[['','The owl carries a letter.']],
+ extra:'<p><b>a, an, the.</b> <i>a</i> untuk bunyi awal konsonan (a book, <b>a</b> university), <i>an</i> untuk bunyi awal vokal (an apple, <b>an</b> hour). <i>the</i> untuk benda yang sudah jelas yang mana.</p>'+tbl([['Aturan jamak','Contoh'],['umumnya + s','book → books'],['akhiran s, x, ch, sh + es','box → boxes'],['konsonan + y → ies','story → stories'],['tidak beraturan','child → children, person → people']])+tbl([['Menghitung yang tak bisa dihitung','Arti'],['a cup of tea','secangkir teh'],['a piece of advice','satu saran'],['a bottle of ink','sebotol tinta']]),
+ potions:[['I need a piece of advice','Aku butuh satu saran'],['The children have many books','Anak-anak itu punya banyak buku'],['She drinks a cup of tea','Dia minum secangkir teh']],
+ q:[['Which one is uncountable?',['chair','information','owl'],1,'Information tidak dijamakkan.'],['I waited for ___ hour.',['a','an','much'],1,'Bunyi awal “hour” adalah vokal.']]},
+{id:'pronoun',t:'Lorong Bayangan',g:'Pronoun',prof:'Profesor Kirana',hook:'Di lorong ini bayangan menggantikan pemiliknya, persis seperti pronoun menggantikan noun.',formula:'Subject pronoun + Verb + Object pronoun',
+ simple:'Pronoun menggantikan noun supaya tidak diulang terus.',ex:[['','She gave him her wand.']],
+ extra:'<p>Simpan tabel ini. Hampir semua kebingungan pronoun selesai di sini.</p>'+tbl([['Subjek','Objek','Milik + benda','Milik sendiri','Diri'],['I','me','my','mine','myself'],['you','you','your','yours','yourself'],['he','him','his','his','himself'],['she','her','her','hers','herself'],['it','it','its','–','itself'],['we','us','our','ours','ourselves'],['they','them','their','theirs','themselves']])+'<p>Setelah preposisi, pakai bentuk objek: <i>between you and me</i>, <i>for them</i>.</p>',
+ potions:[['This wand is mine not yours','Tongkat ini punyaku bukan punyamu'],['He taught himself to read','Dia belajar membaca sendiri'],['They invited us to their house','Mereka mengundang kami ke rumah mereka']],
+ q:[['This letter is for ___.',['she','her','hers'],1,'Setelah preposisi pakai bentuk objek.'],['The owl cleaned ___ feathers.',['it’s','its','it'],1,'Milik: its tanpa apostrof.']]},
+{id:'verb',t:'Arena Gerak',g:'Verb',prof:'Profesor Wiratama',hook:'Tidak ada yang diam di arena ini. Tanpa verb, kalimatmu tidak akan bergerak.',formula:'Subject + Verb (+ Object)',
+ simple:'Verb menunjukkan aksi atau keadaan.',ex:[['','We practise a new spell.']],
+ extra:'<p><b>Verb pembantu (modal)</b> selalu diikuti bentuk dasar, tanpa to dan tanpa -s.</p>'+tbl([['Modal','Fungsi','Contoh'],['can','mampu','She can fly.'],['should','saran','You should rest.'],['must','harus','We must listen.'],['might','mungkin','It might rain.']])+'<p><b>Linking verb</b> (be, seem, become, feel) menghubungkan subjek dengan sifatnya: <i>The room feels cold.</i></p>',
+ potions:[['You should practise every day','Kamu sebaiknya latihan tiap hari'],['I did not go yesterday','Kemarin aku tidak pergi'],['The room feels cold tonight','Ruangan itu terasa dingin malam ini']],
+ q:[['She can ___ very well.',['sings','sing','to sing'],1,'Setelah modal pakai bentuk dasar.'],['I ___ what you mean.',['know','am knowing','knowing'],0,'Know adalah stative verb.']]},
+{id:'adjective',t:'Rumah Kaca Warna',g:'Adjective',prof:'Profesor Sekar',hook:'Tanaman di sini berubah rupa setiap kali diberi sifat baru.',formula:'Adjective + Noun  /  be + Adjective',
+ simple:'Adjective menjelaskan noun atau pronoun.',ex:[['','It is a quiet, old library.']],
+ extra:'<p><b>Membandingkan.</b></p>'+tbl([['Kata','Lebih','Paling'],['small','smaller than','the smallest'],['happy','happier than','the happiest'],['beautiful','more beautiful than','the most beautiful'],['good','better than','the best'],['bad','worse than','the worst']])+'<p><b>Sama dengan:</b> <i>as tall as</i>. Jangan ditumpuk: bukan <i>more easier</i>.</p>',
+ potions:[['She has a small wooden box','Dia punya kotak kayu kecil'],['This spell is easier than that one','Mantra ini lebih mudah daripada yang itu'],['I am interested in old stories','Aku tertarik pada cerita lama']],
+ q:[['This task is ___ than yesterday’s.',['easy','easier','more easier'],1,'easy → easier.'],['I feel ___ today.',['tiring','tired','tire'],1,'-ed untuk yang dirasakan.']]},
+{id:'adverb',t:'Ruang Jarum Jam',g:'Adverb',prof:'Profesor Sekar',hook:'Cepat, pelan, sering, jarang. Jarum di ruangan ini mengatur bagaimana segalanya terjadi.',formula:'Verb + Adverb  /  Frequency + Verb',
+ simple:'Adverb menjelaskan verb, adjective, atau adverb lain.',ex:[['','The candle burns slowly.']],
+ extra:tbl([['Membentuk adverb','Contoh'],['adjective + ly','quiet → quietly'],['akhiran y → ily','happy → happily'],['tidak beraturan','good → well'],['tetap sama','fast, hard, late']])+'<p><b>Urutan frekuensi:</b> always, usually, often, sometimes, rarely, never.</p><p><b>Urutan di akhir kalimat</b> umumnya cara, tempat, lalu waktu: <i>She sang beautifully in the hall last night.</i></p>',
+ potions:[['He always speaks very clearly','Dia selalu bicara dengan sangat jelas'],['She sang beautifully in the hall','Dia bernyanyi dengan indah di aula'],['I rarely sleep late','Aku jarang tidur larut']],
+ q:[['She dances ___.',['graceful','gracefully','grace'],1,'Menerangkan cara: adverb.'],['He is a ___ singer.',['good','well','goodly'],0,'Menerangkan noun: adjective.']]},
+{id:'linker',t:'Jembatan Penghubung',g:'Preposition & Conjunction',prof:'Profesor Damar',hook:'Jembatan ini hanya kokoh kalau setiap bagiannya tersambung dengan tepat.',formula:'Preposition + Noun  /  Klausa + Conjunction + Klausa',
+ simple:'Preposition menunjukkan posisi. Conjunction menyambung gagasan.',ex:[['','The cat sleeps under the table because it is warm.']],
+ extra:tbl([['Pasangan tetap','Arti'],['good at','pandai dalam'],['interested in','tertarik pada'],['afraid of','takut pada'],['depend on','bergantung pada'],['listen to','mendengarkan']])+'<p><b>FANBOYS</b> (for, and, nor, but, or, yet, so) menyambung dua kalimat setara.</p><p><b>however</b> dan <b>therefore</b> biasanya membuka kalimat baru dan diikuti koma: <i>It was late. However, I kept reading.</i></p>',
+ potions:[['The book is on the table','Buku itu ada di atas meja'],['I am good at drawing','Aku pandai menggambar'],['She stayed home because it rained','Dia di rumah karena hujan']],
+ q:[['She is afraid ___ the dark.',['with','of','to'],1,'afraid of.'],['It was raining, ___ we stayed inside.',['so','although','but'],0,'so menunjukkan akibat.']]},
+{id:'interjection',t:'Balai Seruan',g:'Interjection & Bedah Kalimat',prof:'Profesor Damar',hook:'Wah! Di balai terakhir ini semua kata yang sudah kamu pelajari berkumpul dalam satu kalimat.',formula:'Interjection, + Subject + Verb + Object',
+ simple:'Interjection adalah seruan spontan.',ex:[['','Wow, you finally did it!']],
+ extra:tbl([['Seruan','Dipakai saat'],['Wow!','kagum'],['Oops!','salah kecil'],['Ouch!','sakit'],['Hmm…','berpikir'],['Yay!','senang']])+'<p><b>Resep kalimat lengkap:</b> subjek, verb, objek, cara, tempat, waktu. <i>I read the letter carefully in my room last night.</i></p>',
+ potions:[['Wow you speak English very well','Wah bahasa Inggrismu bagus sekali'],['Oops I dropped my new wand','Aduh tongkat baruku jatuh'],['I read the letter carefully last night','Tadi malam aku membaca surat itu dengan teliti']],
+ q:[['“Ouch” dipakai saat…',['kagum','sakit','berpikir'],1,'Ouch untuk rasa sakit.'],['In “Oh, the old clock ticks loudly”, the verb is…',['old','ticks','loudly'],1,'Ticks adalah aksinya.']]}
+];
+const TOPICS=[...new Set(BUKU.map(p=>p.topic))];
+POS.forEach((r,i)=>{r.wing=0;r.pages=BUKU.filter(p=>p.topic===TOPICS[i]&&!p.doors)});
+ROOMS.forEach(r=>r.wing=1);
+const ALL=[...POS,...ROOMS];
+POS.forEach(r=>DUEL.push(...r.q));
+const DOORS=`<div class="parch center"><div class="kick">Mau didampingi langsung?</div><h3>Kelas di luar tembok sekolah</h3><a class="btn" style="display:inline-block;text-decoration:none" href="grammar-intensive.html">Grammar Intensive</a><a class="btn" style="display:inline-block;text-decoration:none" href="kelas-speaking.html">Speaking Intensive</a></div>`;
+const WANDS=['Kayu cendana, inti bulu burung hantu','Kayu cemara, inti serat bulan','Kayu jati, inti bara kunang-kunang','Kayu mawar, inti benang embun'];
+const OWL=['Satu kalimat bahasa Inggris tentang harimu lebih berguna daripada sepuluh rumus yang cuma dibaca.','Coba ucapkan kalimatnya keras-keras. Lidah juga perlu latihan.','Salah itu bahan ramuan. Catat, lalu ulangi besok.','Tonton satu adegan film tanpa subtitle, tangkap tiga kata.','Ganti bahasa di satu aplikasi ke English selama seminggu.','Tulis lima hal yang kamu lakukan kemarin, semuanya pakai V2.','Istirahat juga bagian dari belajar.'];
+const rank=()=>S.points>=200?'Penyihir Agung':S.points>=120?'Penyihir Muda':S.points>=50?'Murid Tingkat Dua':'Murid Baru';
+function status(){const e=$('#status');e.hidden=!S.house;if(S.house)e.textContent=`${HOUSES[S.house].n} · ${S.points} poin · ${rank()}`}
 
-    const breezeEl = document.getElementById("dandelionBreeze");
-    const foldLineEl = document.getElementById("dragFoldLine");
-    const viewportEl = document.getElementById("bookViewport");
-    const underSpreadEl = document.getElementById("underSpread");
-    const topSpreadEl = document.getElementById("topSpread");
+let timer;
+function show(html,tab){clearInterval(timer);view.innerHTML=`<section class="in">${html}</section>`;status();
+ const n=$('#nav');n.hidden=!S.house;n.innerHTML=[['hall','Aula'],['map','Peta'],['duel','Duel'],['scroll','Gulungan'],['book','Buku Mantra']].map(([k,l])=>`<button data-go="${k}" aria-current="${k===tab}">${l}</button>`).join('');scrollTo(0,0)}
+const on=(sel,fn)=>view.querySelectorAll(sel).forEach(el=>el.addEventListener('click',()=>fn(el)));
+$('#nav').addEventListener('click',e=>{const k=e.target.dataset.go;if(k)PAGES[k]()});
+const speak=t=>{if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)};
 
-    let leftIdx = 0;
+function letter(){show(`<div class="center"><div class="kick">Seekor burung hantu baru saja mampir</div><h1>Ada surat untukmu.</h1><p class="sub">Tulis namamu, lalu pecahkan segelnya.</p>
+<p style="margin-top:18px"><input type="text" id="nm" maxlength="24" placeholder="Namamu" aria-label="Namamu" value="${esc(S.name)}"></p>
+<button class="env" id="env" aria-label="Buka surat"><span class="seal">D</span><span class="addr" id="addr">Kepada calon murid</span></button></div>`);
+ const nm=$('#nm'),set=()=>$('#addr').textContent=nm.value.trim()?'Kepada '+nm.value.trim()+', di tempat':'Kepada calon murid';nm.oninput=set;set();
+ $('#env').onclick=()=>{if(!nm.value.trim()){nm.focus();return}S.name=nm.value.trim();save();opened()}}
+function opened(){show(`<div class="parch center"><div class="kick">Akademi Dyandra · Sekolah Sihir Bahasa</div><h2>${esc(S.name)} yang terhormat,</h2>
+<p>Dengan gembira kami kabarkan bahwa kamu <b>diterima</b> di Akademi Dyandra. Di sini kata adalah mantra, kalimat adalah ramuan, dan salah ucap hanya berarti kamu sedang berlatih.</p>
+<p style="margin-top:10px">Bawalah rasa ingin tahumu. Tongkat akan memilihmu setelah Cermin Penentu berbicara.</p><p style="margin-top:14px"><i>Kepala Sekolah</i></p>
+<button class="btn" id="go">Menuju Cermin Penentu</button></div>`);$('#go').onclick=()=>mirror(0,{lentera:0,kompas:0,tinta:0,gema:0})}
 
-    const breezeCoords = [
-      { top: "9%", left: "4%", rot: -14 },
-      { top: "24%", left: "94%", rot: 18 },
-      { top: "72%", left: "3%", rot: 16 },
-      { top: "84%", left: "95%", rot: -22 }
-    ];
+const QS=[
+['Sebuah pintu terkunci di lorong. Kamu…',['Membaca tulisan di bingkainya dulu','Langsung mengetuk dan menyapa','Mencatat ciri-cirinya','Menempelkan telinga']],
+['Cara paling enak mengingat kata baru?',['Paham asal-usulnya','Dipakai ngobrol','Ditulis berulang','Didengar di lagu']],
+['Di kelas, kamu biasanya…',['Memeriksa jawaban dua kali','Angkat tangan duluan','Membuat catatan rapi','Menyimak baik-baik']],
+['Hadiah yang kamu pilih?',['Lentera yang tak pernah padam','Kompas menuju hal baru','Pena yang tak pernah kering','Kotak musik bersuara']],
+['Yang paling bikin kamu takut?',['Salah paham','Diam saat ingin bicara','Lupa apa yang dipikirkan','Nggak didengar']]];
+function mirror(i,sc){const [q,o]=QS[i],keys=Object.keys(HOUSES);
+ show(`<div class="mirror"><div class="kick">Cermin Penentu · ${i+1} dari ${QS.length}</div><p class="q">“${q}”</p>${o.map((t,k)=>`<button class="opt" data-k="${keys[k]}">${t}</button>`).join('')}</div>`);
+ on('.opt',el=>{sc[el.dataset.k]++;if(i<QS.length-1)return mirror(i+1,sc);
+  const max=Math.max(...Object.values(sc)),top=keys.filter(k=>sc[k]===max);
+  S.house=top[(S.name.length)%top.length];S.wand=WANDS[keys.indexOf(S.house)];save();ceremony()})}
+function ceremony(){const h=HOUSES[S.house];show(`<div class="center"><div class="kick">Cermin berkilau, seluruh aula hening…</div><div style="width:200px;margin:22px auto;--c:${h.c}" class="banner">${crest(S.house)}<b>${h.n}</b><small>${h.m}</small></div><h1>Asrama ${h.n}!</h1><p class="sub">${h.d}</p><p style="margin-top:16px">Tongkatmu: <b>${S.wand}</b></p><button class="btn" id="go">Masuk Aula Besar</button></div>`);$('#go').onclick=hall}
 
-    function initBreeze() {
-      breezeEl.innerHTML = breezeCoords
-        .map(
-          (c, i) =>
-            `<div class="breeze-seed" id="bseed-${i}" style="top:${c.top};left:${c.left};transform:rotate(${c.rot}deg)">${SEED_SVG}</div>`
-        )
-        .join("");
-    }
+function hall(){const h=HOUSES[S.house],n=Object.keys(S.done).length;
+ show(`<div class="center"><div class="kick">Aula Besar</div><h1>Selamat datang, ${esc(S.name)}.</h1><p class="sub">Lilin-lilin menyala untuk murid Asrama ${h.n}. Tongkatmu: ${S.wand.toLowerCase()}.</p></div>
+<div class="houses">${Object.entries(HOUSES).map(([k,x])=>`<div class="banner ${k===S.house?'me':''}" style="--c:${x.c}">${crest(k)}<b>${x.n}</b><small>${x.m}</small></div>`).join('')}</div>
+<div class="parch"><div class="kick">Pos Burung Hantu · pesan hari ini</div><p style="margin-top:6px;font-size:1.2rem"><i>${OWL[new Date().getDate()%OWL.length]}</i></p></div>
+<div class="parch center"><h3>Pelajaran selesai: ${n} dari ${ALL.length}</h3><p>${n<ALL.length?'Sayap Kata dan Menara Waktu menunggumu.':'Seksi Terlarang di perpustakaan sudah terbuka.'}</p><button class="btn" id="go">Buka peta sekolah</button></div>`,'hall');$('#go').onclick=map}
 
-    function driftBreeze(idx) {
-      breezeCoords.forEach((c, i) => {
-        const el = document.getElementById(`bseed-${i}`);
-        if (!el) return;
-        const dx = ((idx + i) % 3 - 1) * 18;
-        const dy = ((idx + i * 2) % 3 - 1) * 14;
-        el.style.transform = `translate(${dx}px, ${dy}px) rotate(${c.rot + idx * 8}deg)`;
-      });
-    }
+const icon=(k)=>`<svg viewBox="0 0 48 48" fill="none" stroke="#6d1f2c" stroke-width="2.2" aria-hidden="true">${k==='book'?'<path d="M6 10c8-4 14-2 18 2 4-4 10-6 18-2v28c-8-3-14-1-18 3-4-4-10-6-18-3zM24 12v29"/>':'<path d="M14 44V20l10-14 10 14v24zM10 44h28"/><circle cx="24" cy="25" r="6"/><path d="M24 21v4l3 2"/>'}</svg>`;
+function map(){const open=ALL.every(r=>S.done[r.id]);
+ const wing=w=>ALL.map((r,i)=>{if(r.wing!==w)return '';const lock=i>0&&ALL[i-1].wing===w&&!S.done[ALL[i-1].id];
+  return `<button class="parch room ${lock?'lock':''}" data-r="${i}" ${lock?'disabled':''}>${S.done[r.id]?'<span class="done">LULUS</span>':''}${icon(w?'':'book')}<h3>${r.t}</h3><p>${r.g}${lock?' · terkunci':''}</p></button>`}).join('');
+ show(`<div class="center"><div class="kick">Peta Sekolah</div><h2>Mau ke ruangan mana?</h2><p class="sub">Di tiap sayap, ruangan berikutnya terbuka setelah ramuan di ruangan sebelumnya jadi.</p></div>
+<h2 class="center" style="margin-top:22px">Sayap Kata</h2><p class="sub center">Tujuh ruang Parts of Speech</p><div class="map">${wing(0)}</div>
+<h2 class="center" style="margin-top:22px">Menara Waktu</h2><p class="sub center">Tiga tenses dasar</p><div class="map">${wing(1)}<button class="parch room ${open?'':'lock'}" id="res" ${open?'':'disabled'}>${icon('book')}<h3>Seksi Terlarang</h3><p>${open?'Soal tingkat tinggi':'Luluskan semua ruangan dulu'}</p></button></div>${DOORS}`,'map');
+ on('[data-r]',el=>{const i=+el.dataset.r;ALL[i].pages?scrolls(i,0):lesson(i)});$('#res').onclick=()=>duel(RESTRICTED,'res','Seksi Terlarang',20)}
 
-    function isMobile() {
-      return window.innerWidth <= 880;
-    }
+/* ruang Parts of Speech: gulungan demi gulungan */
+function scrolls(i,n){const r=ALL[i],book=r.pages.filter(p=>!p.quiz),exam=r.pages.find(p=>p.quiz),total=book.length+2;
+ let title,body='';
+ if(n<book.length){const p=book[n];title=p.title;
+  body=(p.paragraphs||[]).map(x=>`<p style="margin:8px 0">${x}</p>`).join('')+
+  (p.points||[]).map(x=>`<div style="border-top:1px solid rgba(90,60,20,.35);padding:10px 0"><h3>${x.name}</h3><div class="kick">${x.tag}</div><p>${x.desc}</p><p><i>${x.ex}</i> <button class="speak" data-say="${esc(x.ex.replace(/<[^>]+>/g,''))}">Dengar</button></p></div>`).join('')+
+  (p.note?`<div class="formula" style="font-family:'EB Garamond',serif;font-weight:400;text-align:left">${typeof p.note==='string'?p.note:'<b>Awas jebakan.</b> '+p.note.text}</div>`:'')+
+  (p.quote?`<p class="center" style="margin-top:12px"><i>“${p.quote}”</i></p>`:'');
+ }else if(n===book.length){title='Tambahan dari '+r.prof;body=r.extra}
+ else{title='Ujian kecil';const q=exam.quiz,opts=q.pilgan.options.map(o=>o).sort(()=>Math.random()-.5);
+  body=`<p><b>${q.pilgan.prompt.replace('1. [Pilgan] ','')}</b></p>${opts.map(o=>`<button class="opt" data-ok="${o.ok?1:0}" data-fb="${esc(o.fb)}">${o.label}</button>`).join('')}<p class="fb" id="fb" aria-live="polite"></p>`+
+  ['uraian','essay'].map(k=>`<p style="margin-top:14px"><b>${q[k].prompt.replace(/^\d\. \[\w+\] /,'')}</b></p><textarea aria-label="Jawabanmu" style="width:100%;min-height:70px;font:inherit;padding:8px;background:#fff8e6;border:1px solid #8a6a35;border-radius:4px"></textarea><button class="speak" data-show="${k}">Lihat contoh jawaban</button><p data-ans="${k}" hidden><i>${q[k].sample}</i></p>`).join('')}
+ show(`<div class="parch"><div class="kick">${r.t} · ${r.g} · gulungan ${n+1} dari ${total}</div><h2>${title}</h2>${n===0?`<div class="prof">${PROF}<div class="say"><b>${r.prof}</b><br>${r.hook}</div></div>`:''}${body}
+<div class="center" style="margin-top:16px">${n?'<button class="btn ghost" id="prev">Sebelumnya</button>':''}<button class="btn" id="nx">${n<total-1?'Gulungan berikutnya':'Turun ke Kelas Ramuan'}</button></div></div>`,'map');
+ on('[data-say]',el=>speak(el.dataset.say));on('[data-show]',el=>view.querySelector(`[data-ans="${el.dataset.show}"]`).hidden=false);
+ on('.opt',el=>{view.querySelectorAll('.opt').forEach(o=>o.classList.remove('r','w'));el.classList.add(el.dataset.ok==='1'?'r':'w');$('#fb').textContent=el.dataset.fb});
+ if($('#prev'))$('#prev').onclick=()=>scrolls(i,n-1);$('#nx').onclick=()=>n<total-1?scrolls(i,n+1):potion(i,0)}
 
-    function getStep() {
-      return isMobile() ? 1 : 2;
-    }
+function lesson(i,layer='simple'){const r=ALL[i];
+ show(`<div class="parch"><div class="kick">${r.t}</div><h2>${r.g}</h2><div class="prof">${PROF}<div class="say"><b>${r.prof}</b><br>${r.hook}</div></div>
+<div class="formula">${r.formula}</div>
+<div class="tabs">${[['simple','Versi simpel'],['full','Versi lengkap'],['daily','Sehari-hari']].map(([k,l])=>`<button data-l="${k}" aria-pressed="${k===layer}">${l}</button>`).join('')}</div>
+<div id="layer">${r[layer]}</div>
+<table><tr><th></th><th>Contoh</th><th></th></tr>${r.ex.map(e=>`<tr><td><b>${e[0]}</b></td><td>${e[1]}<br><i>${e[2]}</i></td><td><button class="speak" data-say="${esc(e[1])}">Dengar</button></td></tr>`).join('')}</table>
+<div class="center"><button class="btn" id="brew">Turun ke Kelas Ramuan</button></div></div>`,'map');
+ on('[data-l]',el=>lesson(i,el.dataset.l));on('[data-say]',el=>speak(el.dataset.say));$('#brew').onclick=()=>potion(i,0)}
 
-    function nextTopicIndex() {
-      const currentTopic = PAGES[leftIdx]?.topic;
-      const idx = PAGES.findIndex((p, i) => i > leftIdx && p.topic !== currentTopic);
-      return idx !== -1 ? idx : 0;
-    }
+function potion(i,n){const r=ALL[i],[sent,mean]=r.potions[n],words=sent.split(' ');
+ let pool=words.map((w,k)=>({w,k})),pick=[];
+ do pool.sort(()=>Math.random()-.5); while(pool.map(x=>x.w).join(' ')===sent);
+ show(`<div class="parch center"><div class="kick">Kelas Ramuan · ${r.g} · ${n+1} dari ${r.potions.length}</div><h3>“${mean}”</h3><p>Masukkan bahan ke kuali sesuai urutan kalimat.</p>
+<div class="cauld" id="cd"><svg viewBox="0 0 200 170" aria-hidden="true"><path d="M30 50c-24 40-8 100 70 100s94-60 70-100z" fill="#232032"/><ellipse cx="100" cy="50" rx="76" ry="18" fill="#3b3752"/><ellipse class="liq" id="liq" cx="100" cy="51" rx="65" ry="12" fill="#6b5b95"/><path d="M55 145l-12 20M145 145l12 20" stroke="#232032" stroke-width="10"/></svg></div>
+<div class="vials" id="picked"></div><div class="vials" id="pool"></div><p class="fb" id="fb" aria-live="polite"></p><button class="btn ghost" id="reset">Kosongkan kuali</button><button class="btn" id="next" hidden></button></div>`,'map');
+ const draw=()=>{for(const [id,list] of [['pool',pool],['picked',pick]]){$('#'+id).innerHTML=list.map(x=>`<button class="vial" data-k="${x.k}" data-from="${id}">${x.w}</button>`).join('')}};
+ const solved=()=>pick.map(x=>x.w).join(' ')===sent;
+ view.querySelector('section').addEventListener('click',e=>{const b=e.target.closest('.vial');if(!b||!$('#next').hidden)return;
+  const from=b.dataset.from==='pool'?pool:pick,to=from===pool?pick:pool;to.push(...from.splice(from.findIndex(x=>x.k==b.dataset.k),1));draw();
+  $('#fb').textContent='';$('#liq').style.fill='#6b5b95';
+  if(pool.length)return;
+  if(solved()){const got=award(`p-${r.id}-${n}`,10);$('#liq').style.fill='#4fd07a';for(let k=0;k<6;k++)$('#cd').insertAdjacentHTML('beforeend',`<span class="bub" style="left:${50+k*24}px;animation-delay:${k*.3}s"></span>`);
+   $('#fb').className='fb ok';$('#fb').textContent=`Ramuan jadi! ${got?'+'+got+' poin':'(poin sudah pernah didapat)'}`;speak(sent);
+   const nx=$('#next');nx.hidden=false;$('#reset').hidden=true;const last=n===r.potions.length-1;nx.textContent=last?'Selesaikan pelajaran':'Ramuan berikutnya';
+   nx.onclick=()=>{if(!last)return potion(i,n+1);S.done[r.id]=1;save();map()}}
+  else{$('#liq').style.fill='#c23b3b';const cd=$('#cd');cd.classList.remove('shake');void cd.offsetWidth;cd.classList.add('shake');
+   const at=pick.findIndex((x,k)=>x.w!==words[k]);$('#fb').className='fb no';$('#fb').textContent=`Meletup! Coba periksa bahan ke-${at+1}. Ingat: ${r.formula}.`;
+   if(!S.wrong.includes(sent)){S.wrong.push(sent);save()}}});
+ $('#reset').onclick=()=>{pool=pool.concat(pick);pick=[];$('#fb').textContent='';$('#liq').style.fill='#6b5b95';draw()};draw()}
 
-    function renderLeaf(page, sideClass, isRight) {
-      if (!page) return `<section class="page-leaf ${sideClass}"></section>`;
+function duel(set,id,title,sec){
+ show(`<div class="parch center"><div class="kick">${title||'Klub Duel'}</div><h2>${set?'Hanya untuk yang sudah lulus.':'Angkat tongkatmu.'}</h2><p>Jawab sebelum mantra lawan mengenaimu. Tiap soal ${sec||15} detik.</p><button class="btn" id="start">Mulai duel</button></div>`,set?'map':'duel');
+ const qs=set||[...DUEL].sort(()=>Math.random()-.5).slice(0,8),T=sec||15;let i=0,score=0;
+ const ask=()=>{const [q,o,a,why]=qs[i];
+  show(`<div class="parch"><div class="kick">${title||'Klub Duel'} · ${i+1} dari ${qs.length}</div><div class="bar"><i id="t"></i></div><h3>${q}</h3>${o.map((t,k)=>[t,k]).sort(()=>Math.random()-.5).map(([t,k])=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}<p class="fb" id="fb" aria-live="polite"></p><div class="center"><button class="btn" id="next" hidden>Lanjut</button></div></div>`,set?'map':'duel');
+  let left=T*10,over=false;
+  const end=k=>{if(over)return;over=true;clearInterval(timer);view.querySelector(`.opt[data-k="${a}"]`).classList.add('r');
+   if(k===a){score++;$('#fb').textContent='Mantramu kena! '+why;$('#fb').className='fb ok'}
+   else{if(k!=null)view.querySelector(`.opt[data-k="${k}"]`).classList.add('w');$('#fb').textContent=(k==null?'Waktu habis. ':'Meleset. ')+why;$('#fb').className='fb no';const s=q.replace('___',o[a]);if(!S.wrong.includes(s)){S.wrong.push(s);save()}}
+   $('#next').hidden=false};
+  timer=setInterval(()=>{left--;$('#t').style.width=left/(T*10)*100+'%';if(left<=0)end(null)},100);
+  on('.opt',el=>end(+el.dataset.k));
+  $('#next').onclick=()=>{if(++i<qs.length)return ask();const got=score>=Math.ceil(qs.length*.7)?award('duel-'+(id||'main'),id?50:30):0;
+   show(`<div class="parch center"><div class="kick">Duel selesai</div><h2>${score} dari ${qs.length}</h2><p>${score>=Math.ceil(qs.length*.7)?'Kamu menang.'+(got?' +'+got+' poin.':''):'Belum menang. Buka buku mantra, lalu tantang lagi.'}</p><button class="btn" id="again">Duel lagi</button></div>`,set?'map':'duel');$('#again').onclick=()=>duel(set,id,title,sec)}};
+ $('#start').onclick=ask}
 
-      let html = "";
-      if (page.paragraphs) {
-        html += page.paragraphs.map((p) => `<p>${p}</p>`).join("");
-      }
+function scroll_(){const parts=SCROLL.split(' ');let found=0;const total=parts.filter(p=>p.includes('*')).length;
+ show(`<div class="parch"><div class="kick">Gulungan Terkutuk</div><h2>Ada ${total} kata yang dikutuk.</h2><p>Ketuk kata yang salah untuk mematahkan kutukannya.</p><p style="font-size:1.25rem;line-height:2.3;margin-top:12px">${parts.map((p,k)=>`<button class="w8" data-k="${k}">${p.includes('*')?p.split('*')[0]:p}</button>`).join(' ')}</p><p class="fb" id="fb" aria-live="polite">0 dari ${total} dipatahkan</p></div>`,'scroll');
+ on('.w8',el=>{const p=parts[el.dataset.k];if(el.classList.contains('hit'))return;
+  if(p.includes('*')){el.textContent=p.split('*')[1];el.classList.remove('miss');el.classList.add('hit');found++;$('#fb').textContent=`${found} dari ${total} dipatahkan`;
+   if(found===total){const g=award('scroll',30);$('#fb').textContent='Kutukan lenyap!'+(g?' +30 poin':'')}}
+  else el.classList.add('miss')})}
 
-      if (page.note) {
-        if (typeof page.note === "string") {
-          html += `<div class="note-box">${page.note}</div>`;
-        } else {
-          html += `<div class="note-box ${page.note.caution ? "caution" : ""}">${page.note.text}</div>`;
-        }
-      }
+function book(){const cards=ALL.filter(r=>S.done[r.id]);
+ show(`<div class="center"><div class="kick">Buku Mantra</div><h2>Mantra yang sudah kamu kuasai</h2><p class="sub">Ketuk kartu untuk membaliknya.</p></div><div class="cards" style="margin-top:16px">${cards.length?cards.map(r=>`<button class="spell" data-r="${r.id}" data-f="0"><h3>${r.g}</h3><p>${r.formula}</p></button>`).join(''):'<div class="parch center" style="grid-column:1/-1">Masih kosong. Lulus satu ruangan untuk mendapat mantra pertama.</div>'}</div>
+<div class="parch"><div class="kick">Catatan Kutukan · untuk diulang</div>${S.wrong.length?'<ul style="padding-left:20px;margin-top:6px">'+S.wrong.map(w=>`<li>${esc(w)} <button class="speak" data-say="${esc(w)}">Dengar</button></li>`).join('')+'</ul><button class="btn ghost" id="clr">Kosongkan catatan</button>':'<p>Belum ada.</p>'}</div>
+<div class="center"><button class="btn ghost" id="reset">Ulang dari surat pertama</button></div>`,'book');
+ on('.spell',el=>{const r=ALL.find(x=>x.id===el.dataset.r),f=el.dataset.f==='1';el.dataset.f=f?'0':'1';el.innerHTML=f?`<h3>${r.g}</h3><p>${r.formula}</p>`:`<p>${r.simple}</p><p><i>${r.ex[0][1]}</i></p>`});
+ on('[data-say]',el=>speak(el.dataset.say));
+ if($('#clr'))$('#clr').onclick=()=>{S.wrong=[];save();book()};
+ $('#reset').onclick=()=>{if(!confirm('Hapus semua progres akademi di perangkat ini?'))return;S={name:'',house:'',wand:'',points:0,done:{},wrong:[],won:{}};save();letter()}}
 
-      if (page.points) {
-        html += `
-          <div class="anatomy-list">
-            ${page.points
-              .map(
-                (pt) => `
-              <div class="anatomy-row">
-                <div class="anatomy-top">
-                  <span class="anatomy-title">${pt.name}</span>
-                  <span class="anatomy-tag">${pt.tag}</span>
-                </div>
-                <p style="margin:0 0 4px;">${pt.desc}</p>
-                <div class="sample-sentence">${pt.ex}</div>
-              </div>
-            `
-              )
-              .join("")}
-          </div>
-        `;
-      }
-
-      if (page.quiz) {
-        const q = page.quiz;
-        html += `
-          <div class="exercise-item">
-            <span class="exercise-tag">Pilihan Ganda</span>
-            <p class="exercise-q">${q.pilgan.prompt}</p>
-            <div class="option-group">
-              ${q.pilgan.options
-                .map(
-                  (opt, idx) =>
-                    `<button type="button" class="opt-btn" data-pg="${page.pageNo}-${idx}">${opt.label}</button>`
-                )
-                .join("")}
-            </div>
-            <div class="reply-line" id="r-pg-${page.pageNo}">Pilih salah satu jawaban.</div>
-          </div>
-
-          <div class="exercise-item">
-            <span class="exercise-tag">Uraian</span>
-            <p class="exercise-q">${q.uraian.prompt}</p>
-            <input type="text" class="field-uraian" id="f-ur-${page.pageNo}" placeholder="Tulis jawabanmu di sini..." />
-            <div class="action-line">
-              <button type="button" class="small-act" data-ur="${page.pageNo}">Cek Jawaban</button>
-            </div>
-            <div class="reply-line" id="r-ur-${page.pageNo}"></div>
-          </div>
-
-          <div class="exercise-item">
-            <span class="exercise-tag">Essay</span>
-            <p class="exercise-q">${q.essay.prompt}</p>
-            <textarea class="field-essay" id="f-es-${page.pageNo}" placeholder="Tulis kalimat/paragrafmu..."></textarea>
-            <div class="action-line">
-              <button type="button" class="small-act outline" data-es="${page.pageNo}">Contoh Jawaban</button>
-            </div>
-            <div class="reply-line" id="r-es-${page.pageNo}"></div>
-          </div>
-        `;
-      }
-
-      if (page.doors) {
-        html += `
-          <div class="class-doors">
-            <div class="class-door">
-              <span class="exercise-tag" style="color:var(--sage);">Beranda Kelas</span>
-              <h3>Grammar Intensif</h3>
-              <p>Halaman penjelasan program Grammar Intensive, alur 4 sesi, dan detail pendaftaran.</p>
-              <a class="door-link" href="grammar-intensive.html">Ke Beranda Grammar Intensif →</a>
-            </div>
-            <div class="class-door">
-              <span class="exercise-tag">Beranda Kelas</span>
-              <h3>Speaking Intensif</h3>
-              <p>Halaman penjelasan program Speaking Intensif, alur praktik bicara, dan detail pendaftaran.</p>
-              <a class="door-link" href="kelas-speaking.html">Ke Beranda Speaking Intensif →</a>
-            </div>
-          </div>
-        `;
-      }
-
-      if (page.quote) {
-        html += `<div class="marginal-quote">${page.quote}</div>`;
-      }
-
-      const art = isRight
-        ? `<div class="dandelion-art top-r">${SEED_SVG}</div>`
-        : `<div class="dandelion-art bottom-l">${PLANT_SVG}</div>`;
-
-      const nextTopic = nextTopicIndex();
-
-      return `
-        <section class="page-leaf ${sideClass}">
-          ${art}
-          <div>
-            <div class="running-head">
-              <span>${page.part}</span>
-              <span>${page.pageNo} / ${PAGES.length}</span>
-            </div>
-            <h2 class="leaf-heading">${page.title}</h2>
-            ${html}
-          </div>
-          <div class="leaf-footer">
-            <span>${page.step}</span>
-            ${
-              !isRight || isMobile()
-                ? `<button type="button" class="chapter-pick" data-jump="${nextTopic}">${PAGES[nextTopic].topic} ▸</button>`
-                : `<button type="button" class="turn-control" id="nextTurnBtn" ${
-                    leftIdx + getStep() >= PAGES.length ? "disabled" : ""
-                  }>Balik →</button>`
-            }
-          </div>
-        </section>
-      `;
-    }
-
-    function bindPageEvents(page) {
-      if (!page || !page.quiz) return;
-      const q = page.quiz;
-
-      document.querySelectorAll(`[data-pg^="${page.pageNo}-"]`).forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.getAttribute("data-pg").split("-")[1]);
-          const opt = q.pilgan.options[idx];
-          document.querySelectorAll(`[data-pg^="${page.pageNo}-"]`).forEach((b) => b.classList.remove("right", "wrong"));
-          btn.classList.add(opt.ok ? "right" : "wrong");
-          document.getElementById(`r-pg-${page.pageNo}`).textContent = opt.fb;
-        });
-      });
-
-      const urBtn = document.querySelector(`[data-ur="${page.pageNo}"]`);
-      if (urBtn) {
-        urBtn.addEventListener("click", () => {
-          document.getElementById(`r-ur-${page.pageNo}`).textContent = q.uraian.sample;
-        });
-      }
-
-      const esBtn = document.querySelector(`[data-es="${page.pageNo}"]`);
-      if (esBtn) {
-        esBtn.addEventListener("click", () => {
-          document.getElementById(`r-es-${page.pageNo}`).textContent = q.essay.sample;
-        });
-      }
-    }
-
-    function renderUnder(targetIdx) {
-      if (targetIdx < 0 || targetIdx >= PAGES.length) {
-        underSpreadEl.innerHTML = "";
-        return;
-      }
-      if (isMobile()) {
-        underSpreadEl.innerHTML = renderLeaf(PAGES[targetIdx], "leaf-l", false);
-      } else {
-        underSpreadEl.innerHTML =
-          renderLeaf(PAGES[targetIdx], "leaf-l", false) +
-          renderLeaf(PAGES[targetIdx + 1], "leaf-r", true);
-      }
-    }
-
-    function turnTo(targetIdx, dir = 1) {
-      if (targetIdx < 0 || targetIdx >= PAGES.length || targetIdx === leftIdx) return;
-      renderUnder(targetIdx);
-      topSpreadEl.classList.remove("instant");
-      topSpreadEl.style.transform = `translateX(${-dir * 95}px) rotateY(${dir * -14}deg)`;
-      topSpreadEl.style.opacity = "0.35";
-
-      setTimeout(() => {
-        leftIdx = targetIdx;
-        topSpreadEl.classList.add("instant");
-        topSpreadEl.style.transform = "none";
-        topSpreadEl.style.opacity = "1";
-        underSpreadEl.innerHTML = "";
-        renderBook();
-        driftBreeze(leftIdx);
-        requestAnimationFrame(() => topSpreadEl.classList.remove("instant"));
-      }, 210);
-    }
-
-    function renderBook() {
-      if (isMobile()) {
-        const p = PAGES[leftIdx];
-        topSpreadEl.innerHTML = renderLeaf(p, "leaf-l", false);
-        bindPageEvents(p);
-      } else {
-        const pL = PAGES[leftIdx];
-        const pR = PAGES[leftIdx + 1];
-        topSpreadEl.innerHTML = renderLeaf(pL, "leaf-l", false) + renderLeaf(pR, "leaf-r", true);
-        bindPageEvents(pL);
-        bindPageEvents(pR);
-      }
-
-      const nextTurnBtn = document.getElementById("nextTurnBtn");
-      if (nextTurnBtn) {
-        nextTurnBtn.addEventListener("click", () => {
-          const nxt = Math.min(PAGES.length - (isMobile() ? 1 : 2), leftIdx + getStep());
-          turnTo(nxt, 1);
-        });
-      }
-
-      topSpreadEl.querySelectorAll("[data-jump]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = Number(btn.getAttribute("data-jump"));
-          turnTo(target, target > leftIdx ? 1 : -1);
-        });
-      });
-    }
-
-    // Swipe / drag paper following finger or cursor
-    let isDragging = false;
-    let startX = 0;
-    let dx = 0;
-    let targetStep = 0;
-
-    function ignoreControl(el) {
-      return Boolean(el.closest("button, a, input, textarea"));
-    }
-
-    viewportEl.addEventListener("pointerdown", (e) => {
-      if (ignoreControl(e.target)) return;
-      isDragging = true;
-      startX = e.clientX;
-      dx = 0;
-      targetStep = 0;
-      viewportEl.classList.add("dragging");
-      topSpreadEl.classList.add("instant");
-    });
-
-    window.addEventListener("pointermove", (e) => {
-      if (!isDragging) return;
-      dx = e.clientX - startX;
-      const step = getStep();
-
-      if (dx < -12 && leftIdx + step < PAGES.length) {
-        targetStep = Math.min(step, PAGES.length - 1 - leftIdx);
-        renderUnder(leftIdx + targetStep);
-      } else if (dx > 12 && leftIdx - step >= 0) {
-        targetStep = -step;
-        renderUnder(leftIdx + targetStep);
-      } else {
-        targetStep = 0;
-        underSpreadEl.innerHTML = "";
-      }
-
-      const clamped = Math.max(-260, Math.min(260, dx));
-      const rotY = (clamped / 260) * -15;
-      const skewY = (clamped / 260) * 1.6;
-      topSpreadEl.style.transform = `translateX(${clamped * 0.44}px) rotateY(${rotY}deg) skewY(${skewY}deg)`;
-      topSpreadEl.style.boxShadow = `${-clamped * 0.08}px 16px 32px rgba(28, 18, 12, 0.24)`;
-
-      if (Math.abs(dx) > 10) {
-        foldLineEl.style.opacity = "1";
-        foldLineEl.style.left = `${e.clientX - 21}px`;
-      } else {
-        foldLineEl.style.opacity = "0";
-      }
-    });
-
-    function finishDrag() {
-      if (!isDragging) return;
-      isDragging = false;
-      viewportEl.classList.remove("dragging");
-      topSpreadEl.classList.remove("instant");
-      foldLineEl.style.opacity = "0";
-
-      if (Math.abs(dx) > 72 && targetStep !== 0) {
-        const nextIndex = leftIdx + targetStep;
-        const dir = targetStep > 0 ? 1 : -1;
-        topSpreadEl.style.transform = `translateX(${-dir * 125}px) rotateY(${dir * -18}deg)`;
-        topSpreadEl.style.opacity = "0.25";
-
-        setTimeout(() => {
-          leftIdx = nextIndex;
-          topSpreadEl.classList.add("instant");
-          topSpreadEl.style.transform = "none";
-          topSpreadEl.style.opacity = "1";
-          topSpreadEl.style.boxShadow = "none";
-          underSpreadEl.innerHTML = "";
-          renderBook();
-          driftBreeze(leftIdx);
-          requestAnimationFrame(() => topSpreadEl.classList.remove("instant"));
-        }, 180);
-      } else {
-        topSpreadEl.style.transform = "none";
-        topSpreadEl.style.boxShadow = "none";
-        underSpreadEl.innerHTML = "";
-      }
-
-      dx = 0;
-      targetStep = 0;
-    }
-
-    window.addEventListener("pointerup", finishDrag);
-    window.addEventListener("pointercancel", finishDrag);
-    window.addEventListener("resize", renderBook);
-
-    initBreeze();
-    renderBook();
-  </script>
+const PAGES={hall,map,duel:()=>duel(),scroll:scroll_,book};
+if(S.house&&!HOUSES[S.house])S.house='';
+S.house?hall():letter();
+})();
+</script>
 </body>
 </html>
