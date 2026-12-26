@@ -26,7 +26,250 @@ body{background:radial-gradient(circle at 80% 0,#4B3568,transparent 45%),radial-
 .type{font:400 clamp(4.6rem,22vw,9rem)/1 'Newsreader',serif;letter-spacing:.04em;color:#F4D37E;text-align:center}
 .axis{margin-top:22px} .axis header{display:flex;justify-content:space-between;font-size:.86rem;gap:10px} .axis .track{height:14px;border-radius:14px;background:#ffffff1f;margin-top:6px;display:flex;overflow:hidden} .axis .track i{background:#F4D37E}
 .small{font-size:.82rem;color:#A79FBC;margin-top:24px;text-align:center} .warn{color:#F4B6A6;text-align:center;margin-top:12px;min-height:1.4em}
+
+.stagebox{width:min(320px,86vw);height:320px;margin:10px auto 0;cursor:pointer;border-radius:50%;background:radial-gradient(circle,#ffffff 0,#F6E9C4 52%,transparent 71%)}
+.podium{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end;margin-top:26px}
+.podium button{background:#ffffff10;border:1px solid #ffffff24;border-radius:60px 60px 10px 10px;color:inherit;cursor:pointer;padding:8px 2px 12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-family:inherit;min-width:0}
+.podium button i{display:block;width:100%;aspect-ratio:1;font-style:normal} .podium button i img,.podium button i svg{width:100%;height:100%} .podium b{font:400 clamp(.95rem,4vw,1.5rem) 'Newsreader',serif} .podium small{font-size:.68rem;color:#C9C1DC} .podium em{font:italic 700 clamp(1.3rem,5vw,2rem) 'Newsreader',serif;color:#F4D37E}
+.podium .r1{min-height:250px;background:linear-gradient(#F4D37E,#C99A3E);color:#1B1730;border-color:#F4D37E} .podium .r1 em,.podium .r1 small{color:#1B1730} .podium .r2{min-height:205px} .podium .r3{min-height:180px} .podium .r4{min-height:155px} .podium .r5{min-height:135px} .podium button.on{outline:2px solid #FFF6D6;outline-offset:3px}
+.pick{margin-top:14px;text-align:center;font:italic 1.1rem 'Newsreader',serif;color:#D9D3E6;min-height:3.4em}
+.sec{margin-top:54px;border-top:1px solid #ffffff2e;padding-top:22px} .sec>p{color:#C9C1DC;margin-top:6px}
+.why{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:24px 0;border-bottom:1px solid #ffffff1f} .why>b{font:italic 400 clamp(3.4rem,13vw,5.4rem)/1 'Newsreader',serif;color:#F4D37E;min-width:.9em;text-align:center} .why h3{font:400 1.45rem 'Newsreader',serif} .why p{color:#D9D3E6;font-size:.95rem;margin-top:6px}
+.said{margin-top:10px;border-left:2px solid #F4D37E;padding-left:12px;font:italic 1rem/1.6 'Newsreader',serif;color:#C9C1DC}
+.fn{background:#FBF7EE;color:#1B1730;border-radius:6px 44px 6px 6px;padding:26px clamp(18px,4vw,34px);margin-top:18px} .fn header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap} .fn header b{font:italic 3.4rem/1 'Newsreader',serif;color:#4E3359} .fn h3{font:400 1.6rem 'Newsreader',serif} .fn .tag{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8A4E72}
+.fn p{margin-top:10px;font-size:.95rem} .fn dl{margin-top:14px;border-top:1px solid #DDD3C0} .fn dt{font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#2F7A6B;margin-top:12px} .fn dd{font:400 1.05rem/1.6 'Newsreader',serif}
+.power{height:8px;background:#E9E0CC;border-radius:8px;margin-top:10px;overflow:hidden} .power i{display:block;height:100%;background:linear-gradient(90deg,#4E3359,#2F7A6B)}
 </style>
+<style>.av3d{width:100%;height:100%;position:relative}.av3d canvas,.av3d svg,.av3d img{display:block;width:100%!important;height:100%!important;object-fit:contain}.av3d+#rkTitle{display:none}
+.avsvg{animation:avfloat 3s ease-in-out infinite}@keyframes avfloat{50%{transform:translateY(-6px)}}@media (prefers-reduced-motion:reduce){.avsvg{animation:none}}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ===== KARAKTER MBTI ===== */
+window.dyAvatar = (function () {
+  const HUE = { N: { T: '#6a52a8', F: '#2f7a5d' }, S: { J: '#2f5f9e', P: '#c9862a' } };
+  const color = c => !c ? '#6a6678' : c[1] === 'N' ? HUE.N[c[2]] : HUE.S[c[3]];
+  // Cadangan kalau 3D tidak bisa dimuat
+  const flat = code => `<svg class="avsvg" viewBox="0 0 200 200" role="img" aria-label="Karakter ${code || ''}"><circle cx="100" cy="100" r="92" fill="${color(code)}" opacity=".16"/><path d="M48 196Q52 140 100 140T152 196Z" fill="${color(code)}"/><circle cx="100" cy="92" r="52" fill="#ffd9c2"/><path d="M48 92Q44 36 100 36T152 92Q132 62 100 62T48 92Z" fill="#2a2033"/><circle cx="80" cy="96" r="7" fill="#2a2033"/><circle cx="120" cy="96" r="7" fill="#2a2033"/><path d="M82 118Q100 132 118 118" stroke="#9c3d4f" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+  function factory(T, scene, host) {
+      const mat = c => new T.MeshStandardMaterial({ color: c, roughness: .55 });
+      const add = (parent, geo, color, pos, scale) => {
+        const m = new T.Mesh(geo, mat(color));
+        if (pos) m.position.set(...pos);
+        if (scale) m.scale.set(...scale);
+        parent.add(m);
+        return m;
+      };
+      const ball = r => new T.SphereGeometry(r, 40, 32);
+      // judul, warna baju, warna aksen, rambut, gaya rambut, warna mata, baju, benda, aksesori, latar, alis, senyum
+      const LOOKS = {
+        INTJ: ['Sang Perancang', 0x4b3b7a, 0xd9b45a, 0x1f1b30, 'swept', 0x6a52a8, 'coat', 'chess', 'glasses', '#e4def5', -.16, .8],
+        INTP: ['Sang Pemikir', 0x6f62b5, 0x8fd3e8, 0x3a3f55, 'messy', 0x3f7fa8, 'hoodie', 'flask', 'round', '#e3e9fb', .05, .75],
+        ENTJ: ['Sang Komandan', 0x6d2448, 0xe6bd4f, 0x2a1418, 'back', 0x8c3b52, 'suit', 'flag', 'crown', '#f5e1ea', -.2, 1],
+        ENTP: ['Sang Pendebat', 0x8a4fb0, 0xffa23a, 0x4a2a1a, 'spiky', 0x9e5334, 'jacket', 'bulb', 'none', '#f2e2f7', .14, 1.15],
+        INFJ: ['Sang Penasihat', 0x2f6b5c, 0xbfe3c9, 0x172e28, 'long', 0x3b735f, 'robe', 'lantern', 'leaf', '#dff1e8', .06, .9],
+        INFP: ['Sang Pemimpi', 0x7fae86, 0xf4b6cf, 0x8a5a45, 'curly', 0x784a8c, 'sweater', 'book', 'flowers', '#fbe8f0', .1, .85],
+        ENFJ: ['Sang Pengayom', 0x1f8a63, 0xffd36b, 0x3a2418, 'bun', 0x2f7a5d, 'scarf', 'heart', 'earrings', '#dcf3e6', .04, 1.2],
+        ENFP: ['Sang Penjelajah Ide', 0x3fae6a, 0xff7fa8, 0xc4622d, 'pigtails', 0xb56b24, 'overall', 'balloon', 'star', '#fff0dc', .12, 1.35],
+        ISTJ: ['Sang Penjaga Data', 0x2f4f7a, 0xc9d4e3, 0x1c2836, 'side', 0x3a5a7d, 'suit', 'clipboard', 'glasses', '#e2eaf4', -.05, .7],
+        ISFJ: ['Sang Pelindung', 0x6f9fcb, 0xfff1d6, 0x5a3826, 'bob', 0x3a6d8c, 'apron', 'teacup', 'ribbon', '#e4f0f9', .08, .95],
+        ESTJ: ['Sang Pengelola', 0x1f5f9e, 0xd94a4a, 0x2b2b30, 'flat', 0x24517a, 'suit', 'gavel', 'badge', '#dde8f5', -.14, .85],
+        ESFJ: ['Sang Tuan Rumah', 0x4fa3c7, 0xff9fb0, 0x6b3a24, 'wavy', 0x2e7d99, 'apron', 'cupcake', 'bow', '#e0f4fa', .08, 1.25],
+        ISTP: ['Sang Perakit', 0xb8892e, 0x555b66, 0x33261c, 'spiky', 0x7a5c25, 'overall', 'wrench', 'goggles', '#f6eccf', -.1, .7],
+        ISFP: ['Sang Seniman', 0xe0a93b, 0x6fc3b2, 0x2d1d2e, 'sidelong', 0x8a6a1e, 'sweater', 'palette', 'beret', '#fdf1d2', .06, .9],
+        ESTP: ['Sang Petualang', 0xd9822b, 0x2f3a4a, 0x5b3a1e, 'flat', 0x9a5a1a, 'jacket', 'ball', 'cap', '#ffead0', -.08, 1.25],
+        ESFP: ['Sang Penghibur', 0xf2b72e, 0xe8558f, 0x3b1f14, 'ponytail', 0xb0701c, 'jacket', 'mic', 'headphones', '#fff3c9', .12, 1.4]
+      };
+      const NONE = ['Pilih MBTI-mu', 0x8d8a99, 0xffffff, 0x3b3340, 'swept', 0x6a6678, 'sweater', 'none', 'none', '#eeecf2', 0, 1];
+      let root, head, eyes, pupils, mouth, brows, orbit, code = null, lvl = 0, jump = 0, expr = 0, mx = 0, my = 0;
+      let browTilt = 0, smile = 1;
+      const title = document.createElement('p');
+      title.id = 'rkTitle';
+      host.after(title);
+      const cyl = (a, b, h) => new T.CylinderGeometry(a, b, h, 28);
+      const cone = (r, h) => new T.ConeGeometry(r, h, 24);
+      const box3 = (x, y, z) => new T.BoxGeometry(x, y, z);
+      const tor = (r, t, arc) => new T.TorusGeometry(r, t, 10, 40, arc || Math.PI * 2);
+      const gem = r => new T.OctahedronGeometry(r);
+      const cap = (r, part) => new T.SphereGeometry(r, 40, 32, 0, Math.PI * 2, 0, Math.PI * part);
+      const rz = (m, a) => { m.rotation.z = a; return m; };
+      const rx = (m, a) => { m.rotation.x = a; return m; };
+      const WHITE = 0xffffff, DARK = 0x2a2033, GOLD = 0xe0ad45, SKIN = 0xffd9c2;
+
+      function hair(style, c, acc) {
+        rx(add(head, cap(1.43, .5), c, [0, .08, -.05]), -.45);
+        const puff = (x, y, z, r, s) => add(head, ball(r), c, [x, y, z], s);
+        const fringe = (x, y, a, w) => rz(add(head, ball(.4), c, [x, y, 1.0], [w, .42, .5]), a);
+        if (style === 'swept') { fringe(-.3, .9, .35, 2); fringe(.6, .82, -.3, 1.1); }
+        if (style === 'side' || style === 'sidelong') fringe(.25, .9, -.28, 2.1);
+        if (style === 'back') puff(0, 1.15, .15, .8, [1.4, .65, 1.1]);
+        if (style === 'flat') add(head, box3(1.7, .34, 1.3), c, [0, 1.17, 0]);
+        if (style === 'messy') [[-.8, 1.1, .5], [-.3, 1.42, .3], [.3, 1.4, .4], [.8, 1.12, .3], [0, 1.2, .8]].forEach((p, i) => rz(add(head, cone(.3, .65), c, p), -p[0] * .7 + (i % 2 ? .25 : -.25)));
+        if (style === 'spiky') [-.8, -.4, 0, .4, .8].forEach(x => rz(add(head, cone(.25, .75), c, [x, 1.38 - x * x * .35, .35]), -x * .8));
+        if (style === 'long' || style === 'sidelong') { puff(0, -.45, -.55, 1.3, [1.15, 1.35, .6]); [-1, 1].forEach(s => puff(s * 1.27, -.45, .15, .34, [.8, 2.7, 1])); fringe(-.6, .86, .45, 1.4); }
+        if (style === 'bob') { [-1, 1].forEach(s => puff(s * 1.22, -.1, .05, .52, [.75, 1.5, 1.2])); puff(0, 0, -.6, 1.3, [1.12, .95, .65]); fringe(0, .95, 0, 2.3); }
+        if (style === 'wavy') { [-1, 1].forEach(s => [.35, -.2, -.75].forEach((y, i) => puff(s * (1.28 + (i % 2) * .14), y, 0, .38))); fringe(-.35, .92, .3, 1.8); }
+        if (style === 'curly') for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2, low = Math.sin(a) < 0; puff(Math.cos(a) * 1.3, low && Math.abs(Math.cos(a)) < .75 ? 1.1 : Math.sin(a) * 1.05 + .15, low ? .55 : -.1, .37); }
+        if (style === 'bun') { puff(0, 1.6, -.15, .5); add(head, tor(.34, .07), acc, [0, 1.34, -.1]).rotation.x = Math.PI / 2; fringe(-.5, .9, .4, 1.5); fringe(.6, .88, -.4, 1.2); }
+        if (style === 'pigtails') { [-1, 1].forEach(s => { puff(s * 1.58, .45, -.1, .5, [.85, 1.15, .85]); add(head, ball(.16), acc, [s * 1.33, .72, .2]); }); fringe(0, .95, .12, 2.2); }
+        if (style === 'ponytail') { puff(1.05, 1.15, -.3, .45); rz(add(head, cone(.42, 1.5), c, [1.65, .35, -.3]), -2.65); fringe(-.35, .9, .35, 1.9); }
+      }
+
+      function outfit(kind, main, accent) {
+        add(root, ball(1), main, [0, -1.95, 0], [1.25, .95, .9]);
+        add(root, cyl(.34, .38, .4), SKIN, [0, -1.06, 0]);
+        if (kind === 'suit' || kind === 'coat') {
+          rz(add(root, cone(.28, .75), WHITE, [0, -1.5, .72]), Math.PI);
+          [-1, 1].forEach(s => rz(add(root, box3(.17, .8, .08), kind === 'coat' ? accent : main, [s * .34, -1.5, .84]), s * -.45));
+          rz(add(root, cone(.09, .55), accent, [0, -1.62, .98]), Math.PI);
+          if (kind === 'coat') [-1, 1].forEach(s => rz(add(root, cone(.3, .7), main, [s * .6, -1.0, .1]), s * -.35));
+        }
+        if (kind === 'hoodie') { rx(add(root, tor(.55, .17), main, [0, -1.13, .02]), Math.PI / 2 - .25); [-1, 1].forEach(s => add(root, cyl(.035, .035, .6), accent, [s * .18, -1.62, .9])); }
+        if (kind === 'sweater') { rx(add(root, tor(.42, .12), accent, [0, -1.14, 0]), Math.PI / 2); add(root, gem(.16), accent, [0, -1.72, .9]); }
+        if (kind === 'scarf') { rx(add(root, tor(.46, .18), accent, [0, -1.14, 0]), Math.PI / 2); rz(add(root, box3(.3, .9, .12), accent, [-.28, -1.65, .86]), -.15); }
+        if (kind === 'jacket') { add(root, box3(.45, 1.1, .12), WHITE, [0, -1.75, .84]); [-1, 1].forEach(s => rz(add(root, box3(.12, 1.1, .14), accent, [s * .3, -1.7, .88]), s * -.1)); }
+        if (kind === 'apron') { add(root, box3(.95, .85, .12), accent, [0, -1.95, .88]); [-1, 1].forEach(s => rz(add(root, box3(.1, .65, .08), accent, [s * .38, -1.32, .76]), s * .25)); }
+        if (kind === 'overall') { add(root, box3(.85, .7, .12), accent, [0, -1.95, .88]); [-1, 1].forEach(s => { rz(add(root, box3(.14, .75, .08), accent, [s * .42, -1.38, .76]), s * .12); add(root, ball(.07), GOLD, [s * .32, -1.67, .98]); }); }
+        if (kind === 'robe') { [-1, 1].forEach(s => rz(add(root, box3(.15, 1.2, .1), accent, [s * .25, -1.6, .86]), s * -.38)); add(root, gem(.13), GOLD, [0, -1.95, .95]); }
+      }
+
+      function item(kind, main, accent) {
+        const g = new T.Group(); g.position.set(1.3, -1.55, .95); root.add(g);
+        const a = (geo, c, p, s) => add(g, geo, c, p, s);
+        if (kind === 'chess') { a(cyl(.3, .34, .14), DARK, [0, .1, 0]); a(cone(.24, .6), DARK, [0, .45, 0]); a(ball(.18), DARK, [0, .8, 0]); a(box3(.07, .28, .07), accent, [0, 1.06, 0]); a(box3(.22, .07, .07), accent, [0, 1.07, 0]); }
+        if (kind === 'flask') { a(cone(.42, .65), accent, [0, .35, 0]); a(cyl(.11, .11, .4), WHITE, [0, .8, 0]); [[.05, 1.15, .07], [-.1, 1.35, .1], [.12, 1.55, .06]].forEach(b => a(ball(b[2]), accent, [b[0], b[1], 0])); }
+        if (kind === 'flag') { a(cyl(.05, .05, 2), GOLD, [.1, .6, 0]); a(box3(.75, .48, .05), 0xc23b4e, [.48, 1.34, 0]); a(gem(.11), accent, [.1, 1.68, 0]); }
+        if (kind === 'bulb') { a(ball(.38), 0xffe066, [0, .75, 0]); a(cyl(.18, .15, .28), 0x8c8c99, [0, .3, 0]); for (let i = 0; i < 6; i++) { const t = i / 6 * Math.PI * 2; rz(a(box3(.06, .2, .06), accent, [Math.cos(t) * .6, .75 + Math.sin(t) * .6, 0]), t - Math.PI / 2); } }
+        if (kind === 'lantern') { a(tor(.2, .04), GOLD, [0, .85, 0]); a(cone(.34, .28), main, [0, .65, 0]); a(cyl(.24, .24, .45), 0xfff0a8, [0, .28, 0]); a(cyl(.3, .3, .1), GOLD, [0, 0, 0]); }
+        if (kind === 'book') { [-1, 1].forEach(s => { rz(a(box3(.48, .65, .1), accent, [s * .25, .3, 0]), s * .12); rz(a(box3(.4, .57, .04), 0xfffaf0, [s * .24, .32, .07]), s * .12); }); rz(a(cone(.1, .8), WHITE, [.45, .9, .1]), -.6); }
+        if (kind === 'heart') { [-1, 1].forEach(s => a(ball(.25), 0xe8506e, [s * .17, .55, 0])); rz(a(cone(.39, .52), 0xe8506e, [0, .26, 0], [1, 1, .55]), Math.PI); }
+        if (kind === 'balloon') { a(cyl(.015, .015, 1.6), DARK, [.1, .8, 0]); a(ball(.42), accent, [.1, 1.95, 0], [1, 1.18, 1]); a(cone(.09, .13), accent, [.1, 1.42, 0]); a(ball(.09), WHITE, [-.05, 2.15, .38]); }
+        if (kind === 'clipboard') { a(box3(.75, .98, .08), 0xb98a5a, [0, .4, 0]); a(box3(.63, .82, .04), WHITE, [0, .36, .06]); a(box3(.3, .12, .1), 0x8c8c99, [0, .87, .05]); [.62, .4, .18].forEach(y => { a(box3(.3, .05, .03), main, [.07, y, .1]); a(box3(.08, .08, .03), 0x3fae6a, [-.2, y, .1]); }); }
+        if (kind === 'teacup') { a(cyl(.32, .2, .4), accent, [0, .3, 0]); a(tor(.14, .045), accent, [.36, .32, 0]); a(cyl(.45, .45, .06), WHITE, [0, .08, 0]); [-.1, .1].forEach((x, i) => a(ball(.07), WHITE, [x, .72 + i * .2, 0])); }
+        if (kind === 'gavel') { rz(a(cyl(.07, .07, 1.1), 0x8a5a35, [0, .35, 0]), -.4); rz(a(cyl(.21, .21, .7), 0x6b3f22, [.23, .9, 0]), 1.17); }
+        if (kind === 'cupcake') { a(cyl(.34, .24, .38), main, [0, .18, 0]); a(ball(.38), accent, [0, .45, 0], [1, .65, 1]); a(cone(.25, .35), accent, [0, .74, 0]); a(ball(.11), 0xd9334a, [0, .96, 0]); }
+        if (kind === 'wrench') { rz(a(box3(.17, 1.05, .12), 0xaab2bd, [0, .35, 0]), -.3); rz(a(tor(.24, .09, Math.PI * 1.5), 0xaab2bd, [.22, 1.05, 0]), 2.07); }
+        if (kind === 'palette') { a(ball(.55), 0xd9a86c, [-.1, .35, 0], [1.1, .85, .16]); [0xe8506e, 0x3f7fd0, 0x3fae6a, 0xffd23f].forEach((c, i) => a(ball(.11), c, [-.45 + i * .23, .45 + (i % 2) * .15, .12])); rz(a(cyl(.04, .04, 1.1), 0x8a5a35, [.35, .65, .15]), -.5); a(cone(.09, .25), accent, [.66, 1.2, .15]).rotation.z = -.5; }
+        if (kind === 'ball') { a(ball(.45), 0xe86a2a, [0, .45, 0]); [0, 1].forEach(i => { const m = a(tor(.455, .022), DARK, [0, .45, 0]); if (i) m.rotation.y = Math.PI / 2; }); }
+        if (kind === 'mic') { rz(a(cyl(.09, .07, .75), DARK, [0, .3, 0]), .3); a(ball(.25), 0xc9ced8, [-.14, .8, 0]); rz(a(tor(.2, .035), accent, [-.11, .65, 0]), .3).rotation.x = Math.PI / 2; [[.45, .9], [.6, 1.3]].forEach(n => { a(ball(.1), accent, [n[0], n[1], 0]); a(box3(.04, .35, .04), accent, [n[0] + .08, n[1] + .17, 0]); }); }
+        add(root, ball(.23), SKIN, [kind === 'none' ? 1.1 : 1.28, -1.6, 1.02]);
+        add(root, ball(.23), SKIN, [-1.1, -1.85, .72]);
+      }
+
+      function accessory(kind, main, accent) {
+        const a = (geo, c, p, s) => add(head, geo, c, p, s);
+        if (kind === 'glasses' || kind === 'round') { const r = kind === 'round' ? .37 : .31; [-1, 1].forEach(s => a(tor(r, .035), DARK, [s * .46, -.02, 1.38])); a(box3(.2, .04, .04), DARK, [0, .05, 1.4]); }
+        if (kind === 'crown') { a(cyl(.5, .45, .22), GOLD, [0, 1.52, 0]); [-.34, 0, .34].forEach(x => a(cone(.15, .42), GOLD, [x, 1.8, .15])); a(gem(.1), 0xd9334a, [0, 1.54, .52]); }
+        if (kind === 'leaf') rz(a(ball(.26), 0x62c08a, [.85, 1.2, .65], [1.5, .55, .5]), .6);
+        if (kind === 'flowers') [-.85, -.4, .1, .6, .95].forEach((x, i) => { const y = 1.3 - x * x * .35; for (let j = 0; j < 5; j++) a(ball(.1), [accent, WHITE, 0xc9a6e8][i % 3], [x + Math.cos(j * 1.257) * .12, y + Math.sin(j * 1.257) * .12, .82]); a(ball(.08), GOLD, [x, y, .9]); });
+        if (kind === 'earrings') [-1, 1].forEach(s => a(gem(.14), GOLD, [s * 1.4, -.45, .2]));
+        if (kind === 'star') [-1, 1].forEach(s => a(gem(.2), GOLD, [-.9, 1.05 + s * .02, .9], [1, 1, .4]).rotation.z = s * .78);
+        if (kind === 'ribbon') { a(tor(1.38, .07, Math.PI), accent === 0xfff1d6 ? 0xe78ca0 : accent, [0, .1, .45]); }
+        if (kind === 'bow') { [-1, 1].forEach(s => rz(a(cone(.24, .5), accent, [-.75 + s * .26, 1.32, .6]), s * Math.PI / 2)); a(ball(.11), accent, [-.75, 1.32, .66]); }
+        if (kind === 'badge') add(root, gem(.22), GOLD, [-.58, -1.55, .9]);
+        if (kind === 'goggles') [-1, 1].forEach(s => { a(tor(.27, .08), 0x555b66, [s * .36, .8, 1.2]).rotation.x = -.5; a(ball(.23), 0x9fd8ee, [s * .36, .8, 1.14], [1, 1, .35]); });
+        if (kind === 'beret') { rz(a(ball(.95), 0xc2465a, [-.25, 1.35, 0], [1.25, .42, 1.15]), .22); a(cyl(.05, .05, .22), 0xc2465a, [-.35, 1.82, 0]); }
+        if (kind === 'cap') { a(cap(1.0, .5), accent, [0, .92, 0], [1.3, .85, 1.2]); a(box3(1.15, .1, .8), accent, [0, .96, 1.25]); a(ball(.1), main, [0, 1.78, 0]); }
+        if (kind === 'headphones') { a(tor(1.55, .09, Math.PI), DARK, [0, .02, .05]); [-1, 1].forEach(s => a(ball(.4), accent, [s * 1.52, -.05, .1], [.6, 1, 1])); }
+      }
+
+      function build() {
+        if (root) { scene.remove(root); root.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); }
+        const [name, main, accent, hairColor, style, iris, cloth, held, extra, aura, tilt, grin] = LOOKS[code] || NONE;
+        browTilt = tilt; smile = grin;
+        root = new T.Group(); scene.add(root);
+        outfit(cloth, main, accent);
+        head = new T.Group(); head.position.y = .1; root.add(head);
+        add(head, ball(1.35), SKIN, null, [1, .96, .94]);
+        hair(style, hairColor, accent);
+        [-1, 1].forEach(s => add(head, ball(.22), SKIN, [s * 1.33, -.1, 0]));
+        eyes = []; pupils = []; brows = [];
+        [-1, 1].forEach(s => {
+          const eye = new T.Group(); eye.position.set(s * .46, -.02, 1.17); head.add(eye);
+          add(eye, ball(.25), WHITE, null, [1, 1.12, .55]);
+          const p = new T.Group(); p.position.z = .13; eye.add(p);
+          add(p, ball(.14), iris, null, [1, 1, .5]);
+          add(p, ball(.075), DARK, [0, 0, .06]);
+          add(p, ball(.032), WHITE, [.05, .05, .13]);
+          eyes.push(eye); pupils.push(p);
+          brows.push(add(head, box3(.42, .07, .08), hairColor, [s * .48, .4, 1.23]));
+          add(head, ball(.17), 0xff9a9a, [s * .82, -.38, 1.0], [1, .6, .25]);
+        });
+        add(head, ball(.11), 0xf2bfa6, [0, -.28, 1.29]);
+        mouth = add(head, tor(.26, .045, Math.PI), 0x9c3d4f, [0, -.55, 1.18]);
+        mouth.rotation.z = Math.PI;
+        accessory(extra, main, accent);
+        item(held, main, accent);
+        orbit = new T.Group(); root.add(orbit);
+        const n = Math.min(lvl - 1, 8);
+        for (let i = 0; i < n; i++) {
+          const a = i / n * Math.PI * 2;
+          add(orbit, gem(.14), [GOLD, main, accent, 0x62a878][i % 4], [Math.cos(a) * 2.3, Math.sin(a * 2) * .3, Math.sin(a) * 2.3]);
+        }
+        if (lvl >= 5) add(head, tor(.75, .06), GOLD, [0, 2.15, 0]).rotation.x = Math.PI / 2;
+        host.style.background = `radial-gradient(circle at 50% 40%, #fff 0%, ${aura} 75%)`;
+        title.textContent = code && LOOKS[code] ? `${code} · ${name}` : name;
+      }
+
+      return { show(c) { code = c; build(); }, get root() { return root; }, get eyes() { return eyes; } };
+  }
+  function stage(host) {
+    const renderer = new window.THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    const T = window.THREE, scene = new T.Scene(), camera = new T.PerspectiveCamera(32, 1, .1, 100);
+    camera.position.set(0, .15, 9);
+    scene.add(new T.HemisphereLight(0xffffff, 0x8877aa, .85));
+    const sun = new T.DirectionalLight(0xffffff, .55); sun.position.set(3, 4, 5); scene.add(sun);
+    host.appendChild(renderer.domElement);
+    const character = factory(T, scene, host);
+    const size = () => {
+      const w = host.clientWidth, h = host.clientHeight;
+      if (!w || !h) return;
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+    };
+    return { renderer, scene, camera, character, size };
+  }
+  // Karakter bergerak di dalam host
+  function mount(element, code) {
+    element.classList.add('av3d');
+    element.textContent = '';
+    const host = document.createElement('div');
+    host.style.cssText = 'width:100%;height:100%';
+    element.appendChild(host);
+    let jump = 0;
+    try {
+      const s = stage(host);
+      s.character.show(code);
+      (function loop(now) {
+        if (!host.isConnected) return void s.renderer.dispose();
+        requestAnimationFrame(loop);
+        s.size();
+        const t = (now || 0) / 1000, root = s.character.root;
+        jump = Math.max(0, jump - .025);
+        root.position.y = .15 + Math.sin(t * 1.8) * .08 + (jump ? Math.sin((1 - jump) * Math.PI) * .5 : 0);
+        root.rotation.y = Math.sin(t * .7) * .28;
+        s.character.eyes.forEach(o => o.scale.y = t % 3.6 < .14 ? .1 : 1);
+        s.renderer.render(s.scene, s.camera);
+      })();
+    } catch (err) { console.warn('3D tidak tersedia', err); host.innerHTML = flat(code); }
+    return { react() { jump = 1; } };
+  }
+  // Gambar diam untuk beberapa karakter sekaligus (satu konteks 3D saja)
+  function pictures(codes) {
+    try {
+      const host = document.createElement('div');
+      host.style.cssText = 'position:fixed;left:-999px;width:220px;height:220px';
+      document.body.appendChild(host);
+      const s = stage(host);
+      s.size();
+      const out = codes.map(c => { s.character.show(c); s.renderer.render(s.scene, s.camera); return `<img alt="Karakter ${c}" src="${s.renderer.domElement.toDataURL()}">`; });
+      s.renderer.dispose(); s.renderer.forceContextLoss(); host.remove();
+      return out;
+    } catch { return codes.map(flat); }
+  }
+  return { mount, pictures, color };
+})();
+</script>
   <script>
   /* Harapan lama yang dulu hanya tersimpan di perangkat ini dikirim ke pohon bersama */
   window.harapanPindah = (async function () {
@@ -98,19 +341,51 @@ function draw() {
     ${ITEMS.slice(from, from + PER).map((q, k) => { const n = from + k; return `<div class="card" id="q${n}"><small>${n + 1}</small><p>${esc(q.text)}</p><div class="scale" role="group" aria-label="Jawaban nomor ${n + 1}">${[-2, -1, 0, 1, 2].map(v => `<button data-q="${n}" data-v="${v}" class="${state.answers[n] === v ? 'on' : ''}" aria-label="${WORDS[v]}" title="${WORDS[v]}"></button>`).join('')}</div><div class="ends"><span>Tidak setuju</span><span>Setuju</span></div></div>`; }).join('')}
     <p class="warn" id="warn" aria-live="polite"></p><div class="row" style="justify-content:center">${state.page ? '<button class="btn" data-act="back">← Sebelumnya</button>' : ''}<button class="btn solid" data-act="next">${state.page === PAGES - 1 ? 'Lihat hasilku ✦' : 'Lanjut →'}</button></div>`;
 }
+const WHY = {"E": ["Kamu condong Ekstrover", "Energimu cenderung terisi lewat interaksi dan aktivitas di luar dirimu. Pikiranmu sering jadi jelas justru saat diucapkan atau dicoba bersama orang lain."], "I": ["Kamu condong Introver", "Energimu cenderung terisi saat ada ruang tenang. Kamu biasanya mengolah dulu di dalam, baru membagikan yang sudah cukup matang. Ini bukan soal pemalu, tapi soal dari mana tenagamu datang."], "S": ["Kamu condong Pengindraan", "Perhatianmu lebih dulu jatuh pada yang nyata: fakta, detail, pengalaman, dan langkah yang jelas. Ide terasa meyakinkan kalau ada contohnya."], "N": ["Kamu condong Intuisi", "Perhatianmu lebih dulu jatuh pada pola, makna, dan kemungkinan. Kamu sering sudah memikirkan “nantinya” sebelum selesai membahas “sekarang”."], "T": ["Kamu condong Pemikiran", "Saat memutuskan, kamu lebih dulu memeriksa apakah alasannya masuk akal dan konsisten. Ini nggak berarti kamu nggak punya perasaan, hanya urutannya logika dulu."], "F": ["Kamu condong Perasaan", "Saat memutuskan, kamu lebih dulu menimbang nilai dan dampaknya pada orang. Ini nggak berarti kamu nggak logis, hanya urutannya manusia dulu."], "J": ["Kamu condong Terencana", "Kamu lebih tenang kalau arah dan tenggatnya jelas. Keputusan yang sudah diambil memberimu ruang bernapas."], "P": ["Kamu condong Luwes", "Kamu lebih hidup kalau pilihan masih terbuka. Kamu menyesuaikan sambil jalan dan sering menemukan cara yang nggak ada di rencana."]}, FN = {"Ni": ["Intuisi Introvert", "Melihat arah di balik kejadian", "Fungsi ini bekerja diam-diam: mengumpulkan potongan informasi, lalu tiba-tiba menyimpulkan “ujungnya pasti ke sana”. Ia mencari satu pola paling dalam, bukan banyak kemungkinan. Pikiranmu nyaman dengan simbol, firasat, dan pertanyaan “ini sebenarnya tentang apa?”.", "Kamu bisa menebak bagaimana sebuah proyek atau hubungan akan berakhir jauh sebelum orang lain melihat tandanya.", "Terlalu yakin pada satu ramalan sampai mengabaikan fakta yang membantahnya.", "Tulis firasatmu beserta buktinya, lalu cek lagi seminggu kemudian."], "Ne": ["Intuisi Ekstrovert", "Membuka kemungkinan baru", "Fungsi ini melompat dari satu ide ke ide lain dan melihat cabang di mana-mana. Satu benda bisa jadi sepuluh rencana. Ia hidup dari obrolan yang berkembang liar, pertanyaan “gimana kalau?”, dan hubungan antarhal yang tak terduga.", "Di tengah diskusi kamu tiba-tiba punya tiga sudut pandang baru yang belum dipikirkan siapa pun.", "Banyak memulai, sedikit menuntaskan, karena ide berikutnya selalu lebih segar.", "Parkir ide baru di satu catatan, lalu selesaikan satu dulu sebelum membukanya lagi."], "Si": ["Pengindraan Introvert", "Menyimpan dan membandingkan pengalaman", "Fungsi ini punya arsip rapi di dalam kepala: rasa, urutan, detail, dan apa yang dulu terbukti berhasil. Hal baru selalu dibandingkan dengan arsip itu. Ia memberi ketelitian, konsistensi, dan rasa tanggung jawab terhadap yang sudah dibangun.", "Kamu ingat persis bagaimana tugas serupa dikerjakan dulu, lalu memperbaikinya sedikit demi sedikit.", "Menolak cara baru hanya karena belum pernah dicoba.", "Coba satu variasi kecil pada rutinitasmu setiap minggu, lalu catat hasilnya."], "Se": ["Pengindraan Ekstrovert", "Hadir penuh di saat ini", "Fungsi ini menangkap apa yang benar-benar terjadi sekarang: gerak, warna, nada suara, peluang yang lewat. Ia belajar dengan mencoba langsung dan cepat menyesuaikan diri. Teori terasa hidup setelah bisa disentuh.", "Saat keadaan mendadak berubah, kamu sudah bertindak sementara yang lain masih berdiskusi.", "Mengejar sensasi atau hasil cepat tanpa menimbang akibat jangka panjang.", "Sebelum bertindak, tanya satu hal: “bagaimana rasanya keputusan ini sebulan lagi?”"], "Ti": ["Pemikiran Introvert", "Membangun logika sendiri", "Fungsi ini membongkar sesuatu sampai ke prinsip dasarnya, lalu menyusunnya lagi sampai masuk akal menurut standar sendiri. Ia peka pada definisi yang kabur dan argumen yang bolong. Yang dicari adalah ketepatan, bukan sekadar “bisa jalan”.", "Kamu nggak puas menghafal rumus sebelum tahu kenapa rumusnya begitu.", "Menganalisis tanpa henti sampai lupa memutuskan atau menyampaikan.", "Jelaskan idemu ke orang awam dalam tiga kalimat, lalu ambil satu tindakan."], "Te": ["Pemikiran Ekstrovert", "Mengatur supaya tujuan tercapai", "Fungsi ini berpikir lewat hasil: apa targetnya, apa langkahnya, apa ukurannya. Ia suka struktur, tenggat, dan data yang bisa diperiksa. Kalau ada yang berantakan, tangannya gatal ingin membuat sistem.", "Di kerja kelompok kamu otomatis membagi tugas dan menentukan kapan harus selesai.", "Terlalu fokus pada efisiensi sampai perasaan orang (termasuk dirimu) terlewat.", "Sebelum memberi solusi, tanyakan dulu: “kamu butuh saran atau didengarkan?”"], "Fi": ["Perasaan Introvert", "Setia pada nilai dalam diri", "Fungsi ini menimbang dengan kompas pribadi: apakah ini selaras dengan yang kuyakini? Perasaannya dalam dan tidak selalu diperlihatkan. Ia menjaga keaslian dan cepat tahu ketika sesuatu terasa palsu atau tidak adil.", "Kamu rela memilih jalan yang kurang populer karena terasa lebih jujur.", "Menganggap kritik pada karya sebagai penolakan terhadap dirimu.", "Pisahkan di atas kertas: apa yang dikritik, dan apa nilaimu yang tetap utuh."], "Fe": ["Perasaan Ekstrovert", "Membaca dan merawat suasana", "Fungsi ini menangkap emosi di ruangan dan ingin semua orang merasa nyaman serta terhubung. Ia pandai memilih kata, menengahi, dan membuat orang merasa dilihat. Keputusannya mempertimbangkan dampak pada hubungan.", "Kamu sadar ada teman yang mendadak diam, lalu mengajaknya masuk obrolan.", "Mengorbankan kebutuhan sendiri demi menjaga semua orang tetap senang.", "Latih satu kalimat menolak yang lembut, dan pakai minggu ini."]}, STACK = {"INTJ": "Ni Te Fi Se", "INTP": "Ti Ne Si Fe", "ENTJ": "Te Ni Se Fi", "ENTP": "Ne Ti Fe Si", "INFJ": "Ni Fe Ti Se", "INFP": "Fi Ne Si Te", "ENFJ": "Fe Ni Se Ti", "ENFP": "Ne Fi Te Si", "ISTJ": "Si Te Fi Ne", "ISFJ": "Si Fe Ti Ne", "ESTJ": "Te Si Ne Fi", "ESFJ": "Fe Si Ne Ti", "ISTP": "Ti Se Ni Fe", "ISFP": "Fi Se Ni Te", "ESTP": "Se Ti Fe Ni", "ESFP": "Se Fi Te Ni"}, POS = [["Dominan", "Ini setir utamamu. Paling alami, paling sering dipakai, dan sering kali jadi alasan orang mengenalimu. Saat kamu merasa “ini aku banget”, biasanya fungsi ini sedang bekerja."], ["Pendukung", "Ini rekan setirmu. Ia menyeimbangkan fungsi dominan dan membantumu berhubungan dengan sisi yang satunya. Makin kamu latih, makin matang keputusanmu."], ["Ketiga", "Ini sisi yang sedang tumbuh. Sering muncul saat santai atau bermain. Menyenangkan, tapi kadang belum stabil kalau dipakai untuk urusan besar."], ["Inferior", "Ini titik rapuhmu sekaligus pintu pertumbuhan. Ia sering muncul saat stres, dengan cara yang terasa bukan kamu. Nggak perlu dikuasai sekaligus, cukup disapa pelan-pelan."]];
+const strength = v => v >= 85 ? 'sangat kuat' : v >= 70 ? 'kuat' : v >= 58 ? 'cukup jelas' : 'tipis';
+let chosen = null;
 function result(stage) {
   const parts = AXES.map((axis, a) => {
     const sum = ITEMS.reduce((t, q, n) => t + (q.a === a ? q.sign * (state.answers[n] || 0) : 0), 0);
     const first = Math.round(50 + sum / 60 * 50);
-    const letter = sum > 0 ? axis[0] : axis[1];
-    return { axis, first, letter, even: Math.abs(first - 50) <= 5 };
+    const letter = sum > 0 ? axis[0] : axis[1], other = sum > 0 ? axis[1] : axis[0];
+    return { a, axis, first, letter, other, value: letter === axis[0] ? first : 100 - first };
   });
-  const type = parts.map(p => p.letter).join(''), [name, about] = TYPES[type];
+  const match = code => Math.round(parts.reduce((t, p) => t + (code[p.a] === p.letter ? p.value : 100 - p.value), 0) / 4);
+  const type = parts.map(p => p.letter).join('');
+  const top = Object.keys(TYPES).sort((x, y) => (y === type) - (x === type) || match(y) - match(x)).slice(0, 5);
+  const [name, about] = TYPES[type];
   keep('dyandra_tes_kepribadian_hasil', { type, at: new Date().toISOString() });
-  stage.innerHTML = `<p class="kicker" style="text-align:center;margin-top:34px">kecenderunganmu saat ini</p><div class="type">${type}</div><h2 style="text-align:center"><em>${name}.</em></h2><p class="standfirst" style="text-align:center">${about}</p>
-    ${parts.map(p => `<div class="axis"><header><span><b>${NAME[p.axis[0]]}</b> ${p.first}%</span><span>${100 - p.first}% <b>${NAME[p.axis[1]]}</b></span></header><div class="track"><i style="width:${p.first}%"></i></div>${p.even ? `<small style="color:#A79FBC">${p.axis[2]}: kamu hampir seimbang di sini.</small>` : ''}</div>`).join('')}
-    <div class="row" style="justify-content:center"><button class="btn solid" data-act="use" data-type="${type}">Jadikan pendampingku di Member Desk →</button><button class="btn" data-act="reset">Ulangi</button></div>
-    <p class="small">Tes ini buatanku untuk mengenal diri, terinspirasi model 16 tipe. Bukan tes MBTI® resmi dan bukan diagnosis. Kalau hasilnya terasa kurang pas, kamu boleh nggak setuju.</p>`;
+  // Kekuatan tiap fungsi: dihitung dari posisinya di lima tipe terdekat
+  const weight = [100, 75, 45, 22], total = top.reduce((t, c) => t + match(c), 0);
+  const power = fn => Math.round(top.reduce((t, c) => { const i = STACK[c].split(' ').indexOf(fn); return t + (i < 0 ? 8 : weight[i]) * match(c); }, 0) / total);
+  // Pernyataan yang paling kamu setujui ke arah huruf tersebut
+  const said = p => ITEMS.map((q, n) => ({ q, v: state.answers[n] || 0 })).filter(x => x.q.a === p.a && x.v * x.q.sign * (p.letter === p.axis[0] ? 1 : -1) > 0)
+    .sort((x, y) => Math.abs(y.v) - Math.abs(x.v)).slice(0, 2).map(x => `${x.v > 0 ? 'Kamu setuju' : 'Kamu nggak setuju'}: “${esc(x.q.text)}”`);
+  const whyText = p => p.value <= 57 ? `Tapi selisihnya tipis (${p.value}% banding ${100 - p.value}%). Kamu juga punya banyak sisi ${NAME[p.other]}, dan itu bisa keluar tergantung situasi.`
+    : p.value < 70 ? `Kecenderungannya cukup jelas (${p.value}%), tapi sisi ${NAME[p.other]} (${100 - p.value}%) masih sering ikut bicara.`
+    : p.value < 85 ? `Kecenderungan ini kuat (${p.value}%). Cara ${NAME[p.other]} mungkin bisa kamu pakai, tapi butuh usaha lebih.`
+    : `Ini sangat kuat (${p.value}%). Perhatikan sesekali sisi ${NAME[p.other]} supaya nggak terlalu berat sebelah.`;
+  const art = dyAvatar.pictures(top);
+  const slot = [3, 1, 0, 2, 4];
+  stage.innerHTML = `<p class="kicker" style="text-align:center;margin-top:30px">kecenderunganmu saat ini</p><div class="stagebox" id="hero3d" title="Ketuk karakternya"></div><div class="type">${type}</div><h2 style="text-align:center"><em>${name}.</em></h2><p class="standfirst" style="text-align:center">${about}</p>
+    <div class="sec"><p class="kicker">papan juara versimu</p><h2>Lima cara berpikir <em>terdekat.</em></h2><p>Kepribadian bukan satu kotak. Ini lima tipe yang paling mirip dengan jawabanmu. Ketuk salah satu untuk mengenalnya.</p>
+      <div class="podium">${slot.map(r => `<button class="r${r + 1}" data-rank="${r}"><i>${art[r]}</i><em>${r + 1}</em><b>${top[r]}</b><small>${match(top[r])}%</small></button>`).join('')}</div><p class="pick" id="pick">Juara satumu ${type}: ${name}.</p></div>
+    <div class="sec"><p class="kicker">huruf demi huruf</p><h2>Kenapa kamu <em>${type}?</em></h2>
+      ${parts.map(p => `<div class="why"><b>${p.letter}</b><div><h3>${WHY[p.letter][0]} · ${strength(p.value)}</h3><p>${WHY[p.letter][1]}</p><p>${whyText(p)}</p>${said(p).length ? `<div class="said">${said(p).join('<br>')}</div>` : ''}<div class="axis" style="margin-top:12px"><header><span><b>${NAME[p.axis[0]]}</b> ${p.first}%</span><span>${100 - p.first}% <b>${NAME[p.axis[1]]}</b></span></header><div class="track"><i style="width:${p.first}%"></i></div></div></div></div>`).join('')}</div>
+    <div class="sec"><p class="kicker">mesin di balik hurufnya</p><h2>Empat fungsi <em>kognitifmu.</em></h2><p>Susunan ${type} menurut teori fungsi kognitif: ${STACK[type]}. Angka kekuatannya adalah perkiraan dari hasil lima tipe terdekatmu, bukan diukur langsung.</p>
+      ${STACK[type].split(' ').map((fn, i) => { const [full, core, detail, example, trap, train] = FN[fn]; return `<article class="fn"><header><div><span class="tag">fungsi ${POS[i][0]}</span><h3>${full}</h3><em>${core}</em></div><b>${fn}</b></header><div class="power"><i style="width:${power(fn)}%"></i></div><small>perkiraan kekuatan ${power(fn)}%</small><p>${detail}</p><p><b>Posisinya di kamu.</b> ${POS[i][1]}</p><dl><dt>Contoh sehari-hari</dt><dd>${example}</dd><dt>Jebakan yang perlu diwaspadai</dt><dd>${trap}</dd><dt>Latihan kecil</dt><dd>${train}</dd></dl></article>`; }).join('')}</div>
+    <div class="row" style="justify-content:center;margin-top:34px"><button class="btn solid" data-act="use" data-type="${type}">Jadikan pendampingku di Member Desk →</button><button class="btn" data-act="reset">Ulangi</button></div>
+    <p class="small">Tes ini buatanku untuk mengenal diri, terinspirasi model 16 tipe dan teori fungsi kognitif. Bukan tes MBTI® resmi dan bukan diagnosis. Kalau ada bagian yang terasa kurang pas, kamu boleh nggak setuju.</p>`;
+  const hero = dyAvatar.mount($('hero3d'), type);
+  $('hero3d').onclick = () => hero.react();
+  stage.querySelector('.podium').onclick = e => {
+    const b = e.target.closest('[data-rank]'); if (!b) return;
+    const r = Number(b.dataset.rank), code = top[r];
+    stage.querySelectorAll('.podium button').forEach(x => x.classList.toggle('on', x === b));
+    const diff = [...code].filter((c, i) => c !== type[i]);
+    $('pick').textContent = `Juara ${r + 1}, ${code} (${TYPES[code][0]}): ${TYPES[code][1]}` + (r ? ` Bedanya dengan juara satu ada di huruf ${diff.join(' dan ')}.` : '');
+  };
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
