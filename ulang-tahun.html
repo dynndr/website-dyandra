@@ -67,7 +67,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offs
 .fall .girl{position:absolute;left:50%;top:34%;width:120px;margin-left:-60px;animation:tumble 3s ease-in-out infinite alternate}
 @keyframes tumble{from{transform:rotate(-24deg)}to{transform:rotate(28deg) translateY(30px)}}
 .fall button{position:relative;background:#f6efdd}
-.fall p{position:absolute;top:12%;left:0;right:0;text-align:center;font:italic 500 1.6rem 'Playfair Display',serif;text-shadow:0 2px 10px #000}
+.fall canvas{position:absolute;inset:0;width:100%;height:100%}
+.fall.d3 .ring,.fall.d3 .thing,.fall.d3 .girl{display:none}
+.fall p{position:absolute;z-index:1;top:12%;left:0;right:0;text-align:center;font:italic 500 1.6rem 'Playfair Display',serif;text-shadow:0 2px 10px #000}
 .conf{position:fixed;top:-12px;width:9px;height:14px;z-index:99;animation:drop 3s linear forwards}
 @keyframes drop{to{transform:translateY(108vh) rotate(600deg)}}
 @media(max-width:560px){.head>svg{width:74px;height:90px}.head{gap:12px}}
@@ -147,6 +149,7 @@ window.dyAuth = (function () {
 <body>
 <div class="fall" id="fall" hidden>
  <p>Turun, turun, turun…</p>
+ <canvas id="gl" aria-label="Alice jatuh ke lubang kelinci"></canvas>
  <div class="ring"></div><div class="ring" style="animation-delay:-.8s"></div><div class="ring" style="animation-delay:-1.6s"></div>
  <button id="skip">Mendarat sekarang</button>
 </div>
@@ -158,6 +161,7 @@ window.dyAuth = (function () {
 </div>
 <p class="lead">Hai, kamu akhirnya sampai juga. Di sini kita nggak cuma bilang “HBD” lalu lupa. Ada meja teh untuk yang berulang tahun hari ini, kalender supaya kita saling ingat, dan satu sudut yang khusus buat harimu: kamu yang atur, kami yang ikut merayakan. Silakan duduk, tehnya masih hangat.</p>
 
+<p style="text-align:center"><a href="#mine">Isi tanggal ulang tahunku (Bab III) ↓</a></p>
 <section class="chap"><div class="head" data-art="hatter"><div><div class="kick">Bab I · Meja si Pembuat Topi</div><h2>Berpesta hari ini</h2><p>Tulis surat, taruh di samping cangkirnya.</p></div></div>
  <svg class="scene" id="table" viewBox="0 0 600 150" aria-hidden="true"></svg>
  <div id="today">Menuang teh…</div></section>
@@ -167,6 +171,93 @@ window.dyAuth = (function () {
 <div id="mine"></div>
 </div>
 
+<script>
+/* Alice 3D, digambar langsung dengan WebGL tanpa pustaka luar */
+window.alice3d=function(cv){
+ const gl=cv.getContext('webgl');if(!gl)return null;
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+ const pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec3 p,n;uniform mat4 M,P;varying vec3 N;varying float d;void main(){vec4 w=M*vec4(p,1.);N=normalize(mat3(M)*n);d=-w.z;gl_Position=P*w;}'));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 N;varying float d;uniform vec3 C;void main(){vec3 n=normalize(N);if(!gl_FrontFacing)n=-n;float l=.42+.62*max(dot(n,normalize(vec3(.4,.6,.8))),0.);float rim=pow(1.-abs(n.z),3.)*.28;vec3 c=C*l+vec3(1.,.75,.45)*rim;gl_FragColor=vec4(mix(c,vec3(.09,.05,.03),clamp((d-10.)/26.,0.,1.)),1.);}'));
+ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;gl.useProgram(pr);
+ const loc={p:gl.getAttribLocation(pr,'p'),n:gl.getAttribLocation(pr,'n'),M:gl.getUniformLocation(pr,'M'),P:gl.getUniformLocation(pr,'P'),C:gl.getUniformLocation(pr,'C')};
+ gl.enable(gl.DEPTH_TEST);
+ /* bentuk putar: profil [radius,tinggi] diputar dari sudut a sampai b */
+ function lathe(pts,seg=24,a=0,b=Math.PI*2){const v=[];
+  const nrm=i=>{const p=pts[Math.max(0,i-1)],q=pts[Math.min(pts.length-1,i+1)],dr=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dr,dy)||1;return[dy/l,-dr/l]};
+  const vert=(i,t)=>{const[r,y]=pts[i],[nr,ny]=nrm(i),s=Math.sin(t),c=Math.cos(t);v.push(r*s,y,r*c,nr*s,ny,nr*c)};
+  for(let i=0;i<pts.length-1;i++)for(let j=0;j<seg;j++){const t=a+(b-a)*j/seg,u=a+(b-a)*(j+1)/seg;vert(i,t);vert(i,u);vert(i+1,t);vert(i+1,t);vert(i,u);vert(i+1,u)}
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);return{buf,n:v.length/6}}
+ const arc=(r,n,f=0,t=Math.PI)=>Array.from({length:n+1},(_,i)=>{const x=f+(t-f)*i/n;return[r*Math.sin(x),-r*Math.cos(x)]});
+ const ball=lathe(arc(1,16)),tube=lathe([[0,0],[1,0],[1,1],[0,1]].flatMap((p,i)=>i===1||i===2?[p,p]:[p])),
+  skirt=lathe([[1,0],[.82,.16],[.55,.5],[.34,.85],[.24,1]],36),apron=lathe([[1.03,.1],[.85,.2],[.58,.52],[.37,.86],[.27,1]],14,-.62,.62),
+  hairCap=lathe(arc(1,10,Math.PI*.36,Math.PI),28),torus=lathe(arc(.09,8,0,Math.PI*2).map(([r,y])=>[1+r,y]),48),slab=lathe([[0,0],[.72,0],[.72,0],[.72,1],[.72,1],[0,1]],4,Math.PI/4,Math.PI*2.25);
+ /* matriks */
+ const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o};
+ const T=(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1],S=(x,y=x,z=x)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
+ const R=(axis,a)=>{const c=Math.cos(a),s=Math.sin(a);return axis==='x'?[1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]:axis==='y'?[c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]:[c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]};
+ const M=(...m)=>m.reduce(mul);
+ const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+ function draw(mesh,color,m){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buf);gl.enableVertexAttribArray(loc.p);gl.enableVertexAttribArray(loc.n);
+  gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(loc.n,3,gl.FLOAT,false,24,12);
+  gl.uniformMatrix4fv(loc.M,false,new Float32Array(m));gl.uniform3fv(loc.C,hex(color));gl.drawArrays(gl.TRIANGLES,0,mesh.n)}
+ const SKIN='#f6d3ba',BLUE='#6fa8d8',WHITE='#fbf7ee',HAIR='#eec25a',DARK='#231a18';
+ /* anggota badan: dari titik sambung, miring, ke arah bawah */
+ const limb=(m,color,len,r)=>draw(tube,color,M(m,T(0,-len,0),S(r,len,r)));
+ function alice(root,t){
+  const w=Math.sin(t*3.1),u=Math.cos(t*2.3);
+  draw(skirt,BLUE,M(root,T(0,-1.05,0),S(.95,1.2,.95)));
+  draw(apron,WHITE,M(root,T(0,-1.05,0),S(.96,1.2,.96)));
+  draw(skirt,WHITE,M(root,T(0,-1.14,0),S(.84,.5,.84)));
+  draw(tube,BLUE,M(root,T(0,.1,0),S(.26,.52,.22)));
+  draw(tube,WHITE,M(root,T(0,.12,0),S(.27,.09,.23)));
+  draw(tube,WHITE,M(root,T(0,.17,.17),S(.13,.34,.07)));
+  draw(tube,SKIN,M(root,T(0,.6,0),S(.09,.18,.09)));
+  for(const s of[-1,1]){
+   const sh=M(root,T(s*.3,.52,0),R('z',s*(2.0+.3*w*s)),R('x',.25*u));
+   draw(ball,BLUE,M(sh,S(.17)));limb(sh,SKIN,.5,.075);
+   const el=M(sh,T(0,-.5,0),R('z',s*(.35+.25*u)));limb(el,SKIN,.45,.065);draw(ball,SKIN,M(el,T(0,-.49,0),S(.085)));
+   const hip=M(root,T(s*.2,-.75,0),R('z',s*(.22+.12*u)),R('x',s*.35*w));limb(hip,WHITE,.7,.1);
+   const kn=M(hip,T(0,-.7,0),R('x',.3+.3*u*s));limb(kn,WHITE,.65,.085);
+   for(let k=0;k<3;k++)draw(tube,DARK,M(kn,T(0,-.14-k*.17,0),S(.089,.05,.089)));
+   draw(ball,DARK,M(kn,T(0,-.68,.08),S(.11,.08,.2)));
+  }
+  const head=M(root,T(0,1.06,0),R('z',.12*u),R('x',.1*w));
+  draw(ball,SKIN,M(head,S(.4,.43,.39)));
+  draw(hairCap,HAIR,M(head,T(0,.02,-.01),R('x',-.55),S(.45,.48,.45)));
+  for(let i=0;i<9;i++){const a=Math.PI*(.55+i*.112),x=Math.sin(a)*.36,z=Math.cos(a)*.34;
+   const lock=M(head,T(x,.05,z),R('z',-x*(2.1+.25*w)),R('x',z*1.4+.15*Math.sin(t*4+i)));
+   for(let k=0;k<5;k++)draw(ball,HAIR,M(lock,T(Math.sin(t*4+i+k)*.04,k*.16,-k*.02),S(.13-k*.017,.15,.12-k*.016)))}
+  draw(torus,DARK,M(head,T(0,.17,0),R('x',1.25),S(.405,.5,.405)));
+  for(const s of[-1,1]){draw(ball,WHITE,M(head,T(s*.14,.01,.35),S(.075,.09,.04)));draw(ball,'#2f5f8f',M(head,T(s*.14,0,.385),S(.045,.058,.02)));draw(ball,DARK,M(head,T(s*.14,0,.403),S(.022,.03,.01)));
+   draw(ball,'#f0a59a',M(head,T(s*.22,-.13,.31),S(.065,.04,.03)));draw(ball,'#8a6a3a',M(head,T(s*.14,.15,.36),R('z',s*.18),S(.08,.014,.02)))}
+  draw(ball,SKIN,M(head,T(0,-.07,.39),S(.035,.045,.04)));
+  draw(ball,'#c4505a',M(head,T(0,-.2,.34),S(.075,.045,.035)));
+ }
+ const card=(m,i)=>{draw(slab,WHITE,M(m,S(.6,.9,.05)));draw(ball,'#9d1f32',M(m,T(0,.45,.04),S(.13,.15,.02)))};
+ const clock=m=>{draw(torus,'#d6a83c',M(m,R('x',1.571),S(.42)));draw(ball,WHITE,M(m,S(.4,.4,.05)));draw(tube,DARK,M(m,T(0,0,.08),S(.025,.28,.02)));draw(tube,DARK,M(m,T(0,0,.08),R('z',-1.9),S(.025,.2,.02)))};
+ const cup=m=>{draw(skirt,'#f0b9b4',M(m,T(0,.25,0),S(.36,-.5,.36)));draw(torus,'#f0b9b4',M(m,T(.36,.05,0),R('x',1.571),S(.16)));draw(torus,'#d6a83c',M(m,T(0,.25,0),S(.36)))};
+ const key=m=>{draw(torus,'#d6a83c',M(m,T(0,.45,0),R('x',1.571),S(.22)));draw(tube,'#d6a83c',M(m,T(0,-.5,0),S(.05,.75,.05)));for(const y of[-.48,-.3])draw(tube,'#d6a83c',M(m,T(0,y,0),R('z',-1.571),S(.045,.24,.045)))};
+ const THINGS=[card,clock,cup,key];
+ let raf,t0;
+ function frame(now){
+  t0??=now;const t=(now-t0)/1000,dpr=Math.min(2,devicePixelRatio||1),W=Math.round(cv.clientWidth*dpr),H=Math.round(cv.clientHeight*dpr);
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  gl.viewport(0,0,W,H);gl.clearColor(.09,.05,.03,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const asp=W/H,f=1/Math.tan(.42)*Math.min(1,asp*1.45),n=.1,far=60;
+  gl.uniformMatrix4fv(loc.P,false,new Float32Array([f/asp,0,0,0,0,f,0,0,0,0,(far+n)/(n-far),-1,0,0,2*far*n/(n-far),0]));
+  /* dinding lubang: cincin tanah dan rak buku yang melesat lewat */
+  for(let i=0;i<13;i++){const z=-34+((i*2.8+t*9)%36.4),rot=i*.7+t*.3;
+   draw(torus,i%2?'#7a4f31':'#553522',M(T(0,0,z),R('x',1.571),R('y',rot),S(5.2,7,5.2)));
+   for(let k=0;k<5;k++){const a=rot+k*1.256+i;draw(slab,['#8d2b38','#2f5d4a','#b08a3e','#3d5578','#d9c9a0'][(i+k)%5],M(T(Math.cos(a)*4.9,Math.sin(a)*4.9,z),R('z',a+1.571),S(.3,.9,.6)))}}
+  for(let i=0;i<10;i++){const a=i*2.4+t*.5,r=2.2+(i%3)*.55,z=-24+((i*3.3+t*5.5)%27);
+   THINGS[i%4](M(T(Math.cos(a)*r,Math.sin(a)*r*1.35,z),R('z',t*1.6+i),R('y',t*2+i*2)),i)}
+  const drop=Math.max(0,1-t/1.1);
+  alice(M(T(Math.sin(t*1.3)*.25,Math.sin(t*1.9)*.2+drop*drop*4+.05,-6.3),R('z',Math.sin(t*1.1)*.55),R('y',Math.sin(t*.8)*.6),R('x',-.12+Math.sin(t*1.7)*.18)),t);
+  raf=requestAnimationFrame(frame)}
+ return{start(){cancelAnimationFrame(raf);t0=undefined;raf=requestAnimationFrame(frame)},stop(){cancelAnimationFrame(raf)}}
+};
+</script>
 <script>
 (async function(){
 const API='sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq',BASE='https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/rpc/';
@@ -202,12 +293,13 @@ $('table').innerHTML=`<path d="M10 104h580l-18 14H28z" fill="#fffaec" stroke="#2
 
 /* ---------- lubang kelinci ---------- */
 const THINGS=['<circle cx="35" cy="35" r="26" fill="#f6efdd" stroke="#a57c2c" stroke-width="5"/><path d="M35 35V18M35 35h13" stroke="#241c17" stroke-width="3"/>','<path d="M14 24h36c0 24-8 32-18 32S14 48 14 24z" fill="#f0c9c4"/><path d="M50 28q16 2 8 16t-14 8" fill="none" stroke="#f0c9c4" stroke-width="5"/>','<rect x="18" y="8" width="36" height="54" rx="4" fill="#fffaec"/><path d="M36 46c-18-12-8-24 0-15 8-9 18 3 0 15z" fill="#9d1f32"/>','<circle cx="22" cy="22" r="12" fill="none" stroke="#d6a83c" stroke-width="6"/><path d="M31 31l26 26M47 47l8-8M55 55l7-7" stroke="#d6a83c" stroke-width="6"/>','<path d="M10 16q25-8 25 6 0-14 25-6v40q-25-8-25 6 0-14-25-6z" fill="#c9dccf" stroke="#241c17" stroke-width="2"/>'];
-const fall=$('fall');let ft;
-const land=()=>{clearTimeout(ft);fall.style.opacity=0;setTimeout(()=>fall.hidden=true,600)};
+const fall=$('fall');let ft,a3=null;try{a3=alice3d($('gl'))}catch(e){console.warn(e)}
+if(a3)fall.classList.add('d3');else $('gl').remove();
+const land=()=>{clearTimeout(ft);fall.style.opacity=0;setTimeout(()=>{fall.hidden=true;a3?.stop()},600)};
 function dive(){fall.querySelectorAll('.thing,.girl').forEach(e=>e.remove());
  for(let i=0;i<9;i++)fall.insertAdjacentHTML('afterbegin',`<svg class="thing" viewBox="0 0 70 70" style="left:${(i*37+6)%90}%;animation-delay:${-i*.37}s">${THINGS[i%5]}</svg>`);
  fall.insertAdjacentHTML('beforeend','<svg class="girl" viewBox="0 0 100 140" aria-hidden="true"><path d="M30 24q20-28 42 0l8 34-14-8H36l-14 10z" fill="#e8bd5a"/><circle cx="50" cy="32" r="15" fill="#f3d3b8"/><path d="M38 48h24l24 56H14z" fill="#7fa9c9"/><path d="M42 52h16l10 50H32z" fill="#fffaec"/><path d="M40 58L12 44M60 58l28-18M40 104l-10 28M60 104l14 24" stroke="#f3d3b8" stroke-width="6" stroke-linecap="round"/></svg>');
- fall.hidden=false;fall.style.opacity=1;ft=setTimeout(land,3800)}
+ fall.hidden=false;fall.style.opacity=1;a3?.start();ft=setTimeout(land,6500)}
 $('skip').onclick=land;$('again').onclick=dive;
 try{if(!sessionStorage.getItem('dyandra_jatuh')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){sessionStorage.setItem('dyandra_jatuh','1');dive()}}catch{}
 
@@ -295,6 +387,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 
 const invite=text=>`<section class="chap"><p class="card">${text} <a href="member-login.html?next=ulang-tahun.html">Masuk sebagai member</a></p></section>`;
 if(member){
+ try{await rpc('lb_klaim',{p_key:v.lbKey,p_name:v.name},true)}catch{}
  try{const r=await rpc('ub_me',auth());
   if(r.error)$('mine').innerHTML=invite('Cara masukmu beda dengan yang pertama dipakai untuk email ini.');
   else{me=r;try{plan=JSON.parse(r.plan||'[]')}catch{}
