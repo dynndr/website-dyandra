@@ -618,6 +618,15 @@ window.dyAuth = (function () {
       saveJson(VISITOR_KEY, profile);
       ensureDeskAndLeaderboard(profile);
 
+      // Sambungkan data leaderboard & ulang tahun lama ke akun ini
+      try {
+        const token = JSON.parse(localStorage.getItem('dyandra_auth_v1'))?.access_token;
+        const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+        await fetch('https://qeqtadzwlscbfpworefp.supabase.co/rest/v1/rpc/lb_klaim', { method: 'POST', signal: AbortSignal.timeout(5000),
+          headers: { apikey: API, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_key: profile.lbKey, p_name: profile.name }) });
+      } catch {}
+
       window.location.href = getSafeNextUrl();
     }
 
