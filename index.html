@@ -3003,7 +3003,56 @@
     .footer-bottom-actions a:hover {
       color: var(--text-ink);
     }
-  </style>
+  
+    /* ===== Rapikan tampilan HP (laptop tidak berubah) ===== */
+    @media (max-width: 640px) {
+      .dotted-map-stage { height: 660px; }
+      .editorial-polaroid { width: 27%; max-width: 104px; }
+      .editorial-polaroid.mp-edinburgh { left: 17% !important; top: 10% !important; }
+      .editorial-polaroid.mp-oslo { left: 50% !important; top: 9% !important; }
+      .editorial-polaroid.mp-seoul { left: 83% !important; top: 10% !important; }
+      .editorial-polaroid.mp-oxford { left: 31% !important; top: 29% !important; }
+      .editorial-polaroid.mp-cambridge { left: 69% !important; top: 29% !important; }
+      .editorial-polaroid.mp-newyork { left: 17% !important; top: 49% !important; }
+      .editorial-polaroid.mp-london { left: 50% !important; top: 48% !important; }
+      .editorial-polaroid.mp-berlin { left: 83% !important; top: 49% !important; }
+      .editorial-polaroid.mp-paris { left: 31% !important; top: 69% !important; }
+      .editorial-polaroid.mp-zurich { left: 69% !important; top: 69% !important; }
+      .map-origin-tag { right: auto; left: 50%; transform: translateX(-50%); bottom: 16px; white-space: nowrap; }
+
+      .hero-desc, .bio-box, .jjjlp-narrative p, .letter-card p, .dream-narrative-box p {
+        text-align: left;
+      }
+
+      /* Papan keberangkatan: tiap penerbangan jadi satu kartu */
+      .board-table-wrap { overflow: visible; padding: 2px 16px 10px; }
+      .departure-table { display: block; min-width: 0; }
+      .departure-table thead { display: none; }
+      .departure-table tbody { display: block; }
+      .departure-table tr {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        grid-template-areas:
+          "time  airline remark"
+          "dest  dest    dest"
+          "flight flight gate";
+        align-items: center;
+        gap: 7px 10px;
+        padding: 14px 0;
+        border-bottom: 1px solid #EFEAE0;
+      }
+      .departure-table tr:last-child { border-bottom: none; }
+      .departure-table td { display: block; padding: 0; border: 0; min-width: 0; }
+      .departure-table td:nth-child(1) { grid-area: time; }
+      .departure-table td:nth-child(2) { grid-area: airline; overflow: hidden; }
+      .departure-table td:nth-child(3) { grid-area: flight; color: #5C5B57; font-size: 0.78rem; }
+      .departure-table td:nth-child(4) { grid-area: dest; font-size: 0.95rem; }
+      .departure-table td:nth-child(5) { grid-area: gate; justify-self: end; font-size: 0.82rem; }
+      .departure-table td:nth-child(5)::before { content: "GATE "; font-size: 0.66rem; color: #8A877F; letter-spacing: 0.08em; }
+      .departure-table td:nth-child(6) { grid-area: remark; justify-self: end; }
+      .airline-logo-slot, .airline-logo-svg { max-width: 100%; }
+    }
+</style>
   <script>
   /* Harapan lama yang dulu hanya tersimpan di perangkat ini dikirim ke pohon bersama */
   window.harapanPindah = (async function () {
@@ -3032,6 +3081,48 @@
   })();
   </script>
 <style>#switchMemberAccountBtn{flex-shrink:0}[role="menu"]:has(> .profile-menu-item){max-height:70vh;overflow-y:auto}</style>
+<script>
+/* ===== AKUN MEMBER (Supabase Auth) ===== */
+window.dyAuth = (function () {
+  const BASE = 'https://qeqtadzwlscbfpworefp.supabase.co';
+  const KEY = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+  const STORE = 'dyandra_auth_v1';
+  const read = () => { try { return JSON.parse(localStorage.getItem(STORE)); } catch { return null; } };
+  const clear = () => { try { localStorage.removeItem(STORE); } catch {} };
+  const has = email => !!read()?.refresh_token && read().email === String(email || '').trim().toLowerCase();
+  function store(d) {
+    const session = { access_token: d.access_token, refresh_token: d.refresh_token, expires: Date.now() + d.expires_in * 1000, email: String(d.user.email).toLowerCase() };
+    localStorage.setItem(STORE, JSON.stringify(session));
+    return session;
+  }
+  async function auth(path, body) {
+    const res = await fetch(BASE + '/auth/v1/' + path, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(data.msg || data.error_description || data.message || 'Gagal'), { status: res.status, code: data.error_code || data.error });
+    if (data.access_token) store(data);
+    return data;
+  }
+  async function token(email) {
+    if (!has(email)) throw new Error('Belum masuk');
+    let s = read();
+    if (s.expires < Date.now() + 60000) {
+      try { await auth('token?grant_type=refresh_token', { refresh_token: s.refresh_token }); }
+      catch (err) { if (err.status === 400 || err.status === 401) clear(); throw err; }
+      s = read();
+    }
+    return s.access_token;
+  }
+  async function desk(email, options = {}) {
+    const res = await fetch(BASE + '/rest/v1/member_data' + (options.body ? '?on_conflict=user_id' : '?select=payload'), {
+      ...options, headers: { apikey: KEY, Authorization: 'Bearer ' + await token(email), 'Content-Type': 'application/json', ...options.headers } });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return options.body ? null : res.json();
+  }
+  const getDesk = async email => (await desk(email))[0]?.payload || null;
+  const putDesk = (email, payload) => desk(email, { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify({ payload, updated_at: new Date().toISOString() }) });
+  return { has, clear, auth, getDesk, putDesk };
+})();
+</script>
 </head>
 <body id="top">
   <div class="wrapper">
@@ -3173,70 +3264,70 @@
       <div class="dotted-map-stage">
         <canvas id="dottedWorldCanvas"></canvas>
 
-        <div class="editorial-polaroid" style="left: 44%; top: 18%; --rot: -3deg;">
+        <div class="editorial-polaroid mp-london" style="left: 44%; top: 18%; --rot: -3deg;">
           <div class="mini-tape"></div>
           <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/2206473200/photo/aerial-view-of-tower-bridge-and-the-city-of-london-at-sunrise-uk.jpg?s=612x612&w=0&k=20&c=a-2u_WE8pGR-d1Ff5PKYujKNvk7-Zvv8LHQq3cBwkRo=" alt="London, UK"></div>
           <div class="editorial-polaroid-city">London</div>
           <div class="editorial-polaroid-country">UK</div>
         </div>
 
-        <div class="editorial-polaroid" style="left: 58%; top: 24%; --rot: 2.5deg;">
+        <div class="editorial-polaroid mp-oxford" style="left: 58%; top: 24%; --rot: 2.5deg;">
           <div class="mini-tape"></div>
           <div class="editorial-polaroid-photo"><img src="https://cambridgealumnitours.co.uk/wp-content/uploads/sites/1674/2021/11/Oxford-icnoic-arhitecture-pic-.jpg?w=1000&h=1000&zoom=2" alt="Oxford, UK"></div>
           <div class="editorial-polaroid-city">Oxford</div>
           <div class="editorial-polaroid-country">UK</div>
         </div>
 
-        <div class="editorial-polaroid" style="left: 69%; top: 17%; --rot: -2deg;">
+        <div class="editorial-polaroid mp-cambridge" style="left: 69%; top: 17%; --rot: -2deg;">
           <div class="mini-tape"></div>
           <div class="editorial-polaroid-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Bridge_of_Sighs%2C_St_John%27s_College%2C_Cambridge%2C_UK_-_Diliff.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Cambridge, UK"></div>
           <div class="editorial-polaroid-city">Cambridge</div>
           <div class="editorial-polaroid-country">UK</div>
         </div>
 
-        <div class="editorial-polaroid" style="left: 34%; top: 34%; --rot: 3deg;">
+        <div class="editorial-polaroid mp-edinburgh" style="left: 34%; top: 34%; --rot: 3deg;">
           <div class="mini-tape"></div>
           <div class="editorial-polaroid-photo"><img src="https://www.grayline.com/wp-content/uploads/2026/09/shutterstock_2717490271-scaled.jpg" alt="Edinburgh, UK"></div>
           <div class="editorial-polaroid-city">Edinburgh</div>
           <div class="editorial-polaroid-country">UK</div>
         </div>
 
-        <div class="editorial-polaroid" style="left: 81%; top: 31%; --rot: -2.5deg;">
+        <div class="editorial-polaroid mp-seoul" style="left: 81%; top: 31%; --rot: -2.5deg;">
           <div class="mini-tape"></div>
           <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/1137568153/photo/cherry-blossoms-in-spring-seoul-in-korea.jpg?s=612x612&w=0&k=20&c=SP8py_0WQrn4mMFdrd0bvk7-MfRWxJl6C3AsHxJq8ck=" alt="Seoul, South Korea"></div>
           <div class="editorial-polaroid-city">Seoul</div>
           <div class="editorial-polaroid-country">South Korea</div>
         </div>
 
-        <div class="editorial-polaroid" style="left: 50%; top: 45%; --rot: 2deg;">
+        <div class="editorial-polaroid mp-oslo" style="left: 50%; top: 45%; --rot: 2deg;">
           <div class="mini-tape"></div>
           <div class="editorial-polaroid-photo"><img src="https://nordivatours.com/wp-content/uploads/2025/05/13-best-fjords-in-Norway-to-see-and-visit-2.jpg" alt="Oslo, Norwegia"></div>
           <div class="editorial-polaroid-city">Oslo</div>
           <div class="editorial-polaroid-country">Norwegia</div>
         </div>
 
-        <div class="editorial-polaroid" style="left: 22%; top: 53%; --rot: -2deg;">
+        <div class="editorial-polaroid mp-berlin" style="left: 22%; top: 53%; --rot: -2deg;">
           <div class="mini-tape"></div>
           <div class="editorial-polaroid-photo"><img src="https://www.germanymagazine.de/wp-content/uploads/2021/06/Berlin-Landmarks-Foto-5.jpg" alt="Berlin, Jerman"></div>
           <div class="editorial-polaroid-city">Berlin</div>
           <div class="editorial-polaroid-country">Jerman</div>
         </div>
 
-        <div class="editorial-polaroid" style="left: 63%; top: 56%; --rot: 2.5deg;">
+        <div class="editorial-polaroid mp-zurich" style="left: 63%; top: 56%; --rot: 2.5deg;">
           <div class="mini-tape"></div>
           <div class="editorial-polaroid-photo"><img src="https://media.istockphoto.com/id/623930840/photo/switzerland-alps-panorama-at-sunset-from-lake-geneva.jpg?s=612x612&w=0&k=20&c=YnZIdXYauhsGUMrHuSF2A3omu0ahGADDxzWRcunwOBM=" alt="Zurich, Swiss"></div>
           <div class="editorial-polaroid-city">Zurich</div>
           <div class="editorial-polaroid-country">Swiss</div>
         </div>
 
-        <div class="editorial-polaroid" style="left: 36%; top: 72%; --rot: -1.8deg;">
+        <div class="editorial-polaroid mp-paris" style="left: 36%; top: 72%; --rot: -1.8deg;">
           <div class="mini-tape"></div>
           <div class="editorial-polaroid-photo"><img src="https://www.royalcaribbean.com/media-assets/pmc/content/dam/shore-x/paris-le-havre-leh/lh05-a-taste-of-paris/stock-photo-paris-street-at-night-with-the-arc-de-triomphe-in-paris-france-315886463.jpg?w=1920" alt="Paris, Prancis"></div>
           <div class="editorial-polaroid-city">Paris</div>
           <div class="editorial-polaroid-country">Prancis</div>
         </div>
 
-        <div class="editorial-polaroid" style="left: 56%; top: 76%; --rot: 2.2deg;">
+        <div class="editorial-polaroid mp-newyork" style="left: 56%; top: 76%; --rot: 2.2deg;">
           <div class="mini-tape"></div>
           <div class="editorial-polaroid-photo"><img src="https://wp.internationaltraveller.com/wp-content/uploads/2023/07/LittleIslandNYC.jpg?quality=80&w=640" alt="New York, USA"></div>
           <div class="editorial-polaroid-city">New York</div>
@@ -4157,18 +4248,13 @@
         }
 
         const origin = { x: width * 0.75, y: height * 0.60 };
-        const targets = [
-          { x: width * 0.44, y: height * 0.18 },
-          { x: width * 0.58, y: height * 0.24 },
-          { x: width * 0.69, y: height * 0.17 },
-          { x: width * 0.34, y: height * 0.34 },
-          { x: width * 0.81, y: height * 0.31 },
-          { x: width * 0.50, y: height * 0.45 },
-          { x: width * 0.22, y: height * 0.53 },
-          { x: width * 0.63, y: height * 0.56 },
-          { x: width * 0.36, y: height * 0.72 },
-          { x: width * 0.56, y: height * 0.76 }
-        ];
+        // Ujung garis rute mengikuti posisi polaroid (laptop maupun HP)
+        const targets = Array.from(stage.querySelectorAll('.editorial-polaroid'))
+          .map((el) => ({ x: el.offsetLeft, y: el.offsetTop }));
+        if (window.matchMedia('(max-width: 640px)').matches) {
+          origin.x = width * 0.5;
+          origin.y = height * 0.875;
+        }
 
         routes = targets.map((t) => {
           const ctrl = {
@@ -4883,19 +4969,10 @@
       }
 
       async function pullDeskFromSupabase(visitor) {
-        const id = getMemberId(visitor);
-        if (!id || !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return null;
-
-        const url = `${SUPABASE_URL}/rest/v1/member_desks?member_id=eq.${encodeURIComponent(id)}&select=*`;
-        const res = await fetch(url, {
-          headers: {
-            apikey: SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
-          }
-        });
-        if (!res.ok) return null;
-        const rows = await res.json();
-        if (!Array.isArray(rows) || !rows.length) return null;
+        let payload = null;
+        try { payload = await dyAuth.getDesk(visitor?.email); } catch { return null; }
+        if (!payload) return null;
+        const rows = [{ ...payload, annual_wishes: payload.annualWishes, weekly_targets: payload.weeklyTargets }];
 
         const row = rows[0];
         return {
@@ -4923,21 +5000,13 @@
           updated_at: nowIso
         };
 
-        const url = `${SUPABASE_URL}/rest/v1/member_desks?on_conflict=member_id`;
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: {
-            apikey: SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-            'Content-Type': 'application/json',
-            Prefer: 'resolution=merge-duplicates,return=representation'
-          },
-          body: JSON.stringify(payload)
-        });
-
         const updated = { ...deskData, updated_at: nowIso };
         writeLocalDesk(visitor, updated);
-        return res.ok ? updated : deskData;
+        try {
+          const old = await dyAuth.getDesk(visitor.email);
+          await dyAuth.putDesk(visitor.email, { ...old, ...updated });
+          return updated;
+        } catch { return deskData; }
       }
 
       async function syncDeskBidirectional(visitor) {
@@ -5063,6 +5132,7 @@
       });
 
       switchBtn?.addEventListener('click', () => {
+        dyAuth.clear();
         try {
           localStorage.removeItem(VISITOR_KEY);
         } catch {
