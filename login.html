@@ -161,6 +161,8 @@
       font-size: 0.8rem;
       color: var(--text-muted);
     }
+  
+    @media (max-width: 640px) { .login-desc { text-align: left; } }
   </style>
 </head>
 <body>
@@ -185,12 +187,16 @@
           <input type="text" id="editorName" class="input-control" value="Dyandra Wydeta" required />
         </div>
         <div class="field">
-          <label for="accessPin">Kode Akses / PIN</label>
-          <input type="password" id="accessPin" class="input-control" placeholder="Masukkan kode akses" required />
+          <label for="adminEmail">Email Admin</label>
+          <input type="email" id="adminEmail" class="input-control" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="adminPass">Kata Sandi</label>
+          <input type="password" id="adminPass" class="input-control" autocomplete="current-password" required />
         </div>
 
         <button type="submit" class="btn-submit">Masuk ke Admin Panel →</button>
-        <div class="error-msg" id="errorMsg">Kode akses belum tepat. Silakan periksa kembali.</div>
+        <div class="error-msg" id="errorMsg" role="alert"></div>
       </form>
     </div>
   </main>
@@ -198,38 +204,43 @@
   <div class="wrapper">
     <div class="footer-note">
       <span>Dyandra's Journey — Architect's Desk</span>
-      <span>Sesi lokal browser (client-side)</span>
+      <span>Masuk lewat akun Supabase</span>
     </div>
   </div>
 
   <script>
     const SESSION_KEY = 'dyandra_admin_auth_v1';
-    const PIN_KEY = 'dyandra_admin_pin_v1';
-    const EDITOR_KEY = 'dyandra_admin_editor_v1';
-    const DEFAULT_PIN = 'mycambridgeyear2028';
+    const TOKEN_KEY = 'dyandra_sb_token';
+    const ADMIN = 'senjakata25@gmail.com';
+    const API = 'sb_publishable_uBfaSE6oH7z5qoTt_I3EMg_bxt3-NGq';
+    try { localStorage.removeItem('dyandra_admin_pin_v1'); } catch {}
 
-    // Jika sudah login di sesi ini, langsung arahkan ke admin.html
-    if (sessionStorage.getItem(SESSION_KEY) === 'true') {
-      window.location.replace('admin.html');
-    }
+    const signedIn = () => { try { return JSON.parse(sessionStorage.getItem(TOKEN_KEY)).expires > Date.now(); } catch { return false; } };
+    if (sessionStorage.getItem(SESSION_KEY) === 'true' && signedIn()) window.location.replace('admin.html');
 
     const form = document.getElementById('loginForm');
     const errorMsg = document.getElementById('errorMsg');
+    const fail = (text) => { errorMsg.textContent = text; errorMsg.style.display = 'block'; };
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const editor = document.getElementById('editorName').value.trim() || 'Dyandra Wydeta';
-      const pin = document.getElementById('accessPin').value.trim();
-      const activePin = localStorage.getItem(PIN_KEY) || DEFAULT_PIN;
-
-      if (pin === activePin) {
-        errorMsg.style.display = 'none';
+      errorMsg.style.display = 'none';
+      const button = form.querySelector('.btn-submit');
+      button.disabled = true;
+      try {
+        const res = await fetch('https://qeqtadzwlscbfpworefp.supabase.co/auth/v1/token?grant_type=password', {
+          method: 'POST', headers: { apikey: API, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: document.getElementById('adminEmail').value.trim().toLowerCase(), password: document.getElementById('adminPass').value })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) return fail(res.status === 429 ? 'Terlalu banyak percobaan. Tunggu beberapa menit.' : 'Email atau kata sandi belum tepat.');
+        if (String(data.user?.email).toLowerCase() !== ADMIN) return fail('Akun ini bukan akun admin.');
+        sessionStorage.setItem(TOKEN_KEY, JSON.stringify({ token: data.access_token, expires: Date.now() + data.expires_in * 1000 }));
         sessionStorage.setItem(SESSION_KEY, 'true');
-        localStorage.setItem(EDITOR_KEY, editor);
+        localStorage.setItem('dyandra_admin_editor_v1', document.getElementById('editorName').value.trim() || 'Dyandra Wydeta');
         window.location.href = 'admin.html';
-      } else {
-        errorMsg.style.display = 'block';
-      }
+      } catch { fail('Belum bisa tersambung. Cek internetmu.'); }
+      finally { button.disabled = false; }
     });
   </script>
 </body>
