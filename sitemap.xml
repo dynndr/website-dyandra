@@ -1,4 +1,15 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://dyandra.vercel.app/sitemap.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://dyandra.vercel.app/</loc></url>
+  <url><loc>https://dyandra.vercel.app/novel.html</loc></url>
+  <url><loc>https://dyandra.vercel.app/three-theory.html</loc></url>
+  <url><loc>https://dyandra.vercel.app/tantangan.html</loc></url>
+  <url><loc>https://dyandra.vercel.app/tes-inggris.html</loc></url>
+  <url><loc>https://dyandra.vercel.app/tes-kepribadian.html</loc></url>
+  <url><loc>https://dyandra.vercel.app/grammar-intensive.html</loc></url>
+  <url><loc>https://dyandra.vercel.app/kelas-speaking.html</loc></url>
+  <url><loc>https://dyandra.vercel.app/materi-bahasa-inggris.html</loc></url>
+  <url><loc>https://dyandra.vercel.app/pohon-harapan.html</loc></url>
+  <url><loc>https://dyandra.vercel.app/ruang-aman.html</loc></url>
+  <url><loc>https://dyandra.vercel.app/live-session-bioskop.html</loc></url>
+</urlset>
