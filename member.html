@@ -3166,7 +3166,41 @@ window.dyAvatar = (function () {
 })();
 </script>
 <!-- ===== VISION BOARD (Majalah Dinding Pribadi) ===== -->
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,800;1,6..96,500&display=swap" rel="stylesheet">
 <style id="vision-board">
+  .vb-layer { position:absolute; inset:0; z-index:3; pointer-events:none }
+  .vx { position:absolute; display:block; pointer-events:auto; outline:none; cursor:text; overflow-wrap:anywhere; margin:0 }
+  .vx:focus { background:rgba(255,222,90,.35) }
+  .vb-deco { position:absolute; display:block }
+  .bod { font-family:'Bodoni Moda','Newsreader',serif }
+  .caps { font:700 1.7em/1.5 'Plus Jakarta Sans',sans-serif; letter-spacing:.24em; text-transform:uppercase }
+  .vb-paper.on-photo .vb-layer { color:#FFFDF7; text-shadow:0 .1em .5em rgba(0,0,0,.55) }
+  .vb-scrim { position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(rgba(12,8,6,.55), rgba(12,8,6,0) 34%, rgba(12,8,6,0) 52%, rgba(12,8,6,.72)) }
+  /* posisi dalam persen halaman, supaya tidak bergantung pada ukuran huruf masing-masing */
+  .s-issue { left:5%; right:5%; top:2% }
+  .s-issue { text-align:center }
+  .s-title { left:1%; width:98%; top:4.5%; text-align:center; font-weight:800; line-height:1.02; letter-spacing:-.035em; text-transform:uppercase; white-space:nowrap }
+  .s-k1 { left:5%; top:37%; width:38% }  .s-v1 { left:5%; top:40%; width:42%; font:italic 500 4.4em/1.15 'Bodoni Moda','Newsreader',serif }
+  .s-k2 { right:5%; top:37%; width:38%; text-align:right }  .s-v2 { right:5%; top:40%; width:38%; text-align:right; font:500 3.8em/1.2 'Bodoni Moda','Newsreader',serif }
+  .s-head { left:5%; top:61%; width:64%; font:italic 500 8.4em/1.02 'Bodoni Moda','Newsreader',serif }
+  .s-big { left:4%; top:83.5%; font:800 11em/1 'Bodoni Moda','Newsreader',serif; letter-spacing:-.04em; white-space:nowrap }
+  .s-foot { left:5%; bottom:2%; width:66% }
+  .s-code { right:5%; bottom:2.5%; width:18%; height:7%; border:.7em solid #fff; background:repeating-linear-gradient(90deg,#111 0 .35em,#fff .35em .7em,#111 .7em 1.4em,#fff 1.4em 1.75em,#111 1.75em 2.1em,#fff 2.1em 2.8em) }
+  .vb-paper.on-photo .vb-it.f-polaroid { z-index:3 }
+  /* esai */
+  .e-folio { left:5%; right:5%; top:2.5%; text-align:center; border-bottom:1px solid currentColor; padding-bottom:1em }
+  .e-num { left:3%; top:5%; font:500 30em/1 'Bodoni Moda','Newsreader',serif; opacity:.12 }
+  .e-head { left:5%; top:10%; width:44%; font:italic 500 7.4em/1.04 'Bodoni Moda','Newsreader',serif }
+  .e-rule { left:5%; top:40%; width:12%; height:.4%; background:#B3261E }
+  .e-k { left:5%; top:43%; width:42% }
+  .e-body { left:5%; top:47%; width:42%; font:400 2.5em/1.6 'Newsreader',serif }
+  .e-body::first-letter { float:left; font:800 3.6em/.86 'Bodoni Moda','Newsreader',serif; padding:.04em .1em 0 0 }
+  .e-quote { left:5%; right:5%; top:73%; text-align:center; font:italic 500 4.6em/1.2 'Bodoni Moda','Newsreader',serif; border-block:1px solid currentColor; padding:.4em 0 }
+  /* kolase */
+  .k-band { left:0; right:0; top:39%; height:23%; background:var(--paper) }
+  .k-issue { left:5%; right:5%; top:41%; text-align:center }
+  .k-title { left:1%; width:98%; top:44%; text-align:center; font-style:italic; font-weight:500; line-height:1.1; letter-spacing:-.03em; white-space:nowrap }
+  .k-sub { left:5%; right:5%; top:57.5%; text-align:center }
   .vb { margin:32px 0; background:var(--bg-card); box-shadow:0 18px 36px rgba(60,40,20,.11); border-radius:4px; padding:26px clamp(10px,3vw,30px) }
   .vb-kicker { font:700 .68rem 'Plus Jakarta Sans',sans-serif; letter-spacing:.3em; color:var(--acc) }
   .vb h2 { font:italic 400 clamp(2.3rem,8vw,4rem)/1 'Newsreader',serif; margin:4px 0 6px }
@@ -3199,7 +3233,7 @@ window.dyAvatar = (function () {
   .vb-title { font-family:'Newsreader',serif; font-style:italic; font-weight:400; line-height:1.12; letter-spacing:-.03em }
   .vb-sub { font:700 1.6em/1.4 'Plus Jakarta Sans',sans-serif; letter-spacing:.34em; text-transform:uppercase; border-bottom:1px solid currentColor; padding-bottom:.8em }
   .vb-mast > :focus { background:rgba(255,222,90,.35) }
-  .vb-empty { position:absolute; inset:48% 12% auto; text-align:center; font:italic 400 4em/1.35 'Newsreader',serif; opacity:.55; pointer-events:none }
+  .vb-empty { position:absolute; z-index:5; inset:53.5% 8% auto; text-align:center; font:italic 400 2.6em/1.35 'Newsreader',serif; opacity:.55; pointer-events:none }
   .vb-it { position:absolute; cursor:grab; touch-action:none; transform:translate(-50%,-50%) rotate(var(--r)); user-select:none; -webkit-user-select:none; z-index:1 }
   .vb-it img { display:block; width:100%; object-fit:cover; pointer-events:none }
   .vb-it.f-polaroid { background:#fff; padding:1.2em 1.2em 0; box-shadow:0 1em 2.4em rgba(40,25,10,.28) }
@@ -3208,7 +3242,7 @@ window.dyAvatar = (function () {
   .vb-it.f-film { background:#111; padding:2.2em .8em; box-shadow:0 1em 2.4em rgba(40,25,10,.3) }
   .vb-it.f-sobek img { clip-path:polygon(0 3%,12% 0,27% 3%,45% 1%,61% 4%,78% 0,100% 3%,97% 25%,100% 48%,97% 71%,100% 97%,84% 100%,66% 97%,49% 100%,31% 96%,15% 100%,0 97%,3% 72%,0 50%,3% 24%) }
   .vb-it.tape::before { content:''; position:absolute; z-index:1; left:34%; width:32%; top:-1.6em; height:3.6em; background:rgba(214,190,130,.8); transform:rotate(-3deg) }
-  .vb-it.t { text-align:center; overflow-wrap:anywhere; z-index:2 }
+  .vb-it.t { text-align:center; overflow-wrap:anywhere; z-index:4 }
   .vb-it > em { display:block; font-style:inherit; outline:none; min-width:2em }
   .vb-it.t-judul { font:italic 500 6.4em/1.05 'Newsreader',serif }
   .vb-it.t-cetak { background:#FFFDF7; color:#141414; padding:.25em .35em; font:500 4.6em/1.15 'Newsreader',serif; box-shadow:0 .2em .5em rgba(40,25,10,.25) }
@@ -3249,7 +3283,7 @@ window.dyAvatar = (function () {
   const STYLES = ['judul', 'cetak', 'label', 'tangan', 'stabilo'];
   const FRAMES = ['polaroid', 'penuh', 'sobek', 'film'];
   const WORDS = ['pelan asal jalan', 'giliranku', 'aku bisa belajar', 'this is my year', 'berani mencoba', 'pulang dengan bangga'];
-  const newPage = () => ({ issue: 'vision board · 2027', title: 'Tahunku', sub: 'oleh ' + String(visitor.name || 'aku').split(' ')[0], paper: 'krem', items: [] });
+  const newPage = () => ({ tema: 'sampul', t: {}, issue: 'edisi perdana · januari 2027', title: 'Visi', sub: 'oleh ' + String(visitor.name || 'aku').split(' ')[0], paper: 'krem', items: [] });
   let board = { v: 2, pages: [newPage()], cur: 0 }, photos = [], sel = null, ready = false;
   const page = () => board.pages[board.cur];
   const find = id => page().items.find(i => i.id === id);
@@ -3310,7 +3344,7 @@ window.dyAvatar = (function () {
     <p class="vb-lead">Semua tulisan di papan bisa diketik langsung. Foto bisa digeser, dibesarkan, dikecilkan, dan dimiringkan.</p>
     <div class="vb-row"><label class="vb-up">+ Foto<input type="file" accept="image/*" multiple></label><button data-a="tulis">+ Tulisan</button><button data-a="kata">+ Potongan kata</button></div>
     <div class="vb-drawer" aria-label="Laci foto"></div>
-    <div class="vb-row"><span class="vb-cap">Tata letak</span><button data-a="kolase">Kolase</button><button data-a="sampul">Sampul majalah</button><button data-a="scrap">Scrapbook</button></div>
+    <div class="vb-row"><span class="vb-cap">Edisi</span><button data-a="sampul">Sampul</button><button data-a="esai">Esai</button><button data-a="kolase">Kolase</button><button data-a="scrap">Scrapbook</button></div>
     <div class="vb-row vb-papers"></div>
     <div class="vb-row vb-pages"></div>
     <div class="vb-stage"><div class="vb-paper"></div></div>
@@ -3325,15 +3359,43 @@ window.dyAvatar = (function () {
   const say = t => { $('.vb-note').textContent = t; };
   const titleSize = t => Math.min(17, 190 / Math.max(6, String(t).length));
 
+  const BASE = { judul: 6.4, cetak: 4.6, label: 2.6, tangan: 5, stabilo: 3.4 };
+  const scale = it => it.w / (it.kind === 'photo' ? .36 : .46);
   function itemHTML(it) {
     const style = `left:${it.x * 100}%;top:${it.y * 100}%;width:${it.w * 100}%;--r:${it.r}deg`;
-    const stamp = it.done ? '<b class="vb-stamp">TERWUJUD</b>' : '';
+    const k = scale(it);
+    const stamp = it.done ? `<b class="vb-stamp" style="font-size:${2.8 * k}em">TERWUJUD</b>` : '';
     if (it.kind === 'photo') {
       const p = photos.find(p => p.id === it.photo);
       if (!p) return '';
-      return `<div class="vb-it f-${it.frame}${it.tape ? ' tape' : ''}" data-id="${it.id}" style="${style}" tabindex="0" aria-label="Foto"><img src="${p.url}" alt="" style="${it.ar ? 'aspect-ratio:' + 1 / it.ar : ''}">${it.frame === 'polaroid' ? `<span>${esc(it.text)}</span>` : ''}${stamp}</div>`;
+      const pad = it.frame === 'polaroid' ? `padding:${1.2 * k}em ${1.2 * k}em 0;` : it.frame === 'film' ? `padding:${2.2 * k}em ${.8 * k}em;` : '';
+      return `<div class="vb-it f-${it.frame}${it.tape ? ' tape' : ''}" data-id="${it.id}" style="${style};${pad}" tabindex="0" aria-label="Foto"><img src="${p.url}" alt="" style="${it.ar ? 'aspect-ratio:' + 1 / it.ar : ''}">${it.frame === 'polaroid' ? `<span style="font-size:${3 * k}em">${esc(it.text)}</span>` : ''}${stamp}</div>`;
     }
-    return `<div class="vb-it t t-${it.kind}" data-id="${it.id}" style="${style}" tabindex="0"><em>${esc(it.text)}</em>${stamp}</div>`;
+    return `<div class="vb-it t t-${it.kind}" data-id="${it.id}" style="${style};font-size:${BASE[it.kind] * k}em" tabindex="0"><em>${esc(it.text)}</em>${stamp}</div>`;
+  }
+  // ukuran diubah tanpa menggambar ulang seluruh papan
+  function resize(n, it) {
+    const t = document.createElement('div'); t.innerHTML = itemHTML(it);
+    const f = t.firstChild; if (!f) return;
+    n.style.cssText = f.style.cssText;
+    ['span', '.vb-stamp'].forEach(q => { const a = n.querySelector(':scope > ' + q + ':not(.vb-handle)'), b = f.querySelector(':scope > ' + q); if (a && b) a.style.fontSize = b.style.fontSize; });
+  }
+
+  // ---- edisi (tata letak majalah) ----
+  const DEF = {
+    head: 'Tahun aku berhenti menunggu', k1: 'Kota tujuan', v1: 'London, di suatu pagi yang dingin', k2: 'Tanya dirimu', v2: 'Kalau nggak takut gagal, apa yang kamu mulai besok?', big: '2027', foot: 'Harga: satu langkah kecil, setiap hari',
+    ehead: 'Orang yang sedang kujadikan.', ek: 'Surat dari redaksi', body: 'Aku menulis ini supaya ingat. Di hari aku capek dan mau berhenti, aku ingin membaca lagi kenapa dulu aku mulai, dan siapa yang ingin kutemui di ujung jalan.', quote: 'Versi diriku yang mana yang sedang kuberi makan hari ini?'
+  };
+  const val = k => (['issue', 'title', 'sub'].includes(k) ? page()[k] : page().t?.[k] ?? DEF[k]);
+  const theme = () => page().tema || 'sampul';
+  const fit = (t, max, room) => Math.min(max, room / Math.max(3, String(t).length));
+  function layer(ed) {
+    const T = (k, cls, extra = '') => `<span class="vx ${cls}" data-m="${k}" aria-label="Tulisan, bisa diubah" ${ed} ${extra}>${esc(val(k))}</span>`;
+    const t = theme();
+    if (t === 'sampul') return T('issue', 's-issue caps') + T('title', 's-title bod', `style="font-size:${fit(val('title'), 34, 145)}em"`) + T('head', 's-head') + T('k1', 's-k1 caps') + T('v1', 's-v1') + T('k2', 's-k2 caps') + T('v2', 's-v2') + T('big', 's-big') + T('foot', 's-foot caps') + '<i class="vb-deco s-code"></i>';
+    if (t === 'esai') return '<b class="vb-deco e-num">01</b>' + T('issue', 'e-folio caps') + T('ehead', 'e-head') + '<i class="vb-deco e-rule"></i>' + T('ek', 'e-k caps') + T('body', 'e-body') + T('quote', 'e-quote');
+    if (t === 'kolase') return '<i class="vb-deco k-band"></i>' + T('issue', 'k-issue caps') + T('title', 'k-title bod', `style="font-size:${fit(val('title'), 17, 150)}em"`) + T('sub', 'k-sub caps');
+    return `<div class="vb-mast"><span class="vb-issue" data-m="issue" ${ed}>${esc(val('issue'))}</span><span class="vb-title" data-m="title" style="font-size:${titleSize(val('title'))}em" ${ed}>${esc(val('title'))}</span><span class="vb-sub" data-m="sub" ${ed}>${esc(val('sub'))}</span></div>`;
   }
   function paint(el, drop, editable = true) {
     const [, bg, ink] = PAPERS[page().paper] || PAPERS.krem, pg = page();
@@ -3341,8 +3403,13 @@ window.dyAvatar = (function () {
     el.style.color = ink;
     el.style.fontSize = (el.clientWidth || 600) / 100 + 'px';
     const ed = editable ? 'contenteditable="true" spellcheck="false"' : '';
-    el.innerHTML = `<div class="vb-mast"><span class="vb-issue" data-m="issue" aria-label="Baris edisi" ${ed}>${esc(pg.issue)}</span><span class="vb-title" data-m="title" aria-label="Judul" style="font-size:${titleSize(pg.title)}em" ${ed}>${esc(pg.title)}</span><span class="vb-sub" data-m="sub" aria-label="Subjudul" ${ed}>${esc(pg.sub)}</span></div>`
-      + (pg.items.length ? '' : '<div class="vb-empty">Tekan “+ Foto” dan pilih banyak sekaligus, lalu coba “Kolase”.</div>') + pg.items.map(itemHTML).join('');
+    const t = theme(), covered = t === 'sampul' && pg.items.some(i => i.kind === 'photo' && i.w > .9);
+    el.style.setProperty('--paper', bg);
+    el.classList.toggle('on-photo', covered);
+    el.innerHTML = (covered ? '<div class="vb-scrim"></div>' : '') + pg.items.map(itemHTML).join('') + `<div class="vb-layer">${layer(ed)}</div>`
+      + (pg.items.some(i => i.kind === 'photo') ? '' : '<div class="vb-empty">Tekan “+ Foto”. Foto pertamamu jadi bintang sampulnya.</div>');
+    // kata-kata mosaik disembunyikan di bawah pita judul
+    el.querySelectorAll('.k-band, .vx').forEach(n => { if (n.classList.contains('k-band')) n.parentElement.style.color = ink; });
     if (drop) el.querySelectorAll('.vb-it').forEach((n, i) => { n.style.setProperty('--d', i * (drop === 'slow' ? .4 : .06) + 's'); n.classList.add('drop'); });
   }
   const node = id => paper.querySelector(`.vb-it[data-id="${id}"]`);
@@ -3378,7 +3445,12 @@ window.dyAvatar = (function () {
     node(it.id)?.classList.add('drop');
     return it;
   }
-  const addPhoto = id => add({ kind: 'photo', photo: id, w: .36, frame: 'polaroid', tape: true, text: '' });
+  const addPhoto = id => {
+    // foto pertama di halaman sampul langsung memenuhi halaman
+    const first = theme() === 'sampul' && !page().items.some(i => i.kind === 'photo');
+    const it = add({ kind: 'photo', photo: id, w: .36, frame: 'polaroid', tape: true, text: '' });
+    if (first) { Object.assign(it, { x: .5, y: .5, w: 1, ar: 1.25, r: 0, frame: 'penuh', tape: false }); page().items.unshift(...page().items.splice(page().items.indexOf(it), 1)); sel = null; save(); render(); }
+  };
 
   // ketik langsung di papan
   function edit(id) {
@@ -3394,8 +3466,9 @@ window.dyAvatar = (function () {
   paper.addEventListener('input', e => {
     const k = e.target.dataset.m;
     if (!k) return;
-    page()[k] = e.target.textContent.replace(/\n/g, ' ').slice(0, k === 'title' ? 22 : 40);
-    if (k === 'title') e.target.style.fontSize = titleSize(page().title) + 'em';
+    const t = e.target.textContent.replace(/\n/g, ' ').slice(0, k === 'title' ? 22 : k === 'body' ? 240 : 90);
+    if (['issue', 'title', 'sub'].includes(k)) page()[k] = t; else (page().t ||= {})[k] = t;
+    if (k === 'title') e.target.style.fontSize = (theme() === 'sampul' ? fit(t, 34, 145) : theme() === 'kolase' ? fit(t, 17, 150) : titleSize(t)) + 'em';
     save();
   });
   paper.addEventListener('keydown', e => { if (e.target.dataset.m && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
@@ -3433,7 +3506,7 @@ window.dyAvatar = (function () {
     if (!k || !it) return;
     it[k] = k === 'w' ? e.target.value / 100 : +e.target.value;
     const n = node(sel);
-    n.classList.remove('drop'); n.style.width = it.w * 100 + '%'; n.style.setProperty('--r', it.r + 'deg');
+    n.classList.remove('drop'); resize(n, it);
     save();
   });
   root.addEventListener('click', async e => {
@@ -3455,7 +3528,7 @@ window.dyAvatar = (function () {
     if (a === 'kata') return add({ kind: ['label', 'stabilo', 'judul', 'tangan'][page().items.length % 4], w: .44, text: WORDS[page().items.filter(i => i.kind !== 'photo').length % WORDS.length] });
     if (a === 'baru') { board.pages.push(newPage()); board.cur = board.pages.length - 1; sel = null; save(); render(); return flip(); }
     if (a === 'buang') { if (!confirm('Hapus halaman ini? Fotonya tetap ada di laci.')) return; board.pages.splice(board.cur, 1); board.cur = 0; sel = null; save(); render(true); return flip(); }
-    if (a === 'kolase' || a === 'sampul' || a === 'scrap') return arrange(a);
+    if (['kolase', 'sampul', 'esai', 'scrap'].includes(a)) return arrange(a);
     if (a === 'pamer') return exhibit();
     if (a === 'unduh') { paper.classList.remove('flip', 'cetak'); void paper.offsetWidth; paper.classList.add('cetak'); return download().catch(() => say('Gambar gagal dibuat. Coba lagi.')); }
     if (!it) return;
@@ -3474,7 +3547,7 @@ window.dyAvatar = (function () {
   // ---- geser dan perbesar ----
   let drag = null;
   paper.addEventListener('pointerdown', e => {
-    if (e.target.closest('.vb-mast > *, .editing')) return;
+    if (e.target.closest('[data-m], .editing')) return;
     const n = e.target.closest('.vb-it');
     document.activeElement?.blur?.();
     if (!n) { if (sel) { sel = null; handle(); panel(); } return; }
@@ -3497,7 +3570,7 @@ window.dyAvatar = (function () {
       it.x = Math.min(.98, Math.max(.02, drag.ox + (e.clientX - drag.x) / box.width));
       it.y = Math.min(.98, Math.max(.02, drag.oy + (e.clientY - drag.y) / box.height));
     }
-    Object.assign(n.style, { left: it.x * 100 + '%', top: it.y * 100 + '%', width: it.w * 100 + '%' });
+    if (drag.size) resize(n, it); else Object.assign(n.style, { left: it.x * 100 + '%', top: it.y * 100 + '%' });
   });
   const end = e => {
     if (!drag) return;
@@ -3530,12 +3603,17 @@ window.dyAvatar = (function () {
   }
   function arrange(mode) {
     const pics = page().items.filter(i => i.kind === 'photo'), words = page().items.filter(i => i.kind !== 'photo');
-    if (!pics.length) return say('Unggah beberapa foto dulu, baru pilih tata letaknya.');
+    page().tema = mode === 'scrap' ? 'bebas' : mode;
+    if (!pics.length) { sel = null; save(); render(); return flip(); }
     const spots = [[.3, .36], [.7, .56], [.33, .74], [.68, .92], [.5, .48], [.28, .9]];
-    if (mode === 'kolase') mosaic(pics, .03, .25, .94, .73);
+    if (mode === 'kolase') mosaic(pics, 0, 0, 1, 1);
     if (mode === 'sampul') {
-      Object.assign(pics[0], { x: .5, y: .61, w: .9, ar: .92, r: 0, frame: 'penuh', tape: false });
-      pics.slice(1).forEach((it, i) => Object.assign(it, { x: [.17, .83, .17, .83, .5][i % 5], y: [.82, .82, .45, .45, .9][i % 5], w: .24, ar: 1, r: [-7, 6, 5, -6, 2][i % 5], frame: 'polaroid', tape: true }));
+      Object.assign(pics[0], { x: .5, y: .5, w: 1, ar: 1.25, r: 0, frame: 'penuh', tape: false, done: false });
+      pics.slice(1).forEach((it, i) => Object.assign(it, { x: [.85, .85, .64, .5][i % 4], y: [.625, .775, .865, .5][i % 4], w: [.18, .18, .15, .15][i % 4], ar: 1.05, r: [-5, 4, -3, 5][i % 4], frame: 'polaroid', tape: false }));
+    }
+    if (mode === 'esai') {
+      const slots = [[.73, .38, .44, 1.55], [.17, .93, .22, .68], [.39, .93, .2, .75], [.61, .93, .2, .75], [.83, .93, .22, .68]];
+      pics.forEach((it, i) => { const [x, y, w, ar] = slots[i % slots.length]; Object.assign(it, { x: x, y: y - Math.floor(i / 5) * .03, w, ar, r: 0, frame: 'penuh', tape: false }); });
     }
     if (mode === 'scrap') {
       const cols = pics.length <= 1 ? 1 : pics.length <= 6 ? 2 : pics.length <= 12 ? 3 : 4, rows = Math.ceil(pics.length / cols);
@@ -3543,8 +3621,8 @@ window.dyAvatar = (function () {
       pics.forEach((it, i) => Object.assign(it, { x: .03 + cw * (i % cols + .5), y: .25 + ch * (Math.floor(i / cols) + .5), w: Math.min(cw * 1.04, ch * 1.08), ar: 1, r: [-5, 4, -2, 6, -6, 3][i % 6], frame: 'polaroid', tape: i % 2 === 0 }));
       // tulisan dan foto diurutkan supaya tulisan tetap di atas
     }
-    words.forEach((it, i) => { [it.x, it.y] = spots[i % spots.length]; it.r = [-4, 3, -2, 4][i % 4]; });
-    sel = null; paint(paper); handle(); panel(); save();
+    if (mode === 'scrap') words.forEach((it, i) => { [it.x, it.y] = spots[i % spots.length]; it.r = [-4, 3, -2, 4][i % 4]; });
+    sel = null; paint(paper); handle(); panel(); save(); flip();
     paper.querySelectorAll('.vb-it').forEach((n, i) => { n.style.setProperty('--d', i * .05 + 's'); n.classList.add('drop'); });
   }
 
@@ -3560,6 +3638,56 @@ window.dyAvatar = (function () {
     over.onclick = close; addEventListener('keydown', key); over.focus();
   }
 
+  // salin lapisan majalah (apa adanya di layar) ke gambar unduhan
+  function drawLayer(g, W, covered, ink) {
+    const host = document.createElement('div');
+    host.className = 'vb'; host.style.cssText = 'position:fixed;left:-9999px;top:0;width:800px;padding:0;margin:0';
+    host.innerHTML = '<div class="vb-paper" style="width:800px"></div>';
+    document.body.appendChild(host);
+    const el = host.firstChild; paint(el, false, false);
+    const layerEl = el.querySelector('.vb-layer'), o = el.getBoundingClientRect(), k = W / o.width;
+    const box = r => [(r.left - o.left) * k, (r.top - o.top) * k, r.width * k, r.height * k];
+    for (const n of layerEl.querySelectorAll('*')) {
+      const cs = getComputedStyle(n), [x, y, w, h] = box(n.getBoundingClientRect());
+      g.save(); g.globalAlpha = +cs.opacity;
+      if (n.classList.contains('s-code')) {
+        g.fillStyle = '#fff'; g.fillRect(x, y, w, h); g.fillStyle = '#111';
+        for (let i = x + w * .05, j = 0; i < x + w * .94; j++) { const bw = w * [.018, .04, .018, .028][j % 4]; g.fillRect(i, y + h * .08, bw, h * .84); i += bw + w * .018; }
+        g.restore(); continue;
+      }
+      if (cs.backgroundColor !== 'rgba(0, 0, 0, 0)') { g.fillStyle = cs.backgroundColor; g.fillRect(x, y, w, h); }
+      g.strokeStyle = cs.color; g.lineWidth = parseFloat(cs.borderTopWidth) * k || parseFloat(cs.borderBottomWidth) * k;
+      [['borderTopWidth', y], ['borderBottomWidth', y + h]].forEach(([p, yy]) => { if (parseFloat(cs[p])) { g.beginPath(); g.moveTo(x, yy); g.lineTo(x + w, yy); g.stroke(); } });
+      const size = parseFloat(cs.fontSize) * k;
+      g.font = `${cs.fontStyle} ${cs.fontWeight} ${size}px ${cs.fontFamily}`;
+      g.fillStyle = cs.color; g.textAlign = 'left'; g.textBaseline = 'middle';
+      if (covered) { g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = size * .2; }
+      if ('letterSpacing' in g) g.letterSpacing = (parseFloat(cs.letterSpacing) || 0) * k + 'px';
+      const text = n.firstChild;
+      if (text?.nodeType === 3) {
+        const upper = s => (cs.textTransform === 'uppercase' ? s.toUpperCase() : s);
+        const drop = n.classList.contains('e-body') ? 1 : 0;
+        const range = document.createRange();
+        if (drop) {
+          range.setStart(text, 0); range.setEnd(text, 1);
+          const [dx, dy, , dh] = box(range.getBoundingClientRect());
+          g.save(); g.font = `800 ${size * 3.6}px 'Bodoni Moda', Newsreader, serif`; g.fillText(text.data[0], dx, dy + dh / 2); g.restore();
+        }
+        for (const m of text.data.matchAll(/\S+/g)) {
+          const from = m.index < drop ? drop : m.index, to = m.index + m[0].length;
+          if (from >= to) continue;
+          range.setStart(text, from); range.setEnd(text, to);
+          const rects = range.getClientRects(); if (!rects.length) continue;
+          const [wx, wy, , wh] = box(rects[0]);
+          g.fillText(upper(text.data.slice(from, to)), wx, wy + wh / 2);
+        }
+      }
+      if ('letterSpacing' in g) g.letterSpacing = '0px';
+      g.restore();
+    }
+    host.remove();
+  }
+
   async function download() {
     say('Menyiapkan gambar…');
     await document.fonts.ready;
@@ -3570,6 +3698,7 @@ window.dyAvatar = (function () {
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
     g.fillStyle = 'rgba(90,60,20,.08)';
     for (let y = 8; y < H; y += 16) for (let x = 8; x < W; x += 16) g.fillRect(x, y, 3, 3);
+    if (theme() === 'sampul' && pg.items.some(i => i.kind === 'photo' && i.w > .9)) {}
     const shadow = on => { g.shadowColor = on ? 'rgba(40,25,10,.28)' : 'transparent'; g.shadowBlur = on ? 2.4 * u : 0; g.shadowOffsetY = on ? u : 0; };
     const lines = (text, max) => {
       const out = [''];
@@ -3580,7 +3709,15 @@ window.dyAvatar = (function () {
       return out;
     };
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    for (const it of pg.items) {
+    const covered = theme() === 'sampul' && pg.items.some(i => i.kind === 'photo' && i.w > .9);
+    let scrimmed = !covered;
+    const scrim = () => { const gr = g.createLinearGradient(0, 0, 0, H); [[0, .55], [.34, 0], [.52, 0], [1, .72]].forEach(([s, a]) => gr.addColorStop(s, `rgba(12,8,6,${a})`)); g.fillStyle = gr; g.fillRect(0, 0, W, H); scrimmed = true; };
+    // urutan sama dengan layar: foto, bayangan sampul, lapisan majalah, lalu tulisan tempel
+    const pics = pg.items.filter(i => i.kind === 'photo'), words = pg.items.filter(i => i.kind !== 'photo');
+    const full = covered ? pics.filter(i => i.w > .9) : pics, rest = covered ? pics.filter(i => i.w <= .9) : [];
+    for (const it of [...full, 'scrim', ...rest, 'layer', ...words]) {
+      if (it === 'scrim') { if (!scrimmed) scrim(); continue; }
+      if (it === 'layer') { if (!scrimmed) scrim(); drawLayer(g, W, covered, ink); g.textAlign = 'center'; g.textBaseline = 'middle'; continue; }
       const w = it.w * W;
       g.save(); g.translate(it.x * W, it.y * H); g.rotate(it.r * Math.PI / 180);
       let boxH = 0;
@@ -3588,8 +3725,8 @@ window.dyAvatar = (function () {
         const p = photos.find(p => p.id === it.photo);
         if (p) {
           const img = new Image(); img.src = p.url; await img.decode();
-          const padX = { polaroid: 1.2, film: .8 }[it.frame] * u || 0, padT = { polaroid: 1.2, film: 2.2 }[it.frame] * u || 0;
-          const padB = it.frame === 'polaroid' ? 3 * u * 1.7 : padT;
+          const s = scale(it), padX = ({ polaroid: 1.2, film: .8 }[it.frame] || 0) * u * s, padT = ({ polaroid: 1.2, film: 2.2 }[it.frame] || 0) * u * s;
+          const padB = it.frame === 'polaroid' ? 3 * u * 1.7 * s : padT;
           const iw = w - padX * 2, ih = iw * (it.ar || img.naturalHeight / img.naturalWidth);
           boxH = ih + padT + padB;
           const top = -boxH / 2;
@@ -3599,12 +3736,12 @@ window.dyAvatar = (function () {
           const k = Math.max(iw / img.naturalWidth, ih / img.naturalHeight), sw = iw / k, sh = ih / k;
           g.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, -iw / 2, top + padT, iw, ih);
           g.restore();
-          if (it.frame === 'polaroid' && it.text) { g.fillStyle = '#2A2722'; g.font = `700 ${3 * u}px Caveat, cursive`; g.fillText(it.text, 0, boxH / 2 - padB / 2, iw); }
+          if (it.frame === 'polaroid' && it.text) { g.fillStyle = '#2A2722'; g.font = `700 ${3 * u * s}px Caveat, cursive`; g.fillText(it.text, 0, boxH / 2 - padB / 2, iw); }
           if (it.tape) { g.rotate(-.05); g.fillStyle = 'rgba(214,190,130,.8)'; g.fillRect(-w * .16, top - 1.6 * u, w * .32, 3.6 * u); g.rotate(.05); }
         }
       } else {
         const T = { judul: [6.4, 'italic 500', 'Newsreader, serif', null, ink], cetak: [4.6, '500', 'Newsreader, serif', '#FFFDF7', '#141414'], label: [2.6, '700', '"Space Mono", monospace', '#141414', '#FFF8E6'], tangan: [5, '700', 'Caveat, cursive', '#F8E59A', '#2A2722'], stabilo: [3.4, '800', '"Plus Jakarta Sans", sans-serif', '#E4FF5A', '#141414'] }[it.kind];
-        const size = T[0] * u;
+        const size = T[0] * u * scale(it);
         g.font = `${T[1]} ${size}px ${T[2]}`;
         const text = it.kind === 'label' || it.kind === 'stabilo' ? it.text.toUpperCase() : it.text;
         const rows = lines(text, w - size * .7), lh = size * 1.15;
@@ -3614,22 +3751,14 @@ window.dyAvatar = (function () {
         rows.forEach((row, i) => g.fillText(row, 0, (i - (rows.length - 1) / 2) * lh, w));
       }
       if (it.done) {
-        g.rotate(-.24); g.font = `700 ${2.8 * u}px "Space Mono", monospace`;
-        const tw = g.measureText('TERWUJUD').width + 2.8 * u, th = 4.6 * u;
+        const s = scale(it);
+        g.rotate(-.24); g.font = `700 ${2.8 * u * s}px "Space Mono", monospace`;
+        const tw = g.measureText('TERWUJUD').width + 2.8 * u * s, th = 4.6 * u * s;
         g.fillStyle = 'rgba(255,250,240,.74)'; g.fillRect(-tw / 2, -th / 2, tw, th);
-        g.strokeStyle = g.fillStyle = '#B3261E'; g.lineWidth = .6 * u; g.strokeRect(-tw / 2, -th / 2, tw, th); g.fillText('TERWUJUD', 0, 0);
+        g.strokeStyle = g.fillStyle = '#B3261E'; g.lineWidth = .6 * u * s; g.strokeRect(-tw / 2, -th / 2, tw, th); g.fillText('TERWUJUD', 0, 0);
       }
       g.restore();
     }
-    // kepala majalah, selalu paling atas
-    g.fillStyle = g.strokeStyle = ink; g.lineWidth = 2;
-    const rule = y => g.fillRect(5 * u, y, W - 10 * u, 2);
-    const spaced = (text, y, px, gap) => { g.font = `700 ${px}px "Plus Jakarta Sans", sans-serif`; if ('letterSpacing' in g) g.letterSpacing = gap + 'px'; g.fillText(String(text).toUpperCase(), W / 2, y, W * .9); if ('letterSpacing' in g) g.letterSpacing = '0px'; };
-    const issue = 1.7 * u, ts = titleSize(pg.title) * u;
-    let y = 2.6 * u;
-    rule(y); spaced(pg.issue, y + issue * 1.4, issue, issue * .5); y += issue * 2.8; rule(y);
-    g.font = `italic 400 ${ts}px Newsreader, serif`; g.fillText(pg.title, W / 2, y + ts * .56, W * .9); y += ts * 1.12;
-    spaced(pg.sub, y + 1.4 * u, 1.6 * u, 1.6 * u * .34); rule(y + 3.6 * u);
     const blob = await new Promise(ok => c.toBlob(ok, 'image/png'));
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'vision-board-' + (board.cur + 1) + '.png';
@@ -3647,6 +3776,8 @@ window.dyAvatar = (function () {
       const used = board.pages.filter(p => p.items.length).map(p => ({ ...newPage(), title: p.title, paper: PAPERS[p.paper] ? p.paper : 'krem', items: p.items }));
       board = { v: 2, pages: used.length ? used : [newPage()], cur: 0 };
     }
+    // halaman lama yang sudah berisi tetap dengan tampilan bebas
+    board.pages.forEach(p => { p.tema ||= p.items.length ? 'bebas' : 'sampul'; });
     board.pages.forEach(p => p.items.forEach(i => { if (i.frame === 'polos') i.frame = 'penuh'; }));
     lock(false);
     render();
