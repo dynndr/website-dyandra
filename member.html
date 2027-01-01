@@ -1416,7 +1416,7 @@ window.dyAuth = (function () {
           : Array.isArray(raw?.weekly_targets)
             ? raw.weekly_targets
             : base.weeklyTargets,
-        updated_at: raw?.updated_at || new Date().toISOString()
+        updated_at: raw?.updated_at || base.updated_at
       };
     }
 
@@ -2183,10 +2183,14 @@ window.dyAuth = (function () {
         } else {
           const localTime = Date.parse(desk.updated_at || 0) || 0;
           const remoteTime = Date.parse(remote.updated_at || 0) || 0;
-          if (remoteTime >= localTime) {
+          // Meja yang belum pernah diisi tidak boleh menimpa meja yang sudah berisi
+          const blank = d => { const b = getDefaultDesk(visitor); const pick = x => JSON.stringify([x.mbti, x.companion.name, x.companion.style, x.annualWishes.map(w => [w.text, !!w.done]), x.weeklyTargets.map(w => [w.text, !!w.done])]); return pick(d) === pick(normalizeDesk({ annualWishes: b.annualWishes, weeklyTargets: b.weeklyTargets }, visitor)); };
+          const localBlank = blank(desk), remoteBlank = blank(remote);
+          if (localBlank !== remoteBlank ? localBlank : remoteTime >= localTime) {
             desk = remote;
             writeLocalDesk(visitor, desk);
           } else {
+            desk.updated_at = new Date().toISOString();
             desk = await pushToSupabase(visitor, desk);
           }
         }
