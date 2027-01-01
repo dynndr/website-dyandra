@@ -3167,59 +3167,76 @@ window.dyAvatar = (function () {
 </script>
 <!-- ===== VISION BOARD (Majalah Dinding Pribadi) ===== -->
 <style id="vision-board">
-  .vb { margin:32px 0; background:var(--bg-card); box-shadow:0 18px 36px rgba(60,40,20,.11); border-radius:4px; padding:28px clamp(12px,3vw,34px) 30px }
-  .vb-kicker { font:700 .7rem 'Plus Jakarta Sans',sans-serif; letter-spacing:.26em; color:var(--acc) }
-  .vb h2 { font:400 clamp(2.2rem,7vw,3.6rem)/1.02 'Newsreader',serif; margin:6px 0 } .vb h2 em { color:var(--acc) }
-  .vb-lead { font:italic 1.05rem 'Newsreader',serif; color:#55524B; max-width:560px; border-bottom:4px double #141414; padding-bottom:14px }
-  .vb-row { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; align-items:center }
-  .vb button, .vb-up { border:1px solid #141414; background:transparent; color:#141414; border-radius:999px; padding:8px 14px; font:600 .8rem 'Plus Jakarta Sans',sans-serif; cursor:pointer }
+  .vb { margin:32px 0; background:var(--bg-card); box-shadow:0 18px 36px rgba(60,40,20,.11); border-radius:4px; padding:26px clamp(10px,3vw,30px) }
+  .vb-kicker { font:700 .68rem 'Plus Jakarta Sans',sans-serif; letter-spacing:.3em; color:var(--acc) }
+  .vb h2 { font:italic 400 clamp(2.3rem,8vw,4rem)/1 'Newsreader',serif; margin:4px 0 6px }
+  .vb-lead { font:1rem/1.6 'Newsreader',serif; color:#55524B; border-bottom:1px solid #141414; padding-bottom:12px }
+  .vb-row { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; align-items:center }
+  .vb-row:empty { display:none }
+  .vb button, .vb-up { border:1px solid #141414; background:transparent; color:#141414; border-radius:2px; padding:9px 13px; font:700 .68rem 'Plus Jakarta Sans',sans-serif; letter-spacing:.12em; text-transform:uppercase; cursor:pointer }
   .vb button.on, .vb-up { background:#141414; color:#FFF8E6 }
+  .vb button:disabled { opacity:.4 }
   .vb button:focus-visible, .vb-up:focus-within, .vb-it:focus-visible { outline:3px solid var(--acc); outline-offset:2px }
   .vb-up input { position:absolute; opacity:0; width:1px; height:1px }
-  .vb-drawer { display:flex; gap:10px; overflow-x:auto; padding:8px 2px 12px }
+  .vb button.vb-dot { width:28px; height:28px; padding:0; border-radius:50% }
+  .vb button.vb-dot.on { outline:2px solid #141414; outline-offset:2px }
+  .vb-cap { font:700 .64rem 'Plus Jakarta Sans',sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#6B685F }
+  .vb-drawer { display:flex; gap:8px; overflow-x:auto; padding:8px 2px }
+  .vb-drawer:empty { display:none }
   .vb-thumb { position:relative; flex:none }
-  .vb-thumb > button:first-child { width:74px; height:74px; padding:4px; border-radius:2px; background:#fff; border-color:var(--border-soft) }
+  .vb .vb-thumb > button:first-child { width:62px; height:62px; padding:3px; background:#fff; border-color:#DDD6C6 }
   .vb-thumb img { width:100%; height:100%; object-fit:cover; display:block }
-  .vb-thumb > button:last-child { position:absolute; top:-6px; right:-6px; width:22px; height:22px; padding:0; border:0; background:var(--acc); color:#fff; line-height:1 }
-  .vb-stage { max-width:640px; margin:0 auto; perspective:1600px }
-  .vb-paper { position:relative; aspect-ratio:4/5; overflow:hidden; touch-action:pan-y; box-shadow:0 22px 44px rgba(50,30,10,.24); transform-origin:left center; user-select:none; -webkit-user-select:none }
+  .vb .vb-thumb > button:last-child { position:absolute; top:-6px; right:-6px; width:20px; height:20px; padding:0; border:0; border-radius:50%; background:var(--acc); color:#fff }
+  .vb-stage { max-width:680px; margin:10px auto 0; perspective:1600px }
+  .vb-paper { position:relative; aspect-ratio:4/5; overflow:hidden; box-shadow:0 22px 44px rgba(50,30,10,.24); transform-origin:left center }
   .vb-paper.flip { animation:vbflip .7s cubic-bezier(.2,.7,.2,1) }
-  @keyframes vbflip { from { transform:rotateY(-78deg); filter:brightness(.7) } to { transform:none; filter:none } }
-  .vb-mast { position:absolute; inset:3em 5em auto; text-align:center; pointer-events:none; border-bottom:.35em double currentColor; padding-bottom:1.6em }
-  .vb-mast b { display:block; font:500 9em/1 'Newsreader',serif; letter-spacing:-.02em; white-space:nowrap; overflow:hidden }
-  .vb-mast i { display:block; font:italic 400 3em/1.3 'Newsreader',serif; white-space:nowrap; overflow:hidden; opacity:.75 }
-  .vb-empty { position:absolute; inset:45% 10% auto; text-align:center; font:700 6em/1.2 'Caveat',cursive; opacity:.55; pointer-events:none }
-  .vb-it { position:absolute; cursor:grab; touch-action:none; transform:translate(-50%,-50%) rotate(var(--r)) }
-  .vb-it img { display:block; width:100%; pointer-events:none }
+  @keyframes vbflip { from { transform:rotateY(-78deg); filter:brightness(.7) } }
+  .vb-paper.cetak { animation:vbprint 1.4s cubic-bezier(.4,.1,.3,1) }
+  @keyframes vbprint { from { clip-path:inset(0 0 100% 0); transform:translateY(-14px) } to { clip-path:inset(0); transform:none } }
+  .vb-mast { position:absolute; left:5em; right:5em; top:2.6em; z-index:3; text-align:center; pointer-events:none }
+  .vb-mast > * { display:block; pointer-events:auto; outline:none; white-space:nowrap; overflow:hidden; cursor:text }
+  .vb-issue { font:700 1.7em/1 'Plus Jakarta Sans',sans-serif; letter-spacing:.5em; text-transform:uppercase; border-block:1px solid currentColor; padding:.9em 0 }
+  .vb-title { font-family:'Newsreader',serif; font-style:italic; font-weight:400; line-height:1.12; letter-spacing:-.03em }
+  .vb-sub { font:700 1.6em/1.4 'Plus Jakarta Sans',sans-serif; letter-spacing:.34em; text-transform:uppercase; border-bottom:1px solid currentColor; padding-bottom:.8em }
+  .vb-mast > :focus { background:rgba(255,222,90,.35) }
+  .vb-empty { position:absolute; inset:48% 12% auto; text-align:center; font:italic 400 4em/1.35 'Newsreader',serif; opacity:.55; pointer-events:none }
+  .vb-it { position:absolute; cursor:grab; touch-action:none; transform:translate(-50%,-50%) rotate(var(--r)); user-select:none; -webkit-user-select:none; z-index:1 }
+  .vb-it img { display:block; width:100%; object-fit:cover; pointer-events:none }
   .vb-it.f-polaroid { background:#fff; padding:1.2em 1.2em 0; box-shadow:0 1em 2.4em rgba(40,25,10,.28) }
-  .vb-it.f-polaroid span { display:block; color:#2A2722; font:700 3.4em/1.6 'Caveat',cursive; text-align:center; white-space:nowrap; overflow:hidden; min-height:1.6em }
+  .vb-it.f-polaroid > span { display:block; color:#2A2722; font:700 3em/1.7 'Caveat',cursive; text-align:center; white-space:nowrap; overflow:hidden; min-height:1.7em; outline:none }
+  .vb-it.f-penuh { box-shadow:0 .6em 1.6em rgba(40,25,10,.22) }
+  .vb-it.f-film { background:#111; padding:2.2em .8em; box-shadow:0 1em 2.4em rgba(40,25,10,.3) }
   .vb-it.f-sobek img { clip-path:polygon(0 3%,12% 0,27% 3%,45% 1%,61% 4%,78% 0,100% 3%,97% 25%,100% 48%,97% 71%,100% 97%,84% 100%,66% 97%,49% 100%,31% 96%,15% 100%,0 97%,3% 72%,0 50%,3% 24%) }
-  .vb-it.f-polos { box-shadow:0 1em 2.4em rgba(40,25,10,.28) }
-  .vb-it.tape::before { content:''; position:absolute; z-index:1; left:32%; width:36%; top:-1.8em; height:4em; background:rgba(214,190,130,.78); transform:rotate(-3deg) }
-  .vb-it.t-judul, .vb-it.t-tangan, .vb-it.t-label { text-align:center; overflow-wrap:anywhere }
-  .vb-it.t-judul { color:inherit; font:italic 500 6.4em/1.05 'Newsreader',serif }
+  .vb-it.tape::before { content:''; position:absolute; z-index:1; left:34%; width:32%; top:-1.6em; height:3.6em; background:rgba(214,190,130,.8); transform:rotate(-3deg) }
+  .vb-it.t { text-align:center; overflow-wrap:anywhere; z-index:2 }
+  .vb-it > em { display:block; font-style:inherit; outline:none; min-width:2em }
+  .vb-it.t-judul { font:italic 500 6.4em/1.05 'Newsreader',serif }
+  .vb-it.t-cetak { background:#FFFDF7; color:#141414; padding:.25em .35em; font:500 4.6em/1.15 'Newsreader',serif; box-shadow:0 .2em .5em rgba(40,25,10,.25) }
+  .vb-it.t-label { background:#141414; color:#FFF8E6; padding:.6em .5em; font:700 2.6em/1.3 'Space Mono',monospace; text-transform:uppercase; letter-spacing:.08em }
   .vb-it.t-tangan { background:#F8E59A; color:#2A2722; padding:.45em .4em; font:700 5em/1.1 'Caveat',cursive; box-shadow:0 .15em .4em rgba(40,25,10,.22) }
-  .vb-it.t-label { background:#141414; color:#FFF8E6; padding:.5em .4em; font:700 2.8em/1.3 'Space Mono',monospace; text-transform:uppercase; letter-spacing:.08em }
+  .vb-it.t-stabilo { background:#E4FF5A; color:#141414; padding:.35em .45em; font:800 3.4em/1.15 'Plus Jakarta Sans',sans-serif; text-transform:uppercase }
   .vb-it.sel { outline:2px dashed var(--acc); outline-offset:3px }
+  .vb-it.editing { cursor:text; user-select:text; -webkit-user-select:text; touch-action:auto }
   .vb-it.drop { animation:vbdrop .65s cubic-bezier(.2,1.5,.4,1) both; animation-delay:var(--d,0s) }
   .vb-it.drop.tape::before { animation:vbtape .35s ease-out both; animation-delay:calc(var(--d,0s) + .45s) }
   @keyframes vbdrop { from { opacity:0; transform:translate(-50%,-90%) rotate(calc(var(--r) + 14deg)) scale(1.35) } }
   @keyframes vbtape { from { opacity:0; transform:rotate(-3deg) scaleX(0) } }
   .vb-glide .vb-it { transition:left .8s cubic-bezier(.3,1.2,.3,1), top .8s cubic-bezier(.3,1.2,.3,1), width .8s, transform .8s }
-  .vb-handle { position:absolute; right:-14px; bottom:-14px; z-index:2; width:28px; height:28px; border-radius:50%; background:var(--acc); border:3px solid #fff; cursor:nwse-resize; touch-action:none; font:400 13px/22px sans-serif; color:#fff; text-align:center }
-  .vb-tools { min-height:52px } .vb-tools input { flex:1; min-width:150px; border:0; border-bottom:1px solid #141414; background:transparent; padding:8px 4px; font:400 1.05rem 'Newsreader',serif; color:#141414 }
-  .vb-fields input { flex:1; min-width:140px; border:0; border-bottom:1px solid var(--border-soft); background:transparent; padding:8px 4px; font:400 1.05rem 'Newsreader',serif; color:#141414 }
-  .vb-note { font-size:.74rem; color:#6B685F; margin-top:14px; text-align:center }
-  .vb-show { position:fixed; inset:0; z-index:1200; background:#0F0D0B; display:flex; align-items:center; justify-content:center; padding:14px; cursor:pointer }
-  .vb-show .vb-paper { width:min(calc(100vw - 28px), calc((100dvh - 28px) * .8)); animation:vbzoom 1.2s ease both }
-  .vb-show .vb-it { cursor:pointer }
-  @keyframes vbzoom { from { opacity:0; transform:scale(.9) } }
+  .vb-handle { position:absolute; right:-13px; bottom:-13px; z-index:4; width:28px; height:28px; border-radius:50%; background:var(--acc); border:3px solid #fff; cursor:nwse-resize; touch-action:none; color:#fff; font:700 14px/22px sans-serif; text-align:center }
   .vb-stamp { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) rotate(-14deg); border:.22em solid #B3261E; color:#B3261E; background:rgba(255,250,240,.74); border-radius:.25em; padding:.2em .5em; font:700 2.8em/1.2 'Space Mono',monospace; letter-spacing:.1em; white-space:nowrap; pointer-events:none }
   .vb-it.thump .vb-stamp { animation:vbthump .5s cubic-bezier(.2,1.4,.4,1) both }
   @keyframes vbthump { from { opacity:0; transform:translate(-50%,-50%) rotate(-30deg) scale(3) } }
-  .vb-paper.cetak { animation:vbprint 1.4s cubic-bezier(.4,.1,.3,1) }
-  @keyframes vbprint { from { clip-path:inset(0 0 100% 0); transform:translateY(-14px) } to { clip-path:inset(0); transform:none } }
-  @media (prefers-reduced-motion:reduce) { .vb-paper, .vb-it, .vb-it::before { animation:none !important; transition:none !important } }
+  .vb-dock { position:sticky; bottom:76px; z-index:60; margin:12px auto 0; max-width:680px; background:rgba(255,253,247,.97); border:1px solid #141414; border-radius:4px; padding:10px 12px; box-shadow:0 10px 26px rgba(30,20,10,.2) }
+  .vb-dock[hidden] { display:none }
+  .vb-dock .vb-row { margin:4px 0 }
+  .vb-dock label { flex:1; min-width:170px; display:flex; align-items:center; gap:10px }
+  .vb-dock input { flex:1; accent-color:var(--acc) }
+  .vb-note { font-size:.74rem; color:#6B685F; margin-top:14px; text-align:center }
+  .vb-show { position:fixed; inset:0; z-index:1200; background:#0F0D0B; display:flex; align-items:center; justify-content:center; padding:14px; cursor:pointer }
+  .vb-show .vb-paper { width:min(calc(100vw - 28px), calc((100dvh - 28px) * .8)); animation:vbzoom 1.2s ease both }
+  .vb-show * { pointer-events:none }
+  @keyframes vbzoom { from { opacity:0; transform:scale(.9) } }
+  @media (prefers-reduced-motion:reduce) { .vb-paper, .vb-it, .vb-it::before, .vb-stamp { animation:none !important; transition:none !important } }
 </style>
 <script>
 (function () {
@@ -3227,13 +3244,15 @@ window.dyAvatar = (function () {
   if (!OWNER) return;
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  const PAPERS = { krem: ['Krem', '#F5EFE0', '#1B1916'], koran: ['Koran', '#E4E2DA', '#171717'], kraft: ['Kraft', '#C7A77C', '#2B1D10'], malam: ['Malam', '#1D2433', '#F3ECDA'], mawar: ['Mawar', '#EFD9D6', '#4A1F2C'] };
+  const PAPERS = { krem: ['Krem', '#F5EFE0', '#1B1916'], putih: ['Putih', '#FBFAF7', '#141414'], kraft: ['Kraft', '#C7A77C', '#2B1D10'], mawar: ['Mawar', '#EFD9D6', '#4A1F2C'], zaitun: ['Zaitun', '#C9CBB0', '#25291A'], malam: ['Malam', '#171B26', '#F3ECDA'] };
   const TORN = [[0,3],[12,0],[27,3],[45,1],[61,4],[78,0],[100,3],[97,25],[100,48],[97,71],[100,97],[84,100],[66,97],[49,100],[31,96],[15,100],[0,97],[3,72],[0,50],[3,24]];
-  const owner = () => 'edisi milik ' + String(visitor.name || 'aku').split(' ')[0];
-  const newPage = (n, title) => ({ title: title || 'HALAMAN ' + n, sub: owner(), paper: 'krem', items: [] });
-  const WORDS = ['pelan asal jalan', 'aku bisa belajar', 'satu langkah dulu', 'giliranku', 'berani mencoba', 'pulang dengan bangga'];
-  let board = { pages: ['BELAJAR', 'KARYA', 'DIRI', 'TUJUAN'].map((t, i) => newPage(i + 1, t)), cur: 0 }, photos = [], sel = null, ready = false;
+  const STYLES = ['judul', 'cetak', 'label', 'tangan', 'stabilo'];
+  const FRAMES = ['polaroid', 'penuh', 'sobek', 'film'];
+  const WORDS = ['pelan asal jalan', 'giliranku', 'aku bisa belajar', 'this is my year', 'berani mencoba', 'pulang dengan bangga'];
+  const newPage = () => ({ issue: 'vision board · 2027', title: 'Tahunku', sub: 'oleh ' + String(visitor.name || 'aku').split(' ')[0], paper: 'krem', items: [] });
+  let board = { v: 2, pages: [newPage()], cur: 0 }, photos = [], sel = null, ready = false;
   const page = () => board.pages[board.cur];
+  const find = id => page().items.find(i => i.id === id);
 
   // ---- penyimpanan online (bucket privat 'vision', satu folder per akun) ----
   const API = 'https://qeqtadzwlscbfpworefp.supabase.co/storage/v1/object';
@@ -3287,76 +3306,100 @@ window.dyAvatar = (function () {
   // ---- tampilan ----
   const root = document.createElement('section');
   root.className = 'vb'; root.id = 'vision';
-  root.innerHTML = `<span class="vb-kicker">RUANG VISI · EDISI PRIBADI</span><h2>Majalah <em>masa depanmu.</em></h2>
-    <p class="vb-lead">Kumpulkan foto, gunting, tempel, beri judul. Tiap halaman adalah satu bab hidup yang sedang kamu kerjakan.</p>
-    <div class="vb-row vb-pages"></div>
-    <div class="vb-row"><label class="vb-up">+ Unggah foto<input type="file" accept="image/*" multiple></label><button data-a="judul">+ Judul</button><button data-a="tangan">+ Catatan tempel</button><button data-a="label">+ Label</button><button data-a="kata">+ Potongan kata</button></div>
+  root.innerHTML = `<span class="vb-kicker">RUANG VISI · EDISI PRIBADI</span><h2>Majalah masa depanmu.</h2>
+    <p class="vb-lead">Semua tulisan di papan bisa diketik langsung. Foto bisa digeser, dibesarkan, dikecilkan, dan dimiringkan.</p>
+    <div class="vb-row"><label class="vb-up">+ Foto<input type="file" accept="image/*" multiple></label><button data-a="tulis">+ Tulisan</button><button data-a="kata">+ Potongan kata</button></div>
     <div class="vb-drawer" aria-label="Laci foto"></div>
-    <div class="vb-row vb-fields"><input data-f="title" maxlength="18" aria-label="Judul sampul"><input data-f="sub" maxlength="42" aria-label="Kalimat kecil di bawah judul"></div>
+    <div class="vb-row"><span class="vb-cap">Tata letak</span><button data-a="kolase">Kolase</button><button data-a="sampul">Sampul majalah</button><button data-a="scrap">Scrapbook</button></div>
     <div class="vb-row vb-papers"></div>
+    <div class="vb-row vb-pages"></div>
     <div class="vb-stage"><div class="vb-paper"></div></div>
-    <div class="vb-row vb-tools"></div>
-    <div class="vb-row"><button data-a="susun">Susun otomatis</button><button data-a="pamer">Mode pameran</button><button data-a="unduh">Naik cetak (unduh)</button></div>
+    <div class="vb-dock" hidden></div>
+    <div class="vb-row"><button data-a="baru">+ Halaman</button><button data-a="pamer">Mode pameran</button><button data-a="unduh">Naik cetak (unduh)</button></div>
     <p class="vb-note" role="status">Membuka ruang visimu…</p>`;
   const anchor = document.querySelector('.tn-invite') || document.querySelector('#panel-desk .main-desk-layout');
   if (!anchor) return;
   anchor.after(root);
   const $ = q => root.querySelector(q);
-  const paper = $('.vb-stage .vb-paper'), tools = $('.vb-tools');
+  const paper = $('.vb-stage .vb-paper'), dock = $('.vb-dock');
   const say = t => { $('.vb-note').textContent = t; };
+  const titleSize = t => Math.min(17, 190 / Math.max(6, String(t).length));
 
   function itemHTML(it) {
     const style = `left:${it.x * 100}%;top:${it.y * 100}%;width:${it.w * 100}%;--r:${it.r}deg`;
+    const stamp = it.done ? '<b class="vb-stamp">TERWUJUD</b>' : '';
     if (it.kind === 'photo') {
       const p = photos.find(p => p.id === it.photo);
-      return p ? `<div class="vb-it f-${it.frame}${it.tape ? ' tape' : ''}" data-id="${it.id}" style="${style}" tabindex="0" aria-label="Foto, geser untuk memindahkan"><img src="${p.url}" alt="">${it.frame === 'polaroid' ? `<span>${esc(it.text)}</span>` : ''}</div>` : '';
+      if (!p) return '';
+      return `<div class="vb-it f-${it.frame}${it.tape ? ' tape' : ''}" data-id="${it.id}" style="${style}" tabindex="0" aria-label="Foto"><img src="${p.url}" alt="" style="${it.ar ? 'aspect-ratio:' + 1 / it.ar : ''}">${it.frame === 'polaroid' ? `<span>${esc(it.text)}</span>` : ''}${stamp}</div>`;
     }
-    // lebar teks diukur dalam % papan, sedangkan ukuran huruf mengikuti lebar papan
-    return `<div class="vb-it t-${it.kind}" data-id="${it.id}" style="${style}" tabindex="0">${esc(it.text)}</div>`;
+    return `<div class="vb-it t t-${it.kind}" data-id="${it.id}" style="${style}" tabindex="0"><em>${esc(it.text)}</em>${stamp}</div>`;
   }
-  function paint(el, drop) {
-    const [, bg, ink] = PAPERS[page().paper] || PAPERS.krem;
-    el.style.background = `radial-gradient(rgba(90,60,20,.09) 1px, transparent 1.4px) 0 0/7px 7px, ${bg}`;
+  function paint(el, drop, editable = true) {
+    const [, bg, ink] = PAPERS[page().paper] || PAPERS.krem, pg = page();
+    el.style.background = `radial-gradient(rgba(90,60,20,.08) 1px, transparent 1.4px) 0 0/6px 6px, ${bg}`;
     el.style.color = ink;
     el.style.fontSize = (el.clientWidth || 600) / 100 + 'px';
-    el.innerHTML = `<div class="vb-mast"><b>${esc(page().title)}</b><i>${esc(page().sub)}</i></div>` + (page().items.length ? '' : '<div class="vb-empty">Unggah foto pertamamu, lalu lihat dia mendarat di sini.</div>') + page().items.map(it => { const h = itemHTML(it); return it.done && h ? h.replace(/<\/div>$/, '<b class="vb-stamp">TERWUJUD</b></div>') : h; }).join('');
-    // huruf catatan lebih besar dari 1em, jadi ukuran em di dalamnya tetap mengikuti lebar papan
-    if (drop) el.querySelectorAll('.vb-it').forEach((n, i) => { n.style.setProperty('--d', (i * (drop === 'slow' ? .45 : .07)) + 's'); n.classList.add('drop'); });
+    const ed = editable ? 'contenteditable="true" spellcheck="false"' : '';
+    el.innerHTML = `<div class="vb-mast"><span class="vb-issue" data-m="issue" aria-label="Baris edisi" ${ed}>${esc(pg.issue)}</span><span class="vb-title" data-m="title" aria-label="Judul" style="font-size:${titleSize(pg.title)}em" ${ed}>${esc(pg.title)}</span><span class="vb-sub" data-m="sub" aria-label="Subjudul" ${ed}>${esc(pg.sub)}</span></div>`
+      + (pg.items.length ? '' : '<div class="vb-empty">Tekan “+ Foto” dan pilih banyak sekaligus, lalu coba “Kolase”.</div>') + pg.items.map(itemHTML).join('');
+    if (drop) el.querySelectorAll('.vb-it').forEach((n, i) => { n.style.setProperty('--d', i * (drop === 'slow' ? .4 : .06) + 's'); n.classList.add('drop'); });
   }
+  const node = id => paper.querySelector(`.vb-it[data-id="${id}"]`);
   function handle() {
     paper.querySelectorAll('.vb-handle').forEach(h => h.remove());
     paper.querySelectorAll('.vb-it').forEach(n => n.classList.toggle('sel', n.dataset.id === sel));
-    const n = paper.querySelector('.vb-it.sel');
+    const n = node(sel);
     if (!n) return;
     const h = document.createElement('span');
-    h.className = 'vb-handle'; h.textContent = '↻'; h.title = 'Tarik untuk memperbesar dan memutar';
+    h.className = 'vb-handle'; h.textContent = '⤡'; h.title = 'Tarik untuk memperbesar';
     n.appendChild(h);
   }
-  function toolbar() {
-    const it = page().items.find(i => i.id === sel);
-    if (!it) { tools.innerHTML = '<small>Ketuk benda di papan untuk mengubahnya. Geser untuk memindahkan, tarik bulatan ↻ untuk memperbesar dan memutar.</small>'; return; }
-    const text = it.kind !== 'photo' || it.frame === 'polaroid';
-    tools.innerHTML = (text ? `<input data-f="text" maxlength="60" value="${esc(it.text)}" placeholder="Tulisan" aria-label="Tulisan">` : '')
-      + (it.kind === 'photo' ? '<button data-a="frame">Ganti bingkai</button><button data-a="tape">Selotip</button>' : '')
-      + '<button data-a="wujud">Terwujud</button><button data-a="kecil" aria-label="Perkecil">−</button><button data-a="besar" aria-label="Perbesar">+</button><button data-a="putar">Putar</button><button data-a="depan">Ke depan</button><button data-a="lepas">Lepas</button>';
+  function panel() {
+    const it = find(sel);
+    dock.hidden = !it;
+    if (!it) return;
+    const pic = it.kind === 'photo';
+    dock.innerHTML = `<div class="vb-row"><label><span class="vb-cap">Ukuran</span><input type="range" data-r="w" min="8" max="100" value="${Math.round(it.w * 100)}"></label><label><span class="vb-cap">Miring</span><input type="range" data-r="r" min="-45" max="45" value="${it.r}"></label></div>
+      <div class="vb-row">${pic ? '<button data-a="frame">Bingkai</button><button data-a="tape">Selotip</button>' : '<button data-a="gaya">Ganti gaya</button>'}${!pic || it.frame === 'polaroid' ? '<button data-a="edit">Ketik</button>' : ''}<button data-a="wujud">Terwujud</button><button data-a="depan">Ke depan</button><button data-a="lepas">Lepas</button><button data-a="selesai" class="on">Selesai</button></div>`;
   }
   function render(drop) {
-    $('.vb-pages').innerHTML = board.pages.map((p, i) => `<button data-page="${i}" class="${i === board.cur ? 'on' : ''}">${esc(p.title || 'Halaman ' + (i + 1))}</button>`).join('') + '<button data-a="baru">+ Halaman</button>' + (board.pages.length > 1 ? '<button data-a="buang">Hapus halaman ini</button>' : '');
-    $('.vb-drawer').innerHTML = photos.map(p => `<div class="vb-thumb"><button data-use="${p.id}" aria-label="Tempel foto ini"><img src="${p.url}" alt=""></button><button data-kill="${p.id}" aria-label="Hapus foto dari laci">×</button></div>`).join('') || '<small>Laci fotomu masih kosong.</small>';
-    $('.vb-papers').innerHTML = '<small>Kertas:</small>' + Object.entries(PAPERS).map(([k, v]) => `<button data-paper="${k}" class="${page().paper === k ? 'on' : ''}">${v[0]}</button>`).join('');
-    $('[data-f=title]').value = page().title; $('[data-f=sub]').value = page().sub;
-    paint(paper, drop); handle(); toolbar();
+    $('.vb-pages').innerHTML = board.pages.length > 1 ? board.pages.map((p, i) => `<button data-page="${i}" class="${i === board.cur ? 'on' : ''}">${i + 1}. ${esc(p.title)}</button>`).join('') + '<button data-a="buang">Hapus halaman ini</button>' : '';
+    $('.vb-drawer').innerHTML = photos.map(p => `<div class="vb-thumb"><button data-use="${p.id}" aria-label="Tempel foto ini"><img src="${p.url}" alt=""></button><button data-kill="${p.id}" aria-label="Hapus foto">×</button></div>`).join('');
+    $('.vb-papers').innerHTML = '<span class="vb-cap">Kertas</span>' + Object.entries(PAPERS).map(([k, v]) => `<button class="vb-dot${page().paper === k ? ' on' : ''}" data-paper="${k}" style="background:${v[1]}" aria-label="${v[0]}" title="${v[0]}"></button>`).join('');
+    paint(paper, drop); handle(); panel();
   }
-  function flip() { paper.classList.remove('flip'); void paper.offsetWidth; paper.classList.add('flip'); }
+  function flip() { paper.classList.remove('flip', 'cetak'); void paper.offsetWidth; paper.classList.add('flip'); }
 
   function add(it) {
     const n = page().items.length;
-    Object.assign(it, { id: uid(), x: .28 + (n % 3) * .22, y: .34 + (Math.floor(n / 3) % 3) * .2, r: Math.round(Math.random() * 12 - 6) });
+    Object.assign(it, { id: uid(), x: .3 + (n % 3) * .2, y: .46 + (Math.floor(n / 3) % 3) * .17, r: Math.round(Math.random() * 10 - 5) });
     page().items.push(it); sel = it.id; save(); render();
-    const el = paper.querySelector(`[data-id="${it.id}"]`);
-    el?.classList.add('drop');
+    node(it.id)?.classList.add('drop');
+    return it;
   }
-  const addPhoto = id => add({ kind: 'photo', photo: id, w: .34, frame: 'polaroid', tape: true, text: '' });
+  const addPhoto = id => add({ kind: 'photo', photo: id, w: .36, frame: 'polaroid', tape: true, text: '' });
+
+  // ketik langsung di papan
+  function edit(id) {
+    const it = find(id), n = node(id), t = n?.querySelector('em, :scope > span:not(.vb-handle)');
+    if (!t) return;
+    n.classList.remove('drop'); n.classList.add('editing');
+    t.contentEditable = 'true'; t.spellcheck = false; t.focus();
+    getSelection().selectAllChildren(t);
+    t.oninput = () => { it.text = t.textContent.slice(0, 80); save(); };
+    t.onblur = () => { t.contentEditable = 'false'; n.classList.remove('editing'); };
+    t.onkeydown = e => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); t.blur(); } };
+  }
+  paper.addEventListener('input', e => {
+    const k = e.target.dataset.m;
+    if (!k) return;
+    page()[k] = e.target.textContent.replace(/\n/g, ' ').slice(0, k === 'title' ? 22 : 40);
+    if (k === 'title') e.target.style.fontSize = titleSize(page().title) + 'em';
+    save();
+  });
+  paper.addEventListener('keydown', e => { if (e.target.dataset.m && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
+  paper.addEventListener('focusin', e => { if (e.target.dataset.m) { sel = null; handle(); panel(); } });
 
   // Foto dikecilkan dulu supaya hemat ruang penyimpanan
   async function shrink(file) {
@@ -3374,7 +3417,7 @@ window.dyAvatar = (function () {
     const files = [...e.target.files]; e.target.value = '';
     let failed = 0;
     for (const [i, f] of files.entries()) {
-      say(`Menyimpan foto ${i + 1} dari ${files.length}…`);
+      say(`Mengunggah foto ${i + 1} dari ${files.length}…`);
       try {
         const rec = { id: uid(), blob: await shrink(f) };
         await put(rec.id + '.jpg', rec.blob);
@@ -3385,111 +3428,124 @@ window.dyAvatar = (function () {
     say(failed ? `${failed} foto gagal diunggah. Coba format JPG atau PNG dan periksa internetmu.` : `${files.length} foto tersimpan di akunmu.`);
   });
 
-  root.addEventListener('input', e => {
-    const f = e.target.dataset.f;
-    if (!f) return;
-    if (f === 'text') {
-      const it = page().items.find(i => i.id === sel);
-      if (!it) return;
-      it.text = e.target.value;
-    } else page()[f] = e.target.value;
-    paint(paper); handle(); save();
+  dock.addEventListener('input', e => {
+    const k = e.target.dataset.r, it = find(sel);
+    if (!k || !it) return;
+    it[k] = k === 'w' ? e.target.value / 100 : +e.target.value;
+    const n = node(sel);
+    n.classList.remove('drop'); n.style.width = it.w * 100 + '%'; n.style.setProperty('--r', it.r + 'deg');
+    save();
   });
   root.addEventListener('click', async e => {
     const b = e.target.closest('button');
     if (!b) return;
-    const d = b.dataset, it = page().items.find(i => i.id === sel);
+    const d = b.dataset, it = find(sel), a = d.a;
     if (d.use) return addPhoto(d.use);
     if (d.kill) {
-      if (!confirm('Hapus foto ini dari laci dan semua halaman?')) return;
+      if (!confirm('Hapus foto ini dari akunmu dan semua halaman?')) return;
       try { await remove(d.kill + '.jpg'); } catch { return say('Foto belum bisa dihapus. Coba lagi.'); }
       const gone = photos.find(p => p.id === d.kill); if (gone) URL.revokeObjectURL(gone.url);
       photos = photos.filter(p => p.id !== d.kill);
       board.pages.forEach(p => p.items = p.items.filter(i => i.photo !== d.kill));
-      save(); return render();
+      sel = null; save(); return render();
     }
     if (d.page) { board.cur = +d.page; sel = null; save(); render(true); return flip(); }
-    if (d.paper) { page().paper = d.paper; save(); render(); return flip(); }
-    const a = d.a;
-    if (a === 'judul') return add({ kind: 'judul', w: .6, text: 'Tahun aku berani' });
-    if (a === 'tangan') return add({ kind: 'tangan', w: .32, text: 'satu langkah kecil dulu' });
-    if (a === 'label') return add({ kind: 'label', w: .28, text: 'target' });
-    if (a === 'kata') return add({ kind: 'label', w: .4, text: WORDS[page().items.filter(i => i.kind === 'label').length % WORDS.length] });
-    if (a === 'baru') { board.pages.push(newPage(board.pages.length + 1)); board.cur = board.pages.length - 1; sel = null; save(); render(); return flip(); }
+    if (d.paper) { page().paper = d.paper; save(); return render(); }
+    if (a === 'tulis') return edit(add({ kind: 'cetak', w: .5, text: 'ketik di sini' }).id);
+    if (a === 'kata') return add({ kind: ['label', 'stabilo', 'judul', 'tangan'][page().items.length % 4], w: .44, text: WORDS[page().items.filter(i => i.kind !== 'photo').length % WORDS.length] });
+    if (a === 'baru') { board.pages.push(newPage()); board.cur = board.pages.length - 1; sel = null; save(); render(); return flip(); }
     if (a === 'buang') { if (!confirm('Hapus halaman ini? Fotonya tetap ada di laci.')) return; board.pages.splice(board.cur, 1); board.cur = 0; sel = null; save(); render(true); return flip(); }
-    if (a === 'susun') return arrange();
+    if (a === 'kolase' || a === 'sampul' || a === 'scrap') return arrange(a);
     if (a === 'pamer') return exhibit();
-    if (a === 'unduh') { paper.classList.remove('flip', 'cetak'); void paper.offsetWidth; paper.classList.add('cetak'); }
-    if (a === 'unduh') return download().catch(() => say('Gambar gagal dibuat. Coba lagi.'));
+    if (a === 'unduh') { paper.classList.remove('flip', 'cetak'); void paper.offsetWidth; paper.classList.add('cetak'); return download().catch(() => say('Gambar gagal dibuat. Coba lagi.')); }
     if (!it) return;
-    if (a === 'wujud') { it.done = !it.done; save(); paint(paper); handle(); toolbar(); if (it.done) paper.querySelector(`[data-id="${it.id}"]`)?.classList.add('thump'); return; }
-    if (a === 'frame') it.frame = { polaroid: 'sobek', sobek: 'polos', polos: 'polaroid' }[it.frame];
+    if (a === 'selesai') { sel = null; handle(); return panel(); }
+    if (a === 'edit') return edit(sel);
+    if (a === 'frame') { it.frame = FRAMES[(FRAMES.indexOf(it.frame) + 1) % FRAMES.length]; }
+    if (a === 'gaya') it.kind = STYLES[(STYLES.indexOf(it.kind) + 1) % STYLES.length];
     if (a === 'tape') it.tape = !it.tape;
-    if (a === 'besar') it.w = Math.min(1, it.w * 1.12);
-    if (a === 'kecil') it.w = Math.max(.1, it.w / 1.12);
-    if (a === 'putar') it.r = (it.r + 8) % 360;
+    if (a === 'wujud') it.done = !it.done;
     if (a === 'depan') page().items.push(...page().items.splice(page().items.indexOf(it), 1));
     if (a === 'lepas') { page().items.splice(page().items.indexOf(it), 1); sel = null; }
-    save(); paint(paper); handle(); toolbar();
+    save(); paint(paper); handle(); panel();
+    if (a === 'wujud' && it.done) node(it.id)?.classList.add('thump');
   });
 
-  // ---- geser, perbesar, putar ----
+  // ---- geser dan perbesar ----
   let drag = null;
   paper.addEventListener('pointerdown', e => {
+    if (e.target.closest('.vb-mast > *, .editing')) return;
     const n = e.target.closest('.vb-it');
-    if (!n) { if (sel) { sel = null; handle(); toolbar(); } return; }
+    document.activeElement?.blur?.();
+    if (!n) { if (sel) { sel = null; handle(); panel(); } return; }
     e.preventDefault();
-    const it = page().items.find(i => i.id === n.dataset.id), box = paper.getBoundingClientRect();
-    if (sel !== it.id) { sel = it.id; handle(); toolbar(); }
+    const it = find(n.dataset.id), box = paper.getBoundingClientRect(), again = sel === it.id;
+    const size = e.target.classList.contains('vb-handle');
+    if (!again) { sel = it.id; handle(); panel(); }
     const cx = box.left + it.x * box.width, cy = box.top + it.y * box.height;
-    drag = { it, n, box, size: e.target.classList.contains('vb-handle'), x: e.clientX, y: e.clientY, ox: it.x, oy: it.y, w: it.w, r: it.r, cx, cy,
-      dist: Math.hypot(e.clientX - cx, e.clientY - cy) || 1, ang: Math.atan2(e.clientY - cy, e.clientX - cx) };
+    drag = { it, n, box, size, again, moved: false, onText: !!e.target.closest('em, .f-polaroid > span'), x: e.clientX, y: e.clientY, ox: it.x, oy: it.y, w: it.w, cx, cy, dist: Math.hypot(e.clientX - cx, e.clientY - cy) || 1 };
     n.classList.remove('drop');
     paper.setPointerCapture(e.pointerId);
   });
   paper.addEventListener('pointermove', e => {
     if (!drag) return;
     const { it, n, box } = drag;
-    if (drag.size) {
-      it.w = Math.min(1, Math.max(.1, drag.w * Math.hypot(e.clientX - drag.cx, e.clientY - drag.cy) / drag.dist));
-      it.r = Math.round(drag.r + (Math.atan2(e.clientY - drag.cy, e.clientX - drag.cx) - drag.ang) * 180 / Math.PI);
-    } else {
+    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) return;
+    drag.moved = true;
+    if (drag.size) it.w = Math.min(1, Math.max(.08, drag.w * Math.hypot(e.clientX - drag.cx, e.clientY - drag.cy) / drag.dist));
+    else {
       it.x = Math.min(.98, Math.max(.02, drag.ox + (e.clientX - drag.x) / box.width));
       it.y = Math.min(.98, Math.max(.02, drag.oy + (e.clientY - drag.y) / box.height));
     }
     Object.assign(n.style, { left: it.x * 100 + '%', top: it.y * 100 + '%', width: it.w * 100 + '%' });
-    n.style.setProperty('--r', it.r + 'deg');
   });
-  const end = () => { if (drag) { drag = null; save(); } };
+  const end = e => {
+    if (!drag) return;
+    const d = drag; drag = null;
+    if (d.moved) { save(); panel(); }
+    // ketuk kedua pada tulisan membuka ketikan
+    else if (e.type === 'pointerup' && d.again && d.onText && !d.size) setTimeout(() => edit(d.it.id));
+  };
   paper.addEventListener('pointerup', end);
   paper.addEventListener('pointercancel', end);
   paper.addEventListener('keydown', e => {
-    const step = { ArrowLeft: [-.01, 0], ArrowRight: [.01, 0], ArrowUp: [0, -.01], ArrowDown: [0, .01] }[e.key];
-    const n = e.target.closest('.vb-it');
+    const n = e.target.classList.contains('vb-it') ? e.target : null;
     if (!n) return;
-    const it = page().items.find(i => i.id === n.dataset.id);
-    if (e.key === 'Enter') { sel = it.id; handle(); return toolbar(); }
+    const it = find(n.dataset.id), step = { ArrowLeft: [-.01, 0], ArrowRight: [.01, 0], ArrowUp: [0, -.01], ArrowDown: [0, .01] }[e.key];
+    if (e.key === 'Enter') { e.preventDefault(); sel = it.id; handle(); return panel(); }
     if (!step) return;
     e.preventDefault(); it.x += step[0]; it.y += step[1]; n.style.left = it.x * 100 + '%'; n.style.top = it.y * 100 + '%'; save();
   });
 
-  function arrange() {
+  // ---- tata letak otomatis ----
+  function mosaic(list, x, y, w, h) {
+    if (list.length === 1) {
+      const gap = .012;
+      Object.assign(list[0], { x: x + w / 2, y: y + h / 2, w: w - gap, ar: (h - gap * .8) * 1.25 / (w - gap), r: 0, frame: 'penuh', tape: false });
+      return;
+    }
+    const half = Math.ceil(list.length / 2), part = half / list.length;
+    if (w > h * 1.25) { mosaic(list.slice(0, half), x, y, w * part, h); mosaic(list.slice(half), x + w * part, y, w * (1 - part), h); }
+    else { mosaic(list.slice(0, half), x, y, w, h * part); mosaic(list.slice(half), x, y + h * part, w, h * (1 - part)); }
+  }
+  function arrange(mode) {
     const pics = page().items.filter(i => i.kind === 'photo'), words = page().items.filter(i => i.kind !== 'photo');
-    const cols = pics.length <= 1 ? 1 : pics.length <= 6 ? 2 : pics.length <= 12 ? 3 : 4, rows = Math.ceil(pics.length / cols);
-    const top = .2, bottom = words.length ? .84 : .98, cellW = .94 / cols, cellH = (bottom - top) / (rows || 1);
-    pics.forEach((it, i) => {
-      const p = photos.find(p => p.id === it.photo), im = paper.querySelector(`[data-id="${it.id}"] img`);
-      const ratio = im?.naturalWidth ? im.naturalHeight / im.naturalWidth : 1;
-      // tinggi relatif papan = lebar * rasio foto * 4/5
-      it.w = Math.min(cellW * 1.02, cellH * .86 / (ratio * .8));
-      it.x = .03 + cellW * (i % cols + .5); it.y = top + cellH * (Math.floor(i / cols) + .5); it.r = [-4, 3, -2, 5, -5, 2][i % 6];
-    });
-    words.forEach((it, i) => { it.x = words.length === 1 ? .5 : .2 + (i % 3) * .3; it.y = .9 + Math.floor(i / 3) * .05; it.r = [-3, 2, -1][i % 3]; });
-    sel = null; handle(); toolbar();
-    paper.classList.add('vb-glide');
-    page().items.forEach(it => { const n = paper.querySelector(`[data-id="${it.id}"]`); if (!n) return; n.classList.remove('drop'); Object.assign(n.style, { left: it.x * 100 + '%', top: it.y * 100 + '%', width: it.w * 100 + '%' }); n.style.setProperty('--r', it.r + 'deg'); });
-    setTimeout(() => paper.classList.remove('vb-glide'), 900);
-    save();
+    if (!pics.length) return say('Unggah beberapa foto dulu, baru pilih tata letaknya.');
+    const spots = [[.3, .36], [.7, .56], [.33, .74], [.68, .92], [.5, .48], [.28, .9]];
+    if (mode === 'kolase') mosaic(pics, .03, .25, .94, .73);
+    if (mode === 'sampul') {
+      Object.assign(pics[0], { x: .5, y: .61, w: .9, ar: .92, r: 0, frame: 'penuh', tape: false });
+      pics.slice(1).forEach((it, i) => Object.assign(it, { x: [.17, .83, .17, .83, .5][i % 5], y: [.82, .82, .45, .45, .9][i % 5], w: .24, ar: 1, r: [-7, 6, 5, -6, 2][i % 5], frame: 'polaroid', tape: true }));
+    }
+    if (mode === 'scrap') {
+      const cols = pics.length <= 1 ? 1 : pics.length <= 6 ? 2 : pics.length <= 12 ? 3 : 4, rows = Math.ceil(pics.length / cols);
+      const cw = .94 / cols, ch = .72 / rows;
+      pics.forEach((it, i) => Object.assign(it, { x: .03 + cw * (i % cols + .5), y: .25 + ch * (Math.floor(i / cols) + .5), w: Math.min(cw * 1.04, ch * 1.08), ar: 1, r: [-5, 4, -2, 6, -6, 3][i % 6], frame: 'polaroid', tape: i % 2 === 0 }));
+      // tulisan dan foto diurutkan supaya tulisan tetap di atas
+    }
+    words.forEach((it, i) => { [it.x, it.y] = spots[i % spots.length]; it.r = [-4, 3, -2, 4][i % 4]; });
+    sel = null; paint(paper); handle(); panel(); save();
+    paper.querySelectorAll('.vb-it').forEach((n, i) => { n.style.setProperty('--d', i * .05 + 's'); n.classList.add('drop'); });
   }
 
   function exhibit() {
@@ -3498,7 +3554,7 @@ window.dyAvatar = (function () {
     over.setAttribute('role', 'dialog'); over.setAttribute('aria-label', 'Mode pameran, ketuk untuk menutup');
     over.innerHTML = '<div class="vb-paper"></div>';
     document.body.appendChild(over);
-    paint(over.firstChild, 'slow');
+    paint(over.firstChild, 'slow', false);
     const close = () => { over.remove(); removeEventListener('keydown', key); };
     const key = e => { if (e.key === 'Escape') close(); };
     over.onclick = close; addEventListener('keydown', key); over.focus();
@@ -3507,61 +3563,73 @@ window.dyAvatar = (function () {
   async function download() {
     say('Menyiapkan gambar…');
     await document.fonts.ready;
-    const W = 1600, H = 2000, u = W / 100;
+    const W = 1600, H = 2000, u = W / 100, pg = page();
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d');
-    const [, bg, ink] = PAPERS[page().paper] || PAPERS.krem;
+    const [, bg, ink] = PAPERS[pg.paper] || PAPERS.krem;
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
-    g.fillStyle = 'rgba(90,60,20,.09)';
-    for (let y = 8; y < H; y += 18) for (let x = 8; x < W; x += 18) g.fillRect(x, y, 3, 3);
-    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink;
-    g.font = `500 ${9 * u}px Newsreader, serif`; g.fillText(page().title, W / 2, 8 * u, W * .9);
-    g.font = `italic ${3 * u}px Newsreader, serif`; g.fillText(page().sub, W / 2, 14.6 * u, W * .9);
-    g.fillRect(5 * u, 18 * u, W - 10 * u, 2); g.fillRect(5 * u, 18.5 * u, W - 10 * u, 2);
-    const shadow = on => { g.shadowColor = on ? 'rgba(40,25,10,.3)' : 'transparent'; g.shadowBlur = on ? 2.4 * u : 0; g.shadowOffsetY = on ? u : 0; };
+    g.fillStyle = 'rgba(90,60,20,.08)';
+    for (let y = 8; y < H; y += 16) for (let x = 8; x < W; x += 16) g.fillRect(x, y, 3, 3);
+    const shadow = on => { g.shadowColor = on ? 'rgba(40,25,10,.28)' : 'transparent'; g.shadowBlur = on ? 2.4 * u : 0; g.shadowOffsetY = on ? u : 0; };
     const lines = (text, max) => {
-      const out = ['']; 
+      const out = [''];
       for (const word of String(text).split(/\s+/)) {
         const next = (out[out.length - 1] + ' ' + word).trim();
         if (g.measureText(next).width > max && out[out.length - 1]) out.push(word); else out[out.length - 1] = next;
       }
       return out;
     };
-    for (const it of page().items) {
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (const it of pg.items) {
       const w = it.w * W;
       g.save(); g.translate(it.x * W, it.y * H); g.rotate(it.r * Math.PI / 180);
+      let boxH = 0;
       if (it.kind === 'photo') {
         const p = photos.find(p => p.id === it.photo);
         if (p) {
           const img = new Image(); img.src = p.url; await img.decode();
-          const pol = it.frame === 'polaroid', pad = pol ? 1.2 * u : 0, cap = pol ? 3.4 * u * 1.6 : 0;
-          const iw = w - pad * 2, ih = iw * img.naturalHeight / img.naturalWidth, h = ih + pad + cap;
-          if (pol) { shadow(true); g.fillStyle = '#fff'; g.fillRect(-w / 2, -h / 2, w, h); shadow(false); }
-          if (it.frame === 'polos') { shadow(true); g.fillRect(-w / 2, -h / 2, w, h); shadow(false); }
+          const padX = { polaroid: 1.2, film: .8 }[it.frame] * u || 0, padT = { polaroid: 1.2, film: 2.2 }[it.frame] * u || 0;
+          const padB = it.frame === 'polaroid' ? 3 * u * 1.7 : padT;
+          const iw = w - padX * 2, ih = iw * (it.ar || img.naturalHeight / img.naturalWidth);
+          boxH = ih + padT + padB;
+          const top = -boxH / 2;
+          if (it.frame !== 'sobek') { shadow(true); g.fillStyle = it.frame === 'film' ? '#111' : '#fff'; g.fillRect(-w / 2, top, w, boxH); shadow(false); }
           g.save();
-          if (it.frame === 'sobek') { g.beginPath(); TORN.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](-iw / 2 + x / 100 * iw, -h / 2 + y / 100 * ih)); g.closePath(); g.clip(); }
-          g.drawImage(img, -iw / 2, -h / 2 + pad, iw, ih);
+          if (it.frame === 'sobek') { g.beginPath(); TORN.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](-iw / 2 + x / 100 * iw, top + y / 100 * ih)); g.closePath(); g.clip(); }
+          const k = Math.max(iw / img.naturalWidth, ih / img.naturalHeight), sw = iw / k, sh = ih / k;
+          g.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, -iw / 2, top + padT, iw, ih);
           g.restore();
-          if (pol && it.text) { g.fillStyle = '#2A2722'; g.font = `700 ${3.4 * u}px Caveat, cursive`; g.fillText(it.text, 0, h / 2 - cap / 2, iw); }
-          if (it.tape) { g.rotate(-.05); g.fillStyle = 'rgba(214,190,130,.78)'; g.fillRect(-w * .18, -h / 2 - 1.8 * u, w * .36, 4 * u); }
+          if (it.frame === 'polaroid' && it.text) { g.fillStyle = '#2A2722'; g.font = `700 ${3 * u}px Caveat, cursive`; g.fillText(it.text, 0, boxH / 2 - padB / 2, iw); }
+          if (it.tape) { g.rotate(-.05); g.fillStyle = 'rgba(214,190,130,.8)'; g.fillRect(-w * .16, top - 1.6 * u, w * .32, 3.6 * u); g.rotate(.05); }
         }
       } else {
-        const size = { judul: 6.4, tangan: 5, label: 2.8 }[it.kind] * u;
-        g.font = { judul: `italic 500 ${size}px Newsreader, serif`, tangan: `700 ${size}px Caveat, cursive`, label: `700 ${size}px "Space Mono", monospace` }[it.kind];
-        const text = it.kind === 'label' ? it.text.toUpperCase() : it.text;
-        const rows = lines(text, w - size * .8), lh = size * 1.15, h = rows.length * lh + (it.kind === 'judul' ? 0 : size * .9);
-        if (it.kind !== 'judul') { shadow(true); g.fillStyle = it.kind === 'label' ? '#141414' : '#F8E59A'; g.fillRect(-w / 2, -h / 2, w, h); shadow(false); }
-        g.fillStyle = it.kind === 'judul' ? ink : it.kind === 'label' ? '#FFF8E6' : '#2A2722';
+        const T = { judul: [6.4, 'italic 500', 'Newsreader, serif', null, ink], cetak: [4.6, '500', 'Newsreader, serif', '#FFFDF7', '#141414'], label: [2.6, '700', '"Space Mono", monospace', '#141414', '#FFF8E6'], tangan: [5, '700', 'Caveat, cursive', '#F8E59A', '#2A2722'], stabilo: [3.4, '800', '"Plus Jakarta Sans", sans-serif', '#E4FF5A', '#141414'] }[it.kind];
+        const size = T[0] * u;
+        g.font = `${T[1]} ${size}px ${T[2]}`;
+        const text = it.kind === 'label' || it.kind === 'stabilo' ? it.text.toUpperCase() : it.text;
+        const rows = lines(text, w - size * .7), lh = size * 1.15;
+        boxH = rows.length * lh + (T[3] ? size * .8 : 0);
+        if (T[3]) { shadow(true); g.fillStyle = T[3]; g.fillRect(-w / 2, -boxH / 2, w, boxH); shadow(false); }
+        g.fillStyle = T[4];
         rows.forEach((row, i) => g.fillText(row, 0, (i - (rows.length - 1) / 2) * lh, w));
       }
       if (it.done) {
-        g.rotate(-.24); g.font = `700 ${Math.max(2.4 * u, w * .11)}px "Space Mono", monospace`;
-        const t = g.measureText('TERWUJUD').width + 2 * u, h = Math.max(4 * u, w * .19);
-        g.fillStyle = 'rgba(255,250,240,.72)'; g.fillRect(-t / 2, -h / 2, t, h);
-        g.strokeStyle = g.fillStyle = '#B3261E'; g.lineWidth = .5 * u; g.strokeRect(-t / 2, -h / 2, t, h); g.fillText('TERWUJUD', 0, 0);
+        g.rotate(-.24); g.font = `700 ${2.8 * u}px "Space Mono", monospace`;
+        const tw = g.measureText('TERWUJUD').width + 2.8 * u, th = 4.6 * u;
+        g.fillStyle = 'rgba(255,250,240,.74)'; g.fillRect(-tw / 2, -th / 2, tw, th);
+        g.strokeStyle = g.fillStyle = '#B3261E'; g.lineWidth = .6 * u; g.strokeRect(-tw / 2, -th / 2, tw, th); g.fillText('TERWUJUD', 0, 0);
       }
       g.restore();
     }
+    // kepala majalah, selalu paling atas
+    g.fillStyle = g.strokeStyle = ink; g.lineWidth = 2;
+    const rule = y => g.fillRect(5 * u, y, W - 10 * u, 2);
+    const spaced = (text, y, px, gap) => { g.font = `700 ${px}px "Plus Jakarta Sans", sans-serif`; if ('letterSpacing' in g) g.letterSpacing = gap + 'px'; g.fillText(String(text).toUpperCase(), W / 2, y, W * .9); if ('letterSpacing' in g) g.letterSpacing = '0px'; };
+    const issue = 1.7 * u, ts = titleSize(pg.title) * u;
+    let y = 2.6 * u;
+    rule(y); spaced(pg.issue, y + issue * 1.4, issue, issue * .5); y += issue * 2.8; rule(y);
+    g.font = `italic 400 ${ts}px Newsreader, serif`; g.fillText(pg.title, W / 2, y + ts * .56, W * .9); y += ts * 1.12;
+    spaced(pg.sub, y + 1.4 * u, 1.6 * u, 1.6 * u * .34); rule(y + 3.6 * u);
     const blob = await new Promise(ok => c.toBlob(ok, 'image/png'));
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'vision-board-' + (board.cur + 1) + '.png';
@@ -3573,13 +3641,17 @@ window.dyAvatar = (function () {
   const lock = on => root.querySelectorAll('button, input').forEach(n => n.disabled = on);
   lock(true);
   if (!dyAuth.has(visitor.email)) { say('Masuk ulang sebagai member dulu supaya ruang visimu bisa dibuka.'); return; }
-  say('Membuka ruang visimu…');
   open().then(() => {
+    // papan versi pertama: buang halaman kosong bawaan, pertahankan yang sudah diisi
+    if (board.v !== 2) {
+      const used = board.pages.filter(p => p.items.length).map(p => ({ ...newPage(), title: p.title, paper: PAPERS[p.paper] ? p.paper : 'krem', items: p.items }));
+      board = { v: 2, pages: used.length ? used : [newPage()], cur: 0 };
+    }
+    board.pages.forEach(p => p.items.forEach(i => { if (i.frame === 'polos') i.frame = 'penuh'; }));
     lock(false);
     render();
     new ResizeObserver(() => { paper.style.fontSize = paper.clientWidth / 100 + 'px'; }).observe(paper);
-    // animasi tempel dimainkan saat papan pertama kali terlihat
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); render(true); } }, { threshold: .25 }).observe(paper);
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); if (!sel && !paper.contains(document.activeElement)) render(true); } }, { threshold: .25 }).observe(paper);
     if (new URLSearchParams(location.search).get('ruang') === 'vision') root.scrollIntoView();
   }).catch(() => say('Ruang visi belum bisa dibuka. Muat ulang saat internet stabil. Kalau masih begini, beri tahu Dyandra.'));
 })();
